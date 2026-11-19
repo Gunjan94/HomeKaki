@@ -1,1 +1,51 @@
-{}
+{
+  "title": "设置",
+  "demoNote": "演示模式：你的数据只保存在这部手机上。",
+  "language": { "title": "应用语言", "hint": "只改变你自己的显示语言，每个人可以各自选择。" },
+  "largeText": {
+    "title": "大字体",
+    "hint": "全应用使用更大的字体，更容易阅读。",
+    "toggle": "使用大字体",
+    "preview": "文字会显示成这样。"
+  },
+  "notifications": {
+    "title": "通知",
+    "placeholder": "手机通知将在后续更新中推出。你的选择现在就会保存。",
+    "taskReminders": "任务提醒",
+    "familyAlerts": "家庭提醒",
+    "festivalTips": "节日小贴士",
+    "respectQuietHours": "遵守安静时段"
+  },
+  "privacy": {
+    "title": "隐私与我的数据",
+    "intro": "根据新加坡《个人数据保护法》（PDPA），你可以随时获取数据副本或删除账户。",
+    "export": "导出我的数据",
+    "exportHint": "包含与你有关的所有数据的文件。绝不包含其他人的私人笔记。",
+    "share": "分享文件",
+    "copy": "复制到剪贴板",
+    "copied": "已复制",
+    "ready": "导出完成（{{size}} KB）",
+    "delete": "删除我的账户",
+    "deleteHint": "删除你的账户和私人笔记。",
+    "deleteWarn": "这会从这部手机上删除你的账户和私人笔记，且无法恢复。",
+    "deleteOwnerWarn": "你是户主：这会从这部手机上删除整个家庭及所有人的数据。",
+    "continue": "我明白了，继续",
+    "deleteFinal": "确定，永久删除",
+    "cancel": "保留我的账户"
+  },
+  "notes": {
+    "title": "我的私人笔记",
+    "privacy": "🔒 只有你能看到这些笔记，雇主和家人都看不到。",
+    "placeholder": "写点什么…",
+    "new": "新笔记",
+    "save": "保存笔记",
+    "edit": "编辑",
+    "delete": "删除",
+    "cancel": "取消",
+    "empty": "还没有笔记",
+    "notAllowed": "私人笔记仅供女佣使用。",
+    "noteRequired": "请写点内容",
+    "noteTooLong": "笔记太长了"
+  },
+  "account": { "title": "账户", "signIn": "登录 / 切换账户" }
+}
