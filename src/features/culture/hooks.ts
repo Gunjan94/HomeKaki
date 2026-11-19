@@ -8,7 +8,7 @@ import type { CultureId } from '@/core/session/types';
 
 import { effectivePacks } from './domain/packs';
 import type { PackId, Translate } from './domain/types';
-import { useCultureStore, type AcceptBy } from './store';
+import { useCultureStore, type AcceptBy, type Actor } from './store';
 
 const NONE: readonly CultureId[] = [];
 
@@ -37,8 +37,13 @@ export function useCultureT(): { t: Translate; lang: string } {
   return { t: tr, lang: bundle && Object.keys(bundle).length > 0 ? i18n.language : 'en' };
 }
 
+export function useActor(): Actor {
+  const me = useCurrentMember();
+  return useMemo(() => ({ id: me?.id ?? '', role: me?.role ?? 'viewer' }), [me?.id, me?.role]);
+}
+
 export function useAcceptBy(): AcceptBy {
   const { t, lang } = useCultureT();
-  const memberId = useCurrentMember()?.id ?? '';
-  return useMemo(() => ({ memberId, lang, t }), [memberId, lang, t]);
+  const { id: memberId, role } = useActor();
+  return useMemo(() => ({ memberId, role, lang, t }), [memberId, role, lang, t]);
 }

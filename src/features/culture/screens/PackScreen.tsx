@@ -4,7 +4,7 @@ import { PackItemRow } from '../components/PackItemRow';
 import { PACK_ICON, PACK_ITEMS } from '../data/packs';
 import { resolveItems } from '../domain/packs';
 import { PACK_IDS, type PackId, type ResolvedItem } from '../domain/types';
-import { useCanConfigure, useCultureT, useEnabledPacks, useHouseholdCultures } from '../hooks';
+import { useActor, useCanConfigure, useCultureT, useEnabledPacks, useHouseholdCultures } from '../hooks';
 import { useCultureStore } from '../store';
 
 const isPack = (id: string): id is PackId => (PACK_IDS as readonly string[]).includes(id);
@@ -14,6 +14,7 @@ export function PackScreen({ packId }: { packId: string }) {
   const packs = useEnabledPacks();
   const cultures = useHouseholdCultures();
   const canConfigure = useCanConfigure();
+  const actor = useActor();
   const overrides = useCultureStore((s) => s.overrides);
   const setPackEnabled = useCultureStore((s) => s.setPackEnabled);
 
@@ -40,7 +41,7 @@ export function PackScreen({ packId }: { packId: string }) {
         <AppText variant="caption" muted>{t('intro.body')}</AppText>
         {canConfigure ? (
           <Button kind={on ? 'secondary' : 'primary'} label={on ? t('pack.turnOff') : t('pack.turnOn')}
-            onPress={() => setPackEnabled(packId, !on, cultures)} testID="pack-switch" />
+            onPress={() => setPackEnabled(packId, !on, cultures, actor)} testID="pack-switch" />
         ) : (
           <AppText variant="caption" muted>{t('readOnly')}</AppText>
         )}

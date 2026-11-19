@@ -1,4 +1,4 @@
-import { fireEvent, renderHook, screen } from '@testing-library/react-native';
+import { fireEvent, renderHook, screen, within } from '@testing-library/react-native';
 import { router } from 'expo-router';
 
 import { registerShoppingAdder } from '@/core/contracts/shopping';
@@ -48,6 +48,14 @@ describe('CultureHomeScreen', () => {
     expect(screen.getByTestId('festival-christmas-2026-12-25')).toBeTruthy();
   });
 
+  it('exposes each pack toggle to screen readers as its own switch with its state', async () => {
+    await renderScreen(<CultureHomeScreen />);
+    expect(within(screen.getByTestId('pack-christian')).queryByTestId('pack-toggle-christian')).toBeNull();
+    expect(screen.getByRole('switch', { name: 'Use the Christian pack' })).not.toBeChecked();
+    expect(screen.getByRole('switch', { name: 'Use the Chinese pack' })).toBeChecked();
+    expect(screen.getByTestId('help-button')).toBeTruthy();
+  });
+
   it('opens a pack', async () => {
     await renderScreen(<CultureHomeScreen />);
     await fireEvent.press(screen.getByTestId('pack-chinese'));
@@ -62,7 +70,7 @@ describe('CultureHomeScreen', () => {
   });
 
   it('shows an empty state when every pack is off', async () => {
-    useCultureStore.getState().setPackEnabled('chinese', false, ['chinese']);
+    useCultureStore.getState().setPackEnabled('chinese', false, ['chinese'], { id: DEMO_IDS.owner, role: 'owner' });
     await renderScreen(<CultureHomeScreen />);
     expect(screen.getByText('No packs are switched on yet.')).toBeTruthy();
   });

@@ -95,15 +95,48 @@ describe('resolveRestStatus', () => {
     expect(resolveRestStatus('2026-11-25', s)).toBe('leave');
   });
 
-  it('keeps the swap target a rest day even if another swap moved that date away', () => {
+  it('follows a chain of approved swaps so one rest day stays one rest day', () => {
+    // A: Sun 22 → Sat 21 approved first, then B: Sat 21 → Wed 25.
     const s = state({
       proposals: [
-        proposal({ id: 'a', date: '2026-11-22', swapTo: '2026-11-29' }),
-        proposal({ id: 'b', date: '2026-11-29', swapTo: '2026-12-02' }),
+        proposal({ id: 'b', date: '2026-11-21', swapTo: '2026-11-25' }),
+        proposal({ id: 'a', date: '2026-11-22', swapTo: '2026-11-21' }),
       ],
     });
-    expect(resolveRestStatus('2026-11-29', s)).toBe('restFull');
-    expect(resolveRestStatus('2026-12-02', s)).toBe('restFull');
+    expect(resolveRestStatus('2026-11-22', s)).toBe('work');
+    expect(resolveRestStatus('2026-11-21', s)).toBe('work');
+    expect(resolveRestStatus('2026-11-25', s)).toBe('restFull');
+    expect(monthRestDays(2026, 11, s).filter((d) => d.dateKey >= '2026-11-16' && d.dateKey <= '2026-11-28'))
+      .toEqual([{ dateKey: '2026-11-25', status: 'restFull' }]);
+  });
+
+  it('carries a half day and an approved extra day along a chain', () => {
+    const halves = state({
+      pattern: HALVES,
+      proposals: [
+        proposal({ id: 'a', date: '2026-11-25', swapTo: '2026-11-26' }),
+        proposal({ id: 'b', date: '2026-11-26', swapTo: '2026-11-27' }),
+      ],
+    });
+    expect(resolveRestStatus('2026-11-26', halves)).toBe('work');
+    expect(resolveRestStatus('2026-11-27', halves)).toBe('restHalfPm');
+    const plan = state({
+      proposals: [proposal({ id: 'plan', date: '2026-11-23' }), proposal({ id: 'move', date: '2026-11-23', swapTo: '2026-11-24' })],
+    });
+    expect(resolveRestStatus('2026-11-23', plan)).toBe('work');
+    expect(resolveRestStatus('2026-11-24', plan)).toBe('restFull');
+  });
+
+  it('terminates on a cycle of swaps', () => {
+    const s = state({
+      proposals: [
+        proposal({ id: 'a', date: '2026-11-22', swapTo: '2026-11-23' }),
+        proposal({ id: 'b', date: '2026-11-23', swapTo: '2026-11-22' }),
+        proposal({ id: 'c', date: '2026-11-22', swapTo: '2026-11-24' }),
+      ],
+    });
+    expect(resolveRestStatus('2026-11-22', s)).toBe('work');
+    expect(resolveRestStatus('2026-11-24', s)).toBe('restFull');
   });
 
   it('treats a swap from a non-rest day as moving a full day', () => {

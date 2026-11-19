@@ -59,6 +59,14 @@ describe('RestHomeScreen', () => {
     expect(screen.queryByTestId('proposal-rp_demo_pending')).toBeNull();
   });
 
+  it('explains why an approval that no longer fits is refused', async () => {
+    useRest.getState().addLeave({ type: 'annual', from: '2026-12-02', to: '2026-12-02' }, { id: DEMO_IDS.owner, role: 'owner' });
+    await render(<RestHomeScreen />);
+    await fireEvent.press(screen.getByTestId('proposal-rp_demo_pending-approve'));
+    expect(useRest.getState().proposals.find((p) => p.id === 'rp_demo_pending')?.status).toBe('pending');
+    expect(screen.getByTestId('proposal-rp_demo_pending-error')).toHaveTextContent('That day is during leave.');
+  });
+
   it('hides approve buttons from the helper and viewer', async () => {
     as(DEMO_IDS.helper);
     await render(<RestHomeScreen />);

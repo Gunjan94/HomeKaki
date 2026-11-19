@@ -20,11 +20,12 @@ export interface Actor {
 }
 
 type Forbidden = 'forbidden';
+export type DecideProposalError = ProposalError | Forbidden | 'notPending';
 
 export interface RestActions {
   setPattern: (pattern: RestPattern, actor: Actor) => boolean;
   propose: (input: ProposalInput, actor: Actor) => Result<string, ProposalError | Forbidden>;
-  decideProposal: (id: string, decision: Decision, actor: Actor) => boolean;
+  decideProposal: (id: string, decision: Decision, actor: Actor) => Result<string, DecideProposalError>;
   cancelProposal: (id: string, actor: Actor) => boolean;
   addLeave: (input: LeaveInput, actor: Actor) => Result<string, LeaveError | Forbidden>;
   decideLeave: (id: string, decision: Decision, actor: Actor) => boolean;
@@ -69,11 +70,19 @@ export const useRest = createPersistedStore<RestData, RestActions>('rest', seedR
     },
 
     decideProposal: (id, decision, actor) => {
+      if (!can(actor.role, 'rest.approve')) return { ok: false, error: 'forbidden' };
       const target = get().proposals.find((p) => p.id === id);
-      if (!target || target.status !== 'pending' || !can(actor.role, 'rest.approve')) return false;
+      if (!target || target.status !== 'pending') return { ok: false, error: 'notPending' };
+      if (decision === 'approved') {
+        // Time, leave and the weekly pattern may have changed since it was proposed; other pending
+        // requests are not commitments, so only decided ones count.
+        const decidedOnly = { ...get(), proposals: get().proposals.filter((p) => p.status !== 'pending') };
+        const check = validateProposal(target, toRestState(decidedOnly, fallbackDay()), todayKey());
+        if (!check.ok) return check;
+      }
       set({ proposals: get().proposals.map((p) => (p.id === id ? { ...p, ...decided(decision, actor) } : p)) });
       alert(decision === 'approved' ? 'alerts.proposalApproved' : 'alerts.proposalDeclined', actor, undefined, '/rest', true);
-      return true;
+      return { ok: true, value: id };
     },
 
     cancelProposal: (id, actor) => {
@@ -94,7 +103,9 @@ export const useRest = createPersistedStore<RestData, RestActions>('rest', seedR
         ...(employer ? { status: 'approved', decidedBy: actor.id, decidedAt: at } : { status: 'pending' }),
       };
       set({ leave: [rec, ...get().leave] });
-      if (!employer) alert('alerts.leaveAdded', actor, { type: tr(`leave.types.${rec.type}`) }, '/rest/leave');
+      const type = tr(`leave.types.${rec.type}`);
+      if (employer) alert('alerts.leaveRecorded', actor, { type }, '/rest/leave', true);
+      else alert('alerts.leaveAdded', actor, { type }, '/rest/leave');
       return { ok: true, value: rec.id };
     },
 
@@ -110,8 +121,10 @@ export const useRest = createPersistedStore<RestData, RestActions>('rest', seedR
       const target = get().leave.find((l) => l.id === id);
       if (!target || (target.status !== 'pending' && target.status !== 'approved')) return false;
       const ownPending = target.status === 'pending' && target.createdBy === actor.id;
-      if (!ownPending && !can(actor.role, 'rest.approve')) return false;
+      const employer = can(actor.role, 'rest.approve');
+      if (!ownPending && !employer) return false;
       set({ leave: get().leave.map((l) => (l.id === id ? { ...l, status: 'cancelled' } : l)) });
+      if (employer) alert('alerts.leaveCancelled', actor, { type: tr(`leave.types.${target.type}`) }, '/rest/leave', true);
       return true;
     },
   };

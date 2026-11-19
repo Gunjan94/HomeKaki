@@ -93,7 +93,8 @@
       "alreadyRestDay": "Hari itu sudah hari rehat.",
       "duplicate": "Sudah ada cadangan menunggu untuk hari itu.",
       "onLeave": "Hari itu semasa cuti.",
-      "forbidden": "Anda tidak boleh melakukan ini."
+      "forbidden": "Anda tidak boleh melakukan ini.",
+      "notPending": "Permintaan ini sudah diputuskan atau ditarik balik."
     }
   },
   "decision": {
@@ -150,6 +151,8 @@
     "proposalDeclined": "Pertukaran hari rehat ditolak",
     "leaveAdded": "{{name}} menambah cuti {{type}}",
     "leaveApproved": "Cuti diluluskan",
-    "leaveDeclined": "Cuti ditolak"
+    "leaveDeclined": "Cuti ditolak",
+    "leaveRecorded": "{{name}} merekodkan cuti {{type}} untuk anda",
+    "leaveCancelled": "{{name}} membatalkan cuti {{type}}"
   }
 }

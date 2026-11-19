@@ -71,7 +71,8 @@
       "alreadyRestDay": "这一天已经是休息日。",
       "duplicate": "这一天已有等待中的提议。",
       "onLeave": "这一天在假期内。",
-      "forbidden": "您不能执行此操作。"
+      "forbidden": "您不能执行此操作。",
+      "notPending": "这个申请已经处理或撤回了。"
     }
   },
   "decision": {
@@ -113,6 +114,8 @@
     "proposalDeclined": "休息日调整被拒绝",
     "leaveAdded": "{{name}} 记录了{{type}}",
     "leaveApproved": "假期已批准",
-    "leaveDeclined": "假期被拒绝"
+    "leaveDeclined": "假期被拒绝",
+    "leaveRecorded": "{{name}} 为你记录了{{type}}",
+    "leaveCancelled": "{{name}} 取消了{{type}}"
   }
 }

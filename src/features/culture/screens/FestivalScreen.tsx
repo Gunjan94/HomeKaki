@@ -15,7 +15,7 @@ import { useAcceptBy, useCanConfigure, useCultureT, useEnabledPacks } from '../h
 import { useCultureStore, type AcceptResult } from '../store';
 
 export function FestivalScreen({ occurrenceId }: { occurrenceId: string }) {
-  const { t, lang } = useCultureT();
+  const { t } = useCultureT();
   const packs = useEnabledPacks();
   const canConfigure = useCanConfigure();
   const by = useAcceptBy();
@@ -33,18 +33,18 @@ export function FestivalScreen({ occurrenceId }: { occurrenceId: string }) {
     );
   }
 
-    const today = todayKey();
+  const today = todayKey();
   const packOn = packs.includes(occ.pack);
   const over = endOf(occ) < today;
   const items = itemsForFestival(occ.festivalId, [occ.pack], overrides);
   const pending = planFestival(occ, items, { ...by, today, accepted });
   const canAccept = canConfigure && packOn && !over && pending.tasks.length + pending.shopping.length > 0;
   const dateLine = occ.endDate
-    ? `${formatDay(occ.date, lang, true)} – ${formatDay(occ.endDate, lang, true)}`
-    : formatDay(occ.date, lang, true);
+    ? `${formatDay(occ.date, t, true)} – ${formatDay(occ.endDate, t, true)}`
+    : formatDay(occ.date, t, true);
 
   const detail = (item: ResolvedItem) =>
-    item.kind === 'rule' || item.during ? undefined : formatDay(itemDueDate(item, occ), lang);
+    item.kind === 'rule' || item.during ? undefined : formatDay(itemDueDate(item, occ), t);
 
   const message = !result ? null
     : result.failed > 0 ? t('festival.acceptFailed')
@@ -80,7 +80,10 @@ export function FestivalScreen({ occurrenceId }: { occurrenceId: string }) {
 
       {canAccept ? (
         <Button icon="✅" label={t('festival.accept')} testID="festival-accept"
-          onPress={() => setResult(acceptFestival(occ.id, by))} />
+          onPress={() => {
+            const r = acceptFestival(occ.id, by);
+            setResult(r === 'forbidden' ? null : r);
+          }} />
       ) : null}
       {message ? (
         <AppText testID="festival-accept-result" color={result && result.failed > 0 ? colors.danger : colors.success}>{message}</AppText>

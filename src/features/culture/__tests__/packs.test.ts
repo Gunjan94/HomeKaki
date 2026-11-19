@@ -64,6 +64,17 @@ describe('item overrides', () => {
     expect(plain).toMatchObject({ enabled: true, daysBefore: 7, edited: false });
   });
 
+  it('only marks an item edited when it really differs from the template', () => {
+    const angPao = (o: Parameters<typeof resolveItems>[1][string]) =>
+      resolveItems(PACK_ITEMS.chinese, { 'cn-ang-pao': o }).find((i) => i.id === 'cn-ang-pao')!;
+    expect(angPao({ enabled: true }).edited).toBe(false);
+    expect(angPao({ enabled: true, daysBefore: 7 }).edited).toBe(false);
+    expect(angPao({}).edited).toBe(false);
+    expect(angPao({ enabled: false }).edited).toBe(true);
+    expect(angPao({ daysBefore: 3 }).edited).toBe(true);
+    expect(angPao({ title: { text: 'New notes', lang: 'en' } }).edited).toBe(true);
+  });
+
   it('resolves titles from the template or the custom text', () => {
     const [spring] = resolveItems(PACK_ITEMS.chinese, {});
     expect(itemTitle(spring, t)).toEqual({ text: 't:items.cn-spring-clean.title' });
