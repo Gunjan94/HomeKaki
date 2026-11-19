@@ -1,1 +1,110 @@
-{}
+{
+  "title": "求助与紧急情况",
+  "intro": "点按大按钮即可拨打电话。求助不需要任何人的许可。",
+  "call": "拨打",
+  "callA11y": "拨打{{name}}，{{number}}",
+  "dialFailed": "此手机无法拨打电话。请手动拨打 {{number}}。",
+  "whatsapp": "电话或 WhatsApp",
+  "hours": {
+    "24h": "全天 24 小时",
+    "office": "办公时间"
+  },
+  "sections": {
+    "emergency": "紧急情况",
+    "government": "人力部（MOM）",
+    "ngo": "家庭帮佣支援机构",
+    "wellbeing": "找人倾诉",
+    "embassy": "您的大使馆",
+    "household": "这个家"
+  },
+  "lines": {
+    "police": { "name": "警察", "desc": "遇到危险、暴力或犯罪" },
+    "scdf": { "name": "救护车与消防", "desc": "有人重伤或病重，或发生火灾" },
+    "momMdw": { "name": "人力部家庭帮佣热线", "desc": "工资未付、工作过多、食物或休息不足，或其他工作问题" },
+    "momGeneral": { "name": "人力部（一般查询）", "desc": "工作准证及其他问题" },
+    "cde": { "name": "CDE – 家庭雇员中心", "desc": "为工作上的问题提供建议和帮助" },
+    "fast": { "name": "FAST – 帮佣支援协会", "desc": "工作或个人问题的建议、课程和活动" },
+    "home": { "name": "HOME – 家庭帮佣热线", "desc": "为遇到困难的家庭帮佣提供帮助和庇护所" },
+    "sos": { "name": "新加坡援人协会（SOS）", "desc": "感到非常难过、孤单，或有伤害自己的念头？找人谈一谈" }
+  },
+  "embassy": {
+    "pick": "选择您的国家",
+    "others": "其他大使馆"
+  },
+  "embassyName": {
+    "indonesia": "印度尼西亚大使馆",
+    "philippines": "菲律宾大使馆",
+    "myanmar": "缅甸大使馆",
+    "sriLanka": "斯里兰卡高级专员署",
+    "india": "印度高级专员署",
+    "cambodia": "柬埔寨大使馆"
+  },
+  "nationality": {
+    "indonesia": "印度尼西亚",
+    "philippines": "菲律宾",
+    "myanmar": "缅甸",
+    "sriLanka": "斯里兰卡",
+    "india": "印度",
+    "cambodia": "柬埔寨"
+  },
+  "links": {
+    "card": "家庭住址与家人电话",
+    "cardHint": "用于紧急情况，或出示给德士司机",
+    "privacy": "您的隐私",
+    "privacyHint": "不追踪位置，不秘密监控。"
+  },
+  "card": {
+    "title": "家庭住址与联系人",
+    "address": "家庭住址",
+    "noAddress": "尚未填写家庭住址。请雇主在“家庭”中添加。",
+    "contacts": "电话号码",
+    "noContacts": "还没有电话号码。",
+    "showDriver": "出示给德士司机",
+    "copy": "复制",
+    "copied": "已复制",
+    "close": "关闭",
+    "driverHeading": "请载我到：",
+    "extra": "其他号码",
+    "addTitle": "添加号码",
+    "label": "名称",
+    "phone": "电话号码",
+    "note": "备注（可选）",
+    "add": "添加号码",
+    "remove": "删除{{name}}",
+    "employersOnly": "只有雇主可以更改这些号码。",
+    "errors": {
+      "labelRequired": "请填写名称。",
+      "labelTooLong": "名称太长（最多 60 个字）。",
+      "phoneInvalid": "电话号码无效。",
+      "noteTooLong": "备注太长（最多 200 个字）。",
+      "notAllowed": "您没有权限执行此操作。"
+    }
+  },
+  "privacy": {
+    "title": "您的隐私",
+    "intro": "HomeKaki 帮助一家人分担家务，它不是用来监视任何人的工具。",
+    "neverTitle": "HomeKaki 绝不会：",
+    "never": {
+      "location": "追踪您的位置。本应用完全不使用 GPS 或您的位置信息。",
+      "hiddenMonitoring": "秘密录音或监视您。没有隐藏的摄像头、麦克风或录音。只有在您自己选择时才会拍照。",
+      "phoneContents": "读取您手机上的信息、照片、通讯录或其他应用。",
+      "helpUsage": "告诉任何人您打开了此求助页面或拨打了求助电话。"
+    },
+    "shareTitle": "谁能看到什么",
+    "shareIntro": "信息只与本家庭的成员分享，绝不分享给家庭以外的人。",
+    "seenBy": "可查看：{{roles}}",
+    "roleSeparator": "、",
+    "topics": {
+      "tasks": "任务及完成时间",
+      "shopping": "购物清单",
+      "careLogs": "照护记录（老人、孩子、宠物）",
+      "contacts": "电话号码和家庭住址",
+      "restDays": "休息日和假期",
+      "pettyCash": "零用金和收据",
+      "privateNotes": "您的私人笔记——只有您自己能看"
+    },
+    "yourView": "作为{{role}}，您可以看到：",
+    "rightsTitle": "您有权求助",
+    "rightsBody": "您可以随时拨打警察、人力部、您的大使馆或援助机构的电话，不需要任何人的许可。"
+  }
+}

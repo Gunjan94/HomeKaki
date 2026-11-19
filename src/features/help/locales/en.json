@@ -1,1 +1,110 @@
-{}
+{
+  "title": "Help & emergency",
+  "intro": "Tap a big button to call. You never need anyone's permission to ask for help.",
+  "call": "Call",
+  "callA11y": "Call {{name}}, {{number}}",
+  "dialFailed": "This phone cannot make the call. Please dial {{number}}.",
+  "whatsapp": "Call or WhatsApp",
+  "hours": {
+    "24h": "24 hours, every day",
+    "office": "Office hours"
+  },
+  "sections": {
+    "emergency": "Emergency",
+    "government": "Ministry of Manpower (MOM)",
+    "ngo": "Support for domestic workers",
+    "wellbeing": "Someone to talk to",
+    "embassy": "Your embassy",
+    "household": "This home"
+  },
+  "lines": {
+    "police": { "name": "Police", "desc": "Danger, violence or crime" },
+    "scdf": { "name": "Ambulance & fire", "desc": "Someone is badly hurt or very sick, or there is a fire" },
+    "momMdw": { "name": "MOM helpline for domestic workers", "desc": "Salary not paid, too much work, not enough food or rest, or other problems at work" },
+    "momGeneral": { "name": "Ministry of Manpower (general)", "desc": "Work permit and other questions" },
+    "cde": { "name": "CDE – Centre for Domestic Employees", "desc": "Advice and help with problems at work" },
+    "fast": { "name": "FAST – helper support", "desc": "Advice on work or personal problems, courses and activities" },
+    "home": { "name": "HOME – domestic worker helpline", "desc": "Help and shelter for domestic workers in trouble" },
+    "sos": { "name": "Samaritans of Singapore (SOS)", "desc": "Feeling very sad, alone, or thinking of hurting yourself? Talk to someone" }
+  },
+  "embassy": {
+    "pick": "Choose your country",
+    "others": "Other embassies"
+  },
+  "embassyName": {
+    "indonesia": "Embassy of Indonesia",
+    "philippines": "Embassy of the Philippines",
+    "myanmar": "Embassy of Myanmar",
+    "sriLanka": "High Commission of Sri Lanka",
+    "india": "High Commission of India",
+    "cambodia": "Embassy of Cambodia"
+  },
+  "nationality": {
+    "indonesia": "Indonesia",
+    "philippines": "Philippines",
+    "myanmar": "Myanmar",
+    "sriLanka": "Sri Lanka",
+    "india": "India",
+    "cambodia": "Cambodia"
+  },
+  "links": {
+    "card": "Home address & family phones",
+    "cardHint": "For emergencies, or to show a taxi driver",
+    "privacy": "Your privacy",
+    "privacyHint": "No location tracking. No hidden monitoring."
+  },
+  "card": {
+    "title": "Home address & contacts",
+    "address": "Home address",
+    "noAddress": "The home address has not been added yet. Ask the employer to add it in Household.",
+    "contacts": "Phone numbers",
+    "noContacts": "No phone numbers yet.",
+    "showDriver": "Show to taxi driver",
+    "copy": "Copy",
+    "copied": "Copied",
+    "close": "Close",
+    "driverHeading": "Please take me to:",
+    "extra": "Other numbers",
+    "addTitle": "Add a number",
+    "label": "Name",
+    "phone": "Phone number",
+    "note": "Note (optional)",
+    "add": "Add number",
+    "remove": "Remove {{name}}",
+    "employersOnly": "Only employers can change these numbers.",
+    "errors": {
+      "labelRequired": "Please write a name.",
+      "labelTooLong": "The name is too long (max. 60 letters).",
+      "phoneInvalid": "This phone number is not valid.",
+      "noteTooLong": "The note is too long (max. 200 letters).",
+      "notAllowed": "You are not allowed to do this."
+    }
+  },
+  "privacy": {
+    "title": "Your privacy",
+    "intro": "HomeKaki helps a household share the work at home. It is not a tool for watching anyone.",
+    "neverTitle": "HomeKaki never:",
+    "never": {
+      "location": "Tracks where you are. The app does not use GPS or your location at all.",
+      "hiddenMonitoring": "Records or watches you in secret. There is no hidden camera, microphone or recording. Photos are only taken when you choose to.",
+      "phoneContents": "Reads your messages, photos, contacts or other apps on your phone.",
+      "helpUsage": "Tells anyone that you opened this Help page or called a help number."
+    },
+    "shareTitle": "Who can see what",
+    "shareIntro": "Information is shared only with the members of this household, never with anyone outside it.",
+    "seenBy": "Seen by: {{roles}}",
+    "roleSeparator": ", ",
+    "topics": {
+      "tasks": "Tasks and when they were done",
+      "shopping": "Shopping list",
+      "careLogs": "Care notes (elderly, children, pets)",
+      "contacts": "Phone numbers and home address",
+      "restDays": "Rest days and leave",
+      "pettyCash": "Petty cash and receipts",
+      "privateNotes": "Your private notes – only you can read them"
+    },
+    "yourView": "As {{role}}, you can see:",
+    "rightsTitle": "Your right to ask for help",
+    "rightsBody": "You can call the police, MOM, your embassy or a help organisation at any time. You do not need permission."
+  }
+}
