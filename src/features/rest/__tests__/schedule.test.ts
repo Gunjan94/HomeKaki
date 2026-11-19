@@ -127,6 +127,20 @@ describe('resolveRestStatus', () => {
     expect(resolveRestStatus('2026-11-24', plan)).toBe('restFull');
   });
 
+  it('restores the original rest day when a swap is swapped back', () => {
+    // A: Sun 22 → Mon 23 approved, then B: Mon 23 → Sun 22 (undo). One rest day must remain, on Sun.
+    const s = state({
+      proposals: [
+        proposal({ id: 'a', date: '2026-11-22', swapTo: '2026-11-23' }),
+        proposal({ id: 'b', date: '2026-11-23', swapTo: '2026-11-22' }),
+      ],
+    });
+    expect(resolveRestStatus('2026-11-22', s)).toBe('restFull');
+    expect(resolveRestStatus('2026-11-23', s)).toBe('work');
+    expect(monthRestDays(2026, 11, s).filter((d) => d.dateKey >= '2026-11-16' && d.dateKey <= '2026-11-28'))
+      .toEqual([{ dateKey: '2026-11-22', status: 'restFull' }]);
+  });
+
   it('terminates on a cycle of swaps', () => {
     const s = state({
       proposals: [
