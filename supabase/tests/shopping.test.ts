@@ -80,6 +80,34 @@ describe('shopping & petty cash (RLS)', () => {
       expect(answered.sub_answered_by).toBe(family);
     });
 
+    it('stamps checked / asked / answered on insert and never trusts a forged family answer', async () => {
+      const [forged] = await t.as<Record<string, unknown>>(helper,
+        `insert into shopping_items (household_id, name, checked, checked_by, sub_question, sub_asked_by, sub_answer, sub_answer_lang, sub_answered_by, sub_answered_at)
+         values ($1, 'Durian', true, $2, 'Which one?', $2, 'Buy any', 'en', $2, now())
+         returning checked_by, checked_at is not null as checked_stamped, sub_asked_by, sub_answer, sub_answered_by, sub_answered_at`, [hh, owner]);
+      expect(forged).toEqual({ checked_by: helper, checked_stamped: true, sub_asked_by: helper, sub_answer: null, sub_answered_by: null, sub_answered_at: null });
+      const [plain] = await t.as<Record<string, unknown>>(helper,
+        `insert into shopping_items (household_id, name, checked_by, sub_asked_by) values ($1, 'Lime', $2, $2) returning checked_by, sub_asked_by`, [hh, owner]);
+      expect(plain).toEqual({ checked_by: null, sub_asked_by: null });
+      const [fam] = await t.as<{ sub_answered_by: string }>(family,
+        `insert into shopping_items (household_id, name, sub_question, sub_answer, sub_answered_by) values ($1, 'Mango', 'Ripe?', 'Yes', $2) returning sub_answered_by`, [hh, owner]);
+      expect(fam.sub_answered_by).toBe(family);
+    });
+
+    it('keeps stamp columns when the client rewrites them without changing what they stamp', async () => {
+      const [{ id }] = await addItem(family, 'Tofu');
+      await t.as(helper, `update shopping_items set checked = true where id = $1`, [id]);
+      const [row] = await t.as<Record<string, unknown>>(family,
+        `update shopping_items set name = 'Silken tofu', checked_by = $2, sub_asked_by = $2, sub_answered_by = $2, sub_answered_at = now()
+         where id = $1 returning checked_by, sub_asked_by, sub_answered_by, sub_answered_at`, [id, owner]);
+      expect(row).toEqual({ checked_by: helper, sub_asked_by: null, sub_answered_by: null, sub_answered_at: null });
+    });
+
+    it('limits how many item names a trip records', async () => {
+      await expect(t.as(helper, `insert into shopping_trips (household_id, item_names) values ($1, array_fill('x'::text, array[201]))`, [hh]))
+        .rejects.toThrow(/check constraint/);
+    });
+
     it('D5: helper sets pantry levels; viewers and strangers cannot', async () => {
       const [{ id }] = await t.as<{ id: string }>(owner, `insert into pantry_items (household_id, name, category) values ($1, 'Rice', 'dryGoods') returning id`, [hh]);
       expect(await t.as(helper, `update pantry_items set level = 'low' where id = $1 returning level`, [id])).toEqual([{ level: 'low' }]);
@@ -110,6 +138,12 @@ describe('shopping & petty cash (RLS)', () => {
       expect(await ins(owner)).toHaveLength(1);
       expect(await ins(coEmployer)).toHaveLength(1);
       for (const u of [helper, family, viewer, strangerOwner]) await expect(ins(u)).rejects.toThrow(/row-level security/);
+    });
+
+    it('an employer top-up cannot claim the helper requested it', async () => {
+      await expect(t.as(owner,
+        `insert into petty_cash_topups (household_id, amount_cents, status, requested_by, requested_at, completed_by, completed_at)
+         values ($1, 100, 'completed', $2, now(), $3, now())`, [hh, helper, owner])).rejects.toThrow(/row-level security/);
     });
 
     it('helper requests a top-up and an employer settles it', async () => {

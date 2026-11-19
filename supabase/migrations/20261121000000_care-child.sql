@@ -3,7 +3,7 @@
 -- Employers (owner / co-employer) configure; carers (family + helper) log; viewers read only.
 
 create or replace function public.care_child_can_log(hh uuid) returns boolean
-language sql stable as $$
+language sql stable set search_path = public as $$
   select public.has_role(hh, array['owner','coEmployer','family','helper']::public.member_role[])
 $$;
 grant execute on function public.care_child_can_log(uuid) to authenticated;
@@ -50,6 +50,7 @@ create table public.child_timetable (
   starts_at time not null,
   place text not null default '' check (char_length(place) <= 80),
   task_id text,
+  unique (household_id, id),
   foreign key (child_id, household_id) references public.child_profiles (id, household_id) on delete cascade
 );
 create index child_timetable_child_idx on public.child_timetable (child_id);
@@ -62,9 +63,11 @@ create table public.child_checkins (
   kind text not null check (kind in ('pickedUp', 'droppedOff')),
   checked_in_at timestamptz not null default now(),
   checked_in_by uuid not null default auth.uid() references auth.users (id),
-  timetable_id uuid references public.child_timetable (id) on delete set null,
+  timetable_id uuid,
+  -- null = the carer who checked in did the pick-up herself; otherwise an allow-listed name (policy below)
   collected_by text check (char_length(collected_by) <= 60),
-  foreign key (child_id, household_id) references public.child_profiles (id, household_id) on delete cascade
+  foreign key (child_id, household_id) references public.child_profiles (id, household_id) on delete cascade,
+  foreign key (household_id, timetable_id) references public.child_timetable (household_id, id) on delete set null (timetable_id)
 );
 create index child_checkins_child_idx on public.child_checkins (child_id, checked_in_at desc);
 
@@ -147,7 +150,7 @@ create table public.child_appointments (
 
 -- Carers may only tick an appointment off; everything else stays employer-controlled.
 create or replace function public.child_appointments_guard() returns trigger
-language plpgsql as $$
+language plpgsql set search_path = public as $$
 begin
   if not public.is_employer(old.household_id)
      and (new.household_id, new.child_id, new.kind, new.text, new.lang, new.starts_at, new.place, new.remind_days_before)
@@ -175,14 +178,17 @@ create table public.child_daily_notes (
 );
 create index child_daily_notes_child_idx on public.child_daily_notes (child_id, created_at desc);
 
--- Security definer so the note policy can read the switch without recursing through RLS.
+-- Security definer so the policies can read these without recursing through RLS; both answer only
+-- for the caller's own households so outsiders can't probe a child's settings or pick-up list.
 create or replace function public.child_daily_notes_enabled(p_child uuid) returns boolean
 language sql stable security definer set search_path = public as $$
-  select coalesce((select daily_notes_enabled from public.child_profiles where id = p_child), false)
+  select coalesce((select daily_notes_enabled from public.child_profiles
+    where id = p_child and public.is_member(household_id)), false)
 $$;
 create or replace function public.child_pickup_allowed(p_child uuid, p_name text) returns boolean
 language sql stable security definer set search_path = public as $$
-  select exists (select 1 from public.pickup_authorizations where child_id = p_child and lower(name) = lower(trim(p_name)))
+  select exists (select 1 from public.pickup_authorizations
+    where child_id = p_child and lower(name) = lower(trim(p_name)) and public.is_member(household_id))
 $$;
 revoke all on function public.child_daily_notes_enabled(uuid), public.child_pickup_allowed(uuid, text) from public, anon;
 grant execute on function public.child_daily_notes_enabled(uuid), public.child_pickup_allowed(uuid, text) to authenticated;
@@ -244,7 +250,8 @@ create policy child_checkins_delete on public.child_checkins for delete to authe
 create policy baby_logs_insert on public.baby_logs for insert to authenticated
   with check (public.care_child_can_log(household_id) and logged_by = auth.uid());
 create policy baby_logs_update on public.baby_logs for update to authenticated
-  using (public.care_child_can_log(household_id)) with check (public.care_child_can_log(household_id));
+  using (public.care_child_can_log(household_id) and (logged_by = auth.uid() or public.is_employer(household_id)))
+  with check (public.care_child_can_log(household_id) and logged_by = auth.uid());
 create policy baby_logs_delete on public.baby_logs for delete to authenticated
   using (public.is_employer(household_id) or logged_by = auth.uid());
 

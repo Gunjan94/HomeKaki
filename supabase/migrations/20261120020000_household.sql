@@ -100,7 +100,7 @@ language sql stable security definer set search_path = public as $$
   select exists (
     select 1 from public.household_members
     where id = p_member and household_id = p_household and role = 'helper'
-  )
+  ) and public.is_member(p_household)
 $$;
 revoke all on function public.is_helper_member(uuid, uuid) from public, anon;
 grant execute on function public.is_helper_member(uuid, uuid) to authenticated;
@@ -118,6 +118,10 @@ create policy export_requests_insert on public.data_export_requests for insert t
   with check (
     user_id = auth.uid() and status = 'pending'
     and (household_id is null or public.is_member(household_id))
+    -- a household-wide export holds everyone's data, so only employers may file one;
+    -- deleting an account is personal and never household-scoped
+    and (kind <> 'export' or household_id is null or public.is_employer(household_id))
+    and (kind <> 'delete_account' or household_id is null)
     and (
       kind <> 'helper_leave_history'
       or (

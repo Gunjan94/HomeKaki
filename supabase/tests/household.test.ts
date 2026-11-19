@@ -118,10 +118,25 @@ describe('household feature: profiles, member settings, private notes, export re
 
   describe('data_export_requests (O2 / O4)', () => {
     it('any member can request their own export or account deletion', async () => {
-      await t.as(viewer, `insert into data_export_requests (household_id, kind) values ($1, 'export')`, [hh]);
-      await t.as(helper, `insert into data_export_requests (household_id, kind) values ($1, 'delete_account')`, [hh]);
+      await t.as(viewer, `insert into data_export_requests (kind) values ('export')`);
+      await t.as(helper, `insert into data_export_requests (kind) values ('delete_account')`);
       expect(await t.as(viewer, 'select kind from data_export_requests')).toEqual([{ kind: 'export' }]);
       expect(await t.as(owner, 'select kind from data_export_requests')).toEqual([]);
+    });
+
+    it('only employers file a household-wide export; account deletion is never household-scoped', async () => {
+      for (const u of [viewer, helper]) {
+        await expect(t.as(u, `insert into data_export_requests (household_id, kind) values ($1, 'export')`, [hh])).rejects.toThrow(/row-level security/);
+      }
+      await expect(t.as(helper, `insert into data_export_requests (household_id, kind) values ($1, 'delete_account')`, [hh])).rejects.toThrow(/row-level security/);
+      await expect(t.as(owner, `insert into data_export_requests (household_id, kind) values ($1, 'delete_account')`, [hh])).rejects.toThrow(/row-level security/);
+      expect(await t.as(coEmployer, `insert into data_export_requests (household_id, kind) values ($1, 'export') returning kind`, [hh])).toEqual([{ kind: 'export' }]);
+      await t.admin(`delete from data_export_requests where user_id = $1`, [coEmployer]);
+    });
+
+    it('does not tell outsiders whether a member is a helper', async () => {
+      expect(await t.as(ownerB, 'select public.is_helper_member($1, $2) as ok', [memberId[helper], hh])).toEqual([{ ok: false }]);
+      expect(await t.as(owner, 'select public.is_helper_member($1, $2) as ok', [memberId[helper], hh])).toEqual([{ ok: true }]);
     });
 
     it('rejects requests for someone else or another household', async () => {

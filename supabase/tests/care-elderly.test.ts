@@ -124,6 +124,53 @@ describe('care-elderly (RLS)', () => {
     expect(await t.as(owner, `delete from health_readings where logged_by = $1 returning id`, [family])).toHaveLength(1);
   });
 
+  it("a helper cannot overwrite a family member's wellbeing check", async () => {
+    const [{ id }] = await t.as<{ id: string }>(family,
+      `insert into wellbeing_checks (household_id, elderly_id, day, mood, incident) values ($1, $2, '2026-11-21', 1, 'fall') returning id`, [hh, elder]);
+    expect(await t.as(helper, `update wellbeing_checks set incident = null, logged_by = $2 where id = $1 returning id`, [id, helper])).toEqual([]);
+    expect(await t.as(family, `update wellbeing_checks set note = 'Slipped in bathroom' where id = $1 returning incident`, [id])).toEqual([{ incident: 'fall' }]);
+    expect(await t.as(owner, `update wellbeing_checks set mood = 2, logged_by = $2 where id = $1 returning mood`, [id, owner])).toEqual([{ mood: 2 }]);
+  });
+
+  it('doses are logged only through record_dose_given, and never for an inactive medicine', async () => {
+    await expect(t.as(helper,
+      `insert into medication_doses (household_id, medication_id, scheduled_for) values ($1, $2, '2026-11-19T20:00:00+08:00')`, [hh, med]))
+      .rejects.toThrow(/permission denied/);
+    const [{ id: old }] = await t.as<{ id: string }>(owner,
+      `insert into medications (household_id, elderly_id, name, stock, active) values ($1, $2, 'Old pill', 5, false) returning id`, [hh, elder]);
+    await expect(t.as(helper, `select public.record_dose_given($1, now())`, [old])).rejects.toThrow(/not allowed/);
+  });
+
+  it('cannot link an elder to a member of another household', async () => {
+    const [{ id: foreignMember }] = await t.admin<{ id: string }>('select id from household_members where user_id = $1', [otherOwner]);
+    await expect(t.as(owner, `insert into elderly_profiles (household_id, name, member_id) values ($1, 'Spy', $2)`, [hh, foreignMember]))
+      .rejects.toThrow(/foreign key/);
+    const [{ id: ownMember }] = await t.admin<{ id: string }>('select id from household_members where user_id = $1', [viewer]);
+    expect(await t.as(owner, `insert into elderly_profiles (household_id, name, member_id) values ($1, 'Ah Ma (self)', $2) returning id`, [hh, ownMember]))
+      .toHaveLength(1);
+    await t.admin(`delete from elderly_profiles where name = 'Ah Ma (self)'`);
+  });
+
+  it('only stores bounded household storage paths as photos', async () => {
+    for (const bad of ['https://evil.example/x.png', `${otherHh}/elderly/x.jpg`, `${hh}/${'a'.repeat(2000)}`]) {
+      await expect(t.as(owner, `update elderly_profiles set photo_url = $2 where id = $1`, [elder, bad])).rejects.toThrow(/check constraint/);
+      await expect(t.as(owner, `update medications set photo_url = $2 where id = $1`, [med, bad])).rejects.toThrow(/check constraint/);
+    }
+    expect(await t.as(owner, `update medications set photo_url = $2 where id = $1 returning id`, [med, `${hh}/meds/metformin.jpg`])).toHaveLength(1);
+  });
+
+  it('bounds list sizes and reading values', async () => {
+    await expect(t.as(owner, `update elderly_profiles set conditions = array_fill('x'::text, array[21]) where id = $1`, [elder])).rejects.toThrow(/check constraint/);
+    await expect(t.as(owner, `update elderly_profiles set allergies = array_fill('x'::text, array[21]) where id = $1`, [elder])).rejects.toThrow(/check constraint/);
+    await expect(t.as(owner, `update elderly_profiles set diet = array_fill('x'::text, array[21]) where id = $1`, [elder])).rejects.toThrow(/check constraint/);
+    for (const [kind, value, value2] of [['glucose', 500, null], ['bp', 130, 900], ['bp', 130, null], ['temperature', 99, null], ['spo2', 120, null], ['weight', 60, 10]] as const) {
+      await expect(t.as(helper, `insert into health_readings (household_id, elderly_id, kind, value, value2) values ($1, $2, $3, $4, $5)`,
+        [hh, elder, kind, value, value2])).rejects.toThrow(/check constraint/);
+    }
+    await expect(t.as(helper, `select public.update_appointment_progress($1, (select jsonb_agg(jsonb_build_object('key', i, 'done', false)) from generate_series(1, 31) i))`, [appt]))
+      .rejects.toThrow(/check constraint/);
+  });
+
   it('helpers tick the appointment checklist but cannot reschedule it', async () => {
     await t.as(helper, `select public.update_appointment_progress($1, '[{"key":"nric","done":true}]', true)`, [appt]);
     const [row] = await t.as<{ checklist: unknown; attended_at: unknown }>(viewer,
