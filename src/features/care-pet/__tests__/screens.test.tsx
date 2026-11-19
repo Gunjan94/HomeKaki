@@ -107,6 +107,8 @@ describe('PetDetailScreen', () => {
     expect(usePetStore.getState().feedLogs[0]).toMatchObject({ scheduleId: 'pf_mochi_am', byMemberId: DEMO_IDS.helper });
     await fireEvent.press(screen.getByTestId('duty-walk-07:30'));
     expect(usePetStore.getState().careLogs.some((l) => l.duty === 'walk' && l.slot === '07:30')).toBe(true);
+    expect(screen.getByText('Done ✓')).toBeTruthy();
+    expect(screen.queryByText('✓')).toBeNull();
     await fireEvent.press(screen.getByTestId('groom-done-pg_bath'));
     expect(usePetStore.getState().grooming.find((g) => g.id === 'pg_bath')?.lastDone).toBe('2026-11-19');
     await fireEvent.press(screen.getByTestId('low-pf_mochi_am'));
@@ -178,6 +180,10 @@ describe('ScheduleScreen', () => {
     expect(screen.queryByTestId('do-feed:pf_bubbles:2026-11-19')).toBeNull();
     expect(usePetStore.getState().feedLogs.map((l) => l.scheduleId)).toEqual(['pf_bubbles']);
     expect(screen.getByText('Bath: Mochi')).toBeTruthy();
+    expect(screen.getByText('Fed ✓')).toBeTruthy();
+    await fireEvent.press(screen.getByTestId('do-duty:pet_mochi:walk:07:30:2026-11-19'));
+    expect(screen.getAllByText('Done ✓').length).toBeGreaterThan(0);
+    expect(screen.queryByText('✓')).toBeNull();
   });
 });
 

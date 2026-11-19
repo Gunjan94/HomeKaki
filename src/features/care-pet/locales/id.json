@@ -40,7 +40,7 @@
     "photoOf": "Foto {{food}}",
     "empty": "Belum ada jadwal makan"
   },
-  "care": { "title": "Perawatan harian", "done": "Selesai", "noDuties": "Tidak ada perawatan rutin untuk jenis hewan ini", "every": "setiap {{count}} hari", "daily": "setiap hari" },
+  "care": { "title": "Perawatan harian", "done": "Selesai", "noDuties": "Tidak ada perawatan rutin untuk jenis hewan ini", "every": "setiap {{count}} hari", "daily": "setiap hari", "completed": "Selesai ✓" },
   "grooming": { "title": "Grooming & mandi", "kind": "Jenis", "everyWeeks": "Setiap berapa minggu", "lastDone": "Terakhir (YYYY-MM-DD, opsional)", "nextDue": "Berikutnya: {{date}}", "add": "Tambah grooming", "markDone": "Selesai hari ini", "every": "setiap {{count}} minggu" },
   "meds": {
     "title": "Obat, vaksin & lisensi",

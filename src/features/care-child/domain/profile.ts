@@ -48,14 +48,24 @@ export function isBaby(dateOfBirth: string, todayKey: string): boolean {
   return ageOf(dateOfBirth, todayKey).years < 3;
 }
 
-const digits = (s: string) => s.replace(/\D/g, '');
+const SG_COUNTRY_CODE = '65';
+const SG_LOCAL_DIGITS = 8;
+
+/** Full international digits: "+65 8111-2222", "0065 81112222" and local "8111 2222" all give "6581112222". */
+export function normalizePhone(raw: string): string {
+  const s = raw.trim();
+  const d = s.replace(/\D/g, '');
+  if (s.startsWith('+')) return d;
+  if (d.startsWith('00')) return d.slice(2);
+  return d.length === SG_LOCAL_DIGITS ? `${SG_COUNTRY_CODE}${d}` : d;
+}
 
 /** Is this person (name or phone) on the child's explicit pick-up allow-list? */
 export function findAuthorizedPickup(list: readonly Contact[], nameOrPhone: string): Contact | undefined {
   const q = nameOrPhone.trim().toLowerCase();
   if (!q) return undefined;
-  const qd = digits(q);
-  return list.find((c) => c.name.toLowerCase() === q || (qd.length >= 8 && digits(c.phone).endsWith(qd.slice(-8))));
+  const qp = normalizePhone(q);
+  return list.find((c) => c.name.toLowerCase() === q || (qp.length >= SG_LOCAL_DIGITS && normalizePhone(c.phone) === qp));
 }
 
 /** "Peanut, egg ,peanut" → ["Peanut", "egg"] */

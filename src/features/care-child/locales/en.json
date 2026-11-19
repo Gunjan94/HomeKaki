@@ -29,7 +29,11 @@
     "dateKey": "Date (YYYY-MM-DD)",
     "remindDaysBefore": "Remind days before",
     "ml": "ml",
-    "celsius": "Temperature °C"
+    "celsius": "Temperature °C",
+    "childId": "Child",
+    "slot": "Meal",
+    "kind": "Type",
+    "wet": "Wet or dirty"
   },
   "errors": {
     "check": "Please check: {{fields}}",

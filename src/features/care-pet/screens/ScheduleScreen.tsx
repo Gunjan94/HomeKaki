@@ -31,7 +31,6 @@ export function ScheduleScreen() {
         {plan.length === 0 ? <EmptyState icon="🐾" message={t('feeding.empty')} /> : null}
         {plan.map((e) => {
           const d = describeEntry(e, names.get(e.petId) ?? '', asTranslate(t));
-          const memberId = access.memberId;
           return (
             <ListRow
               key={e.id}
@@ -39,9 +38,9 @@ export function ScheduleScreen() {
               title={d.title}
               subtitle={[e.time, d.subtitle].filter(Boolean).join(' · ')}
               testID={`plan-${e.id}`}
-              right={e.done ? <Pill label="✓" tone="success" /> : access.canLog && memberId ? (
+              right={e.done ? <Pill label={e.kind === 'feed' ? t('feeding.fedDone') : t('care.completed')} tone="success" /> : access.canLog ? (
                 <Button compact kind="success" label={e.kind === 'feed' ? t('feeding.fed') : t('care.done')}
-                  onPress={() => completeEntry(e, memberId, usePetStore.getState())} testID={`do-${e.id}`} />
+                  onPress={() => completeEntry(e, access.actor, usePetStore.getState())} testID={`do-${e.id}`} />
               ) : undefined}
             />
           );

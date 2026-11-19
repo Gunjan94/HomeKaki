@@ -31,7 +31,7 @@ function ElderlySection() {
         title={`👵 ${t('title')}`}
         right={<Button compact kind="ghost" label={t('section.all')} onPress={() => router.push('/care-elderly' as never)} testID="ce-section-all" />}
       />
-      {profiles.length === 1 && can(role, 'care.log') ? <NeedsHelpButton elderlyId={profiles[0].id} /> : null}
+      {profiles.length === 1 && can(role, 'care.emergency') ? <NeedsHelpButton elderlyId={profiles[0].id} /> : null}
       <Card testID="ce-section">
         {profiles.length === 0 ? (
           <ListRow icon="➕" title={t('list.empty')} onPress={() => router.push('/care-elderly' as never)} />

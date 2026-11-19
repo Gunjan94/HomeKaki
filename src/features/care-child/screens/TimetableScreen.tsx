@@ -59,7 +59,7 @@ export function TimetableScreen() {
             subtitle={[e.daysOfWeek.map((d) => t(`timetable.days.${d}`)).join(' '), e.place].filter(Boolean).join(' · ')}
             right={(
               <Row>
-                {s.taskIds[e.id] ? <Pill tone="success" label="✓" /> : null}
+                {s.taskIds[e.id] ? <Pill tone="success" label={t('timetable.taskLinked')} /> : null}
                 {canConfigure ? <Button compact kind="ghost" label={t('actions.delete')} onPress={() => s.remove(e.id, actor)} /> : null}
               </Row>
             )}

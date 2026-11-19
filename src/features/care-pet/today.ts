@@ -8,7 +8,7 @@ import { careEnabled } from '@/core/session/types';
 import type { TodayItem } from '@/core/today/types';
 import { buildDayPlan, type PlanEntry } from './domain/day-plan';
 import type { PetData } from './domain/types';
-import { usePetStore, type PetActions } from './store';
+import { usePetStore, type Actor, type PetActions } from './store';
 
 export type Translate = (key: string, opts?: Record<string, unknown>) => string;
 
@@ -33,33 +33,33 @@ export function describeEntry(e: PlanEntry, petName: string, t: Translate): { ic
 }
 
 /** Mark a plan entry done through the store (the one place Today and the schedule screen complete things). */
-export function completeEntry(e: PlanEntry, memberId: string, actions: PetActions): void {
+export function completeEntry(e: PlanEntry, actor: Actor, actions: PetActions): void {
   switch (e.kind) {
     case 'feed':
-      return actions.logFed(e.refId, memberId);
+      actions.logFed(e.refId, actor);
+      return;
     case 'duty':
-      return actions.logCare(e.petId, e.duty, e.slot, memberId);
+      actions.logCare(e.petId, e.duty, e.slot, actor);
+      return;
     case 'grooming':
-      return actions.markGroomed(e.refId);
+      actions.markGroomed(e.refId, actor);
+      return;
     case 'medication':
-      return actions.markMedicationDone(e.refId);
+      actions.markMedicationDone(e.refId, actor);
+      return;
     case 'appointment':
-      return actions.completeAppointment(e.refId);
+      actions.completeAppointment(e.refId, actor);
   }
 }
 
-export function canComplete(role: Parameters<typeof can>[0]): boolean {
-  return can(role, 'care.log');
-}
-
 export function buildTodayItems(
-  data: PetData, today: string, t: Translate, opts: { memberId?: string; canLog: boolean; actions: PetActions },
+  data: PetData, today: string, t: Translate, opts: { actor?: Actor; actions: PetActions },
 ): TodayItem[] {
   const names = new Map(data.pets.map((p) => [p.id, p]));
+  const actor = opts.actor && can(opts.actor.role, 'care.log') ? opts.actor : undefined;
   return buildDayPlan(data, today).map((e) => {
     const pet = names.get(e.petId);
     const d = describeEntry(e, pet?.name ?? '', t);
-    const memberId = opts.memberId;
     return {
       id: `carePet:${e.id}`,
       source: 'carePet',
@@ -70,7 +70,7 @@ export function buildTodayItems(
       status: e.done ? 'done' : 'todo',
       urgent: (e.kind === 'grooming' || e.kind === 'medication') && e.overdue ? true : undefined,
       href: e.kind === 'feed' || e.kind === 'duty' ? '/care-pet/schedule' : `/care-pet/${e.petId}`,
-      onComplete: opts.canLog && memberId && !e.done ? () => completeEntry(e, memberId, opts.actions) : undefined,
+      onComplete: actor && !e.done ? () => completeEntry(e, actor, opts.actions) : undefined,
     };
   });
 }
@@ -91,11 +91,10 @@ export function useTodayItems(): readonly TodayItem[] {
   const appointments = usePetStore((s) => s.appointments);
   const today = todayKey();
   const enabled = careEnabled(household, 'pets');
-  const role = me?.role ?? 'viewer';
-  const memberId = me?.id;
+  const actor = useMemo<Actor | undefined>(() => (me ? { id: me.id, role: me.role } : undefined), [me]);
   return useMemo(() => {
     if (!enabled) return EMPTY;
     const data: PetData = { pets, feedings, feedLogs, careLogs, grooming, medications, appointments, healthNotes: [], remindedKeys: [] };
-    return buildTodayItems(data, today, asTranslate(t), { memberId, canLog: canComplete(role), actions: usePetStore.getState() });
-  }, [enabled, pets, feedings, feedLogs, careLogs, grooming, medications, appointments, today, t, memberId, role]);
+    return buildTodayItems(data, today, asTranslate(t), { actor, actions: usePetStore.getState() });
+  }, [enabled, pets, feedings, feedLogs, careLogs, grooming, medications, appointments, today, t, actor]);
 }

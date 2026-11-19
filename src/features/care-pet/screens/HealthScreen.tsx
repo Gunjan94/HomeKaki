@@ -27,12 +27,12 @@ export function HealthScreen() {
 
   const send = () => {
     const r = healthNoteInputSchema.safeParse({ petId, symptom, text, lang: access.lang });
-    if (!r.success || !access.memberId) {
-      if (!r.success) setBad(invalidFields(r.error));
+    if (!r.success) {
+      setBad(invalidFields(r.error));
       return;
     }
     setBad(new Set());
-    addHealthNote(r.data, access.memberId, {
+    addHealthNote(r.data, access.actor, {
       title: t('health.alertTitle', { pet: petName(r.data.petId), symptom: t(`symptoms.${r.data.symptom}`) }),
       titleLang: access.lang,
       body: r.data.text || undefined,

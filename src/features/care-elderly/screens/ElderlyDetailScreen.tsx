@@ -41,7 +41,7 @@ export function ElderlyDetailScreen({ elderlyId }: { elderlyId: string }) {
   return (
     <Screen title={`${profile.avatarEmoji} ${profile.name}`} testID="ce-detail">
       <Stack.Screen options={{ title: profile.name }} />
-      {can(role, 'care.log') ? <NeedsHelpButton elderlyId={elderlyId} /> : null}
+      {can(role, 'care.emergency') ? <NeedsHelpButton elderlyId={elderlyId} /> : null}
       <ProfileCard profile={profile} canEdit={can(role, 'care.configure')} />
       <Card>
         <SectionHeader title={t('detail.today')} />

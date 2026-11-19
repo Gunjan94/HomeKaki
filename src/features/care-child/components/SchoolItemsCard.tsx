@@ -7,7 +7,7 @@ import { can } from '@/core/session/permissions';
 import { AppText, Button, Card, ListRow, Pill, Row, SectionHeader, TextField } from '@/core/ui';
 import type { Child } from '../domain/profile';
 import { checklistFor, SCHOOL_ITEM_ICON, SCHOOL_ITEM_KINDS, type SchoolItemKind } from '../domain/school-items';
-import { useCareChild } from '../store';
+import { REPORT_TO_PARENTS, useCareChild } from '../store';
 import { Message, OptionChips, resultMessage } from './form';
 import { useActor } from './use-actor';
 
@@ -41,7 +41,7 @@ export function SchoolItemsCard({ child, lang }: { child: Child; lang: string })
           subtitle={[i.dueDateKey ? t('schoolItems.due', { date: i.dueDateKey }) : '', i.status === 'requested' ? t('schoolItems.requested') : i.needsParent ? t('schoolItems.needsParent') : ''].filter(Boolean).join(' · ')}
           right={canLog ? (
             <Row>
-              {i.needsParent && i.status === 'open' && actor.role === 'helper'
+              {i.needsParent && i.status === 'open' && can(actor.role, REPORT_TO_PARENTS)
                 ? <Button compact kind="secondary" label={t('schoolItems.askParent')} onPress={() => s.ask(i.id, actor)} testID={`cc-ask-${i.id}`} />
                 : null}
               <Button compact kind="ghost" label={t('schoolItems.markDone')} onPress={() => s.done(i.id, actor)} testID={`cc-done-${i.id}`} />

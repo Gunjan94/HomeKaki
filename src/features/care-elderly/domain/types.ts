@@ -58,6 +58,8 @@ export interface Medication {
   readonly lowAt?: number;
   readonly restockRequestedAt?: string;
   readonly active: boolean;
+  /** ISO time the medicine was added; doses scheduled before it never existed. Undefined on older medicines. */
+  readonly startedAt?: string;
 }
 
 export interface DoseRecord {
@@ -68,6 +70,8 @@ export interface DoseRecord {
   readonly time: string;
   readonly givenAt: string;
   readonly givenBy: string;
+  /** Units actually taken off stock (the decrement is clamped at 0); undefined on older records. */
+  readonly stockUsed?: number;
 }
 
 export type MealTag = 'sugary' | 'salty' | 'hard' | 'fried';

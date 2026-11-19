@@ -84,7 +84,8 @@
     "done": "Tapos na",
     "noDuties": "Walang karaniwang gawain para sa ganitong alaga",
     "every": "tuwing {{count}} araw",
-    "daily": "araw-araw"
+    "daily": "araw-araw",
+    "completed": "Tapos na ✓"
   },
   "grooming": {
     "title": "Grooming at paligo",
