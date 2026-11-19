@@ -46,14 +46,14 @@ export function timetableTemplateId(entryId: string): string {
   return `careChild:timetable:${entryId}`;
 }
 
-/** MC2 — each timetable entry becomes a weekly task on its days at its time. */
+/** MC2 — each timetable entry becomes a weekly task on its days at its time (pick-up/drop-off/bus are MC3 check-ins instead). */
 export function timetableToTaskDrafts(
   child: { readonly id: string; readonly name: string },
   entries: readonly TimetableEntry[],
   labels: TaskLabels,
 ): TaskDraft[] {
   return entries
-    .filter((e) => e.childId === child.id && e.kind !== 'pe')
+    .filter((e) => e.childId === child.id && e.kind !== 'pe' && checkinKindFor(e.kind) === null) // check-ins already show on Today (MC3)
     .map((e) => {
       const custom = e.label.trim();
       return {

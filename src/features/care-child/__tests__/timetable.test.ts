@@ -1,6 +1,6 @@
 import { addDaysKey, dayOfWeek, hhmm, isTime } from '../domain/time';
 import {
-  entriesForDay, parseTimetableEntry, timetableToTaskDrafts, uniformFor, type TimetableEntry,
+  TIMETABLE_ICON, entriesForDay, parseTimetableEntry, timetableToTaskDrafts, uniformFor, type TimetableEntry,
 } from '../domain/timetable';
 
 const child = { id: 'c1', name: 'Chloe' };
@@ -40,12 +40,12 @@ describe('parseTimetableEntry (MC2)', () => {
 describe('timetableToTaskDrafts (MC2)', () => {
   it('turns each entry into a weekly task with the right days, time and source', () => {
     const drafts = timetableToTaskDrafts(child, [
-      entry({ id: 'e1', kind: 'schoolBus', time: '06:45', daysOfWeek: [1, 2, 3, 4, 5], place: 'Blk 123 void deck' }),
+      entry({ id: 'e1', kind: 'cca', time: '06:45', daysOfWeek: [1, 2, 3, 4, 5], place: 'Blk 123 void deck' }),
       entry({ id: 'e2', kind: 'tuition', label: 'Maths tuition', labelLang: 'zh-Hans', daysOfWeek: [3], time: '16:00' }),
     ], labels);
     expect(drafts).toEqual([
       {
-        title: 'Chloe: K:schoolBus', lang: 'en', icon: '🚌', repeat: { kind: 'weekly', daysOfWeek: [1, 2, 3, 4, 5] },
+        title: 'Chloe: K:cca', lang: 'en', icon: TIMETABLE_ICON.cca, repeat: { kind: 'weekly', daysOfWeek: [1, 2, 3, 4, 5] },
         time: '06:45', steps: ['Blk 123 void deck'], templateId: 'careChild:timetable:e1', createdBy: 'm_meiling', source: 'careChild',
       },
       {
@@ -58,7 +58,7 @@ describe('timetableToTaskDrafts (MC2)', () => {
     expect(timetableToTaskDrafts(child, [entry({ kind: 'pe', daysOfWeek: [2] }), entry({ childId: 'c2' })], labels)).toEqual([]);
   });
   it('does not mutate its input', () => {
-    const list = Object.freeze([Object.freeze(entry({ id: 'e9', daysOfWeek: [5, 1] }))]);
+    const list = Object.freeze([Object.freeze(entry({ id: 'e9', kind: 'tuition', daysOfWeek: [5, 1] }))]);
     expect(() => timetableToTaskDrafts(child, list, labels)).not.toThrow();
     expect(list[0].daysOfWeek).toEqual([5, 1]);
     expect(timetableToTaskDrafts(child, list, labels)[0].repeat).toEqual({ kind: 'weekly', daysOfWeek: [1, 5] });

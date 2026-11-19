@@ -231,7 +231,7 @@ describe('TimetableScreen', () => {
     }));
     expect(screen.getByText('Daily task created')).toBeTruthy();
     await fireEvent.press(screen.getByTestId('cc-tt-create-tasks'));
-    expect(screen.getByText('5 daily tasks created')).toBeTruthy();
+    expect(screen.getByText('3 daily tasks created')).toBeTruthy();
   });
 
   it('shows validation errors and hides editing from the helper', async () => {

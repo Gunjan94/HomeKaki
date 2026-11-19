@@ -76,7 +76,7 @@ describe('timetable → tasks (MC2)', () => {
   it('creates tasks for existing entries once (idempotent)', () => {
     let n = 0;
     registerTaskCreator(() => `t${++n}`);
-    expect(s().createMissingTasks(chloe, owner, labels)).toBe(5);
+    expect(s().createMissingTasks(chloe, owner, labels)).toBe(3);
     expect(s().createMissingTasks(chloe, owner, labels)).toBe(0);
     expect(s().createMissingTasks(chloe, helper, labels)).toBe(0);
   });
