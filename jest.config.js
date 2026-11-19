@@ -17,7 +17,10 @@ module.exports = {
       testMatch: ['<rootDir>/supabase/tests/**/*.test.ts'],
       transform: { '^.+\\.[jt]sx?$': ['babel-jest', { presets: ['babel-preset-expo'] }] },
       transformIgnorePatterns: ['node_modules/(?!(@electric-sql)/)'],
+      // RLS tests exercise SQL, not app code; don't let this project report src/ files as uncovered.
+      coveragePathIgnorePatterns: ['/node_modules/', '<rootDir>/src/'],
     },
   ],
-  collectCoverageFrom: ['src/**/*.{ts,tsx}', '!src/app/**', '!src/**/locales/**', '!src/**/*.d.ts'],
+  coverageThreshold: { global: { statements: 80, branches: 80, functions: 80, lines: 80 } },
+  collectCoverageFrom: ['src/**/*.{ts,tsx}', '!src/app/**', '!src/**/locales/**', '!src/**/*.d.ts', '!src/**/__tests__/**'],
 };
