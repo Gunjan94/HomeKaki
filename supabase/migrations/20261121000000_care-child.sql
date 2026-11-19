@@ -242,6 +242,7 @@ create policy child_appointments_delete on public.child_appointments for delete 
 create policy child_checkins_insert on public.child_checkins for insert to authenticated
   with check (
     public.care_child_can_log(household_id) and checked_in_by = auth.uid()
+    -- Product policy (confirmed 2026-11-20): null collected_by = the carer in checked_in_by collected the child herself.
     and (collected_by is null or public.child_pickup_allowed(child_id, collected_by))
   );
 create policy child_checkins_delete on public.child_checkins for delete to authenticated

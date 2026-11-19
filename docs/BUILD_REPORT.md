@@ -65,7 +65,7 @@ Ethan (family), Ah Ma (viewer, large text, 中文) and **Siti (helper, Bahasa In
 Five fresh-context reviewers checked the build: code review of tasks+shopping, household/help/content, care, and rest/culture/core, plus a security review of the migrations.
 - **First pass:** 1 APPROVE, 3 WARNING (7 HIGH findings) and a security review with 0 CRITICAL / 0 HIGH / 5 MEDIUM.
 - **Fixes:** 5 fixer agents fixed the findings test-first, each on its own branch, and the branches were merged.
-- **Re-review (fresh context):** 40 HIGH/MEDIUM findings checked. **37 are verified fixed and 2 partly fixed.** Both partly fixed items were completed by the swap-back fix in `3605ee4`. **1 was deliberately not fixed:** an empty "collected by" on a child pick-up means the carer collected the child herself. **Please confirm that as policy.**
+- **Re-review (fresh context):** 40 HIGH/MEDIUM findings checked. **37 are verified fixed and 2 partly fixed.** Both partly fixed items were completed by the swap-back fix in `3605ee4`. **1 was deliberately not fixed:** an empty "collected by" on a child pick-up means the carer collected the child herself. **Confirmed as product policy by Gunjan on 2026-11-20.**
 - **New HIGH found by the re-review:** swapping a rest day back to its original day lost the rest day. It is now fixed, with a regression test.
 - **Open LOW follow-ups:**
   - Some task actions (skip, reschedule, comment) have no store-level role guard; the UI already gates them.
@@ -103,7 +103,7 @@ Honest list. Each item below is either v1.1 by plan or a gap in this MVP build.
 ## Next steps
 1. Run it in Expo Go (steps above) and try each role. Start with Siti's Today and Mei Ling's More tab.
 2. Approve pushing `build/mvp` (and 2 unpushed doc commits on `main`) to GitHub.
-3. Decide the pick-up policy (empty "collected by" = the carer herself).
+3. ~~Decide the pick-up policy~~ Confirmed: an empty "collected by" means the carer who checked in collected the child herself.
 4. Create a Supabase project in Singapore. Then: apply the migrations, wire auth and sync, and add an MT provider for J2.
 5. Get native-speaker review of the translations (tl, my, ms, ta, si, hi, km) and check the approximate festival dates.
 6. Native additions that need a dev build (EAS): QR scanner, date picker, remote push, photo upload.
