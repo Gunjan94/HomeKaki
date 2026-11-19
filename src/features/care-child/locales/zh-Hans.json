@@ -1,1 +1,210 @@
-{}
+{
+  "title": "孩子",
+  "list": {
+    "add": "添加孩子",
+    "empty": "还没有添加孩子",
+    "open": "打开 {{name}}",
+    "all": "全部孩子"
+  },
+  "age": "{{years}}岁{{months}}个月",
+  "fields": {
+    "name": "姓名",
+    "dateOfBirth": "出生日期（YYYY-MM-DD）",
+    "school": "学校",
+    "className": "班级",
+    "allergies": "过敏（用逗号分隔）",
+    "diet": "饮食",
+    "avatarEmoji": "表情图标",
+    "emergencyContacts": "紧急联系人",
+    "pickupAllowList": "允许接送的人",
+    "relationship": "关系",
+    "phone": "电话",
+    "label": "名称（可选）",
+    "time": "时间（HH:mm）",
+    "place": "地点（可选）",
+    "daysOfWeek": "星期",
+    "minutes": "分钟",
+    "text": "内容",
+    "dueDateKey": "截止日期（YYYY-MM-DD，可选）",
+    "dateKey": "日期（YYYY-MM-DD）",
+    "remindDaysBefore": "提前几天提醒",
+    "ml": "毫升",
+    "celsius": "体温 °C"
+  },
+  "errors": {
+    "check": "请检查：{{fields}}",
+    "forbidden": "你没有权限进行此操作",
+    "notAuthorized": "{{name}} 不在接送名单上",
+    "napInProgress": "已经有一次午睡正在进行",
+    "disabled": "每日记录已关闭",
+    "notFound": "未找到"
+  },
+  "profile": {
+    "title": "资料",
+    "edit": "编辑资料",
+    "new": "新增孩子",
+    "noAllergies": "无已知过敏",
+    "allergyBadge": "过敏：{{allergens}}",
+    "pickupHint": "只有这些人可以接孩子。如有疑问请核对身份证件。",
+    "addContact": "添加联系人",
+    "addPickup": "添加人员",
+    "remove": "移除",
+    "removeChild": "删除孩子",
+    "saved": "已保存"
+  },
+  "checkin": {
+    "title": "接送",
+    "pickedUp": "已接到",
+    "droppedOff": "已送达",
+    "last": "最近：{{time}} {{kind}}",
+    "none": "今天还没有接送记录",
+    "collectedBy": "由其他人接送？（姓名或电话）",
+    "sent": "已通知家长"
+  },
+  "alerts": {
+    "pickedUp": "{{name}} 已于 {{time}} 接到",
+    "droppedOff": "{{name}} 已于 {{time}} 送达",
+    "fever": "{{name}} 体温 {{temp}}°C",
+    "needsParent": "{{name}}：需要家长处理",
+    "dailyNote": "关于 {{name}} 的每日记录"
+  },
+  "timetable": {
+    "title": "时间表",
+    "open": "时间表",
+    "add": "添加到时间表",
+    "empty": "时间表上还没有安排",
+    "createTasks": "生成每日任务",
+    "tasksCreated_one": "已生成 {{count}} 个每日任务",
+    "tasksCreated_other": "已生成 {{count}} 个每日任务",
+    "taskLinked": "已生成每日任务",
+    "kinds": {
+      "schoolBus": "校车",
+      "dropOff": "送去学校",
+      "pickUp": "接放学",
+      "tuition": "补习",
+      "cca": "课外活动",
+      "enrichment": "兴趣班",
+      "pe": "体育课"
+    },
+    "days": {
+      "0": "日",
+      "1": "一",
+      "2": "二",
+      "3": "三",
+      "4": "四",
+      "5": "五",
+      "6": "六"
+    },
+    "remove": "删除 {{name}}"
+  },
+  "today": {
+    "pickedUp": "接 {{name}}",
+    "droppedOff": "送 {{name}}",
+    "lunchbox": "准备 {{name}} 的午餐盒",
+    "routine": {
+      "bath": "{{name}}：洗澡时间",
+      "homework": "{{name}}：做功课时间",
+      "screenTime": "{{name}}：屏幕时间",
+      "bedtime": "{{name}}：睡觉时间"
+    },
+    "schedule": "今天的安排",
+    "nothing": "今天没有安排"
+  },
+  "routines": {
+    "title": "日常作息",
+    "add": "添加作息",
+    "empty": "还没有作息",
+    "minutes_one": "{{count}} 分钟",
+    "minutes_other": "{{count}} 分钟",
+    "kinds": {
+      "bath": "洗澡",
+      "homework": "功课",
+      "screenTime": "屏幕时间限制",
+      "bedtime": "睡觉"
+    }
+  },
+  "meals": {
+    "title": "餐食与午餐盒",
+    "add": "添加餐食",
+    "empty": "还没有餐食计划",
+    "warning": "过敏：{{allergens}}",
+    "slots": {
+      "breakfast": "早餐",
+      "lunchbox": "午餐盒",
+      "snack": "点心",
+      "dinner": "晚餐"
+    }
+  },
+  "schoolItems": {
+    "title": "上学清单",
+    "add": "添加物品",
+    "empty": "没有需要带的东西",
+    "uniform": {
+      "pe": "👟 今天穿体育服",
+      "school": "👕 今天穿校服",
+      "none": "今天不上学"
+    },
+    "kinds": {
+      "libraryBook": "图书馆的书",
+      "form": "需签名的表格",
+      "item": "物品"
+    },
+    "due": "截止 {{date}}",
+    "needsParent": "需要家长",
+    "askParent": "请家长处理",
+    "requested": "已通知家长",
+    "markDone": "完成"
+  },
+  "appointments": {
+    "title": "看医生与疫苗",
+    "add": "添加预约",
+    "empty": "没有即将到来的预约",
+    "today": "今天",
+    "inDays_one": "明天",
+    "inDays_other": "{{count}} 天后",
+    "markDone": "标记完成",
+    "kinds": {
+      "doctor": "看医生",
+      "vaccination": "疫苗",
+      "dental": "牙科"
+    }
+  },
+  "notes": {
+    "title": "给家长的每日记录",
+    "placeholder": "例如：吃得很好，功课做完了",
+    "send": "发送记录",
+    "sent": "记录已发送",
+    "off": "{{name}} 的每日记录已关闭",
+    "toggleOn": "每日记录：开",
+    "toggleOff": "每日记录：关",
+    "addPhoto": "添加照片",
+    "removePhoto": "移除照片",
+    "photo": "照片",
+    "recent": "最近的记录"
+  },
+  "baby": {
+    "title": "宝宝记录",
+    "open": "宝宝记录",
+    "feed": "喝奶",
+    "feedMl": "🍼 {{ml}} 毫升",
+    "diaper": "尿布",
+    "wet": "💧 湿",
+    "dirty": "💩 便便",
+    "both": "湿 + 便便",
+    "nap": "午睡",
+    "napStart": "😴 开始午睡",
+    "napEnd": "⏰ 结束午睡",
+    "napping": "从 {{time}} 开始睡",
+    "temperature": "体温",
+    "logTemp": "记录体温",
+    "totals": "今天合计",
+    "totalFeeds": "{{count}} 次喂奶 · {{ml}} 毫升",
+    "totalDiapers": "{{wet}} 次湿 · {{dirty}} 次便便",
+    "totalNaps": "{{count}} 次午睡 · {{minutes}} 分钟",
+    "totalTemp": "最高 {{temp}}°C",
+    "fever": "发烧——已通知家长",
+    "recent": "最近",
+    "logged": "已记录",
+    "chooseChild": "选择孩子"
+  }
+}
