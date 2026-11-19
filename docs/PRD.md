@@ -1,4 +1,4 @@
-# PRD — SG Helper App (working title)
+# PRD — HomeKaki
 
 _Last updated: 2026-11-19 · Owner: Gunjan94 · Status: Draft for review_
 
@@ -149,7 +149,7 @@ without explicit approval.
 
 ## 9. Open questions
 
-1. Final product name (avoid "SG Helper"). Must appeal to Chinese-majority employers
+1. ~~Final product name~~ → **HomeKaki** (decided 2026-11-19; verify IPOS trademark & app-store availability before launch). Must appeal to Chinese-majority employers
    *and* feel friendly to helpers.
 2. Free vs. freemium (helper always free?).
 3. Translation provider budget (Google Cloud Translation covers all 10 languages;

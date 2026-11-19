@@ -1,4 +1,4 @@
-# Implementation Plan — SG Helper App (working title)
+# Implementation Plan — HomeKaki
 
 _Status: Draft for approval · 2026-11-19_
 
@@ -128,7 +128,7 @@ Total ≈ 13 weeks part-time. Beta feedback then decides the v1.1 order.
 
 ## 6. Decisions needed from you
 
-1. **Name**: neutral English brand + Chinese tagline (e.g. 家和万事兴) works best for a Chinese-majority employer base.
+1. ~~Name~~ → **HomeKaki** (decided). Verify IPOS & app stores before launch.
 2. **Stack OK?** Expo + Supabase (ADR-0001) vs. Flutter + Firebase.
 3. **Repo**: public or private on github.com/Gunjan94?
 4. **Business model** later: helper always free; employer freemium?
