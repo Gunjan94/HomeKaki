@@ -47,11 +47,11 @@ decision is tested against: *can a helper who reads little English use this in 5
 | M4 | Helper requests ("need groceries", "item low") → task or grocery item | Core "interactive" ask |
 | M5 | Grocery list: categories, qty, shop, check-off in store, receipt photo + amount | |
 | M6 | Petty cash: top-up, spends from receipts, running balance both sides see | |
-| M7 | i18n UI (10 languages) + auto-translation of free text + TTS read-out | Template library translated |
+| M7 | i18n UI (10 languages; quality order: EN, 简体中文, Bahasa Indonesia, Tagalog, Burmese, then MS/TA/SI/HI/KM) + tap-to-translate free text + TTS | Template library translated |
 | M8 | Rest days & leave: weekly day, balance, mandatory monthly day meter, propose/approve | MOM rules |
 | M9 | Salary ledger: monthly entry, rest-day compensation, advances, helper confirms; due reminder | |
 | M10 | Reminders: permit, passport, 6-monthly medical, insurance, levy (user-entered dates) | |
-| M11 | Culture Packs v1: Chinese, Malay/Muslim, Indian/Hindu, Christian, festival calendar + prep checklists, diet rule cards | Editable templates |
+| M11 | Culture Packs v1 in population order: **Chinese** (deepest), Malay/Muslim, Indian/Hindu, Christian; festival calendar + prep checklists, diet/altar rule cards | Editable templates |
 | M12 | Push notifications, offline read + queued "Done" | |
 | M13 | Help & emergency screen (999/995, MOM helpline, NGO contacts) | Helper-visible always |
 
@@ -108,7 +108,7 @@ Each phase = TDD (tests first) → implement → code review (fresh-context revi
 | **P3 Requests, grocery, petty cash** (2 wk) | M4–M6 | Helper raises "need rice" → grocery item → checks off → receipt → balance updates for both |
 | **P4 Translation & voice** (1 wk) | Translate edge function + cache, TTS, show-original | Free-text note in EN shows in Burmese/Tamil; cost per household < S$0.05/month in test |
 | **P5 Rest, leave, salary, reminders** (2 wk) | M8–M10 | Rest-day meter flags a month without a non-compensated rest day; salary due reminder fires at period end + 7 days; helper confirms salary |
-| **P6 Culture Packs** (1.5 wk) | M11 data + UI, onboarding household profile | Choosing "Indian/Hindu" schedules Deepavali prep tasks before the date; all editable |
+| **P6 Culture Packs** (1.5 wk) | M11 data + UI, onboarding household profile | Choosing "Chinese" schedules CNY spring-clean before Eve and blocks sweeping on day 1–2; "Malay/Muslim" and "Indian/Hindu" do the same for Raya and Deepavali; all editable |
 | **P7 Hardening & beta** (1.5 wk) | Offline queue, notifications, a11y pass, security review, PDPA (export/delete), store builds via EAS | Security review clean; TestFlight + Play internal test with 5–10 real households |
 
 Total ≈ 13 weeks part-time. Beta feedback then decides the v1.1 order.
@@ -128,7 +128,7 @@ Total ≈ 13 weeks part-time. Beta feedback then decides the v1.1 order.
 
 ## 6. Decisions needed from you
 
-1. **Name**, e.g. *Rumah* ("home" in Malay/Indonesian), *KakaKita*, *HomeHarmony SG*, *Ohana Home*.
+1. **Name**: neutral English brand + Chinese tagline (e.g. 家和万事兴) works best for a Chinese-majority employer base.
 2. **Stack OK?** Expo + Supabase (ADR-0001) vs. Flutter + Firebase.
 3. **Repo**: public or private on github.com/Gunjan94?
 4. **Business model** later: helper always free; employer freemium?

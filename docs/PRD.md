@@ -16,6 +16,18 @@ Around a quarter of a million Singapore households employ a migrant domestic wor
 - Employer legal obligations (rest days, salary timing, 6-monthly medical exams,
   permit renewal) are tracked ad hoc.
 
+## 1a. Who pays vs. who uses (priority order)
+
+Resident ethnic mix, Census 2020 ([SingStat](https://www.singstat.gov.sg/files/4773da80-9a25-459a-8473-ba957beb1110.pdf)):
+**Chinese 74.3 % · Malay 13.5 % · Indian 9.0 % · Others 3.2 %.**
+
+- **Employers (decide & pay):** mostly Chinese families → English + 简体中文 must be
+  polished first; elderly members often prefer Chinese (large-font Viewer mode).
+- **Helpers (daily users):** mainly from Indonesia, the Philippines and Myanmar →
+  Bahasa Indonesia, Tagalog and Burmese are the top helper languages.
+- **Culture Pack priority:** 1) Chinese (Buddhist/Taoist/Christian/free-thinker
+  households), 2) Malay/Muslim, 3) Indian (Hindu, plus Muslim/Sikh/Christian), 4) others.
+
 ## 2. Verified Singapore rules the app must respect (MOM)
 
 | Rule | Source |
@@ -51,8 +63,11 @@ for the helper.
    (Chinese, Malay/Muslim, Indian/Hindu, Indian/Sikh, Christian, Buddhist/Taoist,
    Eurasian, mixed — multi-select). The app then offers:
    - **Festival calendar** with prep checklists auto-scheduled backwards from the date:
-     CNY spring-clean & reunion dinner, Qing Ming, Hungry Ghost month etiquette,
-     Mid-Autumn; Hari Raya Puasa/Haji, Ramadan (sahur/iftar meal timing);
+     **Chinese (built first, deepest):** CNY spring-clean before Eve, no sweeping on
+     day 1–2, reunion dinner, mandarin oranges & ang pao prep, visiting-day hosting;
+     Chap Goh Mei; Qing Ming; Hungry Ghost month (7th lunar month) etiquette and
+     offerings; Dumpling Festival; Mid-Autumn (mooncakes, lanterns); Dongzhi (tangyuan);
+     lunar 1st/15th vegetarian & altar/incense care; Hari Raya Puasa/Haji, Ramadan (sahur/iftar meal timing);
      Deepavali (kolam, oil lamps, sweets), Pongal, Thaipusam, Navratri; Vesak;
      Good Friday/Easter, Christmas.
    - **Dietary & household rules** as reusable cards: halal separation of utensils,
@@ -134,7 +149,8 @@ without explicit approval.
 
 ## 9. Open questions
 
-1. Final product name (avoid "SG Helper").
+1. Final product name (avoid "SG Helper"). Must appeal to Chinese-majority employers
+   *and* feel friendly to helpers.
 2. Free vs. freemium (helper always free?).
 3. Translation provider budget (Google Cloud Translation covers all 10 languages;
    DeepL lacks Burmese/Tamil/Sinhala).
