@@ -1,1 +1,110 @@
-{}
+{
+  "title": "Bantuan & darurat",
+  "intro": "Tekan tombol besar untuk menelepon. Anda tidak perlu izin siapa pun untuk meminta bantuan.",
+  "call": "Telepon",
+  "callA11y": "Telepon {{name}}, {{number}}",
+  "dialFailed": "Ponsel ini tidak bisa menelepon. Silakan tekan nomor {{number}}.",
+  "whatsapp": "Telepon atau WhatsApp",
+  "hours": {
+    "24h": "24 jam, setiap hari",
+    "office": "Jam kantor"
+  },
+  "sections": {
+    "emergency": "Darurat",
+    "government": "Kementerian Tenaga Kerja (MOM)",
+    "ngo": "Bantuan untuk pekerja rumah tangga",
+    "wellbeing": "Teman bicara",
+    "embassy": "Kedutaan Anda",
+    "household": "Rumah ini"
+  },
+  "lines": {
+    "police": { "name": "Polisi", "desc": "Bahaya, kekerasan atau kejahatan" },
+    "scdf": { "name": "Ambulans & pemadam kebakaran", "desc": "Ada orang terluka parah atau sakit berat, atau ada kebakaran" },
+    "momMdw": { "name": "Hotline MOM untuk pekerja rumah tangga", "desc": "Gaji tidak dibayar, kerja terlalu banyak, kurang makan atau istirahat, atau masalah lain di tempat kerja" },
+    "momGeneral": { "name": "Kementerian Tenaga Kerja (umum)", "desc": "Izin kerja (work permit) dan pertanyaan lain" },
+    "cde": { "name": "CDE – Centre for Domestic Employees", "desc": "Saran dan bantuan untuk masalah di tempat kerja" },
+    "fast": { "name": "FAST – dukungan pekerja rumah tangga", "desc": "Saran untuk masalah pekerjaan atau pribadi, kursus dan kegiatan" },
+    "home": { "name": "HOME – hotline pekerja rumah tangga", "desc": "Bantuan dan tempat penampungan bagi pekerja rumah tangga yang sedang dalam kesulitan" },
+    "sos": { "name": "Samaritans of Singapore (SOS)", "desc": "Merasa sangat sedih, sendirian, atau ingin menyakiti diri sendiri? Bicaralah dengan seseorang" }
+  },
+  "embassy": {
+    "pick": "Pilih negara Anda",
+    "others": "Kedutaan lain"
+  },
+  "embassyName": {
+    "indonesia": "Kedutaan Besar Republik Indonesia (KBRI)",
+    "philippines": "Kedutaan Besar Filipina",
+    "myanmar": "Kedutaan Besar Myanmar",
+    "sriLanka": "Komisi Tinggi Sri Lanka",
+    "india": "Komisi Tinggi India",
+    "cambodia": "Kedutaan Besar Kamboja"
+  },
+  "nationality": {
+    "indonesia": "Indonesia",
+    "philippines": "Filipina",
+    "myanmar": "Myanmar",
+    "sriLanka": "Sri Lanka",
+    "india": "India",
+    "cambodia": "Kamboja"
+  },
+  "links": {
+    "card": "Alamat rumah & nomor telepon keluarga",
+    "cardHint": "Untuk keadaan darurat, atau untuk ditunjukkan ke sopir taksi",
+    "privacy": "Privasi Anda",
+    "privacyHint": "Tidak ada pelacakan lokasi. Tidak ada pengawasan tersembunyi."
+  },
+  "card": {
+    "title": "Alamat rumah & kontak",
+    "address": "Alamat rumah",
+    "noAddress": "Alamat rumah belum diisi. Minta majikan untuk mengisinya di menu Rumah Tangga.",
+    "contacts": "Nomor telepon",
+    "noContacts": "Belum ada nomor telepon.",
+    "showDriver": "Tunjukkan ke sopir taksi",
+    "copy": "Salin",
+    "copied": "Sudah disalin",
+    "close": "Tutup",
+    "driverHeading": "Tolong antar saya ke:",
+    "extra": "Nomor lain",
+    "addTitle": "Tambah nomor",
+    "label": "Nama",
+    "phone": "Nomor telepon",
+    "note": "Catatan (boleh kosong)",
+    "add": "Tambah nomor",
+    "remove": "Hapus {{name}}",
+    "employersOnly": "Hanya majikan yang dapat mengubah nomor-nomor ini.",
+    "errors": {
+      "labelRequired": "Silakan tulis nama.",
+      "labelTooLong": "Nama terlalu panjang (maks. 60 huruf).",
+      "phoneInvalid": "Nomor telepon ini tidak benar.",
+      "noteTooLong": "Catatan terlalu panjang (maks. 200 huruf).",
+      "notAllowed": "Anda tidak diizinkan melakukan ini."
+    }
+  },
+  "privacy": {
+    "title": "Privasi Anda",
+    "intro": "HomeKaki membantu satu rumah tangga berbagi pekerjaan rumah. Aplikasi ini bukan alat untuk mengawasi siapa pun.",
+    "neverTitle": "HomeKaki tidak pernah:",
+    "never": {
+      "location": "Melacak keberadaan Anda. Aplikasi ini sama sekali tidak memakai GPS atau lokasi Anda.",
+      "hiddenMonitoring": "Merekam atau mengawasi Anda diam-diam. Tidak ada kamera, mikrofon atau rekaman tersembunyi. Foto hanya diambil kalau Anda sendiri yang memilih.",
+      "phoneContents": "Membaca pesan, foto, kontak atau aplikasi lain di ponsel Anda.",
+      "helpUsage": "Memberi tahu siapa pun bahwa Anda membuka halaman Bantuan ini atau menelepon nomor bantuan."
+    },
+    "shareTitle": "Siapa bisa melihat apa",
+    "shareIntro": "Informasi hanya dibagikan kepada anggota rumah tangga ini, tidak pernah kepada orang di luar rumah tangga.",
+    "seenBy": "Dilihat oleh: {{roles}}",
+    "roleSeparator": ", ",
+    "topics": {
+      "tasks": "Tugas dan kapan tugas selesai",
+      "shopping": "Daftar belanja",
+      "careLogs": "Catatan perawatan (lansia, anak, hewan peliharaan)",
+      "contacts": "Nomor telepon dan alamat rumah",
+      "restDays": "Hari libur dan cuti",
+      "pettyCash": "Uang belanja (petty cash) dan struk",
+      "privateNotes": "Catatan pribadi Anda – hanya Anda yang bisa membacanya"
+    },
+    "yourView": "Sebagai {{role}}, Anda bisa melihat:",
+    "rightsTitle": "Hak Anda untuk meminta bantuan",
+    "rightsBody": "Anda boleh menelepon polisi, MOM, kedutaan Anda atau organisasi bantuan kapan saja. Anda tidak perlu izin siapa pun."
+  }
+}
