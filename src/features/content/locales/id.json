@@ -1,1 +1,66 @@
-{}
+{
+  "notifications": {
+    "title": "Notifikasi",
+    "quietHours": "Jam tenang {{start}}–{{end}}: tidak ada suara atau pengingat.",
+    "permission": {
+      "granted": "Notifikasi sudah diizinkan di HP ini.",
+      "denied": "Notifikasi belum diizinkan di HP ini.",
+      "allow": "Izinkan notifikasi"
+    },
+    "enabled": "Notifikasi di HP ini",
+    "dailyDigest": "Ringkasan pagi untuk Hari Ini",
+    "digestTime": "Jam ringkasan",
+    "taskReminders": "Pengingat sebelum tugas berjadwal",
+    "reminderLead": "Ingatkan sebelum",
+    "minutes": "{{count}} menit",
+    "familyAlerts": "Peringatan keluarga",
+    "familyAlertsHint": "Beberapa peringatan yang berdekatan digabung jadi satu notifikasi.",
+    "upcoming": "Terjadwal hari ini",
+    "noneUpcoming": "Tidak ada jadwal lagi hari ini.",
+    "restDay": "Hari libur — tidak ada pengingat hari ini. Selamat beristirahat!",
+    "digest": {
+      "title": "Hari ini: {{count}} tugas",
+      "bodyMore": "{{items}} dan {{more}} lagi"
+    },
+    "reminder": {
+      "body": "Mulai dalam {{count}} menit"
+    },
+    "alerts": {
+      "bundleTitle": "{{count}} peringatan keluarga baru"
+    }
+  },
+  "feedback": {
+    "flag": "Terjemahan kurang jelas?",
+    "flagHint": "Beri tahu keluarga bahwa terjemahan ini sulit dimengerti",
+    "formTitle": "Terjemahan kurang jelas",
+    "original": "Asli · {{language}}",
+    "shown": "Yang Anda lihat · {{language}}",
+    "suggestion": "Kata-kata yang lebih baik (opsional)",
+    "suggestionPlaceholder": "Seharusnya bagaimana?",
+    "send": "Kirim",
+    "cancel": "Batal",
+    "thanks": "Terima kasih! Keluarga akan memeriksanya.",
+    "reviewTitle": "Masukan terjemahan",
+    "reviewSubtitle": "Terjemahan kurang jelas yang dilaporkan di rumah Anda",
+    "mineTitle": "Laporan terjemahan saya",
+    "empty": "Belum ada laporan terjemahan.",
+    "statusOpen": "Terbuka",
+    "statusResolved": "Sudah diperbaiki",
+    "from": "Dari {{name}}",
+    "resolve": "Tandai sudah diperbaiki",
+    "errors": {
+      "required": "Teksnya kosong.",
+      "tooLong": "Teksnya terlalu panjang.",
+      "invalid": "Ada yang salah. Silakan coba lagi.",
+      "sameLanguage": "Teks ini sudah dalam bahasa Anda.",
+      "duplicate": "Anda sudah melaporkan teks ini."
+    }
+  },
+  "sync": {
+    "offline": "Luring",
+    "pending": "{{count}} menunggu sinkron",
+    "failed": "{{count}} gagal sinkron",
+    "retry": "Coba lagi",
+    "a11y": "Status sinkron"
+  }
+}

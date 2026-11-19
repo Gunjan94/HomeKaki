@@ -1,1 +1,66 @@
-{}
+{
+  "notifications": {
+    "title": "Notifications",
+    "quietHours": "Quiet hours {{start}}–{{end}}: no sounds or pings.",
+    "permission": {
+      "granted": "Notifications are allowed on this phone.",
+      "denied": "Notifications are not allowed on this phone yet.",
+      "allow": "Allow notifications"
+    },
+    "enabled": "Notifications on this phone",
+    "dailyDigest": "Morning summary of Today",
+    "digestTime": "Summary time",
+    "taskReminders": "Reminder before timed tasks",
+    "reminderLead": "Remind me before",
+    "minutes": "{{count}} min",
+    "familyAlerts": "Family alerts",
+    "familyAlertsHint": "Several alerts close together arrive as one notification.",
+    "upcoming": "Scheduled for today",
+    "noneUpcoming": "Nothing more scheduled today.",
+    "restDay": "Rest day — no reminders today. Enjoy your day off!",
+    "digest": {
+      "title": "Today: {{count}} to do",
+      "bodyMore": "{{items}} and {{more}} more"
+    },
+    "reminder": {
+      "body": "Starts in {{count}} min"
+    },
+    "alerts": {
+      "bundleTitle": "{{count}} new family alerts"
+    }
+  },
+  "feedback": {
+    "flag": "Translation unclear?",
+    "flagHint": "Tell the family this translation is hard to understand",
+    "formTitle": "Translation unclear",
+    "original": "Original · {{language}}",
+    "shown": "What you saw · {{language}}",
+    "suggestion": "Better wording (optional)",
+    "suggestionPlaceholder": "How should it say?",
+    "send": "Send",
+    "cancel": "Cancel",
+    "thanks": "Thank you! The family will check it.",
+    "reviewTitle": "Translation feedback",
+    "reviewSubtitle": "Unclear translations reported in your household",
+    "mineTitle": "My translation reports",
+    "empty": "No translation reports yet.",
+    "statusOpen": "Open",
+    "statusResolved": "Fixed",
+    "from": "From {{name}}",
+    "resolve": "Mark as fixed",
+    "errors": {
+      "required": "Text is missing.",
+      "tooLong": "This is too long.",
+      "invalid": "Something is not right. Please try again.",
+      "sameLanguage": "This text is already in your language.",
+      "duplicate": "You already reported this text."
+    }
+  },
+  "sync": {
+    "offline": "Offline",
+    "pending": "{{count}} waiting to sync",
+    "failed": "{{count}} could not sync",
+    "retry": "Try again",
+    "a11y": "Sync status"
+  }
+}
