@@ -1,1 +1,162 @@
-{}
+{
+  "title": "Haiwan peliharaan",
+  "disclaimer": "HomeKaki tidak memberi nasihat veterinar. Jika haiwan peliharaan nampak tidak sihat, hubungi doktor haiwan.",
+  "viewOnly": "Lihat sahaja",
+  "types": {
+    "dog": "Anjing",
+    "cat": "Kucing",
+    "bird": "Burung",
+    "fish": "Ikan",
+    "hamster": "Hamster",
+    "rabbit": "Arnab",
+    "other": "Lain-lain"
+  },
+  "duties": {
+    "walk": "Bawa berjalan",
+    "litter": "Bersihkan kotak pasir",
+    "cageClean": "Bersihkan sangkar",
+    "tankClean": "Bersihkan akuarium",
+    "waterChange": "Tukar air"
+  },
+  "groomKinds": {
+    "grooming": "Dandanan",
+    "bath": "Mandi",
+    "nails": "Potong kuku"
+  },
+  "medKinds": {
+    "medication": "Ubat",
+    "vaccination": "Vaksin",
+    "licence": "Pembaharuan lesen"
+  },
+  "symptoms": {
+    "vomiting": "Muntah",
+    "notEating": "Tidak makan",
+    "injury": "Cedera",
+    "diarrhoea": "Cirit-birit",
+    "lethargy": "Letih / lemah",
+    "other": "Lain-lain"
+  },
+  "due": {
+    "overdue": "Lewat",
+    "today": "Hari ini",
+    "soon": "Akhir {{date}}",
+    "later": "Seterusnya {{date}}"
+  },
+  "list": {
+    "empty": "Belum ada haiwan peliharaan",
+    "add": "Tambah haiwan",
+    "schedule": "Jadual haiwan hari ini",
+    "health": "Nota kesihatan"
+  },
+  "profile": {
+    "title": "Profil",
+    "name": "Nama",
+    "type": "Jenis",
+    "breed": "Baka",
+    "diet": "Pemakanan",
+    "allergies": "Alahan",
+    "allergiesHint": "Asing dengan koma",
+    "noAllergies": "Tiada alahan diketahui",
+    "vetClinic": "Klinik haiwan",
+    "vetPhone": "Telefon klinik haiwan",
+    "microchip": "No. mikrocip",
+    "microchipHint": "15 digit (atau 9–10 untuk cip lama)",
+    "save": "Simpan profil",
+    "edit": "Ubah profil",
+    "remove": "Buang haiwan",
+    "notFound": "Haiwan tidak dijumpai"
+  },
+  "feeding": {
+    "title": "Pemberian makan",
+    "time": "Masa (HH:mm)",
+    "food": "Makanan",
+    "portion": "Kuantiti",
+    "add": "Tambah waktu makan",
+    "fed": "Sudah diberi makan",
+    "fedDone": "Sudah makan ✓",
+    "addPhoto": "Tambah foto makanan",
+    "changePhoto": "Tukar foto",
+    "photoOf": "Foto {{food}}",
+    "empty": "Tiada waktu makan dijadualkan"
+  },
+  "care": {
+    "title": "Penjagaan harian",
+    "done": "Siap",
+    "noDuties": "Tiada penjagaan rutin untuk jenis haiwan ini",
+    "every": "setiap {{count}} hari",
+    "daily": "setiap hari"
+  },
+  "grooming": {
+    "title": "Dandanan & mandi",
+    "kind": "Jenis",
+    "everyWeeks": "Setiap berapa minggu",
+    "lastDone": "Terakhir dibuat (YYYY-MM-DD, pilihan)",
+    "nextDue": "Seterusnya: {{date}}",
+    "add": "Tambah dandanan",
+    "markDone": "Siap hari ini",
+    "every": "setiap {{count}} minggu"
+  },
+  "meds": {
+    "title": "Ubat, vaksin & lesen",
+    "kind": "Jenis",
+    "name": "Nama",
+    "dose": "Dos (pilihan)",
+    "everyDays": "Ulang setiap N hari (0 = sekali)",
+    "everyDaysHint": "30 = bulanan, 365 = tahunan (cth. lesen anjing AVS)",
+    "nextDue": "Akhir seterusnya (YYYY-MM-DD)",
+    "add": "Tambah peringatan",
+    "markDone": "Tandakan siap",
+    "closed": "Selesai"
+  },
+  "appointments": {
+    "title": "Temu janji doktor haiwan",
+    "date": "Tarikh (YYYY-MM-DD)",
+    "time": "Masa (HH:mm)",
+    "clinic": "Klinik",
+    "reason": "Sebab",
+    "add": "Tambah temu janji",
+    "markDone": "Sudah pergi"
+  },
+  "health": {
+    "title": "Nota kesihatan",
+    "report": "Laporkan masalah kesihatan",
+    "pet": "Haiwan yang mana?",
+    "symptom": "Apa yang tidak kena?",
+    "details": "Butiran (pilihan)",
+    "send": "Hantar kepada keluarga",
+    "sent": "Keluarga telah dimaklumkan",
+    "history": "Nota terkini",
+    "empty": "Tiada nota kesihatan",
+    "alertTitle": "{{pet}}: {{symptom}}",
+    "by": "oleh {{name}}"
+  },
+  "supplies": {
+    "title": "Makanan & bekalan",
+    "name": "Barang",
+    "quantity": "Kuantiti (pilihan)",
+    "report": "Hampir habis → senarai membeli-belah",
+    "quick": "{{food}} hampir habis",
+    "added": "Ditambah ke senarai membeli-belah",
+    "unavailable": "Senarai membeli-belah tidak tersedia"
+  },
+  "today": {
+    "feed": "Beri makan {{pet}}",
+    "walk": "Bawa {{pet}} berjalan",
+    "litter": "Bersihkan kotak pasir {{pet}}",
+    "cageClean": "Bersihkan sangkar {{pet}}",
+    "tankClean": "Bersihkan akuarium {{pet}}",
+    "waterChange": "Tukar air {{pet}}",
+    "grooming": "{{kind}}: {{pet}}",
+    "medication": "{{name}} ({{pet}})",
+    "appointment": "Jumpa doktor haiwan: {{pet}}"
+  },
+  "reminder": "{{pet}} — {{name}} akhir {{date}}",
+  "section": {
+    "upcoming": "Akan datang",
+    "nothingDue": "Tiada yang perlu dibuat minggu ini",
+    "open": "Buka"
+  },
+  "errors": {
+    "invalid": "Sila semak ruang yang ditandakan"
+  }
+}

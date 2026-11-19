@@ -1,1 +1,162 @@
-{}
+{
+  "title": "Mga alagang hayop",
+  "disclaimer": "Hindi nagbibigay ng payo ng beterinaryo ang HomeKaki. Kung mukhang may sakit ang alaga, tawagan ang vet.",
+  "viewOnly": "Tingin lang",
+  "types": {
+    "dog": "Aso",
+    "cat": "Pusa",
+    "bird": "Ibon",
+    "fish": "Isda",
+    "hamster": "Hamster",
+    "rabbit": "Kuneho",
+    "other": "Iba pa"
+  },
+  "duties": {
+    "walk": "Ilakad",
+    "litter": "Linisin ang litter box",
+    "cageClean": "Linisin ang kulungan",
+    "tankClean": "Linisin ang tangke",
+    "waterChange": "Palitan ang tubig"
+  },
+  "groomKinds": {
+    "grooming": "Grooming",
+    "bath": "Paligo",
+    "nails": "Gupit ng kuko"
+  },
+  "medKinds": {
+    "medication": "Gamot",
+    "vaccination": "Bakuna",
+    "licence": "Renewal ng lisensya"
+  },
+  "symptoms": {
+    "vomiting": "Pagsusuka",
+    "notEating": "Ayaw kumain",
+    "injury": "Sugat / pinsala",
+    "diarrhoea": "Pagtatae",
+    "lethargy": "Pagod / mahina",
+    "other": "Iba pa"
+  },
+  "due": {
+    "overdue": "Lampas na",
+    "today": "Ngayon ang takda",
+    "soon": "Sa {{date}}",
+    "later": "Susunod: {{date}}"
+  },
+  "list": {
+    "empty": "Wala pang alagang hayop",
+    "add": "Magdagdag ng alaga",
+    "schedule": "Iskedyul ng alaga ngayon",
+    "health": "Tala sa kalusugan"
+  },
+  "profile": {
+    "title": "Profile",
+    "name": "Pangalan",
+    "type": "Uri",
+    "breed": "Lahi",
+    "diet": "Diyeta",
+    "allergies": "Mga allergy",
+    "allergiesHint": "Paghiwalayin ng kuwit",
+    "noAllergies": "Walang kilalang allergy",
+    "vetClinic": "Vet clinic",
+    "vetPhone": "Telepono ng vet",
+    "microchip": "Microchip no.",
+    "microchipHint": "15 digit (o 9–10 para sa lumang chip)",
+    "save": "I-save ang profile",
+    "edit": "I-edit ang profile",
+    "remove": "Alisin ang alaga",
+    "notFound": "Hindi nahanap ang alaga"
+  },
+  "feeding": {
+    "title": "Pagpapakain",
+    "time": "Oras (HH:mm)",
+    "food": "Pagkain",
+    "portion": "Dami",
+    "add": "Magdagdag ng pakain",
+    "fed": "Napakain na",
+    "fedDone": "Napakain na ✓",
+    "addPhoto": "Magdagdag ng litrato ng pagkain",
+    "changePhoto": "Palitan ang litrato",
+    "photoOf": "Litrato ng {{food}}",
+    "empty": "Walang nakatakdang pakain"
+  },
+  "care": {
+    "title": "Pang-araw-araw na alaga",
+    "done": "Tapos na",
+    "noDuties": "Walang karaniwang gawain para sa ganitong alaga",
+    "every": "tuwing {{count}} araw",
+    "daily": "araw-araw"
+  },
+  "grooming": {
+    "title": "Grooming at paligo",
+    "kind": "Uri",
+    "everyWeeks": "Tuwing ilang linggo",
+    "lastDone": "Huling ginawa (YYYY-MM-DD, opsyonal)",
+    "nextDue": "Susunod: {{date}}",
+    "add": "Magdagdag ng grooming",
+    "markDone": "Tapos na ngayon",
+    "every": "tuwing {{count}} linggo"
+  },
+  "meds": {
+    "title": "Gamot, bakuna at lisensya",
+    "kind": "Uri",
+    "name": "Pangalan",
+    "dose": "Dose (opsyonal)",
+    "everyDays": "Ulitin tuwing N araw (0 = isang beses)",
+    "everyDaysHint": "30 = buwan-buwan, 365 = taon-taon (hal. AVS dog licence)",
+    "nextDue": "Susunod na takda (YYYY-MM-DD)",
+    "add": "Magdagdag ng paalala",
+    "markDone": "Markahang tapos na",
+    "closed": "Natapos na"
+  },
+  "appointments": {
+    "title": "Appointment sa vet",
+    "date": "Petsa (YYYY-MM-DD)",
+    "time": "Oras (HH:mm)",
+    "clinic": "Klinika",
+    "reason": "Dahilan",
+    "add": "Magdagdag ng appointment",
+    "markDone": "Nakapunta na"
+  },
+  "health": {
+    "title": "Tala sa kalusugan",
+    "report": "Mag-ulat ng alalahanin sa kalusugan",
+    "pet": "Aling alaga?",
+    "symptom": "Ano ang problema?",
+    "details": "Detalye (opsyonal)",
+    "send": "Ipadala sa pamilya",
+    "sent": "Naalertuhan ang pamilya",
+    "history": "Mga huling tala",
+    "empty": "Walang tala sa kalusugan",
+    "alertTitle": "{{pet}}: {{symptom}}",
+    "by": "ni {{name}}"
+  },
+  "supplies": {
+    "title": "Pagkain at gamit",
+    "name": "Bagay",
+    "quantity": "Dami (opsyonal)",
+    "report": "Paubos na → listahan ng pamimili",
+    "quick": "Paubos na ang {{food}}",
+    "added": "Naidagdag sa listahan ng pamimili",
+    "unavailable": "Hindi available ang listahan ng pamimili"
+  },
+  "today": {
+    "feed": "Pakainin si {{pet}}",
+    "walk": "Ilakad si {{pet}}",
+    "litter": "Linisin ang litter box ni {{pet}}",
+    "cageClean": "Linisin ang kulungan ni {{pet}}",
+    "tankClean": "Linisin ang tangke ni {{pet}}",
+    "waterChange": "Palitan ang tubig ni {{pet}}",
+    "grooming": "{{kind}}: {{pet}}",
+    "medication": "{{name}} ({{pet}})",
+    "appointment": "Punta sa vet: {{pet}}"
+  },
+  "reminder": "{{pet}} — {{name}} sa {{date}}",
+  "section": {
+    "upcoming": "Paparating",
+    "nothingDue": "Walang takda ngayong linggo",
+    "open": "Buksan"
+  },
+  "errors": {
+    "invalid": "Pakisuri ang mga naka-highlight na field"
+  }
+}

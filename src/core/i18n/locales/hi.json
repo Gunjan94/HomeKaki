@@ -1,1 +1,45 @@
-{}
+{
+  "appName": "HomeKaki",
+  "tabs": {
+    "today": "आज",
+    "shopping": "खरीदारी",
+    "care": "देखभाल",
+    "more": "और"
+  },
+  "actions": {
+    "save": "सेव करें",
+    "cancel": "रद्द करें",
+    "add": "जोड़ें",
+    "edit": "बदलें",
+    "delete": "हटाएँ",
+    "done": "हो गया",
+    "back": "वापस",
+    "confirm": "पक्का करें",
+    "close": "बंद करें",
+    "next": "आगे"
+  },
+  "speak": "पढ़कर सुनाएँ",
+  "showOriginal": "मूल दिखाएँ",
+  "showTranslation": "अनुवाद दिखाएँ",
+  "translatedFrom": "{{language}} से अनुवादित",
+  "demo": {
+    "banner": "डेमो मोड — नमूना डेटा",
+    "viewAs": "इस रूप में देखें",
+    "reset": "डेमो डेटा रीसेट करें"
+  },
+  "roles": {
+    "owner": "मालिक",
+    "coEmployer": "सह-नियोक्ता",
+    "family": "परिवार",
+    "helper": "हेल्पर",
+    "viewer": "दर्शक"
+  },
+  "empty": "यहाँ अभी कुछ नहीं है",
+  "today": "आज",
+  "tomorrow": "कल",
+  "alerts": {
+    "title": "अलर्ट",
+    "ack": "समझ गया"
+  },
+  "help": "मदद और आपातकाल"
+}

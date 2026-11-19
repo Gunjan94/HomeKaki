@@ -1,1 +1,57 @@
-{}
+{
+  "title": "Settings",
+  "demoNote": "Demo mode: nananatili sa teleponong ito ang data mo.",
+  "language": {
+    "title": "Wika ng app",
+    "hint": "Ikaw lang ang apektado. Bawat isa ay pipili ng sarili."
+  },
+  "largeText": {
+    "title": "Malaking text",
+    "hint": "Mas malaking text sa lahat ng lugar para mas madaling basahin.",
+    "toggle": "Gumamit ng malaking text",
+    "preview": "Ganito ang magiging itsura ng text."
+  },
+  "notifications": {
+    "title": "Mga notification",
+    "placeholder": "Darating sa susunod na update ang mga notification sa telepono. Naka-save na ang mga pinili mo.",
+    "taskReminders": "Mga paalala sa gawain",
+    "familyAlerts": "Mga alerto ng pamilya",
+    "festivalTips": "Mga tip sa pista",
+    "respectQuietHours": "Igalang ang tahimik na oras"
+  },
+  "privacy": {
+    "title": "Privacy at data ko",
+    "intro": "Sa ilalim ng PDPA ng Singapore, maaari kang kumuha ng kopya ng data mo o burahin ang account mo anumang oras.",
+    "export": "I-export ang data ko",
+    "exportHint": "Isang file ng lahat ng nakatago tungkol sa iyo. Hindi kailanman kasama ang pribadong tala ng ibang tao.",
+    "share": "Ibahagi ang file",
+    "copy": "Kopyahin sa clipboard",
+    "copied": "Nakopya na",
+    "ready": "Handa na ang export mo ({{size}} KB)",
+    "delete": "Burahin ang account ko",
+    "deleteHint": "Aalisin ang account mo at ang mga pribadong tala mo.",
+    "deleteWarn": "Aalisin nito ang account at pribadong tala mo sa teleponong ito. Hindi na ito maibabalik.",
+    "deleteOwnerWarn": "Ikaw ang may-ari: buburahin nito ang buong sambahayan at ang data ng lahat sa teleponong ito.",
+    "continue": "Naiintindihan ko, magpatuloy",
+    "deleteFinal": "Oo, burahin habambuhay",
+    "cancel": "Panatilihin ang account ko"
+  },
+  "notes": {
+    "title": "Mga pribadong tala ko",
+    "privacy": "🔒 Ikaw lang ang makakakita ng mga talang ito. Hindi ang employer at pamilya.",
+    "placeholder": "Magsulat ng tala…",
+    "new": "Bagong tala",
+    "save": "I-save ang tala",
+    "edit": "I-edit",
+    "delete": "Burahin",
+    "cancel": "Kanselahin",
+    "empty": "Wala pang tala",
+    "notAllowed": "Ang pribadong tala ay para sa mga helper.",
+    "noteRequired": "Pakisulatan muna",
+    "noteTooLong": "Masyadong mahaba ang tala"
+  },
+  "account": {
+    "title": "Account",
+    "signIn": "Mag-sign in / palitan ang account"
+  }
+}

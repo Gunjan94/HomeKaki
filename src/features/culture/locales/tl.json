@@ -1,1 +1,410 @@
-{}
+{
+  "title": "Mga pista at kaugalian",
+  "intro": {
+    "title": "Magkakaiba ang bawat sambahayan",
+    "body": "Ang mga pack na ito ay banayad na mungkahi batay sa mga kaugaliang karaniwan sa Singapore. Walang sapilitan dito — i-on o i-off ang mga pack at item, baguhin ang salita at oras, at paghaluin ang mga pack ayon sa paraan ng pagdiriwang ng pamilya ninyo."
+  },
+  "readOnly": "Ang may-ari o kasamang employer lang ang puwedeng magbago ng mga setting na ito. Tanungin sila kung may dapat baguhin.",
+  "packsHeader": "Mga culture pack",
+  "upcomingHeader": "Mga paparating na pista",
+  "noUpcoming": "Walang paparating na pista para sa mga naka-on na pack.",
+  "noPacks": "Wala pang naka-on na pack.",
+  "status": {
+    "on": "Naka-on",
+    "off": "Naka-off",
+    "edited": "Binago",
+    "added": "Idinagdag",
+    "approximate": "Tantiya"
+  },
+  "packs": {
+    "chinese": {
+      "name": "Chinese",
+      "description": "Lunar New Year, Qing Ming, Mid-Autumn at iba pa, kasama ang lunar 1st/15th at pag-aalaga sa altar."
+    },
+    "malayMuslim": {
+      "name": "Malay / Muslim",
+      "description": "Ramadan, Hari Raya Puasa at Haji, halal na kusina at pag-aalaga sa prayer room."
+    },
+    "indianHindu": {
+      "name": "Indian / Hindu",
+      "description": "Deepavali, Pongal, Thaipusam, Navratri, mga araw na vegetarian at pag-aalaga sa prayer room."
+    },
+    "christian": {
+      "name": "Kristiyano",
+      "description": "Biyernes Santo, Pasko ng Pagkabuhay at paghahanda sa Pasko."
+    }
+  },
+  "pack": {
+    "notFound": "Walang ganitong pack.",
+    "isOn": "Naka-on para sa sambahayan ninyo",
+    "isOff": "Naka-off para sa sambahayan ninyo",
+    "turnOn": "I-on ang pack",
+    "turnOff": "I-off ang pack",
+    "festivalItems": "Mga paalala sa pista",
+    "standingItems": "Mga regular na gawain",
+    "rules": "Mga alituntunin sa bahay"
+  },
+  "kinds": {
+    "task": "Gawain",
+    "shopping": "Pamimili",
+    "info": "Paalala",
+    "rule": "Alituntunin"
+  },
+  "timing": {
+    "onTheDay": "Sa mismong araw",
+    "dayBefore": "1 araw bago",
+    "daysBefore": "{{days}} araw bago",
+    "during": "Araw-araw habang",
+    "weekly": "Tuwing linggo"
+  },
+  "item": {
+    "edit": "I-edit",
+    "switchOn": "I-on",
+    "switchOff": "I-off",
+    "addTask": "Idagdag sa mga gawain",
+    "added": "Naidagdag sa mga gawain",
+    "notAdded": "Hindi maidagdag ang gawaing ito. Subukan mamaya.",
+    "titleLabel": "Salita",
+    "titleHint": "Iwanang walang laman para gamitin ang salita ng pack",
+    "daysBeforeLabel": "Ilang araw bago ang pista",
+    "save": "I-save",
+    "cancel": "Kanselahin",
+    "reset": "Gamitin ang default ng pack",
+    "errors": {
+      "tooLong": "Hanggang 80 karakter lang.",
+      "range": "Maglagay ng buong numero mula 0 hanggang 60."
+    }
+  },
+  "festival": {
+    "notFound": "Hindi nahanap ang pista.",
+    "whatHappens": "Ano ang nangyayari",
+    "prep": "Checklist sa paghahanda",
+    "approximate": "Tantiya lang ang petsang ito (depende sa pagtanaw ng buwan o almanac). Pakikumpirma malapit na sa araw.",
+    "until": "hanggang {{date}}",
+    "packOff": "Naka-off ang pack na ito para sa sambahayan ninyo, kaya walang imumungkahi.",
+    "noItems": "Walang paghahanda para sa pistang ito.",
+    "over": "Tapos na ang pistang ito.",
+    "accept": "Idagdag ang paghahanda sa mga gawain at pamimili",
+    "acceptDone": "Naidagdag ang {{tasks}} gawain at {{shopping}} bilihin.",
+    "acceptNothing": "Naidagdag na ang lahat ng naka-on dito.",
+    "acceptFailed": "May mga hindi naidagdag. Subukan mamaya.",
+    "due": "{{date}}"
+  },
+  "today": {
+    "isToday": "Ngayon ay {{name}}",
+    "upcoming": "Paparating: {{name}} {{when}}",
+    "prepFor": "Paghahanda para sa {{name}} · {{when}}",
+    "inDays": "sa loob ng {{days}} araw",
+    "tomorrow": "bukas",
+    "dayOf": "ngayon"
+  },
+  "festivals": {
+    "cnyEve": {
+      "name": "Bisperas ng Chinese New Year",
+      "about": "Nagtitipon ang pamilya para sa reunion dinner. Karaniwang nililinis nang buo ang bahay bago ang araw na ito."
+    },
+    "cnyDay1": {
+      "name": "Chinese New Year · Araw 1",
+      "about": "Bumibisita ang pamilya sa mga kamag-anak, nagpapalitan ng mandarin orange at nagbibigay ng ang pao. Marami ang hindi nagwawalis para hindi mawalis ang suwerte."
+    },
+    "cnyDay2": {
+      "name": "Chinese New Year · Araw 2",
+      "about": "Marami pang bisita — madalas bumisita sa magulang ang mga may-asawang anak na babae. Marami pa ring pamilya ang hindi nagwawalis."
+    },
+    "chapGohMei": {
+      "name": "Chap Goh Mei",
+      "about": "Ika-15 at huling araw ng panahon ng Bagong Taon, ipinagdiriwang sa hapunan ng pamilya at mga parol."
+    },
+    "qingMing": {
+      "name": "Qing Ming",
+      "about": "Pista ng paglilinis ng libingan. Dinadalaw ng pamilya ang puntod o columbarium ng mga ninuno na may dalang pagkain at alay."
+    },
+    "duanwu": {
+      "name": "Dumpling Festival (Duanwu)",
+      "about": "Ika-5 araw ng ika-5 buwan ng lunar. Gumagawa o bumibili ang pamilya ng rice dumpling (bak chang)."
+    },
+    "hungryGhost": {
+      "name": "Hungry Ghost Month",
+      "about": "Ika-7 buwan ng lunar, kung kailan pinaniniwalaang gumagala ang mga espiritu. May mga alay sa gilid ng daan at getai shows; iniiwasan ng ilang pamilya ang malalaking okasyon."
+    },
+    "midAutumn": {
+      "name": "Mid-Autumn Festival",
+      "about": "Mooncake, parol at pagtanaw sa buwan sa ika-15 araw ng ika-8 buwan ng lunar."
+    },
+    "dongzhi": {
+      "name": "Winter Solstice (Dongzhi)",
+      "about": "Nagtitipon ang pamilya para kumain ng tang yuan (malagkit na bilog na kanin), simbolo ng pagkakaisa."
+    },
+    "lunarFirst": {
+      "name": "Unang araw ng lunar",
+      "about": "Unang araw ng buwan ng lunar. May mga pamilyang kumakain ng vegetarian at nagdarasal sa altar ng bahay."
+    },
+    "lunarFifteenth": {
+      "name": "Ika-15 araw ng lunar",
+      "about": "Araw ng kabilugan ng buwan ng lunar. May mga pamilyang kumakain ng vegetarian at nagdarasal sa altar ng bahay."
+    },
+    "ramadan": {
+      "name": "Ramadan",
+      "about": "Buwan ng pag-aayuno. Nag-aayuno ang mga Muslim mula madaling-araw hanggang paglubog ng araw, kumakain ng sahur bago mag-umaga at nagbabawas ng ayuno (iftar) sa paglubog ng araw."
+    },
+    "hariRayaPuasa": {
+      "name": "Hari Raya Puasa",
+      "about": "Pagdiriwang ng pagtatapos ng Ramadan. Humihingi ng tawad ang pamilya, nagsusuot ng bagong damit at tumatanggap ng bisita sa open house."
+    },
+    "hariRayaHaji": {
+      "name": "Hari Raya Haji",
+      "about": "Pista ng Sakripisyo, may dasal sa mosque, korban at salo-salo ng pamilya."
+    },
+    "deepavali": {
+      "name": "Deepavali",
+      "about": "Pista ng mga Ilaw. Nililinis at dinedekorasyunan ang bahay ng kolam at oil lamp, at namamahagi ng matamis sa mga bisita."
+    },
+    "pongal": {
+      "name": "Pongal",
+      "about": "Pista ng ani ng mga Tamil. Niluluto ang matamis na pongal na kanin hanggang kumulo at umapaw — tanda ng kasaganaan."
+    },
+    "thaipusam": {
+      "name": "Thaipusam",
+      "about": "Tinutupad ng mga deboto ang panata sa prusisyon sa pagitan ng mga templo. Marami ang nag-aayuno at kumakain ng vegetarian bago nito."
+    },
+    "navratri": {
+      "name": "Navratri",
+      "about": "Siyam na gabi ng pagpaparangal sa diyosa, may panalangin tuwing gabi at madalas ay vegetarian na pagkain."
+    },
+    "goodFriday": {
+      "name": "Biyernes Santo",
+      "about": "Paggunita sa pagpapako kay Hesus sa krus. Marami ang nagsisimba; may nag-aayuno o umiiwas sa karne."
+    },
+    "easter": {
+      "name": "Linggo ng Pagkabuhay",
+      "about": "Pagdiriwang ng muling pagkabuhay ni Hesus, may misa at salo-salo ng pamilya."
+    },
+    "christmas": {
+      "name": "Pasko",
+      "about": "Pagdiriwang ng kapanganakan ni Hesus, may simbahan, dekorasyon, regalo at hapunan ng pamilya."
+    }
+  },
+  "items": {
+    "cn-spring-clean": {
+      "title": "Malaking linis ng bahay bago ang Bisperas ng Bagong Taon",
+      "steps": {
+        "1": "Ayusin at itapon ang mga lumang gamit",
+        "2": "Punasan ang mga bintana, fan at grills",
+        "3": "Labhan ang mga kurtina at kumot",
+        "4": "Dahan-dahang alikabukan ang altar — magtanong bago maglipat ng anuman"
+      }
+    },
+    "cn-goodies": {
+      "title": "Mga CNY goodies (pineapple tarts, love letters, bak kwa)"
+    },
+    "cn-mandarins": {
+      "title": "Mga mandarin orange",
+      "quantity": "2 kahon"
+    },
+    "cn-ang-pao": {
+      "title": "Ihanda ang mga sobre ng ang pao na may bagong pera"
+    },
+    "cn-reunion-shopping": {
+      "title": "Groceries para sa reunion dinner"
+    },
+    "cn-reunion-dinner": {
+      "title": "Lutuin ang reunion dinner",
+      "steps": {
+        "1": "Kumpirmahin ang menu at bilang ng bisita",
+        "2": "Simulan nang maaga ang mga sabaw na matagal lutuin",
+        "3": "Ihanda ang mesa bago dumating ang pamilya"
+      }
+    },
+    "cn-brooms-away": {
+      "title": "Itago ang walis at pandakot bago maghatinggabi"
+    },
+    "cn-no-sweep": {
+      "title": "Huwag magwalis o maglabas ng basura ngayon"
+    },
+    "cn-visitors": {
+      "title": "Asikasuhin ang mga bisita sa Bagong Taon",
+      "steps": {
+        "1": "Punuin ulit ang mga tray ng meryenda at inumin",
+        "2": "Laging may mangkok ng mandarin orange",
+        "3": "Hugasan ang mga tasa kapag umalis ang bisita — huwag magwalis"
+      }
+    },
+    "cn-chap-goh-mei": {
+      "title": "Hapunan ng pamilya sa Chap Goh Mei"
+    },
+    "cn-qing-ming": {
+      "title": "Ihanda ang pagkain at alay para sa pagdalaw sa Qing Ming"
+    },
+    "cn-ghost-etiquette": {
+      "title": "Hungry Ghost Month: igalang ang mga alay sa gilid ng daan",
+      "steps": {
+        "1": "Huwag tapakan, ilipat o kunin ang mga alay sa daan",
+        "2": "Magtanong bago magsampay sa labas kapag gabi",
+        "3": "Iwanang walang nakaupo ang mga upuan sa harap sa getai shows"
+      }
+    },
+    "cn-dumpling-ingredients": {
+      "title": "Mga sangkap sa rice dumpling (malagkit na bigas, dahon ng kawayan)"
+    },
+    "cn-dumplings": {
+      "title": "Tumulong magbalot ng rice dumpling (bak chang)"
+    },
+    "cn-mooncakes": {
+      "title": "Mga mooncake"
+    },
+    "cn-lanterns": {
+      "title": "Ihanda ang mga parol, tsaa at mooncake para sa pagtanaw sa buwan"
+    },
+    "cn-tangyuan-ingredients": {
+      "title": "Harina ng malagkit na bigas at rock sugar para sa tang yuan"
+    },
+    "cn-tangyuan": {
+      "title": "Gumawa ng tang yuan para sa Dongzhi"
+    },
+    "cn-vegetarian": {
+      "title": "May mga kapamilyang vegetarian ngayon — magtanong bago magluto ng karne"
+    },
+    "cn-altar": {
+      "title": "Pag-aalaga sa altar: insenso, sariwang prutas at bulaklak",
+      "steps": {
+        "1": "Dahan-dahang punasan ang mesa ng altar",
+        "2": "Palitan ang prutas at bulaklak",
+        "3": "Alisin ang abo ng insenso kapag malamig na",
+        "4": "Huwag maglipat ng istatwa o tablet ng ninuno nang hindi nagtatanong"
+      }
+    },
+    "cn-incense-safety": {
+      "title": "Huwag iwanang nakasindi ang insenso o joss paper"
+    },
+    "mm-fasting": {
+      "title": "Ramadan: maaaring nag-aayuno ang mga kapamilya mula madaling-araw hanggang paglubog ng araw"
+    },
+    "mm-sahur": {
+      "title": "Ihanda ang sahur bago mag-umaga (Subuh)"
+    },
+    "mm-iftar": {
+      "title": "Ihanda ang iftar para sa pagbabawas ng ayuno sa paglubog ng araw (Maghrib, mga 7pm)"
+    },
+    "mm-dates": {
+      "title": "Dates (kurma) para sa pagbabawas ng ayuno",
+      "quantity": "1 kahon"
+    },
+    "mm-raya-clean": {
+      "title": "Linisin at dekorasyunan ang bahay para sa Hari Raya",
+      "steps": {
+        "1": "Labhan ang mga kurtina at cover ng unan",
+        "2": "Linisin ang sala para sa mga bisita",
+        "3": "Ilagay ang mga dekorasyon at pelita lights"
+      }
+    },
+    "mm-raya-kuih": {
+      "title": "Mga Raya cookies (kuih raya) at ketupat"
+    },
+    "mm-open-house": {
+      "title": "Open house sa Hari Raya",
+      "steps": {
+        "1": "Ihanda ang pagkain, inumin at kuih",
+        "2": "Halal na gamit sa paghahain lang ang gamitin",
+        "3": "Ihanda ang mga berdeng sobre (duit raya) kung nais ng pamilya"
+      }
+    },
+    "mm-raya-haji": {
+      "title": "Ihanda ang salo-salo ng pamilya sa Hari Raya Haji"
+    },
+    "mm-halal-kitchen": {
+      "title": "Mga patakaran sa halal na kusina",
+      "steps": {
+        "1": "Magkahiwalay na kaldero, gamit at sangkalan para sa halal na pagkain",
+        "2": "Huwag gamitin ang mga ito sa baboy o alak",
+        "3": "Hugasan nang hiwalay ang mga halal na gamit",
+        "4": "Tingnan ang balot kung may halal na marka"
+      }
+    },
+    "mm-prayer-room": {
+      "title": "Pag-aalaga sa prayer room",
+      "steps": {
+        "1": "I-vacuum at ayusin ang prayer room",
+        "2": "Tupiin nang maayos ang mga banig panalangin; huwag tapakan ng sapatos",
+        "3": "Ilagay ang Quran sa mataas at malinis na istante"
+      }
+    },
+    "ih-pongal-ingredients": {
+      "title": "Mga sangkap sa Pongal (bigas, jaggery, gatas, tubo)"
+    },
+    "ih-pongal": {
+      "title": "Lutuin ang matamis na pongal at hayaang umapaw"
+    },
+    "ih-thaipusam": {
+      "title": "Thaipusam: maaaring nag-aayuno o nasa prusisyon ang pamilya — magplano ng simpleng vegetarian na pagkain"
+    },
+    "ih-navratri-prep": {
+      "title": "Linisin ang lugar ng dasalan at ayusin ang mga bulaklak para sa Navratri"
+    },
+    "ih-navratri": {
+      "title": "Navratri: vegetarian na pagkain; maaaring magdasal ang pamilya tuwing gabi"
+    },
+    "ih-deepavali-clean": {
+      "title": "Malaking linis ng bahay bago ang Deepavali",
+      "steps": {
+        "1": "Linisin ang bawat kuwarto, pati sulok at fan",
+        "2": "Labhan ang mga kurtina at doormat",
+        "3": "Linisin ang prayer room at mga tansong lampara"
+      }
+    },
+    "ih-oil-lamps": {
+      "title": "Mga oil lamp (diya) at langis ng lampara",
+      "quantity": "12 lampara"
+    },
+    "ih-sweets": {
+      "title": "Mga matamis sa Deepavali at murukku para sa bisita"
+    },
+    "ih-kolam": {
+      "title": "Gumuhit ng kolam sa pasukan",
+      "steps": {
+        "1": "Walisin at patuyuin ang sahig ng pasukan",
+        "2": "Iguhit ang balangkas gamit ang harina ng bigas o tisa",
+        "3": "Kulayan ito ng may kulay na pulbos"
+      }
+    },
+    "ih-lamps-lit": {
+      "title": "Sindihan ang mga oil lamp sa dapithapon"
+    },
+    "ih-vegetarian-days": {
+      "title": "Mga araw na vegetarian: itanong sa pamilya kung anong araw hindi magluluto ng karne"
+    },
+    "ih-no-beef": {
+      "title": "Walang baka sa kusina — tingnan ang label ng stock at lutong pagkain"
+    },
+    "ih-prayer-room": {
+      "title": "Pag-aalaga sa prayer room",
+      "steps": {
+        "1": "Punasan ang altar at linisin ang lalagyan ng lampara",
+        "2": "Palitan ang mga bulaklak",
+        "3": "Magtanong bago hawakan ang mga larawan ng mga diyos"
+      }
+    },
+    "ch-good-friday": {
+      "title": "Biyernes Santo: maaaring magsimba ang pamilya; may umiiwas sa karne ngayon"
+    },
+    "ch-easter-eggs": {
+      "title": "Mga Easter egg at pagkain"
+    },
+    "ch-easter-lunch": {
+      "title": "Ihanda ang tanghalian sa Pasko ng Pagkabuhay"
+    },
+    "ch-tree": {
+      "title": "Ilagay ang Christmas tree at mga dekorasyon"
+    },
+    "ch-dinner-shopping": {
+      "title": "Groceries para sa hapunan sa Pasko"
+    },
+    "ch-christmas-eve": {
+      "title": "Ihanda ang hapunan sa Bisperas ng Pasko",
+      "steps": {
+        "1": "Kumpirmahin ang menu at bilang ng bisita",
+        "2": "I-marinate ang karne noong nakaraang gabi",
+        "3": "Ihanda ang mesa bago dumating ang mga bisita"
+      }
+    }
+  }
+}

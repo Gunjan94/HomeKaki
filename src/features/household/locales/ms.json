@@ -1,1 +1,220 @@
-{}
+{
+  "more": {
+    "title": "Lagi",
+    "you": "Anda: {{name}} · {{role}}",
+    "household": "Isi rumah & ahli",
+    "householdSub": "Profil, ahli, jemputan",
+    "invite": "Jemput seseorang",
+    "inviteSub": "Pautan, kod QR atau WhatsApp",
+    "tour": "Lawatan aplikasi",
+    "tourSub": "Gambar dan audio dalam bahasa anda",
+    "rest": "Hari rehat & cuti",
+    "culture": "Perayaan & adat",
+    "help": "Bantuan & kecemasan",
+    "settings": "Tetapan",
+    "settingsSub": "Bahasa, teks besar, privasi",
+    "notes": "Nota peribadi saya",
+    "notesSub": "Hanya anda boleh lihat",
+    "signIn": "Log masuk / tukar akaun",
+    "newHousehold": "Cipta isi rumah baharu",
+    "tasks": "Tugas & jadual",
+    "tasksSub": "Semua tugas, paparan minggu, templat",
+    "requests": "Permintaan pembantu",
+    "money": "Wang tunai kecil",
+    "pantry": "Stok dapur",
+    "notifications": "Pemberitahuan",
+    "feedback": "Maklum balas terjemahan"
+  },
+  "homeType": {
+    "hdb": "Flat HDB",
+    "condo": "Kondo",
+    "landed": "Rumah teres/banglo"
+  },
+  "culture": {
+    "chinese": "Cina",
+    "malayMuslim": "Melayu / Islam",
+    "indianHindu": "India / Hindu",
+    "christian": "Kristian"
+  },
+  "care": {
+    "elderly": "Warga emas",
+    "children": "Anak-anak",
+    "pets": "Haiwan peliharaan",
+    "none": "Tiada tugas penjagaan"
+  },
+  "day": {
+    "0": "Ahad",
+    "1": "Isnin",
+    "2": "Selasa",
+    "3": "Rabu",
+    "4": "Khamis",
+    "5": "Jumaat",
+    "6": "Sabtu"
+  },
+  "dayShort": {
+    "0": "Ahd",
+    "1": "Isn",
+    "2": "Sel",
+    "3": "Rab",
+    "4": "Kha",
+    "5": "Jum",
+    "6": "Sab"
+  },
+  "repeat": {
+    "daily": "Setiap hari",
+    "weekdays": "Hari bekerja"
+  },
+  "profile": {
+    "title": "Isi rumah",
+    "name": "Nama isi rumah",
+    "homeType": "Jenis rumah",
+    "cultures": "Budaya & agama",
+    "culturesHint": "Pilih semua yang berkenaan",
+    "care": "Siapa yang perlu dijaga di rumah?",
+    "restDay": "Hari rehat mingguan pembantu",
+    "noRestDay": "Belum ditetapkan",
+    "address": "Alamat (pilihan)",
+    "edit": "Ubah profil",
+    "saved": "Disimpan",
+    "members": "Ahli",
+    "pendingInvites": "Jemputan belum diterima",
+    "revoke": "Batalkan jemputan",
+    "expires": "Tamat {{date}}"
+  },
+  "errors": {
+    "nameRequired": "Sila masukkan nama",
+    "nameTooLong": "Nama itu terlalu panjang",
+    "phoneInvalid": "Sila masukkan nombor telefon yang sah",
+    "oneOwner": "Hanya satu pemilik bagi setiap isi rumah",
+    "codeInvalid": "Kod itu tidak sah atau sudah tamat",
+    "otpInvalid": "Kod salah — cuba lagi",
+    "phoneUnknown": "Tiada ahli isi rumah dengan nombor ini",
+    "generic": "Sila semak ini"
+  },
+  "wizard": {
+    "title": "Cipta isi rumah anda",
+    "step": "Langkah {{n}} daripada {{total}}",
+    "basics": "Tentang rumah anda",
+    "yourName": "Nama anda",
+    "yourLanguage": "Bahasa anda",
+    "careStep": "Budaya & penjagaan",
+    "membersStep": "Siapa tinggal di sini?",
+    "memberName": "Nama",
+    "memberRole": "Peranan",
+    "addMember": "Tambah orang",
+    "remove": "Buang",
+    "noMembers": "Anda juga boleh menjemput orang kemudian.",
+    "scheduleStep": "Jadual mingguan permulaan",
+    "scheduleHint": "Nyahtanda apa yang tidak perlu. Anda boleh ubah tugas pada bila-bila masa.",
+    "selected": "{{count}} tugas dipilih",
+    "finish": "Cipta isi rumah",
+    "back": "Kembali",
+    "next": "Seterusnya"
+  },
+  "starter": {
+    "petFeed": "Beri makan haiwan peliharaan",
+    "childSchoolPrep": "Sediakan beg sekolah & pakaian seragam",
+    "garden": "Siram taman",
+    "elderlyMeds": "Ubat pagi untuk datuk/nenek",
+    "sweepMop": "Sapu & mop lantai",
+    "laundry": "Basuh & seterika pakaian",
+    "bathrooms": "Bersihkan bilik air",
+    "corridor": "Lap pagar & rak kasut di koridor",
+    "porch": "Cuci beranda & kereta",
+    "childSnack": "Snek selepas sekolah",
+    "elderlyWalk": "Berjalan petang dengan datuk/nenek",
+    "cookDinner": "Masak makan malam",
+    "petWalk": "Bawa anjing berjalan",
+    "dishes": "Cuci pinggan & lap dapur",
+    "rubbish": "Buang sampah"
+  },
+  "invite": {
+    "title": "Jemput seseorang",
+    "role": "Peranan mereka",
+    "name": "Nama mereka",
+    "create": "Cipta jemputan",
+    "code": "Kod jemputan",
+    "link": "Pautan jemputan",
+    "qrLabel": "Kod QR untuk pautan jemputan",
+    "scan": "Imbas dengan kamera telefon, atau taip kod dalam HomeKaki.",
+    "share": "Kongsi",
+    "whatsapp": "Hantar melalui WhatsApp",
+    "copy": "Salin kod",
+    "copied": "Disalin",
+    "message": "Sertai isi rumah kami \"{{household}}\" di HomeKaki",
+    "valid": "Sah selama 7 hari",
+    "newInvite": "Buat jemputan lain",
+    "notAllowed": "Hanya pemilik atau majikan bersama boleh menjemput orang.",
+    "roleHint": {
+      "coEmployer": "Mengurus tugas, wang dan hari rehat bersama anda",
+      "family": "Menambah tugas dan barang beli, menyemak penjagaan",
+      "helper": "Melihat harinya, menyiapkan tugas, meminta bantuan",
+      "viewer": "Boleh lihat semuanya dalam teks besar, tidak boleh mengubah"
+    }
+  },
+  "tour": {
+    "title": "Lawatan alu-aluan",
+    "progress": "{{n}} daripada {{total}}",
+    "next": "Seterusnya",
+    "back": "Kembali",
+    "finish": "Mula guna HomeKaki",
+    "welcome": {
+      "title": "Selamat datang ke HomeKaki",
+      "body": "Aplikasi ini membantu anda dan keluarga merancang rumah bersama. Semuanya dalam bahasa anda."
+    },
+    "today": {
+      "title": "Hari anda dalam satu senarai",
+      "body": "Buka Hari Ini untuk lihat tugas anda. Tekan tanda betul hijau yang besar bila tugas siap."
+    },
+    "help": {
+      "title": "Tak boleh buat? Perlu bantuan?",
+      "body": "Jika sesuatu tidak boleh dibuat, tekan \"Tak boleh\" atau \"Perlu bantuan\". Keluarga akan nampak serta-merta."
+    },
+    "shopping": {
+      "title": "Senarai membeli-belah",
+      "body": "Tambah barang yang hampir habis. Tandakan di pasar."
+    },
+    "language": {
+      "title": "Bahasa anda, dibaca dengan kuat",
+      "body": "Mesej daripada keluarga diterjemah untuk anda. Tekan 🔊 untuk dengar mana-mana teks dibaca."
+    },
+    "rest": {
+      "title": "Hari rehat anda",
+      "body": "Hari rehat dan cuti anda ditunjukkan dalam aplikasi. Anda boleh minta tukar hari rehat."
+    },
+    "notes": {
+      "title": "Nota peribadi anda",
+      "body": "Simpan nota anda sendiri. Tiada sesiapa dalam keluarga boleh melihatnya — hanya anda."
+    }
+  },
+  "signIn": {
+    "title": "Log masuk",
+    "demoNote": "Mod demo: belum ada akaun sebenar. Butang ini log masuk anda ke isi rumah contoh pada telefon ini.",
+    "family": "Untuk keluarga",
+    "apple": "Teruskan dengan Apple",
+    "google": "Teruskan dengan Google",
+    "email": "Teruskan dengan e-mel",
+    "helper": "Untuk pembantu",
+    "phone": "Nombor telefon",
+    "sendCode": "Hantar kod",
+    "codeSent": "Kod demo: {{code}}",
+    "otp": "Kod 6 digit",
+    "verify": "Sahkan dan log masuk",
+    "join": "Sertai dengan jemputan",
+    "joinHint": "Taip kod daripada kod QR atau mesej WhatsApp.",
+    "inviteCode": "Kod jemputan",
+    "joinButton": "Sertai isi rumah"
+  },
+  "member": {
+    "title": "Ahli",
+    "role": "Peranan",
+    "language": "Bahasa",
+    "phone": "Telefon",
+    "you": "Ini anda",
+    "remove": "Buang daripada isi rumah",
+    "removeConfirm": "Tekan lagi untuk buang",
+    "exportLeave": "Eksport sejarah cutinya",
+    "exportLeaveHint": "Kongsi rekod hari rehat dan cutinya dengannya apabila dia berhenti.",
+    "notFound": "Ahli ini tiada lagi dalam isi rumah."
+  }
+}

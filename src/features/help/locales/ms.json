@@ -1,1 +1,134 @@
-{}
+{
+  "title": "Bantuan & kecemasan",
+  "intro": "Tekan butang besar untuk menelefon. Anda tidak perlu kebenaran sesiapa untuk meminta bantuan.",
+  "call": "Telefon",
+  "callA11y": "Telefon {{name}}, {{number}}",
+  "dialFailed": "Telefon ini tidak boleh membuat panggilan. Sila dail {{number}}.",
+  "whatsapp": "Telefon atau WhatsApp",
+  "hours": {
+    "24h": "24 jam, setiap hari",
+    "office": "Waktu pejabat"
+  },
+  "sections": {
+    "emergency": "Kecemasan",
+    "government": "Kementerian Tenaga Manusia (MOM)",
+    "ngo": "Sokongan untuk pekerja rumah",
+    "wellbeing": "Orang untuk berbual",
+    "embassy": "Kedutaan anda",
+    "household": "Rumah ini"
+  },
+  "lines": {
+    "police": {
+      "name": "Polis",
+      "desc": "Bahaya, keganasan atau jenayah"
+    },
+    "scdf": {
+      "name": "Ambulans & bomba",
+      "desc": "Seseorang cedera teruk atau sangat sakit, atau ada kebakaran"
+    },
+    "momMdw": {
+      "name": "Talian bantuan MOM untuk pekerja rumah",
+      "desc": "Gaji tidak dibayar, kerja terlalu banyak, makanan atau rehat tidak cukup, atau masalah lain di tempat kerja"
+    },
+    "momGeneral": {
+      "name": "Kementerian Tenaga Manusia (umum)",
+      "desc": "Soalan permit kerja dan lain-lain"
+    },
+    "cde": {
+      "name": "CDE – Centre for Domestic Employees",
+      "desc": "Nasihat dan bantuan untuk masalah di tempat kerja"
+    },
+    "fast": {
+      "name": "FAST – sokongan pembantu",
+      "desc": "Nasihat tentang masalah kerja atau peribadi, kursus dan aktiviti"
+    },
+    "home": {
+      "name": "HOME – talian bantuan pekerja rumah",
+      "desc": "Bantuan dan tempat perlindungan untuk pekerja rumah yang dalam kesusahan"
+    },
+    "sos": {
+      "name": "Samaritans of Singapore (SOS)",
+      "desc": "Rasa sangat sedih, keseorangan, atau terfikir untuk mencederakan diri? Bercakap dengan seseorang"
+    }
+  },
+  "embassy": {
+    "pick": "Pilih negara anda",
+    "others": "Kedutaan lain"
+  },
+  "embassyName": {
+    "indonesia": "Kedutaan Indonesia",
+    "philippines": "Kedutaan Filipina",
+    "myanmar": "Kedutaan Myanmar",
+    "sriLanka": "Suruhanjaya Tinggi Sri Lanka",
+    "india": "Suruhanjaya Tinggi India",
+    "cambodia": "Kedutaan Kemboja"
+  },
+  "nationality": {
+    "indonesia": "Indonesia",
+    "philippines": "Filipina",
+    "myanmar": "Myanmar",
+    "sriLanka": "Sri Lanka",
+    "india": "India",
+    "cambodia": "Kemboja"
+  },
+  "links": {
+    "card": "Alamat rumah & telefon keluarga",
+    "cardHint": "Untuk kecemasan, atau tunjuk kepada pemandu teksi",
+    "privacy": "Privasi anda",
+    "privacyHint": "Tiada penjejakan lokasi. Tiada pemantauan tersembunyi."
+  },
+  "card": {
+    "title": "Alamat rumah & kenalan",
+    "address": "Alamat rumah",
+    "noAddress": "Alamat rumah belum ditambah. Minta majikan menambahnya dalam Isi Rumah.",
+    "contacts": "Nombor telefon",
+    "noContacts": "Belum ada nombor telefon.",
+    "showDriver": "Tunjuk kepada pemandu teksi",
+    "copy": "Salin",
+    "copied": "Disalin",
+    "close": "Tutup",
+    "driverHeading": "Sila hantar saya ke:",
+    "extra": "Nombor lain",
+    "addTitle": "Tambah nombor",
+    "label": "Nama",
+    "phone": "Nombor telefon",
+    "note": "Nota (pilihan)",
+    "add": "Tambah nombor",
+    "remove": "Buang {{name}}",
+    "employersOnly": "Hanya majikan boleh mengubah nombor ini.",
+    "errors": {
+      "labelRequired": "Sila tulis nama.",
+      "labelTooLong": "Nama terlalu panjang (maks. 60 huruf).",
+      "phoneInvalid": "Nombor telefon ini tidak sah.",
+      "noteTooLong": "Nota terlalu panjang (maks. 200 huruf).",
+      "notAllowed": "Anda tidak dibenarkan melakukan ini."
+    }
+  },
+  "privacy": {
+    "title": "Privasi anda",
+    "intro": "HomeKaki membantu isi rumah berkongsi kerja di rumah. Ia bukan alat untuk mengawasi sesiapa.",
+    "neverTitle": "HomeKaki tidak pernah:",
+    "never": {
+      "location": "Menjejak di mana anda berada. Aplikasi ini langsung tidak menggunakan GPS atau lokasi anda.",
+      "hiddenMonitoring": "Merakam atau memerhati anda secara rahsia. Tiada kamera, mikrofon atau rakaman tersembunyi. Foto hanya diambil bila anda pilih.",
+      "phoneContents": "Membaca mesej, foto, kenalan atau aplikasi lain di telefon anda.",
+      "helpUsage": "Memberitahu sesiapa bahawa anda membuka halaman Bantuan ini atau menelefon nombor bantuan."
+    },
+    "shareTitle": "Siapa boleh lihat apa",
+    "shareIntro": "Maklumat hanya dikongsi dengan ahli isi rumah ini, tidak pernah dengan orang luar.",
+    "seenBy": "Dilihat oleh: {{roles}}",
+    "roleSeparator": ", ",
+    "topics": {
+      "tasks": "Tugas dan bila ia siap",
+      "shopping": "Senarai membeli-belah",
+      "careLogs": "Nota penjagaan (warga emas, anak-anak, haiwan)",
+      "contacts": "Nombor telefon dan alamat rumah",
+      "restDays": "Hari rehat dan cuti",
+      "pettyCash": "Wang tunai kecil dan resit",
+      "privateNotes": "Nota peribadi anda – hanya anda boleh membacanya"
+    },
+    "yourView": "Sebagai {{role}}, anda boleh lihat:",
+    "rightsTitle": "Hak anda untuk meminta bantuan",
+    "rightsBody": "Anda boleh menelefon polis, MOM, kedutaan anda atau pertubuhan bantuan pada bila-bila masa. Anda tidak perlu kebenaran."
+  }
+}

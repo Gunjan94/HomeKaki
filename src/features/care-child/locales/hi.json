@@ -1,1 +1,210 @@
-{}
+{
+  "title": "बच्चे",
+  "list": {
+    "add": "बच्चा जोड़ें",
+    "empty": "अभी कोई बच्चा नहीं जोड़ा गया",
+    "open": "{{name}} खोलें",
+    "all": "सभी बच्चे"
+  },
+  "age": "{{years}} साल {{months}} महीने",
+  "fields": {
+    "name": "नाम",
+    "dateOfBirth": "जन्म तिथि (YYYY-MM-DD)",
+    "school": "स्कूल",
+    "className": "कक्षा",
+    "allergies": "एलर्जी (कॉमा से अलग करें)",
+    "diet": "खानपान",
+    "avatarEmoji": "इमोजी",
+    "emergencyContacts": "आपातकालीन संपर्क",
+    "pickupAllowList": "लेने की अनुमति वाले",
+    "relationship": "रिश्ता",
+    "phone": "फ़ोन",
+    "label": "नाम (ज़रूरी नहीं)",
+    "time": "समय (HH:mm)",
+    "place": "जगह (ज़रूरी नहीं)",
+    "daysOfWeek": "दिन",
+    "minutes": "मिनट",
+    "text": "विवरण",
+    "dueDateKey": "अंतिम तिथि (YYYY-MM-DD, ज़रूरी नहीं)",
+    "dateKey": "तारीख़ (YYYY-MM-DD)",
+    "remindDaysBefore": "कितने दिन पहले याद दिलाएँ",
+    "ml": "मि.ली.",
+    "celsius": "तापमान °C"
+  },
+  "errors": {
+    "check": "कृपया जाँचें: {{fields}}",
+    "forbidden": "आपको यह करने की अनुमति नहीं है",
+    "notAuthorized": "{{name}} लेने वालों की सूची में नहीं है",
+    "napInProgress": "झपकी पहले से चल रही है",
+    "disabled": "रोज़ के नोट बंद हैं",
+    "notFound": "नहीं मिला"
+  },
+  "profile": {
+    "title": "प्रोफ़ाइल",
+    "edit": "प्रोफ़ाइल बदलें",
+    "new": "नया बच्चा",
+    "noAllergies": "कोई ज्ञात एलर्जी नहीं",
+    "allergyBadge": "एलर्जी: {{allergens}}",
+    "pickupHint": "केवल ये लोग बच्चे को ले जा सकते हैं। शक हो तो ID जाँचें।",
+    "addContact": "संपर्क जोड़ें",
+    "addPickup": "व्यक्ति जोड़ें",
+    "remove": "हटाएँ",
+    "removeChild": "बच्चे को हटाएँ",
+    "saved": "सेव हो गया"
+  },
+  "checkin": {
+    "title": "लेना और छोड़ना",
+    "pickedUp": "लिया",
+    "droppedOff": "छोड़ा",
+    "last": "आख़िरी: {{kind}}, {{time}} बजे",
+    "none": "आज अभी कोई चेक-इन नहीं",
+    "collectedBy": "किसी और ने लिया? (नाम या फ़ोन)",
+    "sent": "माता-पिता को बता दिया गया"
+  },
+  "alerts": {
+    "pickedUp": "{{name}} को {{time}} बजे लिया गया",
+    "droppedOff": "{{name}} को {{time}} बजे छोड़ा गया",
+    "fever": "{{name}} का तापमान {{temp}}°C है",
+    "needsParent": "{{name}}: माता-पिता की ज़रूरत है",
+    "dailyNote": "{{name}} के बारे में रोज़ का नोट"
+  },
+  "timetable": {
+    "title": "समय-सारणी",
+    "open": "समय-सारणी",
+    "add": "समय-सारणी में जोड़ें",
+    "empty": "समय-सारणी में अभी कुछ नहीं",
+    "createTasks": "रोज़ के काम बनाएँ",
+    "tasksCreated_one": "{{count}} रोज़ का काम बना",
+    "tasksCreated_other": "{{count}} रोज़ के काम बने",
+    "taskLinked": "रोज़ का काम बन गया",
+    "kinds": {
+      "schoolBus": "स्कूल बस",
+      "dropOff": "छोड़ना",
+      "pickUp": "लेना",
+      "tuition": "ट्यूशन",
+      "cca": "CCA",
+      "enrichment": "अतिरिक्त कक्षा",
+      "pe": "PE क्लास"
+    },
+    "days": {
+      "0": "रवि",
+      "1": "सोम",
+      "2": "मंगल",
+      "3": "बुध",
+      "4": "गुरु",
+      "5": "शुक्र",
+      "6": "शनि"
+    },
+    "remove": "{{name}} हटाएँ"
+  },
+  "today": {
+    "pickedUp": "{{name}} को लेना",
+    "droppedOff": "{{name}} को छोड़ना",
+    "lunchbox": "{{name}} का लंचबॉक्स पैक करें",
+    "routine": {
+      "bath": "{{name}}: नहाने का समय",
+      "homework": "{{name}}: होमवर्क का समय",
+      "screenTime": "{{name}}: स्क्रीन टाइम",
+      "bedtime": "{{name}}: सोने का समय"
+    },
+    "schedule": "आज का कार्यक्रम",
+    "nothing": "आज कुछ तय नहीं है"
+  },
+  "routines": {
+    "title": "दिनचर्या",
+    "add": "दिनचर्या जोड़ें",
+    "empty": "अभी कोई दिनचर्या नहीं",
+    "minutes_one": "{{count}} मिनट",
+    "minutes_other": "{{count}} मिनट",
+    "kinds": {
+      "bath": "नहाना",
+      "homework": "होमवर्क",
+      "screenTime": "स्क्रीन टाइम की सीमा",
+      "bedtime": "सोने का समय"
+    }
+  },
+  "meals": {
+    "title": "खाना और लंचबॉक्स",
+    "add": "खाना जोड़ें",
+    "empty": "कोई खाना तय नहीं",
+    "warning": "एलर्जी: {{allergens}}",
+    "slots": {
+      "breakfast": "नाश्ता",
+      "lunchbox": "लंचबॉक्स",
+      "snack": "स्नैक",
+      "dinner": "रात का खाना"
+    }
+  },
+  "schoolItems": {
+    "title": "स्कूल की सूची",
+    "add": "चीज़ जोड़ें",
+    "empty": "कुछ ले जाना नहीं है",
+    "uniform": {
+      "pe": "👟 आज PE की ड्रेस",
+      "school": "👕 आज स्कूल यूनिफ़ॉर्म",
+      "none": "आज स्कूल नहीं है"
+    },
+    "kinds": {
+      "libraryBook": "लाइब्रेरी की किताब",
+      "form": "साइन करने का फ़ॉर्म",
+      "item": "चीज़"
+    },
+    "due": "{{date}} तक",
+    "needsParent": "माता-पिता की ज़रूरत है",
+    "askParent": "माता-पिता से कहें",
+    "requested": "माता-पिता से कहा गया",
+    "markDone": "हो गया"
+  },
+  "appointments": {
+    "title": "डॉक्टर और टीके",
+    "add": "अपॉइंटमेंट जोड़ें",
+    "empty": "कोई आने वाला अपॉइंटमेंट नहीं",
+    "today": "आज",
+    "inDays_one": "कल",
+    "inDays_other": "{{count}} दिन में",
+    "markDone": "हो गया चुनें",
+    "kinds": {
+      "doctor": "डॉक्टर",
+      "vaccination": "टीकाकरण",
+      "dental": "दाँतों का डॉक्टर"
+    }
+  },
+  "notes": {
+    "title": "माता-पिता के लिए रोज़ का नोट",
+    "placeholder": "जैसे: अच्छे से खाया, होमवर्क पूरा किया",
+    "send": "नोट भेजें",
+    "sent": "नोट भेज दिया",
+    "off": "{{name}} के लिए रोज़ के नोट बंद हैं",
+    "toggleOn": "रोज़ के नोट: चालू",
+    "toggleOff": "रोज़ के नोट: बंद",
+    "addPhoto": "फ़ोटो जोड़ें",
+    "removePhoto": "फ़ोटो हटाएँ",
+    "photo": "फ़ोटो",
+    "recent": "हाल के नोट"
+  },
+  "baby": {
+    "title": "बेबी लॉग",
+    "open": "बेबी लॉग",
+    "feed": "दूध पिलाना",
+    "feedMl": "🍼 {{ml}} मि.ली.",
+    "diaper": "डायपर",
+    "wet": "💧 गीला",
+    "dirty": "💩 गंदा",
+    "both": "गीला + गंदा",
+    "nap": "झपकी",
+    "napStart": "😴 झपकी शुरू",
+    "napEnd": "⏰ झपकी ख़त्म",
+    "napping": "{{time}} से सो रहा है",
+    "temperature": "तापमान",
+    "logTemp": "तापमान दर्ज करें",
+    "totals": "आज का कुल",
+    "totalFeeds": "{{count}} बार दूध · {{ml}} मि.ली.",
+    "totalDiapers": "{{wet}} गीले · {{dirty}} गंदे",
+    "totalNaps": "{{count}} झपकी · {{minutes}} मिनट",
+    "totalTemp": "सबसे ज़्यादा {{temp}}°C",
+    "fever": "बुखार — माता-पिता को बता दिया गया है",
+    "recent": "हाल का",
+    "logged": "दर्ज हो गया",
+    "chooseChild": "बच्चा चुनें"
+  }
+}

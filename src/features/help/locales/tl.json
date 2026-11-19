@@ -1,1 +1,134 @@
-{}
+{
+  "title": "Tulong at emergency",
+  "intro": "Pindutin ang malaking button para tumawag. Hindi mo kailangan ng pahintulot ninuman para humingi ng tulong.",
+  "call": "Tumawag",
+  "callA11y": "Tawagan si {{name}}, {{number}}",
+  "dialFailed": "Hindi makatawag ang teleponong ito. Pakidial ang {{number}}.",
+  "whatsapp": "Tumawag o mag-WhatsApp",
+  "hours": {
+    "24h": "24 oras, araw-araw",
+    "office": "Oras ng opisina"
+  },
+  "sections": {
+    "emergency": "Emergency",
+    "government": "Ministry of Manpower (MOM)",
+    "ngo": "Suporta para sa mga domestic worker",
+    "wellbeing": "May makakausap",
+    "embassy": "Ang embahada ninyo",
+    "household": "Ang bahay na ito"
+  },
+  "lines": {
+    "police": {
+      "name": "Pulis",
+      "desc": "Panganib, karahasan o krimen"
+    },
+    "scdf": {
+      "name": "Ambulansya at bumbero",
+      "desc": "May malubhang nasaktan o may sakit, o may sunog"
+    },
+    "momMdw": {
+      "name": "Helpline ng MOM para sa domestic worker",
+      "desc": "Hindi nasuweldo, sobrang trabaho, kulang sa pagkain o pahinga, o iba pang problema sa trabaho"
+    },
+    "momGeneral": {
+      "name": "Ministry of Manpower (pangkalahatan)",
+      "desc": "Work permit at iba pang tanong"
+    },
+    "cde": {
+      "name": "CDE – Centre for Domestic Employees",
+      "desc": "Payo at tulong sa mga problema sa trabaho"
+    },
+    "fast": {
+      "name": "FAST – suporta sa helper",
+      "desc": "Payo sa problema sa trabaho o personal, mga kurso at aktibidad"
+    },
+    "home": {
+      "name": "HOME – helpline ng domestic worker",
+      "desc": "Tulong at matutuluyan para sa mga domestic worker na may problema"
+    },
+    "sos": {
+      "name": "Samaritans of Singapore (SOS)",
+      "desc": "Malungkot na malungkot, nag-iisa, o iniisip na saktan ang sarili? Makipag-usap sa isang tao"
+    }
+  },
+  "embassy": {
+    "pick": "Piliin ang bansa mo",
+    "others": "Iba pang embahada"
+  },
+  "embassyName": {
+    "indonesia": "Embahada ng Indonesia",
+    "philippines": "Embahada ng Pilipinas",
+    "myanmar": "Embahada ng Myanmar",
+    "sriLanka": "High Commission ng Sri Lanka",
+    "india": "High Commission ng India",
+    "cambodia": "Embahada ng Cambodia"
+  },
+  "nationality": {
+    "indonesia": "Indonesia",
+    "philippines": "Pilipinas",
+    "myanmar": "Myanmar",
+    "sriLanka": "Sri Lanka",
+    "india": "India",
+    "cambodia": "Cambodia"
+  },
+  "links": {
+    "card": "Address ng bahay at telepono ng pamilya",
+    "cardHint": "Para sa emergency, o ipakita sa taxi driver",
+    "privacy": "Ang privacy mo",
+    "privacyHint": "Walang pagsubaybay sa lokasyon. Walang lihim na pagmamanman."
+  },
+  "card": {
+    "title": "Address ng bahay at mga contact",
+    "address": "Address ng bahay",
+    "noAddress": "Wala pang address ng bahay. Hilingin sa employer na idagdag ito sa Household.",
+    "contacts": "Mga numero ng telepono",
+    "noContacts": "Wala pang numero ng telepono.",
+    "showDriver": "Ipakita sa taxi driver",
+    "copy": "Kopyahin",
+    "copied": "Nakopya na",
+    "close": "Isara",
+    "driverHeading": "Pakihatid po ako sa:",
+    "extra": "Iba pang numero",
+    "addTitle": "Magdagdag ng numero",
+    "label": "Pangalan",
+    "phone": "Numero ng telepono",
+    "note": "Tala (opsyonal)",
+    "add": "Idagdag ang numero",
+    "remove": "Alisin si {{name}}",
+    "employersOnly": "Mga employer lang ang puwedeng magbago ng mga numerong ito.",
+    "errors": {
+      "labelRequired": "Pakisulat ang pangalan.",
+      "labelTooLong": "Masyadong mahaba ang pangalan (hanggang 60 letra).",
+      "phoneInvalid": "Hindi tama ang numero ng telepono.",
+      "noteTooLong": "Masyadong mahaba ang tala (hanggang 200 letra).",
+      "notAllowed": "Hindi ka pinapayagang gawin ito."
+    }
+  },
+  "privacy": {
+    "title": "Ang privacy mo",
+    "intro": "Tinutulungan ng HomeKaki ang sambahayan na pagsaluhan ang gawain sa bahay. Hindi ito panmanmanan ng sinuman.",
+    "neverTitle": "Ang HomeKaki ay hindi kailanman:",
+    "never": {
+      "location": "Sumusubaybay kung nasaan ka. Hindi gumagamit ng GPS o lokasyon mo ang app.",
+      "hiddenMonitoring": "Nagre-record o nanonood sa iyo nang palihim. Walang nakatagong camera, mikropono o recording. Kukuha lang ng litrato kapag ikaw ang pumili.",
+      "phoneContents": "Bumabasa ng mga mensahe, litrato, contact o ibang app sa telepono mo.",
+      "helpUsage": "Nagsasabi kaninuman na binuksan mo ang Help page na ito o tumawag ka sa numero ng tulong."
+    },
+    "shareTitle": "Sino ang nakakakita ng ano",
+    "shareIntro": "Ibinabahagi lang ang impormasyon sa mga miyembro ng sambahayang ito, hindi kailanman sa labas.",
+    "seenBy": "Nakikita ng: {{roles}}",
+    "roleSeparator": "\", \"",
+    "topics": {
+      "tasks": "Mga gawain at kung kailan natapos",
+      "shopping": "Listahan ng pamimili",
+      "careLogs": "Mga tala sa pag-aalaga (matanda, bata, alagang hayop)",
+      "contacts": "Mga numero ng telepono at address ng bahay",
+      "restDays": "Mga araw ng pahinga at leave",
+      "pettyCash": "Petty cash at mga resibo",
+      "privateNotes": "Ang mga pribadong tala mo – ikaw lang ang makakabasa"
+    },
+    "yourView": "Bilang {{role}}, nakikita mo ang:",
+    "rightsTitle": "Karapatan mong humingi ng tulong",
+    "rightsBody": "Maaari kang tumawag sa pulis, MOM, embahada mo o organisasyong tumutulong anumang oras. Hindi mo kailangan ng pahintulot."
+  }
+}

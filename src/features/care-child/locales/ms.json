@@ -1,1 +1,210 @@
-{}
+{
+  "title": "Anak-anak",
+  "list": {
+    "add": "Tambah anak",
+    "empty": "Belum ada anak ditambah",
+    "open": "Buka {{name}}",
+    "all": "Semua anak"
+  },
+  "age": "{{years}} thn {{months}} bln",
+  "fields": {
+    "name": "Nama",
+    "dateOfBirth": "Tarikh lahir (YYYY-MM-DD)",
+    "school": "Sekolah",
+    "className": "Kelas",
+    "allergies": "Alahan (asing dengan koma)",
+    "diet": "Pemakanan",
+    "avatarEmoji": "Emoji",
+    "emergencyContacts": "Kenalan kecemasan",
+    "pickupAllowList": "Dibenarkan mengambil",
+    "relationship": "Hubungan",
+    "phone": "Telefon",
+    "label": "Nama (pilihan)",
+    "time": "Masa (HH:mm)",
+    "place": "Tempat (pilihan)",
+    "daysOfWeek": "Hari",
+    "minutes": "Minit",
+    "text": "Keterangan",
+    "dueDateKey": "Tarikh akhir (YYYY-MM-DD, pilihan)",
+    "dateKey": "Tarikh (YYYY-MM-DD)",
+    "remindDaysBefore": "Ingatkan beberapa hari sebelum",
+    "ml": "ml",
+    "celsius": "Suhu °C"
+  },
+  "errors": {
+    "check": "Sila semak: {{fields}}",
+    "forbidden": "Anda tiada kebenaran untuk ini",
+    "notAuthorized": "{{name}} tiada dalam senarai pengambil",
+    "napInProgress": "Tidur sedang berlangsung",
+    "disabled": "Nota harian dimatikan",
+    "notFound": "Tidak dijumpai"
+  },
+  "profile": {
+    "title": "Profil",
+    "edit": "Ubah profil",
+    "new": "Anak baharu",
+    "noAllergies": "Tiada alahan diketahui",
+    "allergyBadge": "Alahan: {{allergens}}",
+    "pickupHint": "Hanya mereka ini boleh mengambil anak. Semak kad pengenalan jika ragu.",
+    "addContact": "Tambah kenalan",
+    "addPickup": "Tambah orang",
+    "remove": "Buang",
+    "removeChild": "Buang anak",
+    "saved": "Disimpan"
+  },
+  "checkin": {
+    "title": "Ambil & hantar",
+    "pickedUp": "Diambil",
+    "droppedOff": "Dihantar",
+    "last": "Terakhir: {{kind}} pada {{time}}",
+    "none": "Belum daftar masuk hari ini",
+    "collectedBy": "Diambil orang lain? (nama atau telefon)",
+    "sent": "Ibu bapa telah dimaklumkan"
+  },
+  "alerts": {
+    "pickedUp": "{{name}} diambil pada {{time}}",
+    "droppedOff": "{{name}} dihantar pada {{time}}",
+    "fever": "{{name}} demam, suhu {{temp}}°C",
+    "needsParent": "{{name}}: ibu bapa diperlukan",
+    "dailyNote": "Nota harian tentang {{name}}"
+  },
+  "timetable": {
+    "title": "Jadual",
+    "open": "Jadual",
+    "add": "Tambah ke jadual",
+    "empty": "Belum ada dalam jadual",
+    "createTasks": "Cipta tugas harian",
+    "tasksCreated_one": "{{count}} tugas harian dicipta",
+    "tasksCreated_other": "{{count}} tugas harian dicipta",
+    "taskLinked": "Tugas harian dicipta",
+    "kinds": {
+      "schoolBus": "Bas sekolah",
+      "dropOff": "Hantar",
+      "pickUp": "Ambil",
+      "tuition": "Tuisyen",
+      "cca": "CCA",
+      "enrichment": "Kelas pengayaan",
+      "pe": "Kelas PE"
+    },
+    "days": {
+      "0": "Ahd",
+      "1": "Isn",
+      "2": "Sel",
+      "3": "Rab",
+      "4": "Kha",
+      "5": "Jum",
+      "6": "Sab"
+    },
+    "remove": "Buang {{name}}"
+  },
+  "today": {
+    "pickedUp": "Ambil {{name}}",
+    "droppedOff": "Hantar {{name}}",
+    "lunchbox": "Sediakan bekal {{name}}",
+    "routine": {
+      "bath": "{{name}}: masa mandi",
+      "homework": "{{name}}: masa kerja rumah",
+      "screenTime": "{{name}}: masa skrin",
+      "bedtime": "{{name}}: masa tidur"
+    },
+    "schedule": "Jadual hari ini",
+    "nothing": "Tiada jadual hari ini"
+  },
+  "routines": {
+    "title": "Rutin",
+    "add": "Tambah rutin",
+    "empty": "Belum ada rutin",
+    "minutes_one": "{{count}} min",
+    "minutes_other": "{{count}} min",
+    "kinds": {
+      "bath": "Mandi",
+      "homework": "Kerja rumah",
+      "screenTime": "Had masa skrin",
+      "bedtime": "Masa tidur"
+    }
+  },
+  "meals": {
+    "title": "Makanan & bekal",
+    "add": "Tambah makanan",
+    "empty": "Tiada makanan dirancang",
+    "warning": "Alahan: {{allergens}}",
+    "slots": {
+      "breakfast": "Sarapan",
+      "lunchbox": "Bekal",
+      "snack": "Snek",
+      "dinner": "Makan malam"
+    }
+  },
+  "schoolItems": {
+    "title": "Senarai semak sekolah",
+    "add": "Tambah barang",
+    "empty": "Tiada barang untuk dibawa",
+    "uniform": {
+      "pe": "👟 Pakaian PE hari ini",
+      "school": "👕 Pakaian seragam sekolah hari ini",
+      "none": "Tiada sekolah hari ini"
+    },
+    "kinds": {
+      "libraryBook": "Buku perpustakaan",
+      "form": "Borang untuk ditandatangani",
+      "item": "Barang"
+    },
+    "due": "Akhir {{date}}",
+    "needsParent": "Perlu ibu bapa",
+    "askParent": "Tanya ibu bapa",
+    "requested": "Ibu bapa telah ditanya",
+    "markDone": "Siap"
+  },
+  "appointments": {
+    "title": "Doktor & vaksin",
+    "add": "Tambah temu janji",
+    "empty": "Tiada temu janji akan datang",
+    "today": "Hari ini",
+    "inDays_one": "Esok",
+    "inDays_other": "Dalam {{count}} hari",
+    "markDone": "Tandakan siap",
+    "kinds": {
+      "doctor": "Doktor",
+      "vaccination": "Vaksin",
+      "dental": "Doktor gigi"
+    }
+  },
+  "notes": {
+    "title": "Nota harian untuk ibu bapa",
+    "placeholder": "cth. Makan dengan baik, siap kerja rumah",
+    "send": "Hantar nota",
+    "sent": "Nota dihantar",
+    "off": "Nota harian dimatikan untuk {{name}}",
+    "toggleOn": "Nota harian: hidup",
+    "toggleOff": "Nota harian: mati",
+    "addPhoto": "Tambah foto",
+    "removePhoto": "Buang foto",
+    "photo": "Foto",
+    "recent": "Nota terkini"
+  },
+  "baby": {
+    "title": "Log bayi",
+    "open": "Log bayi",
+    "feed": "Susu",
+    "feedMl": "🍼 {{ml}} ml",
+    "diaper": "Lampin",
+    "wet": "💧 Basah",
+    "dirty": "💩 Kotor",
+    "both": "Basah + kotor",
+    "nap": "Tidur",
+    "napStart": "😴 Mula tidur",
+    "napEnd": "⏰ Tamat tidur",
+    "napping": "Tidur sejak {{time}}",
+    "temperature": "Suhu",
+    "logTemp": "Catat suhu",
+    "totals": "Jumlah hari ini",
+    "totalFeeds": "{{count}} kali susu · {{ml}} ml",
+    "totalDiapers": "{{wet}} basah · {{dirty}} kotor",
+    "totalNaps": "{{count}} kali tidur · {{minutes}} min",
+    "totalTemp": "Tertinggi {{temp}}°C",
+    "fever": "Demam — ibu bapa telah dimaklumkan",
+    "recent": "Terkini",
+    "logged": "Dicatat",
+    "chooseChild": "Pilih anak"
+  }
+}

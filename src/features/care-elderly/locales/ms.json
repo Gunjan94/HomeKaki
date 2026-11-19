@@ -1,1 +1,270 @@
-{}
+{
+  "title": "Penjagaan warga emas",
+  "disclaimer": "HomeKaki mencatat dan mengingatkan. Ia tidak memberi nasihat perubatan — sentiasa ikut arahan doktor, dan hubungi 995 jika kecemasan.",
+  "section": {
+    "all": "Lihat semua"
+  },
+  "list": {
+    "add": "Tambah seseorang",
+    "empty": "Belum ada sesiapa. Tambah orang yang anda jaga untuk bermula."
+  },
+  "detail": {
+    "today": "Hari ini",
+    "dosesGiven": "{{given}} daripada {{total}} dos diberi hari ini"
+  },
+  "profile": {
+    "title": "Profil penjagaan",
+    "edit": "Ubah profil penjagaan",
+    "name": "Nama",
+    "avatar": "Gambar (emoji)",
+    "conditions": "Masalah kesihatan",
+    "allergies": "Alahan",
+    "diet": "Pemakanan",
+    "dietNote": "Butiran pemakanan",
+    "mobilityAids": "Alat bantuan bergerak",
+    "doctorName": "Doktor",
+    "doctorPhone": "Telefon doktor",
+    "clinicName": "Klinik",
+    "clinicPhone": "Telefon klinik",
+    "listHint": "Asing dengan koma",
+    "call": "Telefon"
+  },
+  "diets": {
+    "soft": "Makanan lembut",
+    "lowSalt": "Kurang garam",
+    "diabetic": "Kencing manis (kurang gula)",
+    "other": "Lain-lain"
+  },
+  "dietRules": {
+    "soft": "Makanan lembut: elak makanan keras, rangup atau bergoreng",
+    "lowSalt": "Kurang garam: elak makanan masin dan sos",
+    "diabetic": "Kencing manis: elak gula, minuman manis dan pencuci mulut"
+  },
+  "food": {
+    "before": "Sebelum makan",
+    "after": "Selepas makan",
+    "any": "Dengan atau tanpa makanan"
+  },
+  "medicines": {
+    "title": "Ubat",
+    "empty": "Belum ada ubat.",
+    "add": "Tambah ubat",
+    "name": "Nama ubat",
+    "dose": "Dos",
+    "doseHint": "cth. 1 biji",
+    "times": "Waktu dalam sehari",
+    "customTime": "Waktu lain",
+    "photo": "Foto ubat",
+    "stockLabel": "Berapa lagi tinggal (biji)",
+    "lowAt": "Beritahu saya bila tinggal sebanyak ini",
+    "give": "Beri {{time}}",
+    "status": {
+      "given": "Sudah diberi",
+      "upcoming": "Nanti",
+      "due": "Sekarang",
+      "missed": "Terlepas"
+    },
+    "missedCount_one": "{{count}} terlepas",
+    "missedCount_other": "{{count}} terlepas",
+    "stock_one": "{{count}} tinggal",
+    "stock_other": "{{count}} tinggal",
+    "days_one": "kira-kira {{count}} hari",
+    "days_other": "kira-kira {{count}} hari",
+    "low": "Hampir habis",
+    "onShoppingList": "Dalam senarai membeli-belah",
+    "reportLow": "Hampir habis",
+    "refillCount": "Bilangan baharu",
+    "refilled": "Sudah diisi semula",
+    "stop": "Hentikan ubat ini"
+  },
+  "meals": {
+    "title": "Makanan & minuman",
+    "subtitle": "Catat apa yang dimakan dan diminum",
+    "meal": "Makanan",
+    "fluid": "Minuman",
+    "what": "Apakah itu?",
+    "amount": "Jumlah (ml)",
+    "log": "Catat",
+    "none": "Belum ada catatan hari ini.",
+    "warningTitle": "Ini mungkin tidak sesuai dengan pemakanan"
+  },
+  "tags": {
+    "sugary": "Manis / gula",
+    "salty": "Masin",
+    "hard": "Keras / rangup",
+    "fried": "Goreng"
+  },
+  "readings": {
+    "title": "Bacaan kesihatan",
+    "subtitle": "Tekanan darah, gula, suhu, berat",
+    "kinds": {
+      "bp": "Tekanan darah",
+      "sugar": "Gula dalam darah",
+      "temperature": "Suhu",
+      "weight": "Berat"
+    },
+    "systolic": "Nombor atas (sistolik)",
+    "diastolic": "Nombor bawah (diastolik)",
+    "save": "Simpan bacaan",
+    "result": {
+      "ok": "Dalam julat keluarga.",
+      "low": "Di bawah julat keluarga — keluarga telah dimaklumkan.",
+      "high": "Di atas julat keluarga — keluarga telah dimaklumkan."
+    },
+    "status": {
+      "ok": "Dalam julat",
+      "low": "Rendah",
+      "high": "Tinggi"
+    },
+    "trend": "Trend",
+    "none": "Belum ada bacaan.",
+    "chartLabel_one": "Carta {{kind}}, {{count}} bacaan",
+    "chartLabel_other": "Carta {{kind}}, {{count}} bacaan",
+    "limits": "Had amaran",
+    "limitsHint": "Ditetapkan oleh keluarga bersama doktor. Bacaan di luar had ini akan memaklumkan keluarga.",
+    "limitKeys": {
+      "bpSys": "Nombor atas",
+      "bpDia": "Nombor bawah",
+      "sugar": "Gula dalam darah",
+      "temperature": "Suhu",
+      "weight": "Berat"
+    },
+    "min": "Terendah",
+    "max": "Tertinggi",
+    "saveLimits": "Simpan had",
+    "limitsSaved": "Had disimpan"
+  },
+  "appointments": {
+    "title": "Temu janji",
+    "none": "Tiada temu janji akan datang.",
+    "add": "Tambah temu janji",
+    "places": {
+      "polyclinic": "Poliklinik",
+      "hospital": "Hospital",
+      "gp": "Klinik GP"
+    },
+    "clinic": "Nama klinik atau hospital",
+    "date": "Tarikh (YYYY-MM-DD)",
+    "time": "Masa (HH:mm)",
+    "transport": "Pengangkutan",
+    "transportHint": "cth. teksi dari void deck, bawa kerusi roda",
+    "extra": "Barang lain untuk dibawa",
+    "bring": "Bawa",
+    "items": {
+      "nric": "NRIC",
+      "apptCard": "Kad / surat temu janji",
+      "medList": "Senarai ubat"
+    },
+    "attended": "Siap — sudah hadir"
+  },
+  "routines": {
+    "title": "Rutin penjagaan",
+    "subtitle": "Mandi, tandas, jalan-jalan, senaman",
+    "none": "Belum ada rutin.",
+    "add": "Tambah rutin",
+    "templates": "Pilih templat",
+    "kinds": {
+      "bathing": "Bantu mandi",
+      "toileting": "Bantu ke tandas",
+      "walk": "Jalan-jalan / senaman",
+      "physio": "Senaman fisioterapi"
+    },
+    "steps": {
+      "bathing": {
+        "mat": "Letak tikar tidak licin",
+        "water": "Pastikan air suam, bukan panas",
+        "seat": "Guna kerusi mandi, duduk dekat",
+        "dry": "Keringkan dengan baik, terutama celah jari kaki"
+      },
+      "toileting": {
+        "walk": "Berjalan bersama, perlahan-lahan",
+        "rail": "Pegang palang pemegang",
+        "wash": "Bantu cuci tangan"
+      },
+      "walk": {
+        "shoes": "Pakai kasut yang elok",
+        "aid": "Bawa alat bantuan berjalan",
+        "slow": "Jalan perlahan, rehat bila penat",
+        "water": "Bawa air"
+      },
+      "physio": {
+        "photo": "Ikut foto rujukan",
+        "reps": "Buat ulangan seperti ditetapkan ahli fisioterapi",
+        "stop": "Berhenti jika rasa sakit"
+      }
+    },
+    "note": "Nota",
+    "photo": "Foto rujukan",
+    "anytime": "Bila-bila masa",
+    "inTasks": "Dalam tugas harian",
+    "markDone": "Siap hari ini",
+    "doneToday": "Siap hari ini",
+    "taskTitle": "{{routine}} untuk {{name}}"
+  },
+  "wellbeing": {
+    "title": "Bagaimana hari ini?",
+    "mood": "Perasaan",
+    "sleep": "Tidur",
+    "appetite": "Selera makan",
+    "levels": {
+      "1": "Kurang baik",
+      "2": "Sederhana",
+      "3": "Baik"
+    },
+    "incident": "Ada kejadian?",
+    "incidents": {
+      "fall": "Jatuh",
+      "dizziness": "Pening",
+      "other": "Lain-lain"
+    },
+    "note": "Apa yang berlaku",
+    "report": "Beritahu keluarga",
+    "reported": "Keluarga telah dimaklumkan"
+  },
+  "help": {
+    "button": "Perlu bantuan sekarang",
+    "hint": "Maklumkan semua keluarga serentak",
+    "sent": "Keluarga telah dimaklumkan.",
+    "ambulanceHint": "Jika kecemasan (sukar bernafas, sakit dada, tidak bangun, jatuh teruk), telefon ambulans sekarang.",
+    "call995": "Telefon ambulans 995"
+  },
+  "photo": {
+    "choose": "Pilih foto",
+    "take": "Ambil foto",
+    "remove": "Buang",
+    "preview": "Foto"
+  },
+  "alerts": {
+    "missedDose": "{{name}}: {{medicine}} pada {{time}} belum ditanda sudah diberi",
+    "needsHelp": "{{name}} perlu bantuan sekarang ({{who}})",
+    "reading": {
+      "low": "{{name}}: {{kind}} di bawah had",
+      "high": "{{name}}: {{kind}} di atas had"
+    },
+    "incident": {
+      "fall": "{{name}} jatuh",
+      "dizziness": "{{name}} berasa pening",
+      "other": "Sesuatu berlaku kepada {{name}}"
+    }
+  },
+  "errors": {
+    "denied": "Anda tiada kebenaran untuk ini.",
+    "notFound": "Tidak dijumpai.",
+    "invalid": "Sila semak ini.",
+    "name": "Sila masukkan nama.",
+    "phone": "Sila masukkan nombor telefon yang sah.",
+    "range": "Nilai terendah tidak boleh lebih tinggi daripada nilai tertinggi.",
+    "dose": "Sila masukkan dos.",
+    "times": "Pilih sekurang-kurangnya satu waktu.",
+    "time": "Masa mesti seperti 08:00.",
+    "stock": "Sila masukkan nombor bulat.",
+    "amount": "Sila masukkan jumlah (ml).",
+    "text": "Sila terangkan.",
+    "reading": "Nombor itu nampak tidak betul. Sila semak.",
+    "clinic": "Sila masukkan nama klinik.",
+    "date": "Sila masukkan tarikh dan masa yang betul.",
+    "wellbeing": "Tekan satu muka dahulu.",
+    "tooLong": "Terlalu panjang.",
+    "alreadyRequested": "Sudah ada dalam senarai membeli-belah."
+  }
+}

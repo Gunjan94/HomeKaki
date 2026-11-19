@@ -1,1 +1,66 @@
-{}
+{
+  "notifications": {
+    "title": "Pemberitahuan",
+    "quietHours": "Waktu senyap {{start}}–{{end}}: tiada bunyi atau notifikasi.",
+    "permission": {
+      "granted": "Pemberitahuan dibenarkan pada telefon ini.",
+      "denied": "Pemberitahuan belum dibenarkan pada telefon ini.",
+      "allow": "Benarkan pemberitahuan"
+    },
+    "enabled": "Pemberitahuan pada telefon ini",
+    "dailyDigest": "Ringkasan pagi untuk Hari Ini",
+    "digestTime": "Masa ringkasan",
+    "taskReminders": "Peringatan sebelum tugas berwaktu",
+    "reminderLead": "Ingatkan saya sebelum",
+    "minutes": "{{count}} min",
+    "familyAlerts": "Amaran keluarga",
+    "familyAlertsHint": "Beberapa amaran yang berdekatan akan tiba sebagai satu pemberitahuan.",
+    "upcoming": "Dijadualkan hari ini",
+    "noneUpcoming": "Tiada lagi dijadualkan hari ini.",
+    "restDay": "Hari rehat — tiada peringatan hari ini. Selamat bercuti!",
+    "digest": {
+      "title": "Hari ini: {{count}} perlu dibuat",
+      "bodyMore": "{{items}} dan {{more}} lagi"
+    },
+    "reminder": {
+      "body": "Bermula dalam {{count}} min"
+    },
+    "alerts": {
+      "bundleTitle": "{{count}} amaran keluarga baharu"
+    }
+  },
+  "feedback": {
+    "flag": "Terjemahan tidak jelas?",
+    "flagHint": "Beritahu keluarga terjemahan ini sukar difahami",
+    "formTitle": "Terjemahan tidak jelas",
+    "original": "Asal · {{language}}",
+    "shown": "Yang anda lihat · {{language}}",
+    "suggestion": "Perkataan yang lebih baik (pilihan)",
+    "suggestionPlaceholder": "Bagaimana sepatutnya?",
+    "send": "Hantar",
+    "cancel": "Batal",
+    "thanks": "Terima kasih! Keluarga akan menyemaknya.",
+    "reviewTitle": "Maklum balas terjemahan",
+    "reviewSubtitle": "Terjemahan tidak jelas yang dilaporkan dalam isi rumah anda",
+    "mineTitle": "Laporan terjemahan saya",
+    "empty": "Belum ada laporan terjemahan.",
+    "statusOpen": "Terbuka",
+    "statusResolved": "Dibetulkan",
+    "from": "Daripada {{name}}",
+    "resolve": "Tandakan sudah dibetulkan",
+    "errors": {
+      "required": "Teks tiada.",
+      "tooLong": "Ini terlalu panjang.",
+      "invalid": "Ada yang tidak kena. Sila cuba lagi.",
+      "sameLanguage": "Teks ini sudah dalam bahasa anda.",
+      "duplicate": "Anda sudah melaporkan teks ini."
+    }
+  },
+  "sync": {
+    "offline": "Luar talian",
+    "pending": "{{count}} menunggu untuk disegerak",
+    "failed": "{{count}} gagal disegerak",
+    "retry": "Cuba lagi",
+    "a11y": "Status penyegerakan"
+  }
+}
