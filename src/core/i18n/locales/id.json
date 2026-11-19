@@ -40,5 +40,6 @@
   "alerts": {
     "title": "Peringatan",
     "ack": "Mengerti"
-  }
+  },
+  "help": "Bantuan & darurat"
 }

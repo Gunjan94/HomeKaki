@@ -39,7 +39,7 @@ export function EmergencyCardScreen() {
   };
 
   return (
-    <Screen title={t('card.title')} testID="emergency-card-screen">
+    <Screen hideHelp title={t('card.title')} testID="emergency-card-screen">
       <Stack.Screen options={{ title: t('card.title') }} />
       <Card>
         <AppText variant="caption" muted>{t('card.address')}</AppText>

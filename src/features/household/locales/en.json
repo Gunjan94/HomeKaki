@@ -16,14 +16,54 @@
     "notes": "My private notes",
     "notesSub": "Only you can see them",
     "signIn": "Sign in / switch account",
-    "newHousehold": "Create a new household"
+    "newHousehold": "Create a new household",
+    "tasks": "Tasks & schedule",
+    "tasksSub": "All tasks, week view, templates",
+    "requests": "Helper requests",
+    "money": "Petty cash",
+    "pantry": "Pantry stock",
+    "notifications": "Notifications",
+    "feedback": "Translation feedback"
   },
-  "homeType": { "hdb": "HDB flat", "condo": "Condo", "landed": "Landed house" },
-  "culture": { "chinese": "Chinese", "malayMuslim": "Malay / Muslim", "indianHindu": "Indian / Hindu", "christian": "Christian" },
-  "care": { "elderly": "Elderly", "children": "Children", "pets": "Pets", "none": "No care duties" },
-  "day": { "0": "Sunday", "1": "Monday", "2": "Tuesday", "3": "Wednesday", "4": "Thursday", "5": "Friday", "6": "Saturday" },
-  "dayShort": { "0": "Sun", "1": "Mon", "2": "Tue", "3": "Wed", "4": "Thu", "5": "Fri", "6": "Sat" },
-  "repeat": { "daily": "Every day", "weekdays": "Weekdays" },
+  "homeType": {
+    "hdb": "HDB flat",
+    "condo": "Condo",
+    "landed": "Landed house"
+  },
+  "culture": {
+    "chinese": "Chinese",
+    "malayMuslim": "Malay / Muslim",
+    "indianHindu": "Indian / Hindu",
+    "christian": "Christian"
+  },
+  "care": {
+    "elderly": "Elderly",
+    "children": "Children",
+    "pets": "Pets",
+    "none": "No care duties"
+  },
+  "day": {
+    "0": "Sunday",
+    "1": "Monday",
+    "2": "Tuesday",
+    "3": "Wednesday",
+    "4": "Thursday",
+    "5": "Friday",
+    "6": "Saturday"
+  },
+  "dayShort": {
+    "0": "Sun",
+    "1": "Mon",
+    "2": "Tue",
+    "3": "Wed",
+    "4": "Thu",
+    "5": "Fri",
+    "6": "Sat"
+  },
+  "repeat": {
+    "daily": "Every day",
+    "weekdays": "Weekdays"
+  },
   "profile": {
     "title": "Household",
     "name": "Household name",
@@ -118,13 +158,34 @@
     "next": "Next",
     "back": "Back",
     "finish": "Start using HomeKaki",
-    "welcome": { "title": "Welcome to HomeKaki", "body": "This app helps you and the family plan the home together. Everything is in your language." },
-    "today": { "title": "Your day in one list", "body": "Open Today to see your tasks. Tap the big green tick when a task is done." },
-    "help": { "title": "Can't do it? Need help?", "body": "If something is not possible, tap \"Can't do\" or \"Need help\". The family will see it straight away." },
-    "shopping": { "title": "Shopping list", "body": "Add things that are running out. Tick them off at the market." },
-    "language": { "title": "Your language, read aloud", "body": "Messages from the family are translated for you. Tap 🔊 to hear any text read aloud." },
-    "rest": { "title": "Your rest day", "body": "Your rest days and leave are shown in the app. You can ask to swap a rest day." },
-    "notes": { "title": "Your private notes", "body": "Keep your own notes. Nobody in the family can see them — only you." }
+    "welcome": {
+      "title": "Welcome to HomeKaki",
+      "body": "This app helps you and the family plan the home together. Everything is in your language."
+    },
+    "today": {
+      "title": "Your day in one list",
+      "body": "Open Today to see your tasks. Tap the big green tick when a task is done."
+    },
+    "help": {
+      "title": "Can't do it? Need help?",
+      "body": "If something is not possible, tap \"Can't do\" or \"Need help\". The family will see it straight away."
+    },
+    "shopping": {
+      "title": "Shopping list",
+      "body": "Add things that are running out. Tick them off at the market."
+    },
+    "language": {
+      "title": "Your language, read aloud",
+      "body": "Messages from the family are translated for you. Tap 🔊 to hear any text read aloud."
+    },
+    "rest": {
+      "title": "Your rest day",
+      "body": "Your rest days and leave are shown in the app. You can ask to swap a rest day."
+    },
+    "notes": {
+      "title": "Your private notes",
+      "body": "Keep your own notes. Nobody in the family can see them — only you."
+    }
   },
   "signIn": {
     "title": "Sign in",

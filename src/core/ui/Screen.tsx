@@ -5,6 +5,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { colors, spacing } from '@/core/theme/tokens';
 import { AppText } from './AppText';
 import { DemoBanner } from './DemoBanner';
+import { HelpButton } from './HelpButton';
 
 export interface ScreenProps {
   title?: string;
@@ -13,10 +14,12 @@ export interface ScreenProps {
   scroll?: boolean;
   footer?: ReactNode;
   headerRight?: ReactNode;
+  /** L1: the 🆘 Help button is on every titled screen; hide it on the help screens themselves. */
+  hideHelp?: boolean;
   testID?: string;
 }
 
-export function Screen({ title, subtitle, children, scroll = true, footer, headerRight, testID }: ScreenProps) {
+export function Screen({ title, subtitle, children, scroll = true, footer, headerRight, hideHelp, testID }: ScreenProps) {
   const header = title ? (
     <View style={styles.header}>
       <View style={{ flex: 1 }}>
@@ -24,6 +27,7 @@ export function Screen({ title, subtitle, children, scroll = true, footer, heade
         {subtitle ? <AppText muted>{subtitle}</AppText> : null}
       </View>
       {headerRight}
+      {hideHelp ? null : <HelpButton />}
     </View>
   ) : null;
   return (

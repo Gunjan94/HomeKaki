@@ -40,5 +40,6 @@
   "alerts": {
     "title": "Alerts",
     "ack": "Got it"
-  }
+  },
+  "help": "Help & emergency"
 }

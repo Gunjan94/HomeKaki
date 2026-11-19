@@ -34,7 +34,7 @@ export function HelpScreen() {
     ));
 
   return (
-    <Screen title={t('title')} subtitle={t('intro')} testID="help-screen">
+    <Screen hideHelp title={t('title')} subtitle={t('intro')} testID="help-screen">
       <Stack.Screen options={{ title: t('title') }} />
       <SectionHeader title={t('sections.emergency')} />
       <Row gap={spacing.md}>

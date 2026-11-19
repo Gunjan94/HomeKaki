@@ -1,4 +1,4 @@
-import { notifyFamily } from '@/core/alerts/store';
+import { notifyFamily, notifyHelper } from '@/core/alerts/store';
 import { now, todayKey } from '@/core/data/clock';
 import { newId } from '@/core/data/ids';
 import { createPersistedStore } from '@/core/data/persisted-store';
@@ -39,8 +39,8 @@ const fallbackDay = () => useSession.getState().household?.restDayOfWeek;
 const nameOf = (id: string) => useSession.getState().members.find((m) => m.id === id)?.displayName ?? '';
 const tr = (key: string, opts?: Record<string, unknown>) => i18n.t(`rest:${key}`, opts ?? {});
 
-function alert(titleKey: string, actor: Actor, opts?: Record<string, unknown>, href = '/rest') {
-  notifyFamily({
+function alert(titleKey: string, actor: Actor, opts?: Record<string, unknown>, href = '/rest', toHelper = false) {
+  (toHelper ? notifyHelper : notifyFamily)({
     source: 'rest', severity: 'info', icon: '🌙', href, fromMemberId: actor.id,
     title: tr(titleKey, { name: nameOf(actor.id), ...opts }), titleLang: i18n.language,
   });
@@ -72,7 +72,7 @@ export const useRest = createPersistedStore<RestData, RestActions>('rest', seedR
       const target = get().proposals.find((p) => p.id === id);
       if (!target || target.status !== 'pending' || !can(actor.role, 'rest.approve')) return false;
       set({ proposals: get().proposals.map((p) => (p.id === id ? { ...p, ...decided(decision, actor) } : p)) });
-      alert(decision === 'approved' ? 'alerts.proposalApproved' : 'alerts.proposalDeclined', actor);
+      alert(decision === 'approved' ? 'alerts.proposalApproved' : 'alerts.proposalDeclined', actor, undefined, '/rest', true);
       return true;
     },
 
@@ -102,7 +102,7 @@ export const useRest = createPersistedStore<RestData, RestActions>('rest', seedR
       const target = get().leave.find((l) => l.id === id);
       if (!target || target.status !== 'pending' || !can(actor.role, 'rest.approve')) return false;
       set({ leave: get().leave.map((l) => (l.id === id ? { ...l, ...decided(decision, actor) } : l)) });
-      alert(decision === 'approved' ? 'alerts.leaveApproved' : 'alerts.leaveDeclined', actor, undefined, '/rest/leave');
+      alert(decision === 'approved' ? 'alerts.leaveApproved' : 'alerts.leaveDeclined', actor, undefined, '/rest/leave', true);
       return true;
     },
 

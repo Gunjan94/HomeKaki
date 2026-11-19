@@ -1,20 +1,19 @@
 import { View } from 'react-native';
 
 import { useT } from '@/core/i18n';
-import { isFamilyRole } from '@/core/session/permissions';
 import { useCurrentMember } from '@/core/session/session-store';
 import { spacing } from '@/core/theme/tokens';
 import { AppText, Button, Card, TranslatedText } from '@/core/ui';
 import { openAlertsFor, useAlerts } from './store';
 
-/** Open family alerts (newest first). Shown on Today for family roles only. */
+/** Open alerts for the current member's role (newest first), shown on Today. */
 export function AlertsBanner() {
   const { t } = useT();
   const me = useCurrentMember();
   const alerts = useAlerts((s) => s.alerts);
   const acknowledge = useAlerts((s) => s.acknowledge);
-  if (!me || (!isFamilyRole(me.role) && me.role !== 'viewer')) return null;
-  const open = openAlertsFor(alerts, me.id).slice(0, 5);
+  if (!me) return null;
+  const open = openAlertsFor(alerts, me.id, me.role).slice(0, 5);
   if (open.length === 0) return null;
   return (
     <View style={{ gap: spacing.sm }} testID="alerts-banner">

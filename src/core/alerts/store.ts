@@ -1,6 +1,7 @@
 import { createPersistedStore } from '@/core/data/persisted-store';
 import { now } from '@/core/data/clock';
 import { newId } from '@/core/data/ids';
+import type { Role } from '@/core/session/types';
 
 /**
  * Family alerts channel (ME2 missed dose, ME8 needs help now, MC3 picked up, MP7 pet health, B6 need help…).
@@ -8,6 +9,7 @@ import { newId } from '@/core/data/ids';
  * K1 (local notifications) hooks in via `registerAlertListener`.
  */
 export type AlertSeverity = 'info' | 'warning' | 'urgent';
+export type AlertAudience = 'family' | 'helper' | 'all';
 export type AlertSource = 'tasks' | 'requests' | 'careElderly' | 'careChild' | 'carePet' | 'rest' | 'shopping' | 'pettyCash';
 
 export interface FamilyAlert {
@@ -20,6 +22,8 @@ export interface FamilyAlert {
   readonly body?: string;
   readonly href?: string;
   readonly fromMemberId?: string;
+  /** Who should see it. Default 'family' (owner, co-employer, family, viewer). 'helper' = helpers only. */
+  readonly audience?: AlertAudience;
   readonly createdAt: string;
   readonly acknowledgedBy: readonly string[]; // member ids
 }
@@ -67,6 +71,19 @@ export function notifyFamily(a: NewAlert): string {
   return useAlerts.getState().notify(a);
 }
 
-export function openAlertsFor(alerts: readonly FamilyAlert[], memberId: string): FamilyAlert[] {
-  return alerts.filter((a) => !a.acknowledgedBy.includes(memberId));
+/** Notify the helper(s) (e.g. her rest-day swap was approved). Returns the alert id. */
+export function notifyHelper(a: Omit<NewAlert, 'audience'>): string {
+  return useAlerts.getState().notify({ ...a, audience: 'helper' });
+}
+
+/** Is this alert meant for a member with this role? */
+export function alertVisibleTo(a: FamilyAlert, role: Role): boolean {
+  const audience = a.audience ?? 'family';
+  if (audience === 'all') return true;
+  return audience === 'helper' ? role === 'helper' : role !== 'helper';
+}
+
+/** Open (unacknowledged) alerts for a member; pass `role` to also filter by audience. */
+export function openAlertsFor(alerts: readonly FamilyAlert[], memberId: string, role?: Role): FamilyAlert[] {
+  return alerts.filter((a) => !a.acknowledgedBy.includes(memberId) && (role === undefined || alertVisibleTo(a, role)));
 }

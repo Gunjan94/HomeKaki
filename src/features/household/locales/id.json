@@ -16,14 +16,54 @@
     "notes": "Catatan pribadi saya",
     "notesSub": "Hanya Anda yang bisa melihat",
     "signIn": "Masuk / ganti akun",
-    "newHousehold": "Buat rumah tangga baru"
+    "newHousehold": "Buat rumah tangga baru",
+    "tasks": "Tugas & jadwal",
+    "tasksSub": "Semua tugas, tampilan minggu, templat",
+    "requests": "Permintaan helper",
+    "money": "Uang kas",
+    "pantry": "Stok dapur",
+    "notifications": "Notifikasi",
+    "feedback": "Masukan terjemahan"
   },
-  "homeType": { "hdb": "Flat HDB", "condo": "Kondominium", "landed": "Rumah tapak" },
-  "culture": { "chinese": "Tionghoa", "malayMuslim": "Melayu / Muslim", "indianHindu": "India / Hindu", "christian": "Kristen" },
-  "care": { "elderly": "Lansia", "children": "Anak-anak", "pets": "Hewan peliharaan", "none": "Tidak ada tugas perawatan" },
-  "day": { "0": "Minggu", "1": "Senin", "2": "Selasa", "3": "Rabu", "4": "Kamis", "5": "Jumat", "6": "Sabtu" },
-  "dayShort": { "0": "Min", "1": "Sen", "2": "Sel", "3": "Rab", "4": "Kam", "5": "Jum", "6": "Sab" },
-  "repeat": { "daily": "Setiap hari", "weekdays": "Hari kerja" },
+  "homeType": {
+    "hdb": "Flat HDB",
+    "condo": "Kondominium",
+    "landed": "Rumah tapak"
+  },
+  "culture": {
+    "chinese": "Tionghoa",
+    "malayMuslim": "Melayu / Muslim",
+    "indianHindu": "India / Hindu",
+    "christian": "Kristen"
+  },
+  "care": {
+    "elderly": "Lansia",
+    "children": "Anak-anak",
+    "pets": "Hewan peliharaan",
+    "none": "Tidak ada tugas perawatan"
+  },
+  "day": {
+    "0": "Minggu",
+    "1": "Senin",
+    "2": "Selasa",
+    "3": "Rabu",
+    "4": "Kamis",
+    "5": "Jumat",
+    "6": "Sabtu"
+  },
+  "dayShort": {
+    "0": "Min",
+    "1": "Sen",
+    "2": "Sel",
+    "3": "Rab",
+    "4": "Kam",
+    "5": "Jum",
+    "6": "Sab"
+  },
+  "repeat": {
+    "daily": "Setiap hari",
+    "weekdays": "Hari kerja"
+  },
   "profile": {
     "title": "Rumah tangga",
     "name": "Nama rumah tangga",
@@ -118,13 +158,34 @@
     "next": "Lanjut",
     "back": "Kembali",
     "finish": "Mulai pakai HomeKaki",
-    "welcome": { "title": "Selamat datang di HomeKaki", "body": "Aplikasi ini membantu Anda dan keluarga mengatur rumah bersama. Semuanya dalam bahasa Anda." },
-    "today": { "title": "Hari Anda dalam satu daftar", "body": "Buka Hari Ini untuk melihat tugas. Ketuk centang hijau besar jika tugas selesai." },
-    "help": { "title": "Tidak bisa? Perlu bantuan?", "body": "Jika tidak memungkinkan, ketuk \"Tidak bisa\" atau \"Perlu bantuan\". Keluarga langsung melihatnya." },
-    "shopping": { "title": "Daftar belanja", "body": "Tambahkan barang yang hampir habis. Centang saat sudah dibeli di pasar." },
-    "language": { "title": "Bahasa Anda, bisa dibacakan", "body": "Pesan dari keluarga diterjemahkan untuk Anda. Ketuk 🔊 untuk mendengar teks dibacakan." },
-    "rest": { "title": "Hari libur Anda", "body": "Hari libur dan cuti Anda ditampilkan di aplikasi. Anda bisa minta tukar hari libur." },
-    "notes": { "title": "Catatan pribadi Anda", "body": "Simpan catatan Anda sendiri. Tidak ada anggota keluarga yang bisa melihatnya — hanya Anda." }
+    "welcome": {
+      "title": "Selamat datang di HomeKaki",
+      "body": "Aplikasi ini membantu Anda dan keluarga mengatur rumah bersama. Semuanya dalam bahasa Anda."
+    },
+    "today": {
+      "title": "Hari Anda dalam satu daftar",
+      "body": "Buka Hari Ini untuk melihat tugas. Ketuk centang hijau besar jika tugas selesai."
+    },
+    "help": {
+      "title": "Tidak bisa? Perlu bantuan?",
+      "body": "Jika tidak memungkinkan, ketuk \"Tidak bisa\" atau \"Perlu bantuan\". Keluarga langsung melihatnya."
+    },
+    "shopping": {
+      "title": "Daftar belanja",
+      "body": "Tambahkan barang yang hampir habis. Centang saat sudah dibeli di pasar."
+    },
+    "language": {
+      "title": "Bahasa Anda, bisa dibacakan",
+      "body": "Pesan dari keluarga diterjemahkan untuk Anda. Ketuk 🔊 untuk mendengar teks dibacakan."
+    },
+    "rest": {
+      "title": "Hari libur Anda",
+      "body": "Hari libur dan cuti Anda ditampilkan di aplikasi. Anda bisa minta tukar hari libur."
+    },
+    "notes": {
+      "title": "Catatan pribadi Anda",
+      "body": "Simpan catatan Anda sendiri. Tidak ada anggota keluarga yang bisa melihatnya — hanya Anda."
+    }
   },
   "signIn": {
     "title": "Masuk",

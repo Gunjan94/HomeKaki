@@ -32,12 +32,20 @@ export function MoreScreen() {
         ) : null}
       </Card>
       <Card>
+        <ListRow testID="more-tasks" icon="🗓️" title={t('more.tasks')} subtitle={t('more.tasksSub')} onPress={go('/tasks')} />
+        <ListRow testID="more-requests" icon="🙋" title={t('more.requests')} onPress={go('/tasks/requests')} />
+        <ListRow testID="more-money" icon="💵" title={t('more.money')} onPress={go('/shopping/money')} />
+        <ListRow testID="more-pantry" icon="🥫" title={t('more.pantry')} onPress={go('/shopping/pantry')} />
+      </Card>
+      <Card>
         <ListRow testID="more-rest" icon="🌙" title={t('more.rest')} onPress={go('/rest')} />
         <ListRow testID="more-culture" icon="🏮" title={t('more.culture')} onPress={go('/culture')} />
         <ListRow testID="more-help" icon="🆘" title={t('more.help')} onPress={go('/help')} />
       </Card>
       <Card>
         <ListRow testID="more-settings" icon="⚙️" title={t('more.settings')} subtitle={t('more.settingsSub')} onPress={go('/settings')} />
+        <ListRow testID="more-notifications" icon="🔔" title={t('more.notifications')} onPress={go('/content/notifications')} />
+        <ListRow testID="more-feedback" icon="💬" title={t('more.feedback')} onPress={go('/content/feedback')} />
         <ListRow testID="more-sign-in" icon="🔑" title={t('more.signIn')} onPress={go('/household/sign-in')} />
         {role !== 'helper' ? (
           <ListRow testID="more-new-household" icon="➕" title={t('more.newHousehold')} onPress={go('/household/onboarding')} />
