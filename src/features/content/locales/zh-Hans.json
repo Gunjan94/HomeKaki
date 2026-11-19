@@ -1,1 +1,66 @@
-{}
+{
+  "notifications": {
+    "title": "通知",
+    "quietHours": "安静时段 {{start}}–{{end}}：不响铃、不提醒。",
+    "permission": {
+      "granted": "此手机已允许通知。",
+      "denied": "此手机尚未允许通知。",
+      "allow": "允许通知"
+    },
+    "enabled": "在此手机上接收通知",
+    "dailyDigest": "早上的今日摘要",
+    "digestTime": "摘要时间",
+    "taskReminders": "定时任务前提醒",
+    "reminderLead": "提前提醒",
+    "minutes": "{{count}} 分钟",
+    "familyAlerts": "家庭提醒",
+    "familyAlertsHint": "短时间内的多条提醒会合并成一条通知。",
+    "upcoming": "今天已安排",
+    "noneUpcoming": "今天没有更多安排。",
+    "restDay": "今天是休息日，没有提醒。好好休息！",
+    "digest": {
+      "title": "今天：{{count}} 项待办",
+      "bodyMore": "{{items}}，另有 {{more}} 项"
+    },
+    "reminder": {
+      "body": "{{count}} 分钟后开始"
+    },
+    "alerts": {
+      "bundleTitle": "{{count}} 条新的家庭提醒"
+    }
+  },
+  "feedback": {
+    "flag": "翻译看不懂？",
+    "flagHint": "告诉家人这段翻译难以理解",
+    "formTitle": "翻译不清楚",
+    "original": "原文 · {{language}}",
+    "shown": "你看到的 · {{language}}",
+    "suggestion": "更好的说法（可选）",
+    "suggestionPlaceholder": "应该怎么说？",
+    "send": "发送",
+    "cancel": "取消",
+    "thanks": "谢谢！家人会查看。",
+    "reviewTitle": "翻译反馈",
+    "reviewSubtitle": "家里报告的不清楚的翻译",
+    "mineTitle": "我的翻译反馈",
+    "empty": "还没有翻译反馈。",
+    "statusOpen": "待处理",
+    "statusResolved": "已修正",
+    "from": "来自 {{name}}",
+    "resolve": "标记为已修正",
+    "errors": {
+      "required": "缺少文字。",
+      "tooLong": "内容太长。",
+      "invalid": "出了点问题，请再试一次。",
+      "sameLanguage": "这段文字已经是你的语言。",
+      "duplicate": "你已经报告过这段文字。"
+    }
+  },
+  "sync": {
+    "offline": "离线",
+    "pending": "{{count}} 项等待同步",
+    "failed": "{{count}} 项同步失败",
+    "retry": "重试",
+    "a11y": "同步状态"
+  }
+}
