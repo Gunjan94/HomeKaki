@@ -1,1 +1,118 @@
-{}
+{
+  "title": "Hari libur & cuti",
+  "status": {
+    "work": "Hari kerja",
+    "restFull": "Hari libur",
+    "restHalfAm": "Libur setengah hari (pagi)",
+    "restHalfPm": "Libur setengah hari (sore)",
+    "leave": "Sedang cuti"
+  },
+  "todayStatus": "Hari ini: {{status}}",
+  "weekdays": { "0": "Minggu", "1": "Senin", "2": "Selasa", "3": "Rabu", "4": "Kamis", "5": "Jumat", "6": "Sabtu" },
+  "months": { "1": "Jan", "2": "Feb", "3": "Mar", "4": "Apr", "5": "Mei", "6": "Jun", "7": "Jul", "8": "Agu", "9": "Sep", "10": "Okt", "11": "Nov", "12": "Des" },
+  "dateFormat": "{{weekday}}, {{day}} {{month}}",
+  "range": "{{from}} – {{to}}",
+  "days_other": "{{count}} hari",
+  "home": {
+    "thisMonth": "Bulan ini",
+    "noRestDays": "Belum ada hari libur bulan ini.",
+    "upcomingLeave": "Cuti mendatang",
+    "noLeave": "Tidak ada cuti yang direncanakan.",
+    "pending": "Menunggu keputusan",
+    "openSettings": "Hari libur mingguan",
+    "openPropose": "Usulkan perubahan hari libur",
+    "openProposals": "Usulan hari libur",
+    "openLeave": "Catatan cuti"
+  },
+  "later": {
+    "title": "Hadir di versi berikutnya",
+    "body": "Meteran hari libur dan pencatatan kompensasi hari libur sesuai MOM akan hadir di versi berikutnya."
+  },
+  "disclaimer": "HomeKaki hanya membantu mencatat. Ini bukan nasihat hukum — periksa aturan hari libur dan cuti di Kementerian Tenaga Kerja (MOM).",
+  "settings": {
+    "title": "Hari libur mingguan",
+    "current": "Hari libur yang disepakati",
+    "none": "Belum diatur",
+    "full": "Satu hari penuh",
+    "halfDays": "Dua setengah hari",
+    "chooseDay": "Hari apa?",
+    "firstHalf": "Setengah hari pertama",
+    "secondHalf": "Setengah hari kedua",
+    "am": "Pagi",
+    "pm": "Sore",
+    "save": "Simpan hari libur",
+    "saved": "Tersimpan",
+    "sameDay": "Pilih dua hari yang berbeda untuk setengah hari.",
+    "readOnly": "Hanya majikan yang bisa mengubah hari libur. Kamu bisa mengusulkan tukar hari.",
+    "fullSummary": "Libur penuh setiap {{day}}",
+    "halfSummary": "Setengah hari {{a}} dan setengah hari {{b}}",
+    "halfLabel": "{{day}} {{part}}"
+  },
+  "propose": {
+    "title": "Usulkan perubahan",
+    "listTitle": "Usulan hari libur",
+    "modeSwap": "Tukar hari libur saya",
+    "modePlan": "Minta hari libur tambahan",
+    "fromDay": "Hari libur yang mana?",
+    "toDay": "Pindah ke",
+    "planDay": "Hari apa?",
+    "note": "Catatan (opsional)",
+    "submit": "Kirim ke majikan",
+    "sent": "Terkirim. Majikan akan membalas.",
+    "noOptions": "Tidak ada hari yang tersedia dalam beberapa minggu ke depan.",
+    "swapSummary": "{{from}} → {{to}}",
+    "planSummary": "Hari libur tambahan: {{date}}",
+    "none": "Belum ada usulan.",
+    "readOnly": "Hanya pekerja rumah tangga yang bisa mengusulkan. Majikan menyetujui di sini.",
+    "errors": {
+      "invalid": "Silakan pilih hari lagi.",
+      "pastDate": "Hari itu sudah lewat.",
+      "notRestDay": "Hari itu bukan hari libur.",
+      "alreadyRestDay": "Hari itu sudah hari libur.",
+      "duplicate": "Sudah ada usulan yang menunggu untuk hari itu.",
+      "onLeave": "Hari itu sedang cuti.",
+      "forbidden": "Kamu tidak bisa melakukan ini."
+    }
+  },
+  "decision": {
+    "approve": "Setujui",
+    "decline": "Tolak",
+    "cancel": "Tarik kembali",
+    "status": { "pending": "Menunggu", "approved": "Disetujui", "declined": "Ditolak", "cancelled": "Ditarik" }
+  },
+  "leave": {
+    "title": "Cuti",
+    "types": { "annual": "tahunan", "home": "pulang kampung", "medical": "sakit", "unpaid": "tanpa gaji" },
+    "typeLabels": { "annual": "Cuti tahunan", "home": "Cuti pulang kampung", "medical": "Cuti sakit", "unpaid": "Cuti tanpa gaji" },
+    "add": "Catat cuti",
+    "type": "Jenis cuti",
+    "from": "Hari pertama (YYYY-MM-DD)",
+    "to": "Hari terakhir (YYYY-MM-DD)",
+    "note": "Catatan (opsional)",
+    "photo": "Lampirkan foto dokumen",
+    "photoAttached": "Foto dokumen terlampir",
+    "removePhoto": "Hapus foto",
+    "submit": "Simpan cuti",
+    "saved": "Tersimpan.",
+    "upcoming": "Mendatang & berjalan",
+    "past": "Sudah lewat & ditutup",
+    "none": "Belum ada catatan cuti.",
+    "summary": "Cuti disetujui tahun ini",
+    "readOnly": "Kamu bisa melihat catatan cuti.",
+    "errors": {
+      "invalid": "Masukkan tanggal dengan format YYYY-MM-DD.",
+      "endBeforeStart": "Hari terakhir sebelum hari pertama.",
+      "tooLong": "Satu catatan cuti paling lama 90 hari.",
+      "overlap": "Tanggal ini bertabrakan dengan cuti lain.",
+      "forbidden": "Kamu tidak bisa melakukan ini."
+    }
+  },
+  "alerts": {
+    "proposed": "{{name}} mengusulkan perubahan hari libur",
+    "proposalApproved": "Perubahan hari libur disetujui",
+    "proposalDeclined": "Perubahan hari libur ditolak",
+    "leaveAdded": "{{name}} mencatat cuti {{type}}",
+    "leaveApproved": "Cuti disetujui",
+    "leaveDeclined": "Cuti ditolak"
+  }
+}

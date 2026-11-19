@@ -1,1 +1,119 @@
-{}
+{
+  "title": "Rest days & leave",
+  "status": {
+    "work": "Working day",
+    "restFull": "Rest day",
+    "restHalfAm": "Half rest day (morning)",
+    "restHalfPm": "Half rest day (afternoon)",
+    "leave": "On leave"
+  },
+  "todayStatus": "Today: {{status}}",
+  "weekdays": { "0": "Sunday", "1": "Monday", "2": "Tuesday", "3": "Wednesday", "4": "Thursday", "5": "Friday", "6": "Saturday" },
+  "months": { "1": "Jan", "2": "Feb", "3": "Mar", "4": "Apr", "5": "May", "6": "Jun", "7": "Jul", "8": "Aug", "9": "Sep", "10": "Oct", "11": "Nov", "12": "Dec" },
+  "dateFormat": "{{weekday}}, {{day}} {{month}}",
+  "range": "{{from}} – {{to}}",
+  "days_one": "{{count}} day",
+  "days_other": "{{count}} days",
+  "home": {
+    "thisMonth": "This month",
+    "noRestDays": "No rest days set for this month yet.",
+    "upcomingLeave": "Upcoming leave",
+    "noLeave": "No leave planned.",
+    "pending": "Waiting for a decision",
+    "openSettings": "Weekly rest day",
+    "openPropose": "Propose a rest-day change",
+    "openProposals": "Rest-day proposals",
+    "openLeave": "Leave records"
+  },
+  "later": {
+    "title": "Coming in a later version",
+    "body": "The rest-day meter and MOM rest-day compensation tracking arrive in a later version."
+  },
+  "disclaimer": "HomeKaki helps you keep simple records. This is not legal advice — check the Ministry of Manpower (MOM) for the rules on rest days and leave.",
+  "settings": {
+    "title": "Weekly rest day",
+    "current": "Agreed rest day",
+    "none": "Not set yet",
+    "full": "One full day",
+    "halfDays": "Two half days",
+    "chooseDay": "Which day?",
+    "firstHalf": "First half day",
+    "secondHalf": "Second half day",
+    "am": "Morning",
+    "pm": "Afternoon",
+    "save": "Save rest day",
+    "saved": "Saved",
+    "sameDay": "Choose two different days for the half days.",
+    "readOnly": "Only the employer can change the agreed rest day. You can propose a swap instead.",
+    "fullSummary": "Full day every {{day}}",
+    "halfSummary": "Half day {{a}} and half day {{b}}",
+    "halfLabel": "{{day}} {{part}}"
+  },
+  "propose": {
+    "title": "Propose a change",
+    "listTitle": "Rest-day proposals",
+    "modeSwap": "Swap my rest day",
+    "modePlan": "Ask for an extra rest day",
+    "fromDay": "Which rest day?",
+    "toDay": "Move it to",
+    "planDay": "Which day?",
+    "note": "Note (optional)",
+    "submit": "Send to employer",
+    "sent": "Sent. Your employer will reply.",
+    "noOptions": "No days available in the next weeks.",
+    "swapSummary": "{{from}} → {{to}}",
+    "planSummary": "Extra rest day: {{date}}",
+    "none": "No proposals yet.",
+    "readOnly": "Only the helper can propose changes. Employers approve them here.",
+    "errors": {
+      "invalid": "Please choose the days again.",
+      "pastDate": "That day has already passed.",
+      "notRestDay": "That day is not a rest day.",
+      "alreadyRestDay": "That day is already a rest day.",
+      "duplicate": "There is already a proposal waiting for that day.",
+      "onLeave": "That day is during leave.",
+      "forbidden": "You can't do this."
+    }
+  },
+  "decision": {
+    "approve": "Approve",
+    "decline": "Decline",
+    "cancel": "Withdraw",
+    "status": { "pending": "Waiting", "approved": "Approved", "declined": "Declined", "cancelled": "Withdrawn" }
+  },
+  "leave": {
+    "title": "Leave",
+    "types": { "annual": "annual", "home": "home", "medical": "medical", "unpaid": "unpaid" },
+    "typeLabels": { "annual": "Annual leave", "home": "Home leave", "medical": "Medical leave", "unpaid": "Unpaid leave" },
+    "add": "Record leave",
+    "type": "Type of leave",
+    "from": "First day (YYYY-MM-DD)",
+    "to": "Last day (YYYY-MM-DD)",
+    "note": "Note (optional)",
+    "photo": "Attach document photo",
+    "photoAttached": "Document photo attached",
+    "removePhoto": "Remove photo",
+    "submit": "Save leave",
+    "saved": "Saved.",
+    "upcoming": "Upcoming & current",
+    "past": "Past & closed",
+    "none": "No leave records.",
+    "summary": "Approved leave this year",
+    "readOnly": "You can view leave records.",
+    "errors": {
+      "invalid": "Please enter dates as YYYY-MM-DD.",
+      "endBeforeStart": "The last day is before the first day.",
+      "tooLong": "Leave can be at most 90 days in one record.",
+      "overlap": "These dates overlap other leave.",
+      "forbidden": "You can't do this."
+    }
+  },
+  "alerts": {
+    "proposed": "{{name}} proposed a rest-day change",
+    "proposalApproved": "Rest-day change approved",
+    "proposalDeclined": "Rest-day change declined",
+    "leaveAdded": "{{name}} added {{type}} leave",
+    "leaveApproved": "Leave approved",
+    "leaveDeclined": "Leave declined"
+  }
+}
