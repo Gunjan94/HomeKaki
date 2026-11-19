@@ -19,7 +19,7 @@ _2026-11-19 · How the build is staffed and how quality is enforced._
 | 0 | **Lead / Orchestrator** (me) | planner, architect | Breaks work into issues, assigns, integrates, merges after your OK, keeps docs current | — |
 | 1 | **Backend Dev** | backend-patterns, postgres-patterns, database-migrations | Supabase schema, migrations, RLS, Edge Functions (translate, push, reminders), pgTAP tests | akisa |
 | 2 | **Mobile Dev A** — core | react-native-patterns, typescript-patterns | App shell, design system, auth & onboarding (A), Tasks & Today (B), requests (C), notifications & offline (K) | akisa |
-| 3 | **Mobile Dev B** — household admin | react-native-patterns, typescript-patterns | Groceries (D), petty cash (E), rest days (F), salary (G), compliance (H), help screen (L) | akisa |
+| 3 | **Mobile Dev B** — household & care | react-native-patterns, typescript-patterns | Groceries (D), petty cash (E), rest days (F), **care duties (M: elderly, child, pet)**, help screen (L) | akisa |
 | 4 | **Content & i18n Dev** | i18n-sync | 10 locale files, ~200 task templates, grocery dictionary, Culture Pack data (I), festival dates | akisa |
 | 5 | **QA / Test Engineer** | tdd-guide | Writes the failing tests *before* each feature; Maestro E2E flows for mobile | akisa |
 | 6 | **Code Reviewer** | code-reviewer + typescript-reviewer | Reviews every PR in a fresh context | teammate-general |
@@ -67,10 +67,10 @@ Branching: GitHub Flow, `main` protected, Conventional Commits, one feature ID p
 | **0 Foundation** | P0 | Lead + Backend + Mobile A | CI green; app boots in EN + 中文 on both platforms; Supabase SG project linked |
 | **1 Household** | P1 | Backend + Mobile A · Content starts locales & templates | Helper joins via QR < 1 min; RLS isolation tests pass |
 | **2 Daily loop** | P2 + P3 | Mobile A (tasks) · Mobile B (grocery, petty cash) · Backend | Task assigned → done with photo, seen live; grocery → receipt → balance |
-| **3 Household admin & languages** | P4 + P5 + P6 | Mobile B (rest, salary, reminders) · Backend + Content (translation, culture packs) · Mobile A (culture UI) | Rest-day meter flags violations; salary confirm; CNY pack schedules prep |
+| **3 Care & languages** | P4 + P5 + P6 | Mobile B (rest days, elderly/child/pet care) · Backend + Content (translation, culture packs) · Mobile A (culture UI) | Missed-medicine alert & child pick-up check-in reach family; CNY pack schedules prep |
 | **4 Harden & beta** | P7 | Security + A11y + Performance reviewers · builders fix | Security audit clean; TestFlight + Play internal test with beta households |
 
-**Timeline estimate:** about **6–8 weeks to beta.** Writing the code is not the slow part.
+**Timeline estimate:** about **7–9 weeks to beta** (care duties add ~1 week). Writing the code is not the slow part.
 The real limits are your review time, native-speaker translation review, testing on devices,
 and Apple/Google store review. The 13-week solo estimate in PLAN.md assumed one human
 developer.

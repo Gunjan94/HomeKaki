@@ -60,32 +60,32 @@ _Roles: O = Owner · C = Co-employer · F = Family member · H = Helper · V = V
 | E3 | Family reviews & approves spends; monthly summary | O, C | MVP |
 | E4 | Receipt OCR to pre-fill amount | H | v1.1 |
 
-## F. Rest days & leave (MOM-aware)
+## F. Rest days & leave
 | ID | Feature | Who | Priority |
 |---|---|---|---|
 | F1 | Agreed weekly rest day setting (full or two half days) | O, H | MVP |
-| F2 | Rest-day meter: taken / worked & compensated / **mandatory non-compensable day this month** | O, H | MVP |
-| F3 | Warning when a month has no non-compensated rest day; deferral up to 1 month tracked | O | MVP |
+| F2 | Rest-day meter: taken / worked & compensated / **mandatory non-compensable day this month** | O, H | v1.1 |
+| F3 | Warning when a month has no non-compensated rest day; deferral up to 1 month tracked | O | v1.1 |
 | F4 | Helper proposes rest-day plans / swaps; owner approves | H → O | MVP |
 | F5 | Annual / home leave and medical leave records | O, H | MVP |
 | F6 | Helper's own festivals & prayer/fasting days → suggested lighter schedule | H, O | v1.1 |
 
-## G. Salary
+## G. Salary — _optional module, not in MVP_
 | ID | Feature | Who | Priority |
 |---|---|---|---|
-| G1 | Monthly salary entry: basic, rest-day compensation, bonus, advances, deductions (with note) | O | MVP |
-| G2 | Due reminder: salary period end + 7 days (MOM) | O | MVP |
-| G3 | Helper sees each entry and **confirms receipt** (timestamped) | H | MVP |
-| G4 | Salary history both sides can see; export CSV | O, H | MVP |
+| G1 | Monthly salary entry: basic, rest-day compensation, bonus, advances, deductions (with note) | O | v1.1 |
+| G2 | Due reminder: salary period end + 7 days (MOM) | O | v1.1 |
+| G3 | Helper sees each entry and **confirms receipt** (timestamped) | H | v1.1 |
+| G4 | Salary history both sides can see; export CSV | O, H | v1.1 |
 | G5 | Payslip PDF (bilingual) | O, H | v1.1 |
 
-## H. Admin & compliance reminders
+## H. Admin & compliance reminders — _optional module, not in MVP_
 | ID | Feature | Who | Priority |
 |---|---|---|---|
-| H1 | Dates: work permit expiry, passport expiry, 6-monthly medical exam, insurance, levy, security bond | O | MVP |
-| H2 | Reminders at 90 / 60 / 30 / 7 days | O | MVP |
-| H3 | Private document vault (permit, passport, insurance) visible only to O + H | O, H | MVP |
-| H4 | Rule sources linked to MOM pages; "not legal advice" notice | All | MVP |
+| H1 | Dates: work permit expiry, passport expiry, 6-monthly medical exam, insurance, levy, security bond | O | v1.1 |
+| H2 | Reminders at 90 / 60 / 30 / 7 days | O | v1.1 |
+| H3 | Private document vault (permit, passport, insurance) visible only to O + H | O, H | v1.1 |
+| H4 | Rule sources linked to MOM pages; "not legal advice" notice | All | v1.1 |
 
 ## I. Culture Packs (in population order)
 | ID | Feature | Who | Priority |
@@ -122,12 +122,47 @@ _Roles: O = Owner · C = Co-employer · F = Family member · H = Helper · V = V
 | L2 | Employer contacts & home address card (for emergencies / taxi) | H | MVP |
 | L3 | No location tracking, no hidden monitoring — stated in-app | All | MVP |
 
-## M. Care logs
+## M. Care duties — Elderly, Child, Pet
+_Turned on automatically when the household profile (A2) lists elderly, children or pets.
+Each care area adds its own templates to the task library and its own section on the helper's Today screen.
+HomeKaki records and reminds; it does not give medical or veterinary advice._
+
+### Elderly care
 | ID | Feature | Who | Priority |
 |---|---|---|---|
-| M1 | Elderly care: medication schedule with done-check, doctor visits, notes | O, H | v1.1 |
-| M2 | Child care: school pickup, meals, homework reminders | O, H | v1.1 |
-| M3 | Pet care: feeding, walks, vet | O, H | v1.1 |
+| ME1 | Care profile per elderly person: conditions, allergies, diet (soft, low-salt, diabetic), mobility aids, doctor/clinic contacts | O, C | MVP |
+| ME2 | Medication schedule: photo of each medicine, dose, times, before/after food; helper marks **Given**; family alerted on a missed dose | O, H | MVP |
+| ME3 | Meals & fluids log with diet rules applied (e.g. soft food, less sugar) | H | MVP |
+| ME4 | Daily care routine templates: bathing help, toileting, walk/exercise, physio exercises with reference photo/video | O, H | MVP |
+| ME5 | Health readings: blood pressure, blood sugar, temperature, weight; trend chart; family-set out-of-range alert | H, O | MVP |
+| ME6 | Appointments: polyclinic / hospital / GP; transport note; "bring" checklist (NRIC, appointment card, medicine list) | O, H | MVP |
+| ME7 | Daily wellbeing check: mood, sleep, appetite (one-tap faces) + incident note (fall, dizziness) | H | MVP |
+| ME8 | **"Needs help now"** button: notifies all family at once, shows 995 ambulance | H | MVP |
+| ME9 | Medicine running low → pharmacy item on the shopping list | H | MVP |
+
+### Child care
+| ID | Feature | Who | Priority |
+|---|---|---|---|
+| MC1 | Child profile: age, school & class, allergies, diet, emergency contacts, **who is allowed to pick up** | O, C | MVP |
+| MC2 | Timetable: school bus / drop-off / pick-up, tuition, CCA, enrichment → daily tasks created automatically | O, C | MVP |
+| MC3 | Pick-up / drop-off check-in: helper taps "Picked up" → parents notified | H | MVP |
+| MC4 | Meals, snacks & lunchbox plan; allergy warnings shown on grocery items | O, H | MVP |
+| MC5 | Routines: bath, homework time, screen-time limit, bedtime | O, H | MVP |
+| MC6 | Baby log: milk feeds (ml), diapers, naps, temperature | H | MVP |
+| MC7 | School items checklist: uniform vs PE day, library books, forms to sign → request to parents | H, O | MVP |
+| MC8 | Doctor & vaccination appointment reminders | O | MVP |
+| MC9 | Daily note / photo to parents ("ate well, finished homework") — parents can turn this off | H | MVP |
+
+### Pet care
+| ID | Feature | Who | Priority |
+|---|---|---|---|
+| MP1 | Pet profile: type, breed, diet, allergies, vet clinic, microchip no. | O | MVP |
+| MP2 | Feeding schedule with portion size and food photo; helper logs **Fed** | O, H | MVP |
+| MP3 | Walks (dogs), litter (cats), cage / tank cleaning — logged as done | H | MVP |
+| MP4 | Grooming & bath schedule | O, H | MVP |
+| MP5 | Medication, vaccination & vet appointments; licence renewal reminder (e.g. dog licence) | O | MVP |
+| MP6 | Pet food & supplies running low → shopping list | H | MVP |
+| MP7 | Pet health note (vomiting, not eating, injury) → alerts family | H | MVP |
 
 ## N. Meals
 | ID | Feature | Who | Priority |
@@ -141,8 +176,8 @@ _Roles: O = Owner · C = Co-employer · F = Family member · H = Helper · V = V
 | O1 | Data hosted in Singapore; role-based access enforced in the database | System | MVP |
 | O2 | Export my data; delete my account (PDPA) | All | MVP |
 | O3 | Helper keeps her own private notes, invisible to family | H | MVP |
-| O4 | When a helper leaves: her salary & leave history can be exported to her | H | MVP |
+| O4 | When a helper leaves: her leave history (and salary history, if that module is on) can be exported to her | H | MVP |
 | O5 | Web dashboard for employers | O, C | v2 |
 | O6 | Freemium plan (helper always free) | O | v2 |
 
-**Totals:** MVP 65 features · v1.1 13 · v2 4.
+**Totals:** MVP 80 features · v1.1 20 · v2 4.

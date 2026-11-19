@@ -13,7 +13,7 @@ generic one would fail. Households switch only if they get something nobody else
 | **Helper actually understands every instruction** (her language + pictures + audio, 2-way) | #1 source of friction in SG homes | Most support 4–5 langs, one-way, text only |
 | **Whole family in one group** (not one "admin") | Grandma, spouse, kids all give instructions | Single-employer model |
 | **Knows your culture** (festivals, diet, prayer, customs) | CNY / Deepavali / Raya prep is the busiest, most stressful time | None |
-| **Fair to the helper** (rest-day meter, salary she confirms, her own requests) | Helpers recommend apps to each other; employers avoid MOM trouble | Mostly employer-side tools |
+| **Fair to the helper** (rest days respected, no tracking, her own requests) | Helpers recommend apps to each other | Mostly employer-side tools |
 
 The helper is the daily user. **If she loves it, the family keeps it.** Every design
 decision is tested against: *can a helper who reads little English use this in 5 seconds?*
@@ -48,16 +48,16 @@ decision is tested against: *can a helper who reads little English use this in 5
 | M5 | Grocery list: categories, qty, shop, check-off in store, receipt photo + amount | |
 | M6 | Petty cash: top-up, spends from receipts, running balance both sides see | |
 | M7 | i18n UI (10 languages; quality order: EN, 简体中文, Bahasa Indonesia, Tagalog, Burmese, then MS/TA/SI/HI/KM) + tap-to-translate free text + TTS | Template library translated |
-| M8 | Rest days & leave: weekly day, balance, mandatory monthly day meter, propose/approve | MOM rules |
-| M9 | Salary ledger: monthly entry, rest-day compensation, advances, helper confirms; due reminder | |
-| M10 | Reminders: permit, passport, 6-monthly medical, insurance, levy (user-entered dates) | |
+| M8 | Rest days & leave: weekly day, propose/approve, leave records; tasks paused on rest days | Compliance meter moved to v1.1 |
+| M9 | **Care duties**: Elderly (medication, readings, appointments, "needs help now"), Child (timetable, pick-up check-in, baby log), Pet (feeding, walks, vet) | FEATURES §M |
 | M11 | Culture Packs v1 in population order: **Chinese** (deepest), Malay/Muslim, Indian/Hindu, Christian; festival calendar + prep checklists, diet/altar rule cards | Editable templates |
 | M12 | Push notifications, offline read + queued "Done" | |
 | M13 | Help & emergency screen (999/995, MOM helpline, NGO contacts) | Helper-visible always |
 
 ### v1.1 "Delight" (after real household feedback)
-Voice notes with transcription + translation · meal planner · payslip PDF ·
-elderly / child care logs (medicine times, school pickup) · Ramadan & lunar
+**Optional Salary & Compliance module** (salary ledger + helper confirms, payslip PDF,
+permit/passport/medical/insurance reminders, MOM rest-day meter) ·
+voice notes with transcription + translation · meal planner · Ramadan & lunar
 vegetarian-day modes · more Culture Packs (Sikh, Buddhist/Taoist, Eurasian) ·
 helper's own festivals & prayer times · home-screen widget.
 
@@ -90,7 +90,7 @@ Supabase — Singapore region (PDPA)
 `households` · `members(household_id, user_id, role, language)` · `tasks` ·
 `task_occurrences(status, done_by, photo, reason)` · `task_templates(+translations)` ·
 `requests` · `grocery_items` · `petty_cash_entries` · `rest_days` · `leave_requests` ·
-`salary_entries(ack_at)` · `reminders` · `culture_packs / festival_events` ·
+`care_profiles(kind: elderly|child|pet)` · `care_logs` · `medications` · `appointments` · `culture_packs / festival_events` ·
 `translations_cache(source_hash, lang, text)`.
 
 Every user-written text column stores `{text, lang}`; translations are computed on read
@@ -107,11 +107,11 @@ Each phase = TDD (tests first) → implement → code review (fresh-context revi
 | **P2 Tasks loop** (2.5 wk) | Templates, recurring tasks, Today view, Done/Can't do/Need help, photo proof, live updates | Owner creates recurring task → helper sees it in her language → completes with photo → owner sees it live |
 | **P3 Requests, grocery, petty cash** (2 wk) | M4–M6 | Helper raises "need rice" → grocery item → checks off → receipt → balance updates for both |
 | **P4 Translation & voice** (1 wk) | Translate edge function + cache, TTS, show-original | Free-text note in EN shows in Burmese/Tamil; cost per household < S$0.05/month in test |
-| **P5 Rest, leave, salary, reminders** (2 wk) | M8–M10 | Rest-day meter flags a month without a non-compensated rest day; salary due reminder fires at period end + 7 days; helper confirms salary |
+| **P5 Rest days & care duties** (2.5 wk) | M8–M9 | Rest day pauses tasks; elderly missed-dose alert reaches family; child "Picked up" notifies parents; pet feeding logged |
 | **P6 Culture Packs** (1.5 wk) | M11 data + UI, onboarding household profile | Choosing "Chinese" schedules CNY spring-clean before Eve and blocks sweeping on day 1–2; "Malay/Muslim" and "Indian/Hindu" do the same for Raya and Deepavali; all editable |
 | **P7 Hardening & beta** (1.5 wk) | Offline queue, notifications, a11y pass, security review, PDPA (export/delete), store builds via EAS | Security review clean; TestFlight + Play internal test with 5–10 real households |
 
-Total ≈ 13 weeks part-time. Beta feedback then decides the v1.1 order.
+Total ≈ 13.5 weeks part-time (solo estimate). Beta feedback then decides the v1.1 order.
 
 ## 5. Risks & mitigations
 

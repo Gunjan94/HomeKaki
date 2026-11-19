@@ -110,11 +110,13 @@ for the helper.
 - Groceries: shared list by category, quantity, preferred shop (NTUC, Sheng Siong,
   wet market, Mustafa), stock level; helper checks off in store; receipt photo +
   amount → petty-cash ledger with running balance.
-- Rest days & leave: weekly rest day setting, balance incl. mandatory monthly day,
-  helper proposes, owner approves; worked-rest-day compensation recorded.
-- Salary ledger: monthly salary, rest-day compensation, advances/deductions(with note),
+- Rest days & leave: weekly rest day setting, helper proposes, owner approves; tasks
+  paused on rest days. (MOM rest-day meter & compensation → optional v1.1 module.)
+- Care duties: elderly (medication, health readings, appointments, "needs help now"),
+  child (timetable, pick-up check-in, baby log, school items), pet (feeding, walks, vet).
+- _Moved to optional v1.1 module (2026-11-19):_ salary ledger: monthly salary, rest-day compensation, advances/deductions(with note),
   due-date reminder (period end + 7 days), helper acknowledges.
-- Compliance reminders: work-permit expiry, passport expiry, 6-monthly medical exam,
+- _Optional v1.1:_ compliance reminders: work-permit expiry, passport expiry, 6-monthly medical exam,
   insurance renewal, levy (all user-entered dates).
 - Culture Packs v1: festival calendar + prep checklists for Chinese, Malay/Muslim,
   Indian/Hindu, Christian; dietary rule cards.
@@ -124,7 +126,7 @@ for the helper.
 
 ### v1.1+
 Voice notes w/ transcription, meal planner, multiple helpers, payslip PDF,
-analytics, rewards/appreciation (opt-in, non-coercive), elderly/child care logs
+analytics, rewards/appreciation (opt-in, non-coercive), Salary & Compliance module,
 (medication times, school pickup), Ramadan mode, wearable-friendly widgets.
 
 ### Non-goals (v1)
