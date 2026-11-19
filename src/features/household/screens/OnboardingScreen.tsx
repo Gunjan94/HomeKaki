@@ -1,0 +1,182 @@
+import { router } from 'expo-router';
+import { useMemo, useState } from 'react';
+import { View } from 'react-native';
+
+import { useT } from '@/core/i18n';
+import { LANGUAGES, type LanguageCode } from '@/core/i18n/languages';
+import { useCurrentMember } from '@/core/session/session-store';
+import type { Role } from '@/core/session/types';
+import { colors, spacing } from '@/core/theme/tokens';
+import { AppText, Button, Card, Chip, ListRow, Row, Screen, TextField } from '@/core/ui';
+import { NavTitle } from '../components/NavTitle';
+import { ProfileForm } from '../components/ProfileForm';
+import { repeatLabel } from '../domain/format';
+import { DEFAULT_AVATAR, householdProfileSchema, memberDraftSchema, type HouseholdProfile } from '../domain/profile';
+import { profileToStarterTasks } from '../domain/starter-schedule';
+import { useHouseholdStore } from '../store';
+
+const STEPS = ['basics', 'careStep', 'membersStep', 'scheduleStep'] as const;
+const MEMBER_ROLES: readonly Exclude<Role, 'owner'>[] = ['coEmployer', 'family', 'helper', 'viewer'];
+
+interface MemberRow {
+  readonly key: number;
+  readonly displayName: string;
+  readonly role: Exclude<Role, 'owner'>;
+}
+
+const EMPTY_PROFILE: HouseholdProfile = {
+  name: '', homeType: 'hdb', cultures: [], care: { elderly: false, children: false, pets: false },
+};
+
+/** A2 + A3 — create a household in about three minutes, ending with an editable starter schedule. */
+export function OnboardingScreen() {
+  const { t } = useT('household');
+  const me = useCurrentMember();
+  const createHousehold = useHouseholdStore((s) => s.createHousehold);
+  const [step, setStep] = useState(0);
+  const [profile, setProfile] = useState<HouseholdProfile>(EMPTY_PROFILE);
+  const [ownerName, setOwnerName] = useState('');
+  const [language, setLanguage] = useState<LanguageCode>(me?.language ?? 'en');
+  const [members, setMembers] = useState<readonly MemberRow[]>([]);
+  const [excluded, setExcluded] = useState<readonly string[]>([]);
+  const [errors, setErrors] = useState<Readonly<Record<string, string>>>({});
+
+  const drafts = useMemo(
+    () => profileToStarterTasks(profile, { createdBy: 'owner', lang: language, label: (k) => t(`starter.${k}`, { lng: language }) }),
+    [profile, language, t],
+  );
+  const selected = drafts.filter((d) => !excluded.includes(d.templateId ?? ''));
+  const err = (key: string) => (errors[key] ? t(`errors.${errors[key]}`, { defaultValue: t('errors.generic') }) : undefined);
+
+  const validateStep = (): boolean => {
+    const e: Record<string, string> = {};
+    if (step === 0) {
+      const n = householdProfileSchema.shape.name.safeParse(profile.name);
+      if (!n.success) e.name = n.error.issues[0].message;
+      const o = memberDraftSchema.shape.displayName.safeParse(ownerName);
+      if (!o.success) e.ownerName = o.error.issues[0].message;
+    }
+    if (step === 2) {
+      members.forEach((m, i) => {
+        const r = memberDraftSchema.shape.displayName.safeParse(m.displayName);
+        if (!r.success) e[`member.${i}`] = r.error.issues[0].message;
+      });
+    }
+    setErrors(e);
+    return Object.keys(e).length === 0;
+  };
+
+  const next = () => {
+    if (validateStep()) setStep((s) => Math.min(s + 1, STEPS.length - 1));
+  };
+
+  const finish = () => {
+    const r = createHousehold({
+      profile,
+      owner: { displayName: ownerName, role: 'owner', language, avatarEmoji: DEFAULT_AVATAR.owner },
+      members: members.map((m) => ({ displayName: m.displayName, role: m.role, language, avatarEmoji: DEFAULT_AVATAR[m.role] })),
+      starterTasks: selected,
+    });
+    if (r.ok) {
+      router.replace('/household' as never);
+    } else {
+      setErrors({ final: 'generic' });
+    }
+  };
+
+  const updateMember = (key: number, patch: Partial<MemberRow>) =>
+    setMembers(members.map((m) => (m.key === key ? { ...m, ...patch } : m)));
+
+  const isLast = step === STEPS.length - 1;
+  return (
+    <Screen
+      title={t('wizard.title')}
+      subtitle={`${t('wizard.step', { n: step + 1, total: STEPS.length })} · ${t(`wizard.${STEPS[step]}`)}`}
+      testID="onboarding-screen"
+      footer={
+        <Row>
+          {step > 0 ? (
+            <View style={{ flex: 1 }}>
+              <Button testID="wizard-back" kind="secondary" label={t('wizard.back')} onPress={() => setStep(step - 1)} />
+            </View>
+          ) : null}
+          <View style={{ flex: 2 }}>
+            {isLast ? (
+              <Button testID="wizard-finish" label={t('wizard.finish')} icon="🏠" onPress={finish} />
+            ) : (
+              <Button testID="wizard-next" label={t('wizard.next')} onPress={next} />
+            )}
+          </View>
+        </Row>
+      }
+    >
+      <NavTitle title={t('wizard.title')} />
+      {step === 0 ? (
+        <>
+          <ProfileForm value={profile} onChange={setProfile} errors={errors.name ? { name: errors.name } : {}} sections={['basics']} />
+          <TextField testID="owner-name" label={t('wizard.yourName')} value={ownerName} onChangeText={setOwnerName} error={err('ownerName')} />
+          <View style={{ gap: spacing.xs }}>
+            <AppText variant="caption" muted>{t('wizard.yourLanguage')}</AppText>
+            <Row wrap>
+              {LANGUAGES.map((l) => (
+                <Chip key={l.code} testID={`lang-${l.code}`} label={l.nativeName} selected={language === l.code} onPress={() => setLanguage(l.code)} />
+              ))}
+            </Row>
+          </View>
+        </>
+      ) : null}
+
+      {step === 1 ? <ProfileForm value={profile} onChange={setProfile} sections={['care']} /> : null}
+
+      {step === 2 ? (
+        <>
+          {members.length === 0 ? <AppText muted>{t('wizard.noMembers')}</AppText> : null}
+          {members.map((m, i) => (
+            <Card key={m.key}>
+              <TextField testID={`member-name-${i}`} label={t('wizard.memberName')} value={m.displayName}
+                onChangeText={(displayName) => updateMember(m.key, { displayName })} error={err(`member.${i}`)} />
+              <AppText variant="caption" muted>{t('wizard.memberRole')}</AppText>
+              <Row wrap>
+                {MEMBER_ROLES.map((r) => (
+                  <Chip key={r} testID={`member-role-${i}-${r}`} icon={DEFAULT_AVATAR[r]} label={t(`roles.${r}`)} selected={m.role === r}
+                    onPress={() => updateMember(m.key, { role: r })} />
+                ))}
+              </Row>
+              <Button compact kind="ghost" label={t('wizard.remove')} onPress={() => setMembers(members.filter((x) => x.key !== m.key))} />
+            </Card>
+          ))}
+          <Button testID="add-member" kind="secondary" icon="➕" label={t('wizard.addMember')}
+            onPress={() => setMembers([...members, { key: (members.at(-1)?.key ?? 0) + 1, displayName: '', role: 'helper' }])} />
+        </>
+      ) : null}
+
+      {step === 3 ? (
+        <>
+          <AppText muted>{t('wizard.scheduleHint')}</AppText>
+          <AppText variant="caption" testID="starter-count">{t('wizard.selected', { count: selected.length })}</AppText>
+          <Card>
+            {drafts.map((d) => {
+              const id = d.templateId ?? d.title;
+              const on = !excluded.includes(id);
+              return (
+                <ListRow
+                  key={id}
+                  testID={`starter-${id}`}
+                  icon={d.icon}
+                  title={d.title}
+                  subtitle={[d.time, repeatLabel(d.repeat, {
+                    daily: t('repeat.daily'), weekdays: t('repeat.weekdays'), dayShort: (n) => t(`dayShort.${n}`),
+                    date: (k) => k, monthly: (n) => String(n),
+                  })].filter(Boolean).join(' · ')}
+                  right={<AppText variant="title" color={on ? colors.success : colors.textMuted}>{on ? '☑' : '☐'}</AppText>}
+                  onPress={() => setExcluded(on ? [...excluded, id] : excluded.filter((x) => x !== id))}
+                />
+              );
+            })}
+          </Card>
+          {errors.final ? <AppText color={colors.danger}>{t('errors.generic')}</AppText> : null}
+        </>
+      ) : null}
+    </Screen>
+  );
+}

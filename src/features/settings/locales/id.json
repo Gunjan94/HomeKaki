@@ -1,1 +1,51 @@
-{}
+{
+  "title": "Pengaturan",
+  "demoNote": "Mode demo: data Anda tetap di ponsel ini.",
+  "language": { "title": "Bahasa aplikasi", "hint": "Hanya mengubah aplikasi untuk Anda. Setiap orang memilih sendiri." },
+  "largeText": {
+    "title": "Teks besar",
+    "hint": "Teks lebih besar di semua layar agar mudah dibaca.",
+    "toggle": "Gunakan teks besar",
+    "preview": "Seperti inilah tampilan teksnya."
+  },
+  "notifications": {
+    "title": "Notifikasi",
+    "placeholder": "Notifikasi ponsel hadir di pembaruan berikutnya. Pilihan Anda disimpan sekarang.",
+    "taskReminders": "Pengingat tugas",
+    "familyAlerts": "Peringatan keluarga",
+    "festivalTips": "Tips perayaan",
+    "respectQuietHours": "Hormati jam tenang"
+  },
+  "privacy": {
+    "title": "Privasi & data saya",
+    "intro": "Menurut PDPA Singapura, Anda bisa meminta salinan data atau menghapus akun kapan saja.",
+    "export": "Ekspor data saya",
+    "exportHint": "Berkas berisi semua data tentang Anda. Catatan pribadi orang lain tidak pernah disertakan.",
+    "share": "Bagikan berkas",
+    "copy": "Salin ke papan klip",
+    "copied": "Tersalin",
+    "ready": "Ekspor siap ({{size}} KB)",
+    "delete": "Hapus akun saya",
+    "deleteHint": "Menghapus akun dan catatan pribadi Anda.",
+    "deleteWarn": "Ini menghapus akun dan catatan pribadi Anda dari ponsel ini. Tidak bisa dibatalkan.",
+    "deleteOwnerWarn": "Anda pemilik: ini menghapus seluruh rumah tangga dan data semua orang dari ponsel ini.",
+    "continue": "Saya mengerti, lanjutkan",
+    "deleteFinal": "Ya, hapus selamanya",
+    "cancel": "Simpan akun saya"
+  },
+  "notes": {
+    "title": "Catatan pribadi saya",
+    "privacy": "🔒 Hanya Anda yang bisa melihat catatan ini. Majikan dan keluarga tidak bisa.",
+    "placeholder": "Tulis catatan…",
+    "new": "Catatan baru",
+    "save": "Simpan catatan",
+    "edit": "Ubah",
+    "delete": "Hapus",
+    "cancel": "Batal",
+    "empty": "Belum ada catatan",
+    "notAllowed": "Catatan pribadi untuk pekerja rumah tangga.",
+    "noteRequired": "Silakan tulis sesuatu",
+    "noteTooLong": "Catatan terlalu panjang"
+  },
+  "account": { "title": "Akun", "signIn": "Masuk / ganti akun" }
+}
