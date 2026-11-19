@@ -1,6 +1,8 @@
 import { resetClock, setClock } from '@/core/data/clock';
 import { addDays, dateRange, dayOfWeek, daysInMonth, isDateKey, isTime } from '../domain/dates';
 import {
+  nextOccurrence,
+  occurrenceDate,
   occurrencesInRange,
   occurrencesOnDate,
   occursOn,
@@ -123,5 +125,28 @@ describe('upcomingOccurrences (clock)', () => {
     expect(upcomingOccurrences(task({ kind: 'weekdays' }), 4).map((o) => o.dateKey)).toEqual(['2026-11-19', '2026-11-20']);
     setClock(() => new Date(2026, 11, 31, 23, 0));
     expect(upcomingOccurrences(task({ kind: 'daily' }), 2).map((o) => o.dateKey)).toEqual(['2026-12-31', '2027-01-01']);
+  });
+});
+
+describe('occurrenceDate / nextOccurrence', () => {
+  afterEach(() => resetClock());
+  it('follows moves, hides skips and rejects dates the rule does not produce', () => {
+    const weekly = task({ kind: 'weekly', daysOfWeek: [4] });
+    const ex: OccurrenceException[] = [
+      { taskId: 't1', originalDateKey: '2026-11-12', kind: 'move', toDateKey: '2026-11-13' },
+      { taskId: 't1', originalDateKey: '2026-11-19', kind: 'skip' },
+      { taskId: 'other', originalDateKey: '2026-11-26', kind: 'skip' },
+    ];
+    expect(occurrenceDate(weekly, '2026-11-12', ex)).toBe('2026-11-13');
+    expect(occurrenceDate(weekly, '2026-11-19', ex)).toBeNull();
+    expect(occurrenceDate(weekly, '2026-11-26', ex)).toBe('2026-11-26');
+    expect(occurrenceDate(weekly, '2026-11-20', ex)).toBeNull();
+    expect(occurrenceDate(weekly, '2026-11-26')).toBe('2026-11-26');
+  });
+  it('finds the next real occurrence from today', () => {
+    setClock(() => new Date(2026, 10, 19, 10));
+    expect(nextOccurrence(task({ kind: 'monthly', dayOfMonth: 5 }))?.originalDateKey).toBe('2026-12-05');
+    expect(nextOccurrence(task({ kind: 'daily' }))?.originalDateKey).toBe('2026-11-19');
+    expect(nextOccurrence(task({ kind: 'once', dateKey: '2026-11-01' }))).toBeNull();
   });
 });

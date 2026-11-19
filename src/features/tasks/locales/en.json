@@ -58,7 +58,8 @@
     "newStep": "Add a step",
     "photo": "Reference photo",
     "proofRequired": "Ask for a photo when done",
-    "urgent": "Urgent (shows even on rest day)"
+    "urgent": "Urgent (shows even on rest day)",
+    "removeStep": "Remove step {{n}}"
   },
   "templatesPicker": {
     "search": "Search the task library"
@@ -86,7 +87,9 @@
     "title": "Task",
     "by": "from {{name}}",
     "proofNeeded": "Photo needed",
-    "responseBy": "{{status}} — {{name}}"
+    "responseBy": "{{status}} — {{name}}",
+    "deleteTitle": "Delete this task?",
+    "deleteBody": "Its history, comments and answers will be removed too."
   },
   "respond": {
     "done": "Done",
@@ -174,7 +177,10 @@
     "notFound": "This task no longer exists",
     "proofRequired": "Please take a proof photo first",
     "alreadyDone": "Already done",
-    "invalid": "Please check your input"
+    "invalid": "Please check your input",
+    "forbidden": "You don't have permission to do this",
+    "notScheduled": "This task isn't planned for that day",
+    "convertFailed": "Couldn't convert this request"
   },
   "templates": {
     "sweepFloor": "Sweep the floor",

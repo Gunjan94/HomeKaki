@@ -79,6 +79,18 @@ describe('shopping store', () => {
     expect(S().finishTrip(undefined, viewer)).toBeNull();
   });
 
+  it('finishing a trip at one shop only takes items bought for that shop (#5)', () => {
+    S().toggleChecked('si_eggs', helper);
+    S().toggleChecked('si_kangkong', helper);
+    const tripId = S().finishTrip('wetMarket', helper)!;
+    const names = S().trips.find((t) => t.id === tripId)!.itemNames.map((n) => n.text);
+    expect(names).toEqual(expect.arrayContaining(['Kangkong', 'Fresh milk']));
+    expect(names).not.toContain('Eggs');
+    expect(S().items.find((i) => i.id === 'si_eggs')?.checked).toBe(true);
+    expect(S().items.some((i) => i.id === 'si_kangkong')).toBe(false);
+    expect(S().finishTrip('giant', helper)).toBeNull();
+  });
+
   it('removes and clears checked items (not viewers)', () => {
     S().removeItem('si_eggs', viewer);
     expect(S().items.some((i) => i.id === 'si_eggs')).toBe(true);

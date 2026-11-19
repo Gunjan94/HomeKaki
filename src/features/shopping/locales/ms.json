@@ -77,7 +77,13 @@
     "photo": "Foto produk yang tepat",
     "delete": "Buang daripada senarai",
     "notFound": "Barang ini tiada lagi dalam senarai.",
-    "readOnly": "Anda boleh lihat senarai tetapi tidak boleh mengubahnya."
+    "readOnly": "Anda boleh lihat senarai tetapi tidak boleh mengubahnya.",
+    "nameTooLong": "Nama terlalu panjang",
+    "quantityTooLong": "Kuantiti terlalu panjang",
+    "brandTooLong": "Nota terlalu panjang",
+    "invalid": "Sila semak butirannya",
+    "noPermission": "Anda tidak boleh mengubah senarai belian",
+    "deleteTitle": "Buang {{name}} daripada senarai?"
   },
   "photo": {
     "take": "Ambil foto",
@@ -121,7 +127,8 @@
       "full": "Penuh",
       "low": "Sikit",
       "out": "Habis"
-    }
+    },
+    "removeTitle": "Buang {{name}} daripada stor?"
   },
   "money": {
     "title": "Wang tunai kecil",
@@ -175,6 +182,7 @@
       "requested": "Diminta",
       "completed": "Siap",
       "declined": "Ditolak"
-    }
+    },
+    "requestFailed": "Permintaan tidak dapat dihantar"
   }
 }

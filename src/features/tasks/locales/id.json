@@ -58,7 +58,8 @@
     "newStep": "Tambah langkah",
     "photo": "Foto contoh",
     "proofRequired": "Minta foto setelah selesai",
-    "urgent": "Mendesak (tetap tampil di hari libur)"
+    "urgent": "Mendesak (tetap tampil di hari libur)",
+    "removeStep": "Hapus langkah {{n}}"
   },
   "templatesPicker": {
     "search": "Cari di daftar tugas"
@@ -86,7 +87,9 @@
     "title": "Tugas",
     "by": "dari {{name}}",
     "proofNeeded": "Perlu foto",
-    "responseBy": "{{status}} — {{name}}"
+    "responseBy": "{{status}} — {{name}}",
+    "deleteTitle": "Hapus tugas ini?",
+    "deleteBody": "Riwayat, komentar, dan jawabannya juga akan dihapus."
   },
   "respond": {
     "done": "Selesai",
@@ -174,7 +177,10 @@
     "notFound": "Tugas ini sudah tidak ada",
     "proofRequired": "Ambil foto bukti dulu",
     "alreadyDone": "Sudah selesai",
-    "invalid": "Mohon periksa isian"
+    "invalid": "Mohon periksa isian",
+    "forbidden": "Anda tidak punya izin untuk ini",
+    "notScheduled": "Tugas ini tidak dijadwalkan pada hari itu",
+    "convertFailed": "Permintaan ini tidak bisa diubah"
   },
   "templates": {
     "sweepFloor": "Menyapu lantai",

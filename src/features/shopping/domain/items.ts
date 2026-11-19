@@ -60,6 +60,20 @@ export const itemInputSchema = z.object({
 });
 export type ItemInput = z.input<typeof itemInputSchema>;
 
+export type ItemInputError = 'nameRequired' | 'nameTooLong' | 'quantityTooLong' | 'brandTooLong' | 'invalid';
+
+/** Which field the user needs to fix, as an `item.*` message key; null when the input is valid. */
+export function itemInputError(input: ItemInput): ItemInputError | null {
+  const r = itemInputSchema.safeParse(input);
+  if (r.success) return null;
+  const issue = r.error.issues[0];
+  const field = issue?.path.join('.');
+  if (field === 'name.text') return issue.code === 'too_big' ? 'nameTooLong' : 'nameRequired';
+  if (field === 'quantity') return 'quantityTooLong';
+  if (field === 'brandNote') return 'brandTooLong';
+  return 'invalid';
+}
+
 const blankToUndefined = (s: string | undefined) => (s && s.trim() ? s.trim() : undefined);
 
 /** Validate input and build a new list item. Category falls back to the dictionary, then 'other'. */
@@ -115,9 +129,14 @@ export interface CategoryGroup {
   readonly items: readonly ShoppingItem[];
 }
 
+/** An item belongs to a shop's trip when it has no preferred shop or prefers that one; no shop = every item. */
+export function availableAt(item: ShoppingItem, shop: Shop | undefined): boolean {
+  return !shop || !item.shop || item.shop === shop;
+}
+
 /** D1 — group by category in aisle order; within a group open items first, then by name. */
 export function groupByCategory(items: readonly ShoppingItem[], shop?: Shop): CategoryGroup[] {
-  const visible = shop ? items.filter((i) => !i.shop || i.shop === shop) : items;
+  const visible = items.filter((i) => availableAt(i, shop));
   return CATEGORIES.map((category) => ({
     category,
     items: visible

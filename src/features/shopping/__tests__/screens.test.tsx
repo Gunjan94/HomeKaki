@@ -1,4 +1,5 @@
 import { fireEvent, render, screen } from '@testing-library/react-native';
+import { Alert, type AlertButton } from 'react-native';
 
 import { useAlerts } from '@/core/alerts/store';
 import { resetClock, setClock } from '@/core/data/clock';
@@ -6,6 +7,8 @@ import { resetAllStores } from '@/core/data/persisted-store';
 import { DEMO_IDS } from '@/core/demo/household-seed';
 import { initI18n } from '@/core/i18n';
 import { useSession } from '@/core/session/session-store';
+import { setTranslationProvider } from '@/core/translate/service';
+import { ItemRow } from '../components/ItemRow';
 import { MoneyScreen } from '../screens/MoneyScreen';
 import { ItemScreen } from '../screens/ItemScreen';
 import { PantryScreen } from '../screens/PantryScreen';
@@ -30,6 +33,10 @@ jest.mock('expo-image-picker', () => ({
 }));
 
 const viewAs = (id: string) => useSession.getState().switchMember(id);
+const pressAlertButton = (style: AlertButton['style']) => {
+  const buttons = (Alert.alert as jest.Mock).mock.calls.at(-1)?.[2] as AlertButton[];
+  buttons.find((b) => b.style === style)?.onPress?.();
+};
 
 beforeAll(() => initI18n('en'));
 beforeEach(() => {
@@ -37,6 +44,8 @@ beforeEach(() => {
   resetAllStores();
   mockParams = {};
   jest.clearAllMocks();
+  jest.spyOn(Alert, 'alert').mockImplementation(() => undefined);
+  setTranslationProvider({ name: 'fake', translate: async (text, _from, to) => `[${to}] ${text}` });
 });
 afterAll(resetClock);
 
@@ -93,6 +102,35 @@ describe('ItemScreen (D2/D3/D7)', () => {
     expect(screen.getByText('Please enter a name')).toBeTruthy();
   });
 
+  it('explains which field is wrong (#10)', async () => {
+    viewAs(DEMO_IDS.helper);
+    await render(<ItemScreen />);
+    await fireEvent.changeText(screen.getByTestId('item-name'), 'Rice');
+    await fireEvent.changeText(screen.getByTestId('item-qty'), 'x'.repeat(21));
+    await fireEvent.press(screen.getByTestId('save-item'));
+    expect(screen.getByText('Quantity is too long')).toBeTruthy();
+    expect(screen.queryByText('Please enter a name')).toBeNull();
+    await fireEvent.changeText(screen.getByTestId('item-qty'), '1');
+    await fireEvent.changeText(screen.getByTestId('item-brand'), 'x'.repeat(201));
+    await fireEvent.press(screen.getByTestId('save-item'));
+    expect(screen.getByText('That note is too long')).toBeTruthy();
+    expect(mockRouter.back).not.toHaveBeenCalled();
+  });
+
+  it('confirms before removing an item (#8)', async () => {
+    viewAs(DEMO_IDS.owner);
+    mockParams = { id: 'si_eggs' };
+    await render(<ItemScreen />);
+    await fireEvent.press(screen.getByTestId('delete-item'));
+    expect(Alert.alert).toHaveBeenCalled();
+    pressAlertButton('cancel');
+    expect(useShopping.getState().items.some((i) => i.id === 'si_eggs')).toBe(true);
+    await fireEvent.press(screen.getByTestId('delete-item'));
+    pressAlertButton('destructive');
+    expect(useShopping.getState().items.some((i) => i.id === 'si_eggs')).toBe(false);
+    expect(mockRouter.back).toHaveBeenCalled();
+  });
+
   it('family answers a substitution question (D4)', async () => {
     viewAs(DEMO_IDS.owner);
     mockParams = { id: 'si_chicken' };
@@ -122,6 +160,24 @@ describe('StoreModeScreen (D4)', () => {
     expect(mockRouter.replace).toHaveBeenCalledWith(expect.objectContaining({ pathname: '/shopping/money' }));
   });
 
+  it('only offers to finish a trip for items bought at the chosen shop (#5)', async () => {
+    viewAs(DEMO_IDS.helper);
+    useShopping.setState({ items: useShopping.getState().items.map((i) => ({ ...i, checked: i.id === 'si_eggs' })) });
+    await render(<StoreModeScreen />);
+    expect(screen.getByTestId('finish-trip')).toBeTruthy();
+    await fireEvent.press(screen.getByTestId('store-shop-wetMarket'));
+    expect(screen.queryByTestId('finish-trip')).toBeNull();
+  });
+
+  it('shows the family answer in the reader language (#7)', async () => {
+    viewAs(DEMO_IDS.helper);
+    const item = { ...useShopping.getState().items.find((i) => i.id === 'si_chicken')! };
+    const answered = { ...item, substitution: { ...item.substitution!, answer: { text: 'Buy thighs', lang: 'en' } } };
+    await render(<ItemRow item={answered} />);
+    expect(await screen.findByText('[id] Buy thighs')).toBeTruthy();
+    expect(screen.queryByText(/💬 Buy thighs/)).toBeNull();
+  });
+
   it('is unavailable to viewers', async () => {
     viewAs(DEMO_IDS.viewer);
     await render(<StoreModeScreen />);
@@ -139,6 +195,10 @@ describe('PantryScreen (D5)', () => {
     await fireEvent.press(screen.getByTestId('pantry-add'));
     expect(useShopping.getState().pantry.some((p) => p.name.text === 'Kicap')).toBe(true);
     await fireEvent.press(screen.getByTestId('pantry-remove-pi_salt'));
+    pressAlertButton('cancel');
+    expect(useShopping.getState().pantry.some((p) => p.id === 'pi_salt')).toBe(true);
+    await fireEvent.press(screen.getByTestId('pantry-remove-pi_salt'));
+    pressAlertButton('destructive');
     expect(useShopping.getState().pantry.some((p) => p.id === 'pi_salt')).toBe(false);
   });
 });
@@ -183,6 +243,37 @@ describe('MoneyScreen (E1–E3)', () => {
     await fireEvent.press(screen.getByTestId('prev-month'));
     expect(screen.getByTestId('summary-month').props.children).toBe('2026-10');
     await fireEvent.press(screen.getByTestId('next-month'));
+  });
+
+  it('rejects a top-up request over the cap with an amount message (#11)', async () => {
+    viewAs(DEMO_IDS.helper);
+    await render(<MoneyScreen />);
+    await fireEvent.changeText(screen.getByTestId('request-amount'), '20000');
+    await fireEvent.changeText(screen.getByTestId('request-reason'), 'Aircon');
+    await fireEvent.press(screen.getByTestId('send-request'));
+    expect(screen.getByText('Enter an amount like 12.50')).toBeTruthy();
+    expect(screen.queryByText('Please say what it was for')).toBeNull();
+    await fireEvent.changeText(screen.getByTestId('request-amount'), '20');
+    await fireEvent.changeText(screen.getByTestId('request-reason'), ' ');
+    await fireEvent.press(screen.getByTestId('send-request'));
+    expect(screen.getByText('Please say what it was for')).toBeTruthy();
+  });
+
+  it('shows local dates, translated notes and labelled month buttons (#6, #7, #9)', async () => {
+    viewAs(DEMO_IDS.owner);
+    const early = new Date(2026, 10, 19, 2, 30).toISOString();
+    useWallet.setState({
+      topUps: [],
+      spends: [{ id: 'sp_early', amountCents: 500, note: { text: 'Roti', lang: 'id' }, status: 'pending', spentBy: DEMO_IDS.helper, at: early, tripId: 'trip_early' }],
+    });
+    useShopping.setState({ trips: [{ id: 'trip_early', at: early, by: DEMO_IDS.helper, itemNames: [{ text: 'Kuih lapis', lang: 'id' }] }] });
+    await render(<MoneyScreen />);
+    expect(screen.getAllByText(/2026-11-19/).length).toBeGreaterThan(0);
+    expect(screen.queryByText(/2026-11-18/)).toBeNull();
+    expect(await screen.findByText(/\[en\] Kuih lapis/)).toBeTruthy();
+    expect(await screen.findByText(/· \[en\] Roti$/)).toBeTruthy();
+    expect(screen.getByLabelText('Previous month')).toBeTruthy();
+    expect(screen.getByLabelText('Next month')).toBeTruthy();
   });
 
   it('viewer sees a read-only wallet', async () => {

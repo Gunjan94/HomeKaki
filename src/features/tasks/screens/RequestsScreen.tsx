@@ -7,7 +7,7 @@ import { can } from '@/core/session/permissions';
 import { memberName, useCurrentMember, useSession } from '@/core/session/session-store';
 import { colors } from '@/core/theme/tokens';
 import { AppText, Button, Card, Chip, EmptyState, Pill, Row, Screen, SectionHeader, TextField, TranslatedText } from '@/core/ui';
-import { formatCents } from '../components/format';
+import { formatSGD } from '@/features/shopping/domain/petty-cash';
 import { availableResolutions, canAdvance, REQUEST_ICONS, REQUEST_KINDS } from '../domain/requests';
 import type { HelperRequest, RequestKind, RequestStatus } from '../domain/types';
 import { parseAmountCents } from '../domain/validation';
@@ -84,7 +84,13 @@ function RequestCard({ request: r, canResolve }: { readonly request: HelperReque
   const { t } = useT('tasks');
   const me = useCurrentMember();
   const members = useSession((s) => s.members);
-  const resolve = (kind: 'task' | 'shopping' | 'topUp') => me && useTasks.getState().resolveRequest(r.id, kind, me.id);
+  const [error, setError] = useState<string | null>(null);
+  const resolve = (kind: 'task' | 'shopping' | 'topUp') => {
+    if (!me) return;
+    const res = useTasks.getState().resolveRequest(r.id, kind, me.id);
+    setError(res.ok ? null : res.error);
+  };
+  const advance = (status: RequestStatus) => me && useTasks.getState().setRequestStatus(r.id, status, me.id);
   return (
     <Card testID={`request-${r.id}`}>
       <Row>
@@ -92,7 +98,7 @@ function RequestCard({ request: r, canResolve }: { readonly request: HelperReque
         <View style={{ flex: 1, gap: 2 }}>
           <TranslatedText text={r.text} lang={r.lang} />
           <AppText variant="caption" muted>
-            {[t(`requests.kinds.${r.kind}`), r.amountCents !== undefined ? formatCents(r.amountCents) : '', memberName(members, r.createdBy)].filter(Boolean).join(' · ')}
+            {[t(`requests.kinds.${r.kind}`), r.amountCents !== undefined ? formatSGD(r.amountCents) : '', memberName(members, r.createdBy)].filter(Boolean).join(' · ')}
           </AppText>
         </View>
         <Pill label={t(`requests.status.${r.status}`)} tone={STATUS_TONE[r.status]} />
@@ -100,15 +106,16 @@ function RequestCard({ request: r, canResolve }: { readonly request: HelperReque
       {r.resolutions.length > 0 ? (
         <AppText variant="caption" muted>{r.resolutions.map((x) => t(`requests.resolved.${x.kind}`)).join(' · ')}</AppText>
       ) : null}
+      {error ? <AppText color={colors.danger} testID={`request-error-${r.id}`}>{t(`errors.${error}`)}</AppText> : null}
       {canResolve && r.status !== 'done' ? (
         <Row wrap>
           {availableResolutions(r).map((k) => (
             <Button key={k} compact kind="secondary" label={t(`requests.to.${k}`)} onPress={() => resolve(k)} testID={`resolve-${r.id}-${k}`} />
           ))}
           {canAdvance(r.status, 'approved') ? (
-            <Button compact kind="secondary" label={t('requests.approve')} onPress={() => useTasks.getState().setRequestStatus(r.id, 'approved')} testID={`approve-${r.id}`} />
+            <Button compact kind="secondary" label={t('requests.approve')} onPress={() => advance('approved')} testID={`approve-${r.id}`} />
           ) : null}
-          <Button compact kind="success" label={t('requests.markDone')} onPress={() => useTasks.getState().setRequestStatus(r.id, 'done')} testID={`done-${r.id}`} />
+          <Button compact kind="success" label={t('requests.markDone')} onPress={() => advance('done')} testID={`done-${r.id}`} />
         </Row>
       ) : null}
     </Card>

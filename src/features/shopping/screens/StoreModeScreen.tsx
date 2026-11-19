@@ -7,7 +7,7 @@ import { useCurrentMember, useCurrentRole } from '@/core/session/session-store';
 import { AppText, Button, Card, Chip, EmptyState, Row, Screen, TextField } from '@/core/ui';
 import { SHOP_ICONS, SHOPS, type Shop } from '../domain/categories';
 import { translateGroceryName } from '../domain/dictionary';
-import type { ShoppingItem } from '../domain/items';
+import { availableAt, type ShoppingItem } from '../domain/items';
 import { ItemRow } from '../components/ItemRow';
 import { useShopping } from '../store';
 
@@ -22,7 +22,7 @@ export function StoreModeScreen() {
   const [shop, setShop] = useState<Shop | undefined>(undefined);
   const memberId = me?.id ?? '';
 
-  const visible = useMemo(() => items.filter((i) => !shop || !i.shop || i.shop === shop), [items, shop]);
+  const visible = useMemo(() => items.filter((i) => availableAt(i, shop)), [items, shop]);
   const open = visible.filter((i) => !i.checked);
   const done = visible.filter((i) => i.checked);
 
@@ -46,7 +46,7 @@ export function StoreModeScreen() {
     <Screen
       testID="store-mode"
       subtitle={t('store.remaining', { count: open.length })}
-      footer={items.some((i) => i.checked) ? <Button kind="success" icon="✅" label={t('store.finishTrip')} onPress={finish} testID="finish-trip" /> : undefined}
+      footer={done.length > 0 ? <Button kind="success" icon="✅" label={t('store.finishTrip')} onPress={finish} testID="finish-trip" /> : undefined}
     >
       <Stack.Screen options={{ title: t('store.title') }} />
       <AppText variant="caption" muted>{t('store.chooseShop')}</AppText>

@@ -58,7 +58,8 @@
     "newStep": "添加步骤",
     "photo": "参考照片",
     "proofRequired": "完成后需拍照",
-    "urgent": "紧急（休息日也显示）"
+    "urgent": "紧急（休息日也显示）",
+    "removeStep": "删除第 {{n}} 步"
   },
   "templatesPicker": {
     "search": "搜索任务库"
@@ -86,7 +87,9 @@
     "title": "任务",
     "by": "来自 {{name}}",
     "proofNeeded": "需要照片",
-    "responseBy": "{{status}} — {{name}}"
+    "responseBy": "{{status}} — {{name}}",
+    "deleteTitle": "删除这项任务？",
+    "deleteBody": "它的记录、留言和回复也会一起删除。"
   },
   "respond": {
     "done": "完成",
@@ -174,7 +177,10 @@
     "notFound": "此任务已不存在",
     "proofRequired": "请先拍完成照片",
     "alreadyDone": "已完成",
-    "invalid": "请检查输入"
+    "invalid": "请检查输入",
+    "forbidden": "你没有权限这样做",
+    "notScheduled": "这项任务那天没有安排",
+    "convertFailed": "无法转换这个请求"
   },
   "templates": {
     "sweepFloor": "扫地",

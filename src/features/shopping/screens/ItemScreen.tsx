@@ -1,18 +1,25 @@
 import { router, Stack, useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
+import { Alert } from 'react-native';
 
 import { useT } from '@/core/i18n';
 import { can, isFamilyRole } from '@/core/session/permissions';
 import { useCurrentMember, useCurrentRole } from '@/core/session/session-store';
+import { colors } from '@/core/theme/tokens';
 import { AppText, Button, Card, Chip, EmptyState, Row, Screen, SectionHeader, TextField, TranslatedText } from '@/core/ui';
 import {
   CATEGORIES, CATEGORY_ICONS, DIET_BADGES, DIET_ICONS, SHOP_ICONS, SHOPS, UNITS,
   type Category, type DietBadge, type Shop, type Unit,
 } from '../domain/categories';
 import { searchGrocery, type DictLang } from '../domain/dictionary';
-import type { ShoppingItem } from '../domain/items';
+import { itemInputError, type ItemInputError, type ShoppingItem } from '../domain/items';
 import { PhotoField } from '../components/PhotoField';
 import { useShopping } from '../store';
+
+type ErrorField = 'name' | 'quantity' | 'brandNote' | 'form';
+const ERROR_FIELD: Record<ItemInputError, ErrorField> = {
+  nameRequired: 'name', nameTooLong: 'name', quantityTooLong: 'quantity', brandTooLong: 'brandNote', invalid: 'form',
+};
 
 /** D2/D3/D7 — add or edit an item; D4 — family answers a substitution question here. */
 export function ItemScreen() {
@@ -49,22 +56,34 @@ function ItemForm({ existing }: { existing?: ShoppingItem }) {
   const [category, setCategory] = useState<Category | undefined>(existing?.category);
   const [shop, setShop] = useState<Shop | undefined>(existing?.shop);
   const [diet, setDiet] = useState<readonly DietBadge[]>(existing?.diet ?? []);
-  const [error, setError] = useState<string | undefined>();
+  const [error, setError] = useState<{ field: ErrorField; message: string } | undefined>();
 
   const suggestions = existing ? [] : searchGrocery(name, lang).filter((e) => (e.names[lang as DictLang] ?? e.names.en) !== name);
   const toggleDiet = (d: DietBadge) => setDiet(diet.includes(d) ? diet.filter((x) => x !== d) : [...diet, d]);
 
+  const fieldError = (field: ErrorField) => (error?.field === field ? error.message : undefined);
   const save = () => {
-    if (!name.trim()) {
-      setError(t('item.nameRequired'));
-      return;
-    }
     const nameLang = existing && existing.name.text === name ? existing.name.lang : lang;
     const input = { name: { text: name, lang: nameLang }, quantity, unit, brandNote, photoUri, category, shop, diet: [...diet] };
+    const invalid = itemInputError(input);
+    if (invalid) return setError({ field: ERROR_FIELD[invalid], message: t(`item.${invalid}`) });
     const ok = existing ? updateItem(existing.id, input, memberId) : addItem(input, memberId) !== null;
+    // Input is valid at this point, so a refusal means the store's role check said no.
     if (ok) router.back();
-    else setError(t('item.nameRequired'));
+    else setError({ field: 'form', message: t('item.noPermission') });
   };
+  const confirmDelete = (item: ShoppingItem) =>
+    Alert.alert(t('item.deleteTitle', { name: item.name.text }), undefined, [
+      { text: t('common:actions.cancel'), style: 'cancel' },
+      {
+        text: t('common:actions.delete'),
+        style: 'destructive',
+        onPress: () => {
+          removeItem(item.id, memberId);
+          router.back();
+        },
+      },
+    ]);
 
   return (
     <Screen
@@ -76,7 +95,7 @@ function ItemForm({ existing }: { existing?: ShoppingItem }) {
       {existing?.substitution ? <SubstitutionCard item={existing} canAnswer={isFamilyRole(role)} /> : null}
 
       <TextField label={t('item.name')} value={name} onChangeText={(v) => { setName(v); setError(undefined); }}
-        placeholder={t('item.namePlaceholder')} error={error} testID="item-name" />
+        placeholder={t('item.namePlaceholder')} error={fieldError('name')} testID="item-name" />
       {suggestions.length > 0 ? (
         <Row wrap>
           {suggestions.map((e) => (
@@ -89,11 +108,11 @@ function ItemForm({ existing }: { existing?: ShoppingItem }) {
         </Row>
       ) : null}
 
-      <TextField label={t('item.quantity')} value={quantity} onChangeText={setQuantity} keyboardType="default" testID="item-qty" />
+      <TextField label={t('item.quantity')} value={quantity} onChangeText={setQuantity} keyboardType="default" error={fieldError('quantity')} testID="item-qty" />
       <ChipGroup label={t('item.unit')}>
         {UNITS.map((u) => <Chip key={u} label={t(`units.${u}`)} selected={unit === u} onPress={() => setUnit(unit === u ? undefined : u)} />)}
       </ChipGroup>
-      <TextField label={t('item.brandNote')} value={brandNote} onChangeText={setBrandNote} placeholder={t('item.brandPlaceholder')} testID="item-brand" />
+      <TextField label={t('item.brandNote')} value={brandNote} onChangeText={setBrandNote} placeholder={t('item.brandPlaceholder')} error={fieldError('brandNote')} testID="item-brand" />
       <PhotoField label={t('item.photo')} uri={photoUri} onChange={setPhotoUri} testID="item-photo" />
 
       <ChipGroup label={t('item.category')}>
@@ -113,12 +132,9 @@ function ItemForm({ existing }: { existing?: ShoppingItem }) {
         ))}
       </ChipGroup>
 
+      {fieldError('form') ? <AppText color={colors.danger} testID="item-error">{fieldError('form')}</AppText> : null}
       {existing && canEdit ? (
-        <Button kind="danger" icon="🗑️" label={t('item.delete')} testID="delete-item"
-          onPress={() => {
-            removeItem(existing.id, memberId);
-            router.back();
-          }} />
+        <Button kind="danger" icon="🗑️" label={t('item.delete')} testID="delete-item" onPress={() => confirmDelete(existing)} />
       ) : null}
     </Screen>
   );

@@ -108,3 +108,18 @@ export function upcomingOccurrences(task: Schedulable, days: number, exceptions:
   const from = todayKey();
   return occurrencesInRange(task, from, addDays(from, days - 1), exceptions);
 }
+
+/** The date an occurrence actually falls on after moves, or null when it was skipped or never existed. */
+export function occurrenceDate(task: Schedulable, originalDateKey: string, exceptions: readonly OccurrenceException[] = []): string | null {
+  if (!occursOn(task.repeat, originalDateKey, task.startDateKey)) return null;
+  const e = exceptions.find((x) => x.taskId === task.id && x.originalDateKey === originalDateKey);
+  if (!e) return originalDateKey;
+  return e.kind === 'move' ? e.toDateKey : null;
+}
+
+const LOOKAHEAD_DAYS = 400;
+
+/** The next occurrence from today (clock-aware) within about a year, for links that need a real date. */
+export function nextOccurrence(task: Schedulable, exceptions: readonly OccurrenceException[] = []): Occurrence | null {
+  return upcomingOccurrences(task, LOOKAHEAD_DAYS, exceptions)[0] ?? null;
+}

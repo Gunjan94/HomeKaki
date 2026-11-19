@@ -1,6 +1,7 @@
 import { fireEvent, render, screen } from '@testing-library/react-native';
 import * as ImagePicker from 'expo-image-picker';
 import { router, useLocalSearchParams } from 'expo-router';
+import { Alert, type AlertButton } from 'react-native';
 
 import { useAlerts } from '@/core/alerts/store';
 import { registerTopUpRequester } from '@/core/contracts/petty-cash';
@@ -31,6 +32,10 @@ jest.mock('expo-image-picker', () => ({
 const TODAY = '2026-11-19';
 const params = useLocalSearchParams as jest.Mock;
 const as = (id: string) => useSession.getState().switchMember(id);
+const pressAlertButton = (style: AlertButton['style']) => {
+  const buttons = (Alert.alert as jest.Mock).mock.calls.at(-1)?.[2] as AlertButton[];
+  buttons.find((b) => b.style === style)?.onPress?.();
+};
 
 beforeAll(() => initI18n('en'));
 beforeEach(() => {
@@ -38,6 +43,7 @@ beforeEach(() => {
   resetAllStores();
   jest.clearAllMocks();
   params.mockReturnValue({});
+  jest.spyOn(Alert, 'alert').mockImplementation(() => undefined);
 });
 afterAll(() => resetClock());
 
@@ -120,7 +126,28 @@ describe('TaskDetailScreen', () => {
     await fireEvent.press(screen.getByTestId('task-edit'));
     expect(router.push).toHaveBeenCalledWith('/tasks/new?id=task_lunch');
     await fireEvent.press(screen.getByTestId('task-delete'));
+    expect(Alert.alert).toHaveBeenCalledWith('Delete this task?', expect.any(String), expect.any(Array));
+    pressAlertButton('cancel');
+    expect(useTasks.getState().tasks.some((t) => t.id === 'task_lunch')).toBe(true);
+    await fireEvent.press(screen.getByTestId('task-delete'));
+    pressAlertButton('destructive');
     expect(useTasks.getState().tasks.some((t) => t.id === 'task_lunch')).toBe(false);
+    expect(router.back).toHaveBeenCalled();
+  });
+  it('shows the date a moved occurrence now falls on (#1)', async () => {
+    const id = (useTasks.getState().addTask({ title: 'Iron', lang: 'en', icon: '👔', repeat: { kind: 'daily' }, startDateKey: '2026-11-01', time: '18:00', createdBy: DEMO_IDS.owner }) as { value: string }).value;
+    useTasks.getState().reschedule(id, '2026-11-18', TODAY);
+    params.mockReturnValue({ id, date: '2026-11-18' });
+    await render(<TaskDetailScreen />);
+    expect(screen.getByText(/^Today · 18:00/)).toBeTruthy();
+    expect(screen.getByText('To do')).toBeTruthy();
+    expect(screen.queryByText('Not started')).toBeNull();
+  });
+  it('does not offer answers for a date the task does not occur on (#2)', async () => {
+    as(DEMO_IDS.helper);
+    params.mockReturnValue({ id: 'task_bills', date: TODAY });
+    await render(<TaskDetailScreen />);
+    expect(screen.queryByTestId('response-panel')).toBeNull();
   });
   it('shows not found', async () => {
     params.mockReturnValue({ id: 'missing' });
@@ -156,6 +183,7 @@ describe('NewTaskScreen', () => {
     await fireEvent.press(screen.getByTestId('day-2'));
     await fireEvent.changeText(screen.getByTestId('task-new-step'), 'Mist leaves');
     await fireEvent.press(screen.getByTestId('task-add-step'));
+    expect(screen.getByLabelText('Remove step 1')).toBeTruthy();
     await fireEvent.press(screen.getByTestId('task-save'));
     expect(useTasks.getState().tasks.at(-1)).toMatchObject({ title: 'Water orchids', repeat: { kind: 'weekly', daysOfWeek: [2] } });
   });
@@ -195,6 +223,19 @@ describe('RequestsScreen', () => {
     expect(screen.getByTestId(`request-${r.id}`)).toHaveTextContent(/Sent/);
     expect(screen.queryByTestId(`resolve-${r.id}-topUp`)).toBeNull();
   });
+  it('formats request amounts like the wallet (#14)', async () => {
+    as(DEMO_IDS.helper);
+    useTasks.getState().addRequest(DEMO_IDS.helper, { kind: 'needMoney', text: 'Aircon', lang: 'id', amountCents: 120000 });
+    await render(<RequestsScreen />);
+    expect(screen.getByText(/S\$1,200\.00/)).toBeTruthy();
+  });
+  it('shows an error when a conversion fails (#4)', async () => {
+    useTasks.getState().addRequest(DEMO_IDS.helper, { kind: 'question', text: 'x'.repeat(150), lang: 'en' });
+    const id = useTasks.getState().requests[0].id;
+    await render(<RequestsScreen />);
+    await fireEvent.press(screen.getByTestId(`resolve-${id}-task`));
+    expect(screen.getByTestId(`request-error-${id}`)).toHaveTextContent("Couldn't convert this request");
+  });
   it('family marks new requests seen and resolves in one tap', async () => {
     const topUp = jest.fn(() => 'tu1');
     registerTopUpRequester(topUp);
@@ -221,6 +262,8 @@ describe('TasksScreen', () => {
     expect(screen.getByTestId(`week-task_tuition@${TODAY}`)).toHaveTextContent(/moved from Today/);
     await fireEvent.press(screen.getByTestId('tab-all'));
     expect(screen.getByTestId('all-task_bills')).toHaveTextContent(/Monthly on day 5/);
+    await fireEvent.press(screen.getByTestId('all-task_bills'));
+    expect(router.push).toHaveBeenCalledWith('/tasks/task_bills?date=2026-12-05');
     await fireEvent.press(screen.getByTestId('tasks-new'));
     expect(router.push).toHaveBeenCalledWith('/tasks/new');
   });

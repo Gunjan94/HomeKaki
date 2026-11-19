@@ -11,13 +11,19 @@ import { AppText, Button, Card, Chip, EmptyState, ListRow, Row, Screen, SectionH
 import { describeRepeat } from '../components/format';
 import { StatusPill } from '../components/StatusPill';
 import { WeekView } from '../components/WeekView';
-import { occurrencesOnDate } from '../domain/recurrence';
+import { nextOccurrence, occurrencesOnDate } from '../domain/recurrence';
 import { openRequestCount } from '../domain/requests';
 import { liveStatus } from '../domain/schedule';
+import type { OccurrenceException, Task } from '../domain/types';
 import { completionFor, useTasks } from '../store';
 import { taskHref } from '../today';
 
 type Tab = 'today' | 'week' | 'all';
+
+/** "All" links to a real occurrence so answers are never recorded for a day the task doesn't happen. */
+function linkDate(task: Task, exceptions: readonly OccurrenceException[], today: string): string {
+  return nextOccurrence(task, exceptions)?.originalDateKey ?? (task.repeat.kind === 'once' ? task.repeat.dateKey : today);
+}
 
 /** Family task hub: live status today (B9), week view with reschedule (B11), all tasks. */
 export function TasksScreen() {
@@ -73,7 +79,7 @@ export function TasksScreen() {
           {tasks.map((task) => (
             <ListRow key={task.id} icon={task.icon} title={task.title}
               subtitle={[describeRepeat(task.repeat, today, t), task.time ?? t('anytime'), memberName(members, task.createdBy)].join(' · ')}
-              onPress={() => router.push(taskHref(task.id, today) as never)} testID={`all-${task.id}`} />
+              onPress={() => router.push(taskHref(task.id, linkDate(task, exceptions, today)) as never)} testID={`all-${task.id}`} />
           ))}
         </Card>
       ) : null}

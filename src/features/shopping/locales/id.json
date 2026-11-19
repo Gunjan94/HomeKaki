@@ -77,7 +77,13 @@
     "photo": "Foto produk yang tepat",
     "delete": "Hapus dari daftar",
     "notFound": "Barang ini sudah tidak ada di daftar.",
-    "readOnly": "Anda bisa melihat daftar tetapi tidak bisa mengubahnya."
+    "readOnly": "Anda bisa melihat daftar tetapi tidak bisa mengubahnya.",
+    "nameTooLong": "Nama terlalu panjang",
+    "quantityTooLong": "Jumlah terlalu panjang",
+    "brandTooLong": "Catatan terlalu panjang",
+    "invalid": "Mohon periksa isiannya",
+    "noPermission": "Anda tidak bisa mengubah daftar belanja",
+    "deleteTitle": "Hapus {{name}} dari daftar?"
   },
   "photo": {
     "take": "Ambil foto",
@@ -121,7 +127,8 @@
       "full": "Penuh",
       "low": "Menipis",
       "out": "Habis"
-    }
+    },
+    "removeTitle": "Hapus {{name}} dari persediaan?"
   },
   "money": {
     "title": "Uang belanja",
@@ -175,6 +182,7 @@
       "requested": "Diminta",
       "completed": "Selesai",
       "declined": "Ditolak"
-    }
+    },
+    "requestFailed": "Permintaan tidak bisa dikirim"
   }
 }
