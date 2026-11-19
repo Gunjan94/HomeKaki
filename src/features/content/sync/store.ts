@@ -23,12 +23,16 @@ interface OutboxActions {
 const KEEP_SENT = 20;
 let transport: OutboxTransport | null = null;
 let inFlight: Promise<void> | null = null;
+let again = false;
 let retryTimer: ReturnType<typeof setTimeout> | null = null;
 
 /** The sync adapter registers here. Until one does (demo mode), mutations simply wait in the outbox. */
 export function registerOutboxTransport(fn: OutboxTransport | null): void {
   transport = fn;
-  if (!fn && retryTimer) {
+  if (fn) {
+    // Entries persisted by an earlier session would otherwise wait for the next enqueue.
+    void useOutbox.getState().flush();
+  } else if (retryTimer) {
     clearTimeout(retryTimer);
     retryTimer = null;
   }
@@ -76,9 +80,21 @@ export const useOutbox = createPersistedStore<OutboxData, OutboxActions>('conten
       void get().flush();
     },
     flush: () => {
-      inFlight ??= run().finally(() => {
-        inFlight = null;
-      });
+      if (inFlight) {
+        // Something changed while a run was going (new entry, new transport): go round once more.
+        again = true;
+        return inFlight;
+      }
+      inFlight = (async () => {
+        try {
+          do {
+            again = false;
+            await run();
+          } while (again);
+        } finally {
+          inFlight = null;
+        }
+      })();
       return inFlight;
     },
   };

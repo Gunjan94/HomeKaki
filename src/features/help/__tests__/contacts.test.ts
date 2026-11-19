@@ -3,7 +3,7 @@ import { canManageEmergencyContacts, parseContactInput } from '../domain/contact
 describe('emergency contact input', () => {
   it('accepts a trimmed label and a phone number', () => {
     const r = parseContactInput({ label: '  Auntie Lee (neighbour) ', phone: '+65 9000 1111', note: '' });
-    expect(r).toEqual({ ok: true, value: { label: 'Auntie Lee (neighbour)', phone: '+6590001111', note: undefined } });
+    expect(r).toEqual({ ok: true, value: { label: 'Auntie Lee (neighbour)', phone: '+6590001111', note: undefined, lang: 'en' } });
   });
 
   it('keeps a note when given', () => {

@@ -45,7 +45,19 @@ describe('data export (O2)', () => {
 
   it('handles missing or malformed fields', () => {
     const r = redactForMember({ settings: { privateNotes: 'x', notificationPrefs: null } }, 'm') as Record<string, Record<string, unknown>>;
-    expect(r.settings).toEqual({ privateNotes: [], translationFeedback: [], notificationPrefs: {} });
+    expect(r.settings).toEqual({ privateNotes: [], notificationPrefs: {} });
+  });
+
+  it('never leaks other members’ translation reports, notification prefs or nationality', () => {
+    const stores = {
+      contentFeedback: { items: [{ id: 'fb1', reporterId: DEMO_IDS.helper }, { id: 'fb2', reporterId: DEMO_IDS.viewer }] },
+      contentNotificationPrefs: { byMember: { [DEMO_IDS.helper]: { enabled: true }, [DEMO_IDS.viewer]: { enabled: false } } },
+      help: { contacts: [{ id: 'ec1' }], nationalityByMember: { [DEMO_IDS.helper]: 'philippines', [DEMO_IDS.owner]: 'singapore' } },
+    };
+    const r = redactForMember(stores, DEMO_IDS.helper) as Record<string, Record<string, unknown>>;
+    expect(r.contentFeedback.items).toEqual([{ id: 'fb1', reporterId: DEMO_IDS.helper }]);
+    expect(r.contentNotificationPrefs.byMember).toEqual({ [DEMO_IDS.helper]: { enabled: true } });
+    expect(r.help).toEqual({ contacts: [{ id: 'ec1' }], nationalityByMember: { [DEMO_IDS.helper]: 'philippines' } });
   });
 
   it('builds a full export document for the current member', () => {

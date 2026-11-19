@@ -8,10 +8,8 @@ import { canReviewFeedback, sortForReview, visibleFeedback, type TranslationFeed
 import { useTranslationFeedback } from '../feedback/store';
 
 const languageName = (code: string) => LANGUAGES.find((l) => l.code === code)?.nativeName ?? code;
-const shortDate = (iso: string) => {
-  const d = new Date(iso);
-  return `${d.getDate()}/${d.getMonth() + 1} ${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
-};
+const shortDate = (iso: string, locale: string) =>
+  new Intl.DateTimeFormat(locale, { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }).format(new Date(iso));
 
 /** J5 — employers review every "translation unclear" report; others see their own. */
 export function FeedbackReviewScreen() {
@@ -37,13 +35,13 @@ export function FeedbackReviewScreen() {
 }
 
 function FeedbackCard({ f, reporter, onResolve }: { f: TranslationFeedback; reporter: string; onResolve?: () => void }) {
-  const { t } = useT('content');
+  const { t, i18n } = useT('content');
   const open = f.status === 'open';
   return (
     <Card tone={open ? 'default' : 'muted'} testID={`feedback-${f.id}`}>
       <Row>
         <Pill label={open ? t('feedback.statusOpen') : t('feedback.statusResolved')} tone={open ? 'warning' : 'success'} />
-        <AppText variant="caption" muted>{`${t('feedback.from', { name: reporter })} · ${shortDate(f.createdAt)}`}</AppText>
+        <AppText variant="caption" muted>{`${t('feedback.from', { name: reporter })} · ${shortDate(f.createdAt, i18n.language)}`}</AppText>
       </Row>
       <AppText variant="caption" muted>{t('feedback.original', { language: languageName(f.sourceLang) })}</AppText>
       <AppText variant="bodyLarge">{f.originalText}</AppText>

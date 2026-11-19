@@ -4,6 +4,9 @@ import { now } from '@/core/data/clock';
 import { resetAllStores } from '@/core/data/persisted-store';
 import { useSession } from '@/core/session/session-store';
 import type { Member } from '@/core/session/types';
+import { wipeContentMember } from '@/features/content/privacy';
+import { useHelpStore } from '@/features/help/store';
+import { useHouseholdStore } from '@/features/household/store';
 import { buildDataExport, buildLeaveHistoryExport, parsePersisted, STORAGE_PREFIX, storesFromEntries } from './domain/export';
 import { useSettingsStore } from './store';
 
@@ -38,6 +41,9 @@ export async function deleteMyAccount(member: Member): Promise<DeleteOutcome> {
     return 'householdDeleted';
   }
   useSettingsStore.getState().wipeMember(member.id);
+  wipeContentMember(member.id);
+  useHelpStore.getState().wipeMember(member.id);
+  useHouseholdStore.getState().wipeMember(member.id);
   useSession.getState().removeMember(member.id);
   return 'memberDeleted';
 }

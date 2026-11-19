@@ -1,4 +1,4 @@
-import { act, fireEvent, render, screen } from '@testing-library/react-native';
+import { act, fireEvent, render, screen, waitFor } from '@testing-library/react-native';
 import { router, useLocalSearchParams } from 'expo-router';
 import { Linking, Share } from 'react-native';
 
@@ -8,6 +8,7 @@ import { resetAllStores } from '@/core/data/persisted-store';
 import { DEMO_IDS } from '@/core/demo/household-seed';
 import { i18n, initI18n } from '@/core/i18n';
 import { selectCurrentMember, useSession } from '@/core/session/session-store';
+import * as settingsServices from '@/features/settings/services';
 import { HouseholdScreen } from '../screens/HouseholdScreen';
 import { InviteScreen } from '../screens/InviteScreen';
 import { MemberScreen } from '../screens/MemberScreen';
@@ -60,6 +61,21 @@ describe('MoreScreen', () => {
     expect(screen.queryByTestId('more-invite')).toBeNull();
     expect(screen.queryByTestId('more-new-household')).toBeNull();
   });
+
+  it('hides "new household" from everyone but the owner', async () => {
+    for (const id of [DEMO_IDS.coEmployer, DEMO_IDS.family, DEMO_IDS.viewer]) {
+      await as(id);
+      const r = await render(<MoreScreen />);
+      expect(screen.queryByTestId('more-new-household')).toBeNull();
+      await r.unmount();
+    }
+  });
+
+  it('offers "new household" when there is no household yet', async () => {
+    await act(() => useSession.setState({ household: null, members: [], currentMemberId: null }));
+    await render(<MoreScreen />);
+    expect(screen.getByTestId('more-new-household')).toBeTruthy();
+  });
 });
 
 describe('HouseholdScreen', () => {
@@ -95,10 +111,11 @@ describe('EditProfileScreen', () => {
     expect(router.back).toHaveBeenCalled();
   });
 
-  it('is blocked for co-employers', async () => {
+  it('is blocked for co-employers, with the right message', async () => {
     await as(DEMO_IDS.coEmployer);
     await render(<EditProfileScreen />);
     expect(screen.queryByTestId('profile-save')).toBeNull();
+    expect(screen.getByText('Only the owner can edit the household profile.')).toBeTruthy();
   });
 });
 
@@ -126,6 +143,7 @@ describe('OnboardingScreen (A2 + A3)', () => {
     await fireEvent.press(screen.getByTestId('wizard-next'));
     expect(screen.getByText('Please enter a name')).toBeTruthy();
     await fireEvent.changeText(screen.getByTestId('member-name-0'), 'Maria');
+    await fireEvent.press(screen.getByTestId('member-lang-0-tl'));
     await fireEvent.press(screen.getByTestId('wizard-next'));
 
     expect(screen.getByTestId('starter-starter.petWalk')).toBeTruthy();
@@ -133,14 +151,38 @@ describe('OnboardingScreen (A2 + A3)', () => {
     expect(screen.queryByTestId('starter-starter.elderlyMeds')).toBeNull();
     await fireEvent.press(screen.getByTestId('starter-starter.garden'));
     await fireEvent.press(screen.getByTestId('wizard-finish'));
+    expect(useSession.getState().household?.name).toBe('Tan Family');
+    expect(screen.getByTestId('wizard-replace-warning')).toBeTruthy();
+    await fireEvent.press(screen.getByTestId('wizard-replace-confirm'));
 
     const s = useSession.getState();
     expect(s.household).toMatchObject({ name: 'Lim Family', homeType: 'landed', cultures: ['malayMuslim'], restDayOfWeek: 0, care: { pets: true, elderly: false } });
-    expect(s.members.map((m) => [m.displayName, m.role])).toEqual([['Aisha', 'owner'], ['Maria', 'helper']]);
+    expect(s.members.map((m) => [m.displayName, m.role, m.language])).toEqual([['Aisha', 'owner', 'en'], ['Maria', 'helper', 'tl']]);
     expect(drafts.some((d) => d.templateId === 'starter.garden')).toBe(false);
     expect(drafts.some((d) => d.templateId === 'starter.petWalk')).toBe(true);
     expect(drafts.every((d) => d.createdBy === selectCurrentMember(s)?.id)).toBe(true);
     expect(router.replace).toHaveBeenCalledWith('/household');
+  });
+
+  it('is blocked for anyone who may not create a household', async () => {
+    for (const id of [DEMO_IDS.coEmployer, DEMO_IDS.family, DEMO_IDS.viewer, DEMO_IDS.helper]) {
+      await as(id);
+      const r = await render(<OnboardingScreen />);
+      expect(screen.getByText('Only the household owner can create a new household.')).toBeTruthy();
+      expect(screen.queryByTestId('wizard-next')).toBeNull();
+      await r.unmount();
+    }
+  });
+
+  it('creates the first household straight away when there is none', async () => {
+    await act(() => useSession.setState({ household: null, members: [], currentMemberId: null }));
+    await render(<OnboardingScreen />);
+    await fireEvent.changeText(screen.getByTestId('profile-name'), 'Ng Home');
+    await fireEvent.changeText(screen.getByTestId('owner-name'), 'Wei');
+    for (let i = 0; i < 3; i++) await fireEvent.press(screen.getByTestId('wizard-next'));
+    await fireEvent.press(screen.getByTestId('wizard-finish'));
+    expect(screen.queryByTestId('wizard-replace-warning')).toBeNull();
+    expect(useSession.getState().household?.name).toBe('Ng Home');
   });
 
   it('can go back a step', async () => {
@@ -262,6 +304,17 @@ describe('MemberScreen', () => {
     expect(useSession.getState().members.some((m) => m.id === DEMO_IDS.helper)).toBe(true);
     await fireEvent.press(screen.getByTestId('member-remove'));
     expect(useSession.getState().members.some((m) => m.id === DEMO_IDS.helper)).toBe(false);
+    (useLocalSearchParams as jest.Mock).mockReturnValue({});
+  });
+
+  it('shows an error instead of failing silently when the leave export fails', async () => {
+    const spy = jest.spyOn(settingsServices, 'exportLeaveHistory').mockRejectedValueOnce(new Error('storage'));
+    (useLocalSearchParams as jest.Mock).mockReturnValue({ id: DEMO_IDS.helper });
+    await render(<MemberScreen />);
+    await fireEvent.press(screen.getByTestId('member-export-leave'));
+    await waitFor(() => expect(screen.getByText('Could not export. Please try again.')).toBeTruthy());
+    expect(screen.getByTestId('member-export-leave')).toBeTruthy();
+    spy.mockRestore();
     (useLocalSearchParams as jest.Mock).mockReturnValue({});
   });
 

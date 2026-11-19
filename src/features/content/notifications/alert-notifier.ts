@@ -3,7 +3,9 @@ import { now as clockNow } from '@/core/data/clock';
 import { i18n } from '@/core/i18n';
 import { selectCurrentMember, useSession } from '@/core/session/session-store';
 import type { Member } from '@/core/session/types';
-import { addToBundle, alertRecipient, BUNDLE_WINDOW_MS, EMPTY_BUNDLE, isBundleDue, planAlertDelivery, type AlertCopy } from '../domain/alert-bundle';
+import {
+  addToBundle, alertRecipient, BUNDLE_WINDOW_MS, EMPTY_BUNDLE, isBundleDue, liveDeferred, planAlertDelivery, type AlertCopy,
+} from '../domain/alert-bundle';
 import { prefsFor, type NotificationPrefs, type PlannedNotification } from '../domain/notification-plan';
 import type { QuietHours } from '../domain/quiet-hours';
 import { deliver } from './adapter';
@@ -24,6 +26,7 @@ export function createAlertNotifier(deps: AlertNotifierDeps) {
   const windowMs = deps.windowMs ?? BUNDLE_WINDOW_MS;
   let bundle = EMPTY_BUNDLE;
   let deferred: readonly FamilyAlert[] = [];
+  let deferredUntil: Date | null = null;
   let timer: ReturnType<typeof setTimeout> | null = null;
 
   const clearTimer = () => {
@@ -35,9 +38,10 @@ export function createAlertNotifier(deps: AlertNotifierDeps) {
     clearTimer();
     if (bundle.pending.length === 0) return;
     const at = now();
-    const result = planAlertDelivery(bundle.pending, deferred, at, deps.context().quietHours, deps.copy());
+    const result = planAlertDelivery(bundle.pending, liveDeferred(deferred, deferredUntil, at), at, deps.context().quietHours, deps.copy());
     bundle = EMPTY_BUNDLE;
     deferred = result.deferred;
+    deferredUntil = result.deferredUntil;
     // Best effort: the alert is already on the Today banner if the OS refuses the notification.
     deps.deliver(result.notification, at).catch(() => undefined);
   };

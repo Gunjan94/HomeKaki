@@ -1,7 +1,10 @@
 {
   "title": "设置",
   "demoNote": "演示模式：你的数据只保存在这部手机上。",
-  "language": { "title": "应用语言", "hint": "只改变你自己的显示语言，每个人可以各自选择。" },
+  "language": {
+    "title": "应用语言",
+    "hint": "只改变你自己的显示语言，每个人可以各自选择。"
+  },
   "largeText": {
     "title": "大字体",
     "hint": "全应用使用更大的字体，更容易阅读。",
@@ -9,12 +12,7 @@
     "preview": "文字会显示成这样。"
   },
   "notifications": {
-    "title": "通知",
-    "placeholder": "手机通知将在后续更新中推出。你的选择现在就会保存。",
-    "taskReminders": "任务提醒",
-    "familyAlerts": "家庭提醒",
-    "festivalTips": "节日小贴士",
-    "respectQuietHours": "遵守安静时段"
+    "title": "通知"
   },
   "privacy": {
     "title": "隐私与我的数据",
@@ -45,7 +43,14 @@
     "empty": "还没有笔记",
     "notAllowed": "私人笔记仅供女佣使用。",
     "noteRequired": "请写点内容",
-    "noteTooLong": "笔记太长了"
+    "noteTooLong": "笔记太长了",
+    "saveFailed": "无法保存此笔记，请重试。"
   },
-  "account": { "title": "账户", "signIn": "登录 / 切换账户" }
+  "account": {
+    "title": "账户",
+    "signIn": "登录 / 切换账户"
+  },
+  "errors": {
+    "generic": "出了点问题，请重试。"
+  }
 }

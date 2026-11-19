@@ -1,8 +1,9 @@
 import { router } from 'expo-router';
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 
 import { useT } from '@/core/i18n';
 import { useCurrentMember } from '@/core/session/session-store';
+import { colors } from '@/core/theme/tokens';
 import { AppText, Button, Card, Screen, SectionHeader } from '@/core/ui';
 import { NavTitle } from '@/features/household/components/NavTitle';
 import { copyText, shareText } from '@/features/household/share';
@@ -17,29 +18,55 @@ export function PrivacyScreen() {
   const [exported, setExported] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
   const [stage, setStage] = useState<DeleteStage>('idle');
+  const [busy, setBusy] = useState(false);
+  const [failed, setFailed] = useState(false);
+  const running = useRef(false);
 
-  const runExport = async () => {
-    const json = await exportMyData(me);
-    setExported(json);
-    setCopied(false);
+  // One job at a time: a second tap while export/delete is running is ignored.
+  const runExclusive = async (job: () => Promise<void>) => {
+    if (running.current) return;
+    running.current = true;
+    setBusy(true);
+    setFailed(false);
+    try {
+      await job();
+    } catch {
+      setFailed(true);
+    } finally {
+      running.current = false;
+      setBusy(false);
+    }
   };
 
-  const runDelete = async () => {
-    if (!me) return;
-    await deleteMyAccount(me);
-    setStage('idle');
-    router.replace('/household/sign-in' as never);
-  };
+  const runExport = () =>
+    runExclusive(async () => {
+      const json = await exportMyData(me);
+      setExported(json);
+      setCopied(false);
+    });
+
+  const runDelete = () =>
+    runExclusive(async () => {
+      if (!me) return;
+      await deleteMyAccount(me);
+      setStage('idle');
+      router.replace('/household/sign-in' as never);
+    });
 
   return (
     <Screen title={t('privacy.title')} testID="privacy-screen">
       <NavTitle title={t('privacy.title')} />
       <AppText muted>{t('privacy.intro')}</AppText>
+      {failed ? (
+        <Card tone="danger" testID="privacy-error">
+          <AppText color={colors.danger} accessibilityRole="alert">{t('errors.generic')}</AppText>
+        </Card>
+      ) : null}
 
       <SectionHeader title={t('privacy.export')} />
       <Card>
         <AppText variant="caption" muted>{t('privacy.exportHint')}</AppText>
-        <Button testID="privacy-export" icon="📦" label={t('privacy.export')} onPress={() => void runExport()} />
+        <Button testID="privacy-export" icon="📦" label={t('privacy.export')} loading={busy} onPress={() => void runExport()} />
         {exported ? (
           <>
             <AppText testID="privacy-export-ready">{t('privacy.ready', { size: Math.max(1, Math.round(exported.length / 1024)) })}</AppText>
@@ -73,9 +100,9 @@ export function PrivacyScreen() {
                 {stage === 'warned' ? (
                   <Button testID="privacy-delete-continue" kind="danger" label={t('privacy.continue')} onPress={() => setStage('final')} />
                 ) : (
-                  <Button testID="privacy-delete-final" kind="danger" icon="⚠️" label={t('privacy.deleteFinal')} onPress={() => void runDelete()} />
+                  <Button testID="privacy-delete-final" kind="danger" icon="⚠️" label={t('privacy.deleteFinal')} loading={busy} onPress={() => void runDelete()} />
                 )}
-                <Button testID="privacy-delete-cancel" kind="ghost" label={t('privacy.cancel')} onPress={() => setStage('idle')} />
+                <Button testID="privacy-delete-cancel" kind="ghost" label={t('privacy.cancel')} disabled={busy} onPress={() => setStage('idle')} />
               </>
             )}
           </Card>

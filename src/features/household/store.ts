@@ -51,6 +51,7 @@ interface HouseholdActions {
   acceptInvite: (code: string, language: LanguageCode) => string | null;
   completeTour: (memberId: string) => void;
   recordSignIn: (method: SignInMethod, memberId: string) => void;
+  wipeMember: (memberId: string) => void;
 }
 
 export const DEMO_INVITE_CODE = 'TANG2345';
@@ -140,6 +141,12 @@ export const useHouseholdStore = createPersistedStore<HouseholdData, HouseholdAc
     useSession.getState().switchMember(memberId);
     set({ lastSignIn: { method, memberId, at: now().toISOString() } });
   },
+
+  wipeMember: (memberId) =>
+    set({
+      tourCompletedBy: get().tourCompletedBy.filter((id) => id !== memberId),
+      lastSignIn: get().lastSignIn?.memberId === memberId ? null : get().lastSignIn,
+    }),
 }));
 
 /** Demo phone-OTP: match the typed number to a member; the code is always shown on screen. */

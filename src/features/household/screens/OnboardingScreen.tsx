@@ -4,10 +4,11 @@ import { View } from 'react-native';
 
 import { useT } from '@/core/i18n';
 import { LANGUAGES, type LanguageCode } from '@/core/i18n/languages';
-import { useCurrentMember } from '@/core/session/session-store';
+import { can } from '@/core/session/permissions';
+import { useCurrentMember, useCurrentRole, useSession } from '@/core/session/session-store';
 import type { Role } from '@/core/session/types';
 import { colors, spacing } from '@/core/theme/tokens';
-import { AppText, Button, Card, Chip, ListRow, Row, Screen, TextField } from '@/core/ui';
+import { AppText, Button, Card, Chip, EmptyState, ListRow, Row, Screen, TextField } from '@/core/ui';
 import { NavTitle } from '../components/NavTitle';
 import { ProfileForm } from '../components/ProfileForm';
 import { repeatLabel } from '../domain/format';
@@ -22,6 +23,7 @@ interface MemberRow {
   readonly key: number;
   readonly displayName: string;
   readonly role: Exclude<Role, 'owner'>;
+  readonly language: LanguageCode;
 }
 
 const EMPTY_PROFILE: HouseholdProfile = {
@@ -32,6 +34,8 @@ const EMPTY_PROFILE: HouseholdProfile = {
 export function OnboardingScreen() {
   const { t } = useT('household');
   const me = useCurrentMember();
+  const role = useCurrentRole();
+  const existing = useSession((s) => s.household);
   const createHousehold = useHouseholdStore((s) => s.createHousehold);
   const [step, setStep] = useState(0);
   const [profile, setProfile] = useState<HouseholdProfile>(EMPTY_PROFILE);
@@ -40,6 +44,7 @@ export function OnboardingScreen() {
   const [members, setMembers] = useState<readonly MemberRow[]>([]);
   const [excluded, setExcluded] = useState<readonly string[]>([]);
   const [errors, setErrors] = useState<Readonly<Record<string, string>>>({});
+  const [confirmReplace, setConfirmReplace] = useState(false);
 
   const drafts = useMemo(
     () => profileToStarterTasks(profile, { createdBy: 'owner', lang: language, label: (k) => t(`starter.${k}`, { lng: language }) }),
@@ -70,11 +75,11 @@ export function OnboardingScreen() {
     if (validateStep()) setStep((s) => Math.min(s + 1, STEPS.length - 1));
   };
 
-  const finish = () => {
+  const create = () => {
     const r = createHousehold({
       profile,
       owner: { displayName: ownerName, role: 'owner', language, avatarEmoji: DEFAULT_AVATAR.owner },
-      members: members.map((m) => ({ displayName: m.displayName, role: m.role, language, avatarEmoji: DEFAULT_AVATAR[m.role] })),
+      members: members.map((m) => ({ displayName: m.displayName, role: m.role, language: m.language, avatarEmoji: DEFAULT_AVATAR[m.role] })),
       starterTasks: selected,
     });
     if (r.ok) {
@@ -84,8 +89,23 @@ export function OnboardingScreen() {
     }
   };
 
+  // Starting over replaces the current household and everyone in it, so ask once more.
+  const finish = () => {
+    if (existing && !confirmReplace) setConfirmReplace(true);
+    else create();
+  };
+
   const updateMember = (key: number, patch: Partial<MemberRow>) =>
     setMembers(members.map((m) => (m.key === key ? { ...m, ...patch } : m)));
+
+  if (!can(role, 'household.create') && existing) {
+    return (
+      <Screen title={t('wizard.title')} testID="onboarding-screen">
+        <NavTitle title={t('wizard.title')} />
+        <EmptyState icon="🔒" message={t('wizard.notAllowed')} />
+      </Screen>
+    );
+  }
 
   const isLast = step === STEPS.length - 1;
   return (
@@ -97,11 +117,16 @@ export function OnboardingScreen() {
         <Row>
           {step > 0 ? (
             <View style={{ flex: 1 }}>
-              <Button testID="wizard-back" kind="secondary" label={t('wizard.back')} onPress={() => setStep(step - 1)} />
+              <Button testID="wizard-back" kind="secondary" label={t('wizard.back')} onPress={() => {
+                setConfirmReplace(false);
+                setStep(step - 1);
+              }} />
             </View>
           ) : null}
           <View style={{ flex: 2 }}>
-            {isLast ? (
+            {isLast && confirmReplace ? (
+              <Button testID="wizard-replace-confirm" kind="danger" label={t('wizard.replaceConfirm')} icon="⚠️" onPress={finish} />
+            ) : isLast ? (
               <Button testID="wizard-finish" label={t('wizard.finish')} icon="🏠" onPress={finish} />
             ) : (
               <Button testID="wizard-next" label={t('wizard.next')} onPress={next} />
@@ -142,11 +167,18 @@ export function OnboardingScreen() {
                     onPress={() => updateMember(m.key, { role: r })} />
                 ))}
               </Row>
+              <AppText variant="caption" muted>{t('wizard.memberLanguage')}</AppText>
+              <Row wrap>
+                {LANGUAGES.map((l) => (
+                  <Chip key={l.code} testID={`member-lang-${i}-${l.code}`} label={l.nativeName} selected={m.language === l.code}
+                    onPress={() => updateMember(m.key, { language: l.code })} />
+                ))}
+              </Row>
               <Button compact kind="ghost" label={t('wizard.remove')} onPress={() => setMembers(members.filter((x) => x.key !== m.key))} />
             </Card>
           ))}
           <Button testID="add-member" kind="secondary" icon="➕" label={t('wizard.addMember')}
-            onPress={() => setMembers([...members, { key: (members.at(-1)?.key ?? 0) + 1, displayName: '', role: 'helper' }])} />
+            onPress={() => setMembers([...members, { key: (members.at(-1)?.key ?? 0) + 1, displayName: '', role: 'helper', language }])} />
         </>
       ) : null}
 
@@ -174,6 +206,11 @@ export function OnboardingScreen() {
               );
             })}
           </Card>
+          {confirmReplace && existing ? (
+            <Card tone="danger" testID="wizard-replace-warning">
+              <AppText bold accessibilityRole="alert">{t('wizard.replaceWarn', { name: existing.name })}</AppText>
+            </Card>
+          ) : null}
           {errors.final ? <AppText color={colors.danger}>{t('errors.generic')}</AppText> : null}
         </>
       ) : null}

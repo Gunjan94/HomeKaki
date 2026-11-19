@@ -61,6 +61,27 @@ describe('alert notifier', () => {
     );
   });
 
+  it('does not bring last night’s deferred alerts back the next night', () => {
+    let time = at(23);
+    const deliver = jest.fn(async () => undefined);
+    const notifier = createAlertNotifier({
+      context: () => ({ member: owner, prefs: DEFAULT_PREFS, quietHours: { start: '22:00', end: '06:30' } }),
+      deliver,
+      copy: () => ({ bundleTitle: (n) => `${n} alerts` }),
+      now: () => time,
+      windowMs: 1000,
+    });
+    notifier.onAlert(alert('a'));
+    jest.advanceTimersByTime(1000);
+    time = new Date(2026, 10, 20, 23, 0);
+    notifier.onAlert(alert('b'));
+    jest.advanceTimersByTime(1000);
+    expect(deliver).toHaveBeenLastCalledWith(
+      expect.objectContaining({ id: 'hk-alert-quiet', title: '🐶 b', at: new Date(2026, 10, 21, 6, 30) }),
+      time,
+    );
+  });
+
   it('ignores alerts for helpers and alerts the member sent', () => {
     const helper = setup(at(9), { ...owner, role: 'helper' });
     helper.notifier.onAlert(alert('a'));

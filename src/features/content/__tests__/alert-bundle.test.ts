@@ -1,6 +1,8 @@
 import type { FamilyAlert } from '@/core/alerts/store';
 import type { Member } from '@/core/session/types';
-import { addToBundle, alertRecipient, composeBundle, EMPTY_BUNDLE, isBundleDue, planAlertDelivery, type AlertCopy } from '../domain/alert-bundle';
+import {
+  addToBundle, alertRecipient, composeBundle, EMPTY_BUNDLE, isBundleDue, liveDeferred, planAlertDelivery, type AlertCopy,
+} from '../domain/alert-bundle';
 import { DEFAULT_PREFS } from '../domain/notification-plan';
 
 const at = (h: number, m = 0, day = 19) => new Date(2026, 10, day, h, m);
@@ -63,6 +65,22 @@ describe('planAlertDelivery', () => {
     const r = planAlertDelivery([alert('u', { severity: 'urgent' })], [alert('d')], at(2), quiet, copy);
     expect(r.notification).toMatchObject({ id: 'hk-alert-u', at: at(2), silent: true });
     expect(r.deferred.map((a) => a.id)).toEqual(['d']);
+  });
+
+  it('records when deferred alerts are due, and none outside quiet hours', () => {
+    expect(planAlertDelivery([alert('a')], [], at(23), quiet, copy).deferredUntil).toEqual(at(6, 30, 20));
+    expect(planAlertDelivery([alert('a')], [], at(9), quiet, copy).deferredUntil).toBeNull();
+  });
+
+  it('does not repeat last night’s alerts on the next night', () => {
+    const night1 = planAlertDelivery([alert('a')], [], at(23), quiet, copy);
+    expect(liveDeferred(night1.deferred, night1.deferredUntil, at(2, 0, 20))).toEqual([alert('a')]);
+    const carried = liveDeferred(night1.deferred, night1.deferredUntil, at(23, 0, 20));
+    expect(carried).toEqual([]);
+    const night2 = planAlertDelivery([alert('b')], carried, at(23, 0, 20), quiet, copy);
+    expect(night2.notification).toMatchObject({ id: 'hk-alert-quiet', title: '💊 t-b', at: at(6, 30, 21) });
+    expect(night2.deferred.map((a) => a.id)).toEqual(['b']);
+    expect(liveDeferred([alert('x')], null, at(9))).toEqual([alert('x')]);
   });
 
   it('includes the route for single alerts', () => {

@@ -28,12 +28,21 @@ export function storesFromEntries(entries: readonly (readonly [string, string | 
   return out;
 }
 
+// settings.translationFeedback / settings.notificationPrefs are no longer written, but phones that
+// ran an older build still have them persisted, so they stay redacted.
 const OWNED_BY_MEMBER: Readonly<Record<string, readonly string[]>> = {
   settings: ['privateNotes', 'translationFeedback'],
+  contentFeedback: ['items'],
 };
 const KEYED_BY_MEMBER: Readonly<Record<string, readonly string[]>> = {
   settings: ['notificationPrefs'],
+  contentNotificationPrefs: ['byMember'],
+  help: ['nationalityByMember'],
 };
+const OWNER_FIELDS = ['ownerId', 'memberId', 'reporterId'] as const;
+
+const ownedBy = (item: unknown, memberId: string) =>
+  isRecord(item) && OWNER_FIELDS.map((f) => item[f]).find((v) => v !== undefined) === memberId;
 
 /** Other members' private data must never leave the phone in someone else's export. */
 export function redactForMember(stores: Record<string, unknown>, memberId: string): Record<string, unknown> {
@@ -45,10 +54,12 @@ export function redactForMember(stores: Record<string, unknown>, memberId: strin
     }
     const copy: Record<string, unknown> = { ...state };
     for (const field of OWNED_BY_MEMBER[key] ?? []) {
+      if (!(field in copy)) continue;
       const list = copy[field];
-      copy[field] = Array.isArray(list) ? list.filter((x) => isRecord(x) && (x.ownerId ?? x.memberId) === memberId) : [];
+      copy[field] = Array.isArray(list) ? list.filter((x) => ownedBy(x, memberId)) : [];
     }
     for (const field of KEYED_BY_MEMBER[key] ?? []) {
+      if (!(field in copy)) continue;
       const map = copy[field];
       copy[field] = isRecord(map) && memberId in map ? { [memberId]: map[memberId] } : {};
     }

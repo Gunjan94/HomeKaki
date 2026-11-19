@@ -79,7 +79,8 @@
     "members": "Anggota",
     "pendingInvites": "Undangan tertunda",
     "revoke": "Batalkan undangan",
-    "expires": "Berlaku sampai {{date}}"
+    "expires": "Berlaku sampai {{date}}",
+    "notAllowed": "Hanya pemilik yang bisa mengubah profil rumah tangga."
   },
   "errors": {
     "nameRequired": "Silakan isi nama",
@@ -109,7 +110,11 @@
     "selected": "{{count}} tugas dipilih",
     "finish": "Buat rumah tangga",
     "back": "Kembali",
-    "next": "Lanjut"
+    "next": "Lanjut",
+    "notAllowed": "Hanya pemilik rumah tangga yang bisa membuat rumah tangga baru.",
+    "replaceWarn": "Ini akan menggantikan “{{name}}” dan menghapus semua anggotanya dari ponsel ini. Tidak bisa dibatalkan.",
+    "replaceConfirm": "Ya, ganti",
+    "memberLanguage": "Bahasanya"
   },
   "starter": {
     "petFeed": "Beri makan hewan peliharaan",
@@ -215,6 +220,7 @@
     "removeConfirm": "Ketuk lagi untuk mengeluarkan",
     "exportLeave": "Ekspor riwayat cutinya",
     "exportLeaveHint": "Bagikan catatan hari libur dan cutinya saat ia berhenti bekerja.",
-    "notFound": "Anggota ini sudah tidak ada di rumah tangga."
+    "notFound": "Anggota ini sudah tidak ada di rumah tangga.",
+    "exportFailed": "Gagal mengekspor. Silakan coba lagi."
   }
 }

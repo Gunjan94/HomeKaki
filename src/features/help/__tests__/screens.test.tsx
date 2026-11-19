@@ -101,6 +101,22 @@ describe('EmergencyCardScreen', () => {
     expect(screen.getByText('Family clinic')).toBeTruthy();
   });
 
+  it('stores a contact note in the author’s language and offers the translation flag', async () => {
+    await render(<EmergencyCardScreen />);
+    await fireEvent.changeText(screen.getByTestId('input-label'), 'Family clinic');
+    await fireEvent.changeText(screen.getByTestId('input-phone'), '6123 4567');
+    await fireEvent.changeText(screen.getByTestId('input-note'), 'Open 8am, ask for Dr Lim');
+    await fireEvent.press(screen.getByTestId('btn-add'));
+    const added = useHelpStore.getState().contacts.at(-1)!;
+    expect(added.lang).toBe('en');
+    expect(screen.queryByTestId(`contact-note-${added.id}-flag`)).toBeNull();
+
+    await viewAs(DEMO_IDS.helper, 'id');
+    await screen.rerender(<EmergencyCardScreen />);
+    expect(screen.getByText('Open 8am, ask for Dr Lim')).toBeTruthy();
+    expect(screen.getByTestId(`contact-note-${added.id}-flag`)).toBeTruthy();
+  });
+
   it('lets an employer remove an extra number', async () => {
     await render(<EmergencyCardScreen />);
     await fireEvent.press(screen.getByTestId('remove-ec_demo_neighbour'));
