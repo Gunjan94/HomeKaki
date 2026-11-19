@@ -1,0 +1,23 @@
+/** @type {import('jest').Config} */
+module.exports = {
+  projects: [
+    {
+      displayName: 'app',
+      preset: 'jest-expo',
+      testMatch: ['<rootDir>/src/**/__tests__/**/*.test.ts?(x)'],
+      setupFiles: ['<rootDir>/jest.setup.js'],
+      moduleNameMapper: { '^@/assets/(.*)$': '<rootDir>/assets/$1', '^@/(.*)$': '<rootDir>/src/$1' },
+      transformIgnorePatterns: [
+        'node_modules/(?!((jest-)?react-native|@react-native(-community)?)|expo(nent)?|@expo(nent)?/.*|@expo-google-fonts/.*|react-navigation|@react-navigation/.*|@sentry/react-native|native-base|react-native-svg|i18next|react-i18next|zustand|@tanstack)',
+      ],
+    },
+    {
+      displayName: 'db',
+      testEnvironment: 'node',
+      testMatch: ['<rootDir>/supabase/tests/**/*.test.ts'],
+      transform: { '^.+\\.[jt]sx?$': ['babel-jest', { presets: ['babel-preset-expo'] }] },
+      transformIgnorePatterns: ['node_modules/(?!(@electric-sql)/)'],
+    },
+  ],
+  collectCoverageFrom: ['src/**/*.{ts,tsx}', '!src/app/**', '!src/**/locales/**', '!src/**/*.d.ts'],
+};

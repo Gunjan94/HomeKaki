@@ -1,0 +1,40 @@
+{
+  "appName": "HomeKaki",
+  "tabs": {
+    "today": "今天",
+    "shopping": "购物",
+    "care": "照护",
+    "more": "更多"
+  },
+  "actions": {
+    "save": "保存",
+    "cancel": "取消",
+    "add": "添加",
+    "edit": "编辑",
+    "delete": "删除",
+    "done": "完成",
+    "back": "返回",
+    "confirm": "确认",
+    "close": "关闭",
+    "next": "下一步"
+  },
+  "speak": "朗读",
+  "showOriginal": "显示原文",
+  "showTranslation": "显示翻译",
+  "translatedFrom": "译自{{language}}",
+  "demo": {
+    "banner": "演示模式 — 示例数据",
+    "viewAs": "切换身份",
+    "reset": "重置演示数据"
+  },
+  "roles": {
+    "owner": "户主",
+    "coEmployer": "共同雇主",
+    "family": "家人",
+    "helper": "帮佣",
+    "viewer": "查看者"
+  },
+  "empty": "暂无内容",
+  "today": "今天",
+  "tomorrow": "明天"
+}

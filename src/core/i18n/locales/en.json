@@ -1,0 +1,40 @@
+{
+  "appName": "HomeKaki",
+  "tabs": {
+    "today": "Today",
+    "shopping": "Shopping",
+    "care": "Care",
+    "more": "More"
+  },
+  "actions": {
+    "save": "Save",
+    "cancel": "Cancel",
+    "add": "Add",
+    "edit": "Edit",
+    "delete": "Delete",
+    "done": "Done",
+    "back": "Back",
+    "confirm": "Confirm",
+    "close": "Close",
+    "next": "Next"
+  },
+  "speak": "Read aloud",
+  "showOriginal": "Show original",
+  "showTranslation": "Show translation",
+  "translatedFrom": "Translated from {{language}}",
+  "demo": {
+    "banner": "Demo mode — sample data",
+    "viewAs": "View as",
+    "reset": "Reset demo data"
+  },
+  "roles": {
+    "owner": "Owner",
+    "coEmployer": "Co-employer",
+    "family": "Family",
+    "helper": "Helper",
+    "viewer": "Viewer"
+  },
+  "empty": "Nothing here yet",
+  "today": "Today",
+  "tomorrow": "Tomorrow"
+}
