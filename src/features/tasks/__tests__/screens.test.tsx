@@ -1,0 +1,227 @@
+import { fireEvent, render, screen } from '@testing-library/react-native';
+import * as ImagePicker from 'expo-image-picker';
+import { router, useLocalSearchParams } from 'expo-router';
+
+import { useAlerts } from '@/core/alerts/store';
+import { registerTopUpRequester } from '@/core/contracts/petty-cash';
+import { resetClock, setClock } from '@/core/data/clock';
+import { resetAllStores } from '@/core/data/persisted-store';
+import { DEMO_IDS } from '@/core/demo/household-seed';
+import { initI18n } from '@/core/i18n';
+import { useSession } from '@/core/session/session-store';
+import { NewTaskScreen } from '../screens/NewTaskScreen';
+import { RequestsScreen } from '../screens/RequestsScreen';
+import { TaskDetailScreen } from '../screens/TaskDetailScreen';
+import { TasksScreen } from '../screens/TasksScreen';
+import { TodayScreen } from '../screens/TodayScreen';
+import { completionFor, useTasks } from '../store';
+
+jest.mock('expo-router', () => ({
+  router: { push: jest.fn(), replace: jest.fn(), back: jest.fn() },
+  Stack: { Screen: () => null },
+  useLocalSearchParams: jest.fn(() => ({})),
+}));
+jest.mock('expo-image-picker', () => ({
+  requestCameraPermissionsAsync: jest.fn(async () => ({ granted: true })),
+  requestMediaLibraryPermissionsAsync: jest.fn(async () => ({ granted: false })),
+  launchCameraAsync: jest.fn(async () => ({ canceled: false, assets: [{ uri: 'file://proof.jpg' }] })),
+  launchImageLibraryAsync: jest.fn(async () => ({ canceled: true, assets: null })),
+}));
+
+const TODAY = '2026-11-19';
+const params = useLocalSearchParams as jest.Mock;
+const as = (id: string) => useSession.getState().switchMember(id);
+
+beforeAll(() => initI18n('en'));
+beforeEach(() => {
+  setClock(() => new Date(2026, 10, 19, 10, 0));
+  resetAllStores();
+  jest.clearAllMocks();
+  params.mockReturnValue({});
+});
+afterAll(() => resetClock());
+
+describe('TodayScreen', () => {
+  it('lets the helper complete a task in one tap', async () => {
+    as(DEMO_IDS.helper);
+    await render(<TodayScreen />);
+    expect(screen.getByTestId(`today-task:task_lunch@${TODAY}`)).toBeTruthy();
+    expect(screen.getByTestId('shortcut-requests')).toBeTruthy();
+    expect(screen.queryByTestId('shortcut-tasks')).toBeNull();
+    await fireEvent.press(screen.getByTestId(`complete-task:task_lunch@${TODAY}`));
+    expect(completionFor(useTasks.getState().completions, 'task_lunch', TODAY)?.status).toBe('done');
+  });
+  it('opens the detail for proof-required tasks', async () => {
+    as(DEMO_IDS.helper);
+    await render(<TodayScreen />);
+    await fireEvent.press(screen.getByTestId(`complete-task:task_bathroom@${TODAY}`));
+    expect(router.push).toHaveBeenCalledWith(`/tasks/task_bathroom?date=${TODAY}`);
+  });
+  it('shows only urgent tasks on the rest day', async () => {
+    useSession.getState().updateHousehold({ restDayOfWeek: 4 });
+    as(DEMO_IDS.helper);
+    await render(<TodayScreen />);
+    expect(screen.getByTestId(`today-task:task_medicine@${TODAY}`)).toBeTruthy();
+    expect(screen.queryByTestId(`today-task:task_lunch@${TODAY}`)).toBeNull();
+  });
+  it('family sees shortcuts and no complete button', async () => {
+    await render(<TodayScreen />);
+    expect(screen.getByTestId('shortcut-tasks')).toBeTruthy();
+    expect(screen.queryByTestId(`complete-task:task_lunch@${TODAY}`)).toBeNull();
+  });
+});
+
+describe('TaskDetailScreen', () => {
+  it("helper says can't do with a reason, family is alerted", async () => {
+    as(DEMO_IDS.helper);
+    params.mockReturnValue({ id: 'task_walk', date: TODAY });
+    await render(<TaskDetailScreen />);
+    await fireEvent.press(screen.getByTestId('respond-cantDo'));
+    await fireEvent.press(screen.getByTestId('respond-send'));
+    expect(screen.getByTestId('respond-error')).toHaveTextContent('Please give a reason');
+    await fireEvent.changeText(screen.getByTestId('respond-text'), 'Hujan');
+    await fireEvent.press(screen.getByTestId('respond-send'));
+    expect(useAlerts.getState().alerts[0]).toMatchObject({ icon: '✋', title: '遛 Lucky' });
+    expect(screen.getByTestId('completion')).toBeTruthy();
+    await fireEvent.press(screen.getByTestId('respond-undo'));
+    expect(screen.getByTestId('response-panel')).toBeTruthy();
+  });
+  it('requires a proof photo before done', async () => {
+    as(DEMO_IDS.helper);
+    params.mockReturnValue({ id: 'task_bathroom', date: TODAY });
+    await render(<TaskDetailScreen />);
+    expect(screen.getByTestId('respond-done')).toBeDisabled();
+    await fireEvent.press(screen.getByTestId('proof-photo-camera'));
+    expect(ImagePicker.launchCameraAsync).toHaveBeenCalled();
+    await fireEvent.press(screen.getByTestId('respond-done'));
+    expect(completionFor(useTasks.getState().completions, 'task_bathroom', TODAY)?.proofUri).toBe('file://proof.jpg');
+  });
+  it('checks steps and posts comments', async () => {
+    as(DEMO_IDS.helper);
+    params.mockReturnValue({ id: 'task_bathroom' });
+    await render(<TaskDetailScreen />);
+    await fireEvent.press(screen.getByTestId('step-s1'));
+    expect(useTasks.getState().stepChecks[`task_bathroom@${TODAY}`]).toEqual(['s1']);
+    await fireEvent.changeText(screen.getByTestId('comment-input'), 'Sudah bersih');
+    await fireEvent.press(screen.getByTestId('comment-send'));
+    expect(useTasks.getState().comments.at(-1)).toMatchObject({ text: 'Sudah bersih', lang: 'id' });
+  });
+  it('viewer is read-only; owner can edit and delete', async () => {
+    as(DEMO_IDS.viewer);
+    params.mockReturnValue({ id: 'task_lunch' });
+    const v = await render(<TaskDetailScreen />);
+    expect(screen.getByTestId('comment-tc_seed1')).toBeTruthy();
+    expect(screen.queryByTestId('response-panel')).toBeNull();
+    expect(screen.queryByTestId('comment-input')).toBeNull();
+    expect(screen.queryByTestId('task-edit')).toBeNull();
+    await v.unmount();
+    as(DEMO_IDS.owner);
+    await render(<TaskDetailScreen />);
+    await fireEvent.press(screen.getByTestId('task-edit'));
+    expect(router.push).toHaveBeenCalledWith('/tasks/new?id=task_lunch');
+    await fireEvent.press(screen.getByTestId('task-delete'));
+    expect(useTasks.getState().tasks.some((t) => t.id === 'task_lunch')).toBe(false);
+  });
+  it('shows not found', async () => {
+    params.mockReturnValue({ id: 'missing' });
+    await render(<TaskDetailScreen />);
+    expect(screen.getByText('This task no longer exists')).toBeTruthy();
+  });
+});
+
+describe('NewTaskScreen', () => {
+  it('creates a task from a template and warns about overlaps', async () => {
+    await render(<NewTaskScreen />);
+    await fireEvent.press(screen.getByTestId('category-pets'));
+    await fireEvent.press(screen.getByTestId('template-walkDog'));
+    expect(screen.getByTestId('task-title').props.value).toBe('Walk the dog');
+    expect(screen.getByText('1. Leash and poop bags')).toBeTruthy();
+    await fireEvent.changeText(screen.getByTestId('task-time'), '18:10');
+    expect(screen.getByTestId('conflict-hint')).toBeTruthy();
+    await fireEvent.press(screen.getByTestId('task-save'));
+    const created = useTasks.getState().tasks.at(-1);
+    expect(created).toMatchObject({ title: 'Walk the dog', time: '18:10', templateId: 'walkDog', createdBy: DEMO_IDS.owner, assigneeId: DEMO_IDS.helper });
+    expect(router.replace).toHaveBeenCalledWith(`/tasks/${created?.id}`);
+  });
+  it('custom weekly task with validation', async () => {
+    await render(<NewTaskScreen />);
+    await fireEvent.press(screen.getByTestId('custom-task'));
+    await fireEvent.press(screen.getByTestId('task-save'));
+    expect(screen.getByTestId('task-error')).toHaveTextContent('Please fill this in');
+    await fireEvent.changeText(screen.getByTestId('task-title'), 'Water orchids');
+    await fireEvent.press(screen.getByTestId('repeat-weekly'));
+    await fireEvent.press(screen.getByTestId('day-4'));
+    await fireEvent.press(screen.getByTestId('task-save'));
+    expect(screen.getByTestId('task-error')).toHaveTextContent('Pick at least one day');
+    await fireEvent.press(screen.getByTestId('day-2'));
+    await fireEvent.changeText(screen.getByTestId('task-new-step'), 'Mist leaves');
+    await fireEvent.press(screen.getByTestId('task-add-step'));
+    await fireEvent.press(screen.getByTestId('task-save'));
+    expect(useTasks.getState().tasks.at(-1)).toMatchObject({ title: 'Water orchids', repeat: { kind: 'weekly', daysOfWeek: [2] } });
+  });
+  it('searches templates and hides care templates when the area is off', async () => {
+    useSession.getState().updateHousehold({ care: { elderly: false, children: false, pets: false } });
+    await render(<NewTaskScreen />);
+    expect(screen.queryByTestId('category-pets')).toBeNull();
+    await fireEvent.changeText(screen.getByTestId('template-search'), 'dog');
+    expect(screen.queryByTestId('template-walkDog')).toBeNull();
+  });
+  it('edits an existing task', async () => {
+    params.mockReturnValue({ id: 'task_uniform' });
+    await render(<NewTaskScreen />);
+    await fireEvent.changeText(screen.getByTestId('task-time'), '19:30');
+    await fireEvent.press(screen.getByTestId('task-save'));
+    expect(useTasks.getState().tasks.find((t) => t.id === 'task_uniform')?.time).toBe('19:30');
+  });
+  it('blocks helpers', async () => {
+    as(DEMO_IDS.helper);
+    await render(<NewTaskScreen />);
+    expect(screen.getByText('You can view tasks but not change them.')).toBeTruthy();
+  });
+});
+
+describe('RequestsScreen', () => {
+  it('helper sends a money request and sees its status', async () => {
+    as(DEMO_IDS.helper);
+    await render(<RequestsScreen />);
+    await fireEvent.press(screen.getByTestId('kind-needMoney'));
+    await fireEvent.changeText(screen.getByTestId('request-text'), 'Beli sayur');
+    await fireEvent.press(screen.getByTestId('request-send'));
+    expect(screen.getByTestId('request-error')).toHaveTextContent('Please enter an amount');
+    await fireEvent.changeText(screen.getByTestId('request-amount'), '20');
+    await fireEvent.press(screen.getByTestId('request-send'));
+    const r = useTasks.getState().requests[0];
+    expect(r).toMatchObject({ kind: 'needMoney', amountCents: 2000, status: 'new' });
+    expect(screen.getByTestId(`request-${r.id}`)).toHaveTextContent(/Sent/);
+    expect(screen.queryByTestId(`resolve-${r.id}-topUp`)).toBeNull();
+  });
+  it('family marks new requests seen and resolves in one tap', async () => {
+    const topUp = jest.fn(() => 'tu1');
+    registerTopUpRequester(topUp);
+    useTasks.getState().addRequest(DEMO_IDS.helper, { kind: 'needMoney', text: 'Pasar', lang: 'id', amountCents: 1500 });
+    const id = useTasks.getState().requests[0].id;
+    await render(<RequestsScreen />);
+    expect(useTasks.getState().requests.find((r) => r.id === id)?.status).toBe('seen');
+    await fireEvent.press(screen.getByTestId(`resolve-${id}-topUp`));
+    expect(topUp).toHaveBeenCalledWith({ amountCents: 1500, reason: 'Pasar', lang: 'id', requestedBy: DEMO_IDS.helper });
+    await fireEvent.press(screen.getByTestId(`done-${id}`));
+    expect(useTasks.getState().requests.find((r) => r.id === id)?.status).toBe('done');
+    expect(screen.queryByTestId('new-request')).toBeNull();
+  });
+});
+
+describe('TasksScreen', () => {
+  it('shows live status and reschedules from the week view', async () => {
+    await render(<TasksScreen />);
+    expect(screen.getByTestId(`live-task_sweep@${TODAY}`)).toHaveTextContent(/Done/);
+    await fireEvent.press(screen.getByTestId('tab-week'));
+    await fireEvent.press(screen.getByTestId(`move-task_tuition@${TODAY}`));
+    await fireEvent.press(screen.getByTestId(`moveto-task_tuition@${TODAY}-2026-11-21`));
+    expect(useTasks.getState().exceptions).toEqual([{ taskId: 'task_tuition', originalDateKey: TODAY, kind: 'move', toDateKey: '2026-11-21' }]);
+    expect(screen.getByTestId(`week-task_tuition@${TODAY}`)).toHaveTextContent(/moved from Today/);
+    await fireEvent.press(screen.getByTestId('tab-all'));
+    expect(screen.getByTestId('all-task_bills')).toHaveTextContent(/Monthly on day 5/);
+    await fireEvent.press(screen.getByTestId('tasks-new'));
+    expect(router.push).toHaveBeenCalledWith('/tasks/new');
+  });
+});

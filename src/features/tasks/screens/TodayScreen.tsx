@@ -8,6 +8,7 @@ import { colors, minTouch, radius, spacing } from '@/core/theme/tokens';
 import { useAllTodayItems } from '@/core/today/registry';
 import type { TodayItem } from '@/core/today/types';
 import { AppText, EmptyState, Pill, Screen, TranslatedText } from '@/core/ui';
+import { TaskShortcuts } from '../components/TaskShortcuts';
 
 /** B1 — the helper's home: one list for today, big icons, one tap to complete. */
 export function TodayScreen() {
@@ -18,6 +19,7 @@ export function TodayScreen() {
   return (
     <Screen title={t('tabs.today')} subtitle={`${me?.avatarEmoji ?? ''} ${me?.displayName ?? ''} · ${done}/${items.length}`} testID="today-screen">
       <AlertsBanner />
+      <TaskShortcuts />
       {items.length === 0 ? <EmptyState icon="☀️" message={t('empty')} /> : null}
       {items.map((item) => (
         <TodayRow key={item.id} item={item} />
