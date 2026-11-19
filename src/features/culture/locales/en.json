@@ -1,1 +1,410 @@
-{}
+{
+  "title": "Festivals & customs",
+  "intro": {
+    "title": "Every household is different",
+    "body": "These packs are gentle suggestions based on customs common in Singapore. Nothing here is mandatory — switch packs and items on or off, change the wording and timing, and mix packs to suit how your family celebrates."
+  },
+  "readOnly": "Only the owner or co-employer can change these settings. Ask them if something should be different.",
+  "packsHeader": "Culture packs",
+  "upcomingHeader": "Upcoming festivals",
+  "noUpcoming": "No festivals coming up for the packs that are switched on.",
+  "noPacks": "No packs are switched on yet.",
+  "status": {
+    "on": "On",
+    "off": "Off",
+    "edited": "Edited",
+    "added": "Added",
+    "approximate": "Approx."
+  },
+  "packs": {
+    "chinese": {
+      "name": "Chinese",
+      "description": "Lunar New Year, Qing Ming, Mid-Autumn and more, plus lunar 1st/15th days and altar care."
+    },
+    "malayMuslim": {
+      "name": "Malay / Muslim",
+      "description": "Ramadan, Hari Raya Puasa and Haji, the halal kitchen and prayer room care."
+    },
+    "indianHindu": {
+      "name": "Indian / Hindu",
+      "description": "Deepavali, Pongal, Thaipusam, Navratri, vegetarian days and prayer room care."
+    },
+    "christian": {
+      "name": "Christian",
+      "description": "Good Friday, Easter and Christmas preparations."
+    }
+  },
+  "pack": {
+    "notFound": "This pack doesn't exist.",
+    "isOn": "Switched on for your household",
+    "isOff": "Switched off for your household",
+    "turnOn": "Switch pack on",
+    "turnOff": "Switch pack off",
+    "festivalItems": "Festival reminders",
+    "standingItems": "Regular tasks",
+    "rules": "House guidelines"
+  },
+  "kinds": {
+    "task": "Task",
+    "shopping": "Shopping",
+    "info": "Reminder",
+    "rule": "Guideline"
+  },
+  "timing": {
+    "onTheDay": "On the day",
+    "dayBefore": "1 day before",
+    "daysBefore": "{{days}} days before",
+    "during": "Every day during",
+    "weekly": "Every week"
+  },
+  "item": {
+    "edit": "Edit",
+    "switchOn": "Switch on",
+    "switchOff": "Switch off",
+    "addTask": "Add to tasks",
+    "added": "Added to tasks",
+    "notAdded": "Couldn't add this task. Try again later.",
+    "titleLabel": "Wording",
+    "titleHint": "Leave empty to use the pack's wording",
+    "daysBeforeLabel": "Days before the festival",
+    "save": "Save",
+    "cancel": "Cancel",
+    "reset": "Use pack default",
+    "errors": {
+      "tooLong": "Keep it under 80 characters.",
+      "range": "Enter a whole number from 0 to 60."
+    }
+  },
+  "festival": {
+    "notFound": "Festival not found.",
+    "whatHappens": "What happens",
+    "prep": "Prep checklist",
+    "approximate": "This date is approximate (it depends on moon sighting or the almanac). Please confirm closer to the time.",
+    "until": "until {{date}}",
+    "packOff": "This pack is switched off for your household, so nothing will be suggested.",
+    "noItems": "No prep items for this festival.",
+    "over": "This festival has passed.",
+    "accept": "Add prep to tasks & shopping",
+    "acceptDone": "Added {{tasks}} task(s) and {{shopping}} shopping item(s).",
+    "acceptNothing": "Everything switched on here has already been added.",
+    "acceptFailed": "Some items couldn't be added. Try again later.",
+    "due": "{{date}}"
+  },
+  "today": {
+    "isToday": "Today is {{name}}",
+    "upcoming": "Coming up: {{name}} {{when}}",
+    "prepFor": "Prep for {{name}} · {{when}}",
+    "inDays": "in {{days}} days",
+    "tomorrow": "tomorrow",
+    "dayOf": "today"
+  },
+  "festivals": {
+    "cnyEve": {
+      "name": "Chinese New Year's Eve",
+      "about": "The family gathers for the reunion dinner. The home is usually spring-cleaned before this day."
+    },
+    "cnyDay1": {
+      "name": "Chinese New Year · Day 1",
+      "about": "Families visit relatives, exchange mandarin oranges and give ang pao. Many avoid sweeping so good luck isn't swept away."
+    },
+    "cnyDay2": {
+      "name": "Chinese New Year · Day 2",
+      "about": "More visiting — married daughters often visit their parents. Many families still avoid sweeping."
+    },
+    "chapGohMei": {
+      "name": "Chap Goh Mei",
+      "about": "The 15th and last day of the New Year season, marked with a family dinner and lanterns."
+    },
+    "qingMing": {
+      "name": "Qing Ming",
+      "about": "Tomb-sweeping festival. Families visit ancestors' graves or columbaria with food and offerings."
+    },
+    "duanwu": {
+      "name": "Dumpling Festival (Duanwu)",
+      "about": "The 5th day of the 5th lunar month. Families make or buy rice dumplings (bak chang)."
+    },
+    "hungryGhost": {
+      "name": "Hungry Ghost Month",
+      "about": "The 7th lunar month, when spirits are believed to roam. Expect roadside offerings and getai shows; some families avoid big events."
+    },
+    "midAutumn": {
+      "name": "Mid-Autumn Festival",
+      "about": "Mooncakes, lanterns and moon-viewing on the 15th day of the 8th lunar month."
+    },
+    "dongzhi": {
+      "name": "Winter Solstice (Dongzhi)",
+      "about": "Families gather to eat tang yuan (glutinous rice balls), a symbol of togetherness."
+    },
+    "lunarFirst": {
+      "name": "Lunar 1st day",
+      "about": "First day of the lunar month. Some families eat vegetarian and offer prayers at the home altar."
+    },
+    "lunarFifteenth": {
+      "name": "Lunar 15th day",
+      "about": "Full-moon day of the lunar month. Some families eat vegetarian and offer prayers at the home altar."
+    },
+    "ramadan": {
+      "name": "Ramadan",
+      "about": "The fasting month. Muslims fast from dawn to sunset, eating sahur before dawn and breaking fast (iftar) at sunset."
+    },
+    "hariRayaPuasa": {
+      "name": "Hari Raya Puasa",
+      "about": "Celebrates the end of Ramadan. Families seek forgiveness, wear new clothes and welcome guests at open houses."
+    },
+    "hariRayaHaji": {
+      "name": "Hari Raya Haji",
+      "about": "The Festival of Sacrifice, with prayers at the mosque, korban and a family meal."
+    },
+    "deepavali": {
+      "name": "Deepavali",
+      "about": "The Festival of Lights. Homes are cleaned and decorated with kolam and oil lamps, and sweets are shared with guests."
+    },
+    "pongal": {
+      "name": "Pongal",
+      "about": "Tamil harvest festival. Sweet pongal rice is cooked until it boils over — a sign of abundance."
+    },
+    "thaipusam": {
+      "name": "Thaipusam",
+      "about": "Devotees fulfil vows in a procession between temples. Many fast and eat vegetarian beforehand."
+    },
+    "navratri": {
+      "name": "Navratri",
+      "about": "Nine nights honouring the goddess, with evening prayers and often vegetarian meals."
+    },
+    "goodFriday": {
+      "name": "Good Friday",
+      "about": "Remembers the crucifixion of Jesus. Many attend church; some fast or avoid meat."
+    },
+    "easter": {
+      "name": "Easter Sunday",
+      "about": "Celebrates the resurrection of Jesus, with church services and a family meal."
+    },
+    "christmas": {
+      "name": "Christmas",
+      "about": "Celebrates the birth of Jesus, with church, decorations, gifts and a family dinner."
+    }
+  },
+  "items": {
+    "cn-spring-clean": {
+      "title": "Spring-clean the home before New Year's Eve",
+      "steps": {
+        "1": "Declutter and throw out old items",
+        "2": "Wipe windows, fans and grilles",
+        "3": "Wash curtains and bedsheets",
+        "4": "Gently dust the altar — ask before moving anything"
+      }
+    },
+    "cn-goodies": {
+      "title": "CNY goodies (pineapple tarts, love letters, bak kwa)"
+    },
+    "cn-mandarins": {
+      "title": "Mandarin oranges",
+      "quantity": "2 boxes"
+    },
+    "cn-ang-pao": {
+      "title": "Prepare ang pao packets with new notes"
+    },
+    "cn-reunion-shopping": {
+      "title": "Reunion dinner groceries"
+    },
+    "cn-reunion-dinner": {
+      "title": "Cook the reunion dinner",
+      "steps": {
+        "1": "Confirm the menu and number of guests",
+        "2": "Start long-cooking soups early",
+        "3": "Set the table before the family arrives"
+      }
+    },
+    "cn-brooms-away": {
+      "title": "Put brooms and dustpans away before midnight"
+    },
+    "cn-no-sweep": {
+      "title": "Do not sweep or take out the rubbish today"
+    },
+    "cn-visitors": {
+      "title": "Host New Year visitors",
+      "steps": {
+        "1": "Refill snack trays and drinks",
+        "2": "Keep a bowl of mandarin oranges ready",
+        "3": "Wash cups as guests leave — no sweeping"
+      }
+    },
+    "cn-chap-goh-mei": {
+      "title": "Chap Goh Mei family dinner"
+    },
+    "cn-qing-ming": {
+      "title": "Prepare food and offerings for the Qing Ming visit"
+    },
+    "cn-ghost-etiquette": {
+      "title": "Hungry Ghost Month: respect roadside offerings",
+      "steps": {
+        "1": "Don't step on, move or take roadside offerings",
+        "2": "Ask before hanging laundry outside at night",
+        "3": "Leave the front-row seats at getai shows empty"
+      }
+    },
+    "cn-dumpling-ingredients": {
+      "title": "Rice dumpling ingredients (glutinous rice, bamboo leaves)"
+    },
+    "cn-dumplings": {
+      "title": "Help wrap rice dumplings (bak chang)"
+    },
+    "cn-mooncakes": {
+      "title": "Mooncakes"
+    },
+    "cn-lanterns": {
+      "title": "Set out lanterns, tea and mooncakes for moon-viewing"
+    },
+    "cn-tangyuan-ingredients": {
+      "title": "Glutinous rice flour and rock sugar for tang yuan"
+    },
+    "cn-tangyuan": {
+      "title": "Make tang yuan for Dongzhi"
+    },
+    "cn-vegetarian": {
+      "title": "Some family members eat vegetarian today — check before cooking meat"
+    },
+    "cn-altar": {
+      "title": "Altar care: incense, fresh fruit and flowers",
+      "steps": {
+        "1": "Wipe the altar table gently",
+        "2": "Replace fruit and flowers",
+        "3": "Empty incense ash only when cool",
+        "4": "Never move statues or ancestor tablets without asking"
+      }
+    },
+    "cn-incense-safety": {
+      "title": "Never leave burning incense or joss paper unattended"
+    },
+    "mm-fasting": {
+      "title": "Ramadan: family members may be fasting from dawn to sunset"
+    },
+    "mm-sahur": {
+      "title": "Prepare sahur before dawn (Subuh)"
+    },
+    "mm-iftar": {
+      "title": "Have iftar ready to break fast at sunset (Maghrib, about 7pm)"
+    },
+    "mm-dates": {
+      "title": "Dates (kurma) for breaking fast",
+      "quantity": "1 box"
+    },
+    "mm-raya-clean": {
+      "title": "Clean and decorate the home for Hari Raya",
+      "steps": {
+        "1": "Wash curtains and cushion covers",
+        "2": "Clean the living room for guests",
+        "3": "Put up decorations and pelita lights"
+      }
+    },
+    "mm-raya-kuih": {
+      "title": "Raya cookies (kuih raya) and ketupat"
+    },
+    "mm-open-house": {
+      "title": "Hari Raya open house",
+      "steps": {
+        "1": "Set out food, drinks and kuih",
+        "2": "Use the halal serving utensils only",
+        "3": "Prepare green packets (duit raya) if the family wishes"
+      }
+    },
+    "mm-raya-haji": {
+      "title": "Prepare the Hari Raya Haji family meal"
+    },
+    "mm-halal-kitchen": {
+      "title": "Halal kitchen rules",
+      "steps": {
+        "1": "Keep separate pots, utensils and chopping boards for halal food",
+        "2": "Never use them for pork or alcohol",
+        "3": "Wash halal items separately",
+        "4": "Check packaging for the halal mark"
+      }
+    },
+    "mm-prayer-room": {
+      "title": "Prayer room care",
+      "steps": {
+        "1": "Vacuum and tidy the prayer room",
+        "2": "Fold prayer mats neatly; never step on them with shoes",
+        "3": "Keep the Quran on a high, clean shelf"
+      }
+    },
+    "ih-pongal-ingredients": {
+      "title": "Pongal ingredients (rice, jaggery, milk, sugarcane)"
+    },
+    "ih-pongal": {
+      "title": "Cook sweet pongal and let it boil over"
+    },
+    "ih-thaipusam": {
+      "title": "Thaipusam: family may be fasting or at the procession — plan simple vegetarian meals"
+    },
+    "ih-navratri-prep": {
+      "title": "Clean the prayer area and arrange flowers for Navratri"
+    },
+    "ih-navratri": {
+      "title": "Navratri: vegetarian meals; the family may pray each evening"
+    },
+    "ih-deepavali-clean": {
+      "title": "Deep-clean the home before Deepavali",
+      "steps": {
+        "1": "Clean every room, including corners and fans",
+        "2": "Wash curtains and floor mats",
+        "3": "Clean the prayer room and brass lamps"
+      }
+    },
+    "ih-oil-lamps": {
+      "title": "Oil lamps (diyas) and lamp oil",
+      "quantity": "12 lamps"
+    },
+    "ih-sweets": {
+      "title": "Deepavali sweets and murukku for guests"
+    },
+    "ih-kolam": {
+      "title": "Draw a kolam at the entrance",
+      "steps": {
+        "1": "Sweep and dry the entrance floor",
+        "2": "Draw the outline with rice flour or chalk",
+        "3": "Fill it in with coloured powder"
+      }
+    },
+    "ih-lamps-lit": {
+      "title": "Light the oil lamps at dusk"
+    },
+    "ih-vegetarian-days": {
+      "title": "Vegetarian days: ask the family which days no meat is cooked"
+    },
+    "ih-no-beef": {
+      "title": "No beef in the kitchen — check labels on stock and ready meals"
+    },
+    "ih-prayer-room": {
+      "title": "Prayer room care",
+      "steps": {
+        "1": "Wipe the altar and clean the lamp holders",
+        "2": "Replace the flowers",
+        "3": "Ask before touching images of the deities"
+      }
+    },
+    "ch-good-friday": {
+      "title": "Good Friday: the family may attend church; some avoid meat today"
+    },
+    "ch-easter-eggs": {
+      "title": "Easter eggs and treats"
+    },
+    "ch-easter-lunch": {
+      "title": "Prepare Easter lunch"
+    },
+    "ch-tree": {
+      "title": "Put up the Christmas tree and decorations"
+    },
+    "ch-dinner-shopping": {
+      "title": "Christmas dinner groceries"
+    },
+    "ch-christmas-eve": {
+      "title": "Prepare Christmas Eve dinner",
+      "steps": {
+        "1": "Confirm the menu and number of guests",
+        "2": "Marinate the meat the night before",
+        "3": "Set the table before guests arrive"
+      }
+    }
+  }
+}

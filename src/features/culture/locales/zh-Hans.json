@@ -1,1 +1,410 @@
-{}
+{
+  "title": "节日与习俗",
+  "intro": {
+    "title": "每个家庭都不一样",
+    "body": "这些节日包只是根据新加坡常见习俗给出的温馨建议，没有任何一项是必须的。您可以开启或关闭节日包和事项，修改文字和提前天数，也可以组合多个节日包，按您家的方式来过节。"
+  },
+  "readOnly": "只有户主或共同雇主可以修改这些设置。如需调整，请向他们提出。",
+  "packsHeader": "文化节日包",
+  "upcomingHeader": "即将到来的节日",
+  "noUpcoming": "已开启的节日包近期没有节日。",
+  "noPacks": "还没有开启任何节日包。",
+  "status": {
+    "on": "已开启",
+    "off": "已关闭",
+    "edited": "已修改",
+    "added": "已添加",
+    "approximate": "约"
+  },
+  "packs": {
+    "chinese": {
+      "name": "华人",
+      "description": "农历新年、清明、中秋等节日，以及初一十五和神台打理。"
+    },
+    "malayMuslim": {
+      "name": "马来 / 穆斯林",
+      "description": "斋月、开斋节、哈芝节、清真厨房和祈祷室打理。"
+    },
+    "indianHindu": {
+      "name": "印度 / 印度教",
+      "description": "屠妖节、丰收节、大宝森节、九夜节、素食日和祈祷室打理。"
+    },
+    "christian": {
+      "name": "基督教",
+      "description": "耶稣受难日、复活节和圣诞节的准备。"
+    }
+  },
+  "pack": {
+    "notFound": "找不到这个节日包。",
+    "isOn": "您家已开启",
+    "isOff": "您家已关闭",
+    "turnOn": "开启节日包",
+    "turnOff": "关闭节日包",
+    "festivalItems": "节日提醒",
+    "standingItems": "定期任务",
+    "rules": "家庭守则"
+  },
+  "kinds": {
+    "task": "任务",
+    "shopping": "购物",
+    "info": "提醒",
+    "rule": "守则"
+  },
+  "timing": {
+    "onTheDay": "当天",
+    "dayBefore": "提前1天",
+    "daysBefore": "提前{{days}}天",
+    "during": "期间每天",
+    "weekly": "每周"
+  },
+  "item": {
+    "edit": "编辑",
+    "switchOn": "开启",
+    "switchOff": "关闭",
+    "addTask": "加入任务",
+    "added": "已加入任务",
+    "notAdded": "无法添加此任务，请稍后再试。",
+    "titleLabel": "文字",
+    "titleHint": "留空则使用节日包的原文",
+    "daysBeforeLabel": "节日前几天",
+    "save": "保存",
+    "cancel": "取消",
+    "reset": "恢复默认",
+    "errors": {
+      "tooLong": "请少于80个字。",
+      "range": "请输入0到60之间的整数。"
+    }
+  },
+  "festival": {
+    "notFound": "找不到这个节日。",
+    "whatHappens": "节日内容",
+    "prep": "准备清单",
+    "approximate": "此日期为大约日期（取决于观月或历书），请临近时再确认。",
+    "until": "至{{date}}",
+    "packOff": "您家已关闭这个节日包，因此不会有任何建议。",
+    "noItems": "这个节日没有准备事项。",
+    "over": "这个节日已经过去了。",
+    "accept": "把准备事项加入任务和购物清单",
+    "acceptDone": "已添加{{tasks}}个任务和{{shopping}}个购物项目。",
+    "acceptNothing": "这里已开启的事项都已经添加过了。",
+    "acceptFailed": "部分事项无法添加，请稍后再试。",
+    "due": "{{date}}"
+  },
+  "today": {
+    "isToday": "今天是{{name}}",
+    "upcoming": "即将到来：{{name}}（{{when}}）",
+    "prepFor": "{{name}}准备 · {{when}}",
+    "inDays": "{{days}}天后",
+    "tomorrow": "明天",
+    "dayOf": "今天"
+  },
+  "festivals": {
+    "cnyEve": {
+      "name": "除夕",
+      "about": "全家团聚吃团圆饭。通常在这天之前完成大扫除。"
+    },
+    "cnyDay1": {
+      "name": "农历新年 · 初一",
+      "about": "拜访亲友、互换柑橘、派红包。很多家庭这天不扫地，以免把好运扫走。"
+    },
+    "cnyDay2": {
+      "name": "农历新年 · 初二",
+      "about": "继续拜年，出嫁的女儿通常回娘家。很多家庭这天仍不扫地。"
+    },
+    "chapGohMei": {
+      "name": "元宵节（十五暝）",
+      "about": "新年的第十五天也是最后一天，家人一起吃晚饭、赏灯笼。"
+    },
+    "qingMing": {
+      "name": "清明节",
+      "about": "扫墓节。家人带着食物和祭品到祖先的坟墓或骨灰塔祭拜。"
+    },
+    "duanwu": {
+      "name": "端午节",
+      "about": "农历五月初五。家人包粽子或买粽子来吃。"
+    },
+    "hungryGhost": {
+      "name": "中元节（农历七月）",
+      "about": "农历七月，相传鬼门开。路边会有祭品和歌台表演，有些家庭会避免办大事。"
+    },
+    "midAutumn": {
+      "name": "中秋节",
+      "about": "农历八月十五，吃月饼、提灯笼、赏月。"
+    },
+    "dongzhi": {
+      "name": "冬至",
+      "about": "家人团聚吃汤圆，象征团圆。"
+    },
+    "lunarFirst": {
+      "name": "农历初一",
+      "about": "农历每月第一天。有些家庭会吃素并在神台上香祭拜。"
+    },
+    "lunarFifteenth": {
+      "name": "农历十五",
+      "about": "农历每月月圆之日。有些家庭会吃素并在神台上香祭拜。"
+    },
+    "ramadan": {
+      "name": "斋月",
+      "about": "禁食之月。穆斯林从黎明到日落禁食，黎明前吃封斋饭（sahur），日落时开斋（iftar）。"
+    },
+    "hariRayaPuasa": {
+      "name": "开斋节",
+      "about": "庆祝斋月结束。家人互相请求原谅、穿新衣，并举办开放门户招待客人。"
+    },
+    "hariRayaHaji": {
+      "name": "哈芝节",
+      "about": "宰牲节。到清真寺祈祷、宰牲（korban），并与家人共进餐。"
+    },
+    "deepavali": {
+      "name": "屠妖节",
+      "about": "光明节。家里会大扫除，用彩色米粉画（kolam）和油灯装饰，并与客人分享甜点。"
+    },
+    "pongal": {
+      "name": "丰收节（Pongal）",
+      "about": "淡米尔人的丰收节。煮甜米饭直到溢出锅外，象征丰盛。"
+    },
+    "thaipusam": {
+      "name": "大宝森节",
+      "about": "信徒在寺庙之间游行还愿。很多人事前会禁食、吃素。"
+    },
+    "navratri": {
+      "name": "九夜节",
+      "about": "供奉女神的九个夜晚，晚上祈祷，通常吃素。"
+    },
+    "goodFriday": {
+      "name": "耶稣受难日",
+      "about": "纪念耶稣被钉十字架。很多人会去教堂；有些人禁食或不吃肉。"
+    },
+    "easter": {
+      "name": "复活节",
+      "about": "庆祝耶稣复活，有教堂礼拜和家庭聚餐。"
+    },
+    "christmas": {
+      "name": "圣诞节",
+      "about": "庆祝耶稣诞生，有教堂礼拜、装饰、礼物和家庭晚餐。"
+    }
+  },
+  "items": {
+    "cn-spring-clean": {
+      "title": "除夕前大扫除",
+      "steps": {
+        "1": "整理杂物，丢掉旧东西",
+        "2": "擦窗户、风扇和铁花",
+        "3": "洗窗帘和床单",
+        "4": "轻轻擦拭神台，移动任何东西前先询问"
+      }
+    },
+    "cn-goodies": {
+      "title": "年货饼干（黄梨挞、蛋卷、肉干）"
+    },
+    "cn-mandarins": {
+      "title": "柑橘",
+      "quantity": "2箱"
+    },
+    "cn-ang-pao": {
+      "title": "准备装有新钞的红包"
+    },
+    "cn-reunion-shopping": {
+      "title": "团圆饭食材"
+    },
+    "cn-reunion-dinner": {
+      "title": "煮团圆饭",
+      "steps": {
+        "1": "确认菜单和人数",
+        "2": "提早开始炖汤",
+        "3": "家人到达前摆好餐桌"
+      }
+    },
+    "cn-brooms-away": {
+      "title": "午夜前把扫把和畚箕收起来"
+    },
+    "cn-no-sweep": {
+      "title": "今天不要扫地，也不要倒垃圾"
+    },
+    "cn-visitors": {
+      "title": "招待拜年的客人",
+      "steps": {
+        "1": "补充零食和饮料",
+        "2": "准备一盘柑橘",
+        "3": "客人离开后洗杯子，不要扫地"
+      }
+    },
+    "cn-chap-goh-mei": {
+      "title": "元宵节家庭晚餐"
+    },
+    "cn-qing-ming": {
+      "title": "准备清明祭拜的食物和祭品"
+    },
+    "cn-ghost-etiquette": {
+      "title": "农历七月：尊重路边的祭品",
+      "steps": {
+        "1": "不要踩、移动或拿走路边的祭品",
+        "2": "晚上在外面晾衣服前先询问",
+        "3": "歌台的前排座位要留空"
+      }
+    },
+    "cn-dumpling-ingredients": {
+      "title": "粽子材料（糯米、粽叶）"
+    },
+    "cn-dumplings": {
+      "title": "帮忙包粽子"
+    },
+    "cn-mooncakes": {
+      "title": "月饼"
+    },
+    "cn-lanterns": {
+      "title": "摆好灯笼、茶和月饼准备赏月"
+    },
+    "cn-tangyuan-ingredients": {
+      "title": "做汤圆用的糯米粉和冰糖"
+    },
+    "cn-tangyuan": {
+      "title": "冬至煮汤圆"
+    },
+    "cn-vegetarian": {
+      "title": "今天有家人吃素，煮肉前请先确认"
+    },
+    "cn-altar": {
+      "title": "神台打理：上香、换水果和鲜花",
+      "steps": {
+        "1": "轻轻擦拭神台",
+        "2": "更换水果和鲜花",
+        "3": "香灰冷却后才清理",
+        "4": "未经询问不要移动神像或祖先牌位"
+      }
+    },
+    "cn-incense-safety": {
+      "title": "点着的香和金纸不能无人看管"
+    },
+    "mm-fasting": {
+      "title": "斋月：家人可能从黎明到日落禁食"
+    },
+    "mm-sahur": {
+      "title": "黎明（晨礼）前准备封斋饭"
+    },
+    "mm-iftar": {
+      "title": "日落（昏礼，大约晚上7点）前准备好开斋饭"
+    },
+    "mm-dates": {
+      "title": "开斋用的椰枣",
+      "quantity": "1盒"
+    },
+    "mm-raya-clean": {
+      "title": "为开斋节打扫和装饰家里",
+      "steps": {
+        "1": "洗窗帘和靠垫套",
+        "2": "打扫客厅迎接客人",
+        "3": "挂上装饰和油灯（pelita）"
+      }
+    },
+    "mm-raya-kuih": {
+      "title": "开斋节饼干（kuih raya）和马来粽（ketupat）"
+    },
+    "mm-open-house": {
+      "title": "开斋节开放门户",
+      "steps": {
+        "1": "摆好食物、饮料和糕点",
+        "2": "只用清真的餐具盛食物",
+        "3": "如家人需要，准备青包（duit raya）"
+      }
+    },
+    "mm-raya-haji": {
+      "title": "准备哈芝节家庭餐"
+    },
+    "mm-halal-kitchen": {
+      "title": "清真厨房守则",
+      "steps": {
+        "1": "清真食物使用专用的锅、餐具和砧板",
+        "2": "绝不能用来处理猪肉或酒",
+        "3": "清真用具要分开清洗",
+        "4": "检查包装上的清真标志"
+      }
+    },
+    "mm-prayer-room": {
+      "title": "祈祷室打理",
+      "steps": {
+        "1": "吸尘并整理祈祷室",
+        "2": "把祈祷毯叠整齐，绝不能穿鞋踩上去",
+        "3": "把《古兰经》放在高处干净的架子上"
+      }
+    },
+    "ih-pongal-ingredients": {
+      "title": "丰收节材料（米、棕榈糖、牛奶、甘蔗）"
+    },
+    "ih-pongal": {
+      "title": "煮甜米饭（pongal）直到溢出"
+    },
+    "ih-thaipusam": {
+      "title": "大宝森节：家人可能在禁食或参加游行，请准备简单的素食"
+    },
+    "ih-navratri-prep": {
+      "title": "为九夜节清洁祈祷区并摆放鲜花"
+    },
+    "ih-navratri": {
+      "title": "九夜节：吃素，家人每晚可能会祈祷"
+    },
+    "ih-deepavali-clean": {
+      "title": "屠妖节前大扫除",
+      "steps": {
+        "1": "打扫每个房间，包括角落和风扇",
+        "2": "洗窗帘和地垫",
+        "3": "清洁祈祷室和铜油灯"
+      }
+    },
+    "ih-oil-lamps": {
+      "title": "油灯（diya）和灯油",
+      "quantity": "12盏"
+    },
+    "ih-sweets": {
+      "title": "招待客人的屠妖节甜点和炸脆饼（murukku）"
+    },
+    "ih-kolam": {
+      "title": "在门口画彩色米粉画（kolam）",
+      "steps": {
+        "1": "扫干净并擦干门口地面",
+        "2": "用米粉或粉笔画出轮廓",
+        "3": "用彩色粉填满图案"
+      }
+    },
+    "ih-lamps-lit": {
+      "title": "傍晚点亮油灯"
+    },
+    "ih-vegetarian-days": {
+      "title": "素食日：请问家人哪几天不煮肉"
+    },
+    "ih-no-beef": {
+      "title": "厨房不用牛肉，请检查高汤和熟食的标签"
+    },
+    "ih-prayer-room": {
+      "title": "祈祷室打理",
+      "steps": {
+        "1": "擦拭神坛并清洁灯座",
+        "2": "更换鲜花",
+        "3": "触碰神像前先询问"
+      }
+    },
+    "ch-good-friday": {
+      "title": "耶稣受难日：家人可能去教堂，有些人今天不吃肉"
+    },
+    "ch-easter-eggs": {
+      "title": "复活节彩蛋和零食"
+    },
+    "ch-easter-lunch": {
+      "title": "准备复活节午餐"
+    },
+    "ch-tree": {
+      "title": "摆放圣诞树和装饰"
+    },
+    "ch-dinner-shopping": {
+      "title": "圣诞晚餐食材"
+    },
+    "ch-christmas-eve": {
+      "title": "准备平安夜晚餐",
+      "steps": {
+        "1": "确认菜单和人数",
+        "2": "前一晚腌肉",
+        "3": "客人到达前摆好餐桌"
+      }
+    }
+  }
+}
