@@ -79,23 +79,63 @@ describe('proposals (F4)', () => {
     register();
     const id = rest().proposals.find((p) => p.status === 'pending')!.id;
     expect(helperRestStatus('2026-12-02')).toBe('work');
-    expect(rest().decideProposal(id, 'approved', co)).toBe(true);
+    expect(rest().decideProposal(id, 'approved', co)).toEqual({ ok: true, value: id });
     expect(rest().proposals.find((p) => p.id === id)).toMatchObject({ status: 'approved', decidedBy: co.id });
     expect(helperRestStatus('2026-12-02')).toBe('restFull');
     expect(isHelperOff('2026-11-29')).toBe(false);
     expect(alerts()[0].title).toBe('Rest-day change approved');
-    expect(rest().decideProposal(id, 'declined', owner)).toBe(false);
+    expect(rest().decideProposal(id, 'declined', owner)).toEqual({ ok: false, error: 'notPending' });
   });
 
   it('does not let the helper, family or viewer approve', () => {
     const id = rest().proposals.find((p) => p.status === 'pending')!.id;
-    for (const a of [helper, family, viewer]) expect(rest().decideProposal(id, 'approved', a)).toBe(false);
-    expect(rest().decideProposal('missing', 'approved', owner)).toBe(false);
+    for (const a of [helper, family, viewer]) expect(rest().decideProposal(id, 'approved', a)).toEqual({ ok: false, error: 'forbidden' });
+    expect(rest().decideProposal('missing', 'approved', owner)).toEqual({ ok: false, error: 'notPending' });
+  });
+
+  const pendingId = () => rest().proposals.find((p) => p.status === 'pending')!.id;
+  const statusOf = (id: string) => rest().proposals.find((p) => p.id === id)?.status;
+
+  it('re-checks a proposal on approval: the date has passed', () => {
+    const id = pendingId();
+    setClock(() => new Date(2026, 11, 1, 9, 0));
+    expect(rest().decideProposal(id, 'approved', owner)).toEqual({ ok: false, error: 'pastDate' });
+    expect(statusOf(id)).toBe('pending');
+    expect(alerts()).toHaveLength(0);
+  });
+
+  it('re-checks a proposal on approval: approved leave now covers the target day', () => {
+    const id = pendingId();
+    expect(rest().addLeave({ type: 'annual', from: '2026-12-02', to: '2026-12-02' }, owner).ok).toBe(true);
+    expect(rest().decideProposal(id, 'approved', owner)).toEqual({ ok: false, error: 'onLeave' });
+    expect(statusOf(id)).toBe('pending');
+  });
+
+  it('re-checks a proposal on approval: the weekly pattern changed', () => {
+    const id = pendingId();
+    expect(rest().setPattern({ kind: 'full', dayOfWeek: 3 }, owner)).toBe(true);
+    expect(rest().decideProposal(id, 'approved', owner)).toEqual({ ok: false, error: 'notRestDay' });
+  });
+
+  it('still lets an employer decline a proposal that no longer fits', () => {
+    const id = pendingId();
+    setClock(() => new Date(2026, 11, 1, 9, 0));
+    expect(rest().decideProposal(id, 'declined', owner).ok).toBe(true);
+  });
+
+  it('rejects a second swap onto the same day and never approves two swaps onto one day', () => {
+    expect(rest().propose({ date: '2026-12-06', swapTo: '2026-12-02' }, helper)).toEqual({ ok: false, error: 'duplicate' });
+    const seeded = pendingId();
+    const twin = { id: 'rp_twin', date: '2026-12-06', swapTo: '2026-12-02', status: 'pending' as const, proposedBy: helper.id, createdAt: NOW.toISOString() };
+    useRest.setState({ proposals: [twin, ...rest().proposals] });
+    expect(rest().decideProposal(seeded, 'approved', owner).ok).toBe(true);
+    expect(rest().decideProposal(twin.id, 'approved', owner)).toEqual({ ok: false, error: 'alreadyRestDay' });
+    expect(statusOf(twin.id)).toBe('pending');
   });
 
   it('records a decline', () => {
     const id = rest().proposals.find((p) => p.status === 'pending')!.id;
-    expect(rest().decideProposal(id, 'declined', owner)).toBe(true);
+    expect(rest().decideProposal(id, 'declined', owner)).toEqual({ ok: true, value: id });
     expect(alerts()[0].title).toBe('Rest-day change declined');
   });
 
@@ -116,12 +156,27 @@ describe('leave (F5)', () => {
     expect(alerts()[0]).toMatchObject({ title: 'Siti added medical leave', href: '/rest/leave' });
   });
 
-  it('auto-approves leave recorded by an employer without alerting', () => {
+  it('auto-approves leave recorded by an employer and tells the helper', () => {
     register();
     expect(rest().addLeave({ type: 'annual', from: '2026-11-25', to: '2026-11-26' }, owner).ok).toBe(true);
     expect(rest().leave[0].status).toBe('approved');
     expect(helperRestStatus('2026-11-25')).toBe('leave');
-    expect(alerts()).toHaveLength(0);
+    expect(alerts()).toHaveLength(1);
+    expect(alerts()[0]).toMatchObject({ audience: 'helper', fromMemberId: owner.id, href: '/rest/leave', title: 'Mei Ling (Mum) recorded annual leave for you' });
+  });
+
+  it('tells the helper when an employer cancels leave, but not when she withdraws her own', () => {
+    expect(rest().cancelLeave('lv_demo_home', co)).toBe(true);
+    expect(alerts()).toHaveLength(1);
+    expect(alerts()[0]).toMatchObject({ audience: 'helper', fromMemberId: co.id, title: 'Wei Jie (Dad) cancelled home leave' });
+    const r = rest().addLeave({ type: 'annual', from: '2026-11-30', to: '2026-11-30' }, helper);
+    if (!r.ok) throw new Error('expected ok');
+    expect(rest().cancelLeave(r.value, owner)).toBe(true);
+    expect(alerts().filter((a) => a.audience === 'helper')).toHaveLength(2);
+    const r2 = rest().addLeave({ type: 'annual', from: '2026-12-01', to: '2026-12-01' }, helper);
+    if (!r2.ok) throw new Error('expected ok');
+    expect(rest().cancelLeave(r2.value, helper)).toBe(true);
+    expect(alerts().filter((a) => a.audience === 'helper')).toHaveLength(2);
   });
 
   it('forbids family and viewer, and rejects overlaps', () => {

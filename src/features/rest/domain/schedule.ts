@@ -29,22 +29,27 @@ export function isOnApprovedLeave(dateKey: string, leave: readonly LeaveRecord[]
 }
 
 /**
- * The helper's status on a date. Precedence: approved leave → approved swap target → date swapped
- * away → approved plan → weekly pattern (or household weekly rest day when unset).
+ * The helper's status on a date. Precedence: approved leave → date swapped away → approved swap
+ * target (following chained swaps back to where the rest day started) → approved plan → weekly
+ * pattern (or household weekly rest day when unset).
  */
 export function resolveRestStatus(dateKey: string, s: RestState): RestStatus {
   if (isOnApprovedLeave(dateKey, s.leave)) return 'leave';
   const approved = s.proposals.filter((p) => p.status === 'approved');
-  const base = (d: string) => patternStatus(d, s.pattern, s.fallbackRestDayOfWeek);
+  const swaps = approved.filter((p) => p.swapTo);
+  if (swaps.some((p) => p.date === dateKey)) return 'work';
 
-  const incoming = approved.find((p) => p.swapTo === dateKey);
-  if (incoming) {
-    const moved = base(incoming.date);
-    return moved === 'work' ? 'restFull' : moved;
-  }
-  if (approved.some((p) => p.swapTo && p.date === dateKey)) return 'work';
-  if (approved.some((p) => !p.swapTo && p.date === dateKey)) return 'restFull';
-  return base(dateKey);
+  const own = (d: string): RestStatus =>
+    approved.some((p) => !p.swapTo && p.date === d) ? 'restFull' : patternStatus(d, s.pattern, s.fallbackRestDayOfWeek);
+
+  // A swap from a day that was itself a swap target carries that earlier rest day on (A→B then B→C).
+  const carried = (d: string, used: ReadonlySet<string>): RestStatus | null => {
+    const incoming = swaps.find((p) => p.swapTo === d && !used.has(p.id));
+    if (!incoming) return null;
+    const origin = carried(incoming.date, new Set([...used, incoming.id])) ?? own(incoming.date);
+    return origin === 'work' ? 'restFull' : origin;
+  };
+  return carried(dateKey, new Set()) ?? own(dateKey);
 }
 
 export function monthRestDays(year: number, month: number, s: RestState): RestDay[] {

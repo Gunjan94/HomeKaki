@@ -93,7 +93,8 @@
       "alreadyRestDay": "वह पहले से आराम का दिन है।",
       "duplicate": "उस दिन के लिए पहले से एक सुझाव इंतज़ार में है।",
       "onLeave": "वह दिन छुट्टी के दौरान है।",
-      "forbidden": "आप यह नहीं कर सकते।"
+      "forbidden": "आप यह नहीं कर सकते।",
+      "notPending": "इस अनुरोध पर पहले ही फ़ैसला हो चुका है या इसे वापस ले लिया गया है।"
     }
   },
   "decision": {
@@ -150,6 +151,8 @@
     "proposalDeclined": "आराम के दिन का बदलाव मना किया गया",
     "leaveAdded": "{{name}} ने {{type}} छुट्टी जोड़ी",
     "leaveApproved": "छुट्टी मंज़ूर हुई",
-    "leaveDeclined": "छुट्टी मना की गई"
+    "leaveDeclined": "छुट्टी मना की गई",
+    "leaveRecorded": "{{name}} ने आपके लिए {{type}} छुट्टी दर्ज की",
+    "leaveCancelled": "{{name}} ने {{type}} छुट्टी रद्द की"
   }
 }

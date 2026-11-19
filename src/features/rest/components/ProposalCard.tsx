@@ -1,7 +1,10 @@
+import { useState } from 'react';
+
 import { memberName, useSession } from '@/core/session/session-store';
 import { can } from '@/core/session/permissions';
+import { colors } from '@/core/theme/tokens';
 import { AppText, Card, Row, TranslatedText } from '@/core/ui';
-import type { RestProposal } from '../domain/types';
+import type { Decision, RestProposal } from '../domain/types';
 import { useActor } from '../hooks';
 import { useRest } from '../store';
 import { DecisionButtons } from './DecisionButtons';
@@ -14,6 +17,11 @@ export function ProposalCard({ proposal: p }: { proposal: RestProposal }) {
   const members = useSession((s) => s.members);
   const decide = useRest((s) => s.decideProposal);
   const cancel = useRest((s) => s.cancelProposal);
+  const [error, setError] = useState<string>();
+  const onDecide = (d: Decision) => {
+    const r = decide(p.id, d, actor);
+    setError(r.ok ? undefined : f.t(`propose.errors.${r.error}`));
+  };
   const pending = p.status === 'pending';
   const summary = p.swapTo
     ? f.t('propose.swapSummary', { from: f.date(p.date), to: f.date(p.swapTo) })
@@ -30,9 +38,10 @@ export function ProposalCard({ proposal: p }: { proposal: RestProposal }) {
         testID={`proposal-${p.id}`}
         canDecide={pending && can(actor.role, 'rest.approve')}
         canWithdraw={pending && p.proposedBy === actor.id}
-        onDecide={(d) => decide(p.id, d, actor)}
+        onDecide={onDecide}
         onWithdraw={() => cancel(p.id, actor)}
       />
+      {error ? <AppText testID={`proposal-${p.id}-error`} color={colors.danger} accessibilityLiveRegion="polite">{error}</AppText> : null}
     </Card>
   );
 }

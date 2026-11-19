@@ -93,7 +93,8 @@
       "alreadyRestDay": "Araw ng pahinga na ang araw na iyon.",
       "duplicate": "May nakabinbing mungkahi na para sa araw na iyon.",
       "onLeave": "Nasa leave ang araw na iyon.",
-      "forbidden": "Hindi mo ito magagawa."
+      "forbidden": "Hindi mo ito magagawa.",
+      "notPending": "Napagpasyahan na o binawi na ang kahilingang ito."
     }
   },
   "decision": {
@@ -150,6 +151,8 @@
     "proposalDeclined": "Tinanggihan ang pagbabago ng araw ng pahinga",
     "leaveAdded": "Nagdagdag si {{name}} ng {{type}} na leave",
     "leaveApproved": "Inaprubahan ang leave",
-    "leaveDeclined": "Tinanggihan ang leave"
+    "leaveDeclined": "Tinanggihan ang leave",
+    "leaveRecorded": "Nagtala si {{name}} ng {{type}} na leave para sa iyo",
+    "leaveCancelled": "Kinansela ni {{name}} ang {{type}} na leave"
   }
 }

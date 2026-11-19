@@ -1,7 +1,9 @@
 import { addToShopping } from '@/core/contracts/shopping';
-import { createTask } from '@/core/contracts/tasks';
+import { createTask, removeTask } from '@/core/contracts/tasks';
 import { now, todayKey } from '@/core/data/clock';
 import { createPersistedStore } from '@/core/data/persisted-store';
+import { can } from '@/core/session/permissions';
+import type { Role } from '@/core/session/types';
 
 import { ALL_ITEMS } from './data/packs';
 import { planFestival, planStanding, type AcceptRecord, type Plan, type PlannedTask } from './domain/accept';
@@ -19,11 +21,19 @@ export interface CultureData {
   readonly accepted: Readonly<Record<string, AcceptRecord>>;
 }
 
+export interface Actor {
+  readonly id: string;
+  readonly role: Role;
+}
+
 export interface AcceptBy {
   readonly memberId: string;
+  readonly role: Role;
   readonly lang: string;
   readonly t: Translate;
 }
+
+type Forbidden = 'forbidden';
 
 export interface AcceptResult {
   readonly tasks: number;
@@ -32,11 +42,11 @@ export interface AcceptResult {
 }
 
 export interface CultureActions {
-  setPackEnabled: (pack: PackId, on: boolean, householdCultures: readonly PackId[]) => void;
-  setItemEnabled: (itemId: string, on: boolean) => void;
-  editItem: (itemId: string, input: { title: string; daysBefore: string }, lang: string) => ItemEditResult;
-  resetItem: (itemId: string) => void;
-  acceptFestival: (occurrenceId: string, by: AcceptBy) => AcceptResult;
+  setPackEnabled: (pack: PackId, on: boolean, householdCultures: readonly PackId[], actor: Actor) => boolean;
+  setItemEnabled: (itemId: string, on: boolean, actor: Actor) => boolean;
+  editItem: (itemId: string, input: { title: string; daysBefore: string }, lang: string, actor: Actor) => ItemEditResult | Forbidden;
+  resetItem: (itemId: string, actor: Actor) => boolean;
+  acceptFestival: (occurrenceId: string, by: AcceptBy) => AcceptResult | Forbidden;
   acceptStanding: (itemId: string, by: AcceptBy) => boolean;
 }
 
@@ -69,25 +79,42 @@ function run(plan: Plan): { records: Record<string, AcceptRecord>; result: Accep
     track(p.key, id);
     if (id) shopping += 1;
   }
+  // A key is all-or-nothing: roll back what a half-created item made, so a retry doesn't duplicate it.
+  for (const key of failedKeys) {
+    for (const id of ids[key] ?? []) if (removeTask(id)) tasks -= 1;
+  }
   const at = now().toISOString();
   const records: Record<string, AcceptRecord> = {};
   for (const [key, list] of Object.entries(ids)) if (!failedKeys.has(key)) records[key] = { ids: list, at };
   return { records, result: { tasks, shopping, failed: failedKeys.size } };
 }
 
+const mayConfigure = (role: Role) => can(role, 'culture.configure');
+
 export const useCultureStore = createPersistedStore<CultureData, CultureActions>('culture', seed, (set, get) => ({
-  setPackEnabled: (pack, on, householdCultures) =>
-    set({ enabledPacks: togglePack(get().enabledPacks, householdCultures, pack, on) }),
-  setItemEnabled: (itemId, on) => {
-    if (findTemplate(itemId)) set({ overrides: setItemEnabled(get().overrides, itemId, on) });
+  setPackEnabled: (pack, on, householdCultures, actor) => {
+    if (!mayConfigure(actor.role)) return false;
+    set({ enabledPacks: togglePack(get().enabledPacks, householdCultures, pack, on) });
+    return true;
   },
-  editItem: (itemId, input, lang) => {
+  setItemEnabled: (itemId, on, actor) => {
+    if (!mayConfigure(actor.role) || !findTemplate(itemId)) return false;
+    set({ overrides: setItemEnabled(get().overrides, itemId, on) });
+    return true;
+  },
+  editItem: (itemId, input, lang, actor) => {
+    if (!mayConfigure(actor.role)) return 'forbidden';
     const result = validateItemEdit(input, lang);
     if (result.ok && findTemplate(itemId)) set({ overrides: applyItemEdit(get().overrides, itemId, result.edit) });
     return result;
   },
-  resetItem: (itemId) => set({ overrides: resetItem(get().overrides, itemId) }),
+  resetItem: (itemId, actor) => {
+    if (!mayConfigure(actor.role)) return false;
+    set({ overrides: resetItem(get().overrides, itemId) });
+    return true;
+  },
   acceptFestival: (occurrenceId, by) => {
+    if (!mayConfigure(by.role)) return 'forbidden';
     const occ = findOccurrence(occurrenceId);
     if (!occ) return { tasks: 0, shopping: 0, failed: 0 };
     const items = resolveItems(ALL_ITEMS.filter((i) => i.pack === occ.pack), get().overrides);
@@ -97,6 +124,7 @@ export const useCultureStore = createPersistedStore<CultureData, CultureActions>
     return result;
   },
   acceptStanding: (itemId, by) => {
+    if (!mayConfigure(by.role)) return false;
     const tpl = findTemplate(itemId);
     const planned: PlannedTask | null = tpl
       ? planStanding(resolveItem(tpl, get().overrides[itemId]), { ...by, today: todayKey(), accepted: get().accepted })

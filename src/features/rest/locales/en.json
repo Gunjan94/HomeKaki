@@ -72,7 +72,8 @@
       "alreadyRestDay": "That day is already a rest day.",
       "duplicate": "There is already a proposal waiting for that day.",
       "onLeave": "That day is during leave.",
-      "forbidden": "You can't do this."
+      "forbidden": "You can't do this.",
+      "notPending": "This request has already been decided or withdrawn."
     }
   },
   "decision": {
@@ -114,6 +115,8 @@
     "proposalDeclined": "Rest-day change declined",
     "leaveAdded": "{{name}} added {{type}} leave",
     "leaveApproved": "Leave approved",
-    "leaveDeclined": "Leave declined"
+    "leaveDeclined": "Leave declined",
+    "leaveRecorded": "{{name}} recorded {{type}} leave for you",
+    "leaveCancelled": "{{name}} cancelled {{type}} leave"
   }
 }

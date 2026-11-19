@@ -3,7 +3,7 @@ import { z } from 'zod';
 import { isValidDateKey, daysInclusive } from './dates';
 import { overlapsLeave } from './leave';
 import { isOnApprovedLeave, resolveRestStatus, type RestState } from './schedule';
-import { LEAVE_TYPES, type LeaveType, type LocalText, type RestPattern } from './types';
+import { LEAVE_TYPES, type LeaveType, type LocalText, type RestPattern, type RestProposal } from './types';
 
 export const MAX_NOTE = 500;
 export const MAX_LEAVE_DAYS = 90;
@@ -70,7 +70,8 @@ export function validateProposal(input: ProposalInput, s: RestState, today: stri
   if (isOnApprovedLeave(date, s.leave) || isOnApprovedLeave(target, s.leave)) return { ok: false, error: 'onLeave' };
   if (swapTo !== undefined && resolveRestStatus(date, s) === 'work') return { ok: false, error: 'notRestDay' };
   if (resolveRestStatus(target, s) !== 'work') return { ok: false, error: 'alreadyRestDay' };
-  if (s.proposals.some((p) => p.status === 'pending' && p.date === date)) return { ok: false, error: 'duplicate' };
+  const collides = (p: RestProposal) => p.date === date || (p.swapTo ?? p.date) === target;
+  if (s.proposals.some((p) => p.status === 'pending' && collides(p))) return { ok: false, error: 'duplicate' };
   const n = cleanNote(parsed.data.note);
   return { ok: true, value: { date, ...(swapTo ? { swapTo } : {}), ...(n ? { note: n } : {}) } };
 }

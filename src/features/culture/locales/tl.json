@@ -406,5 +406,33 @@
         "3": "Ihanda ang mesa bago dumating ang mga bisita"
       }
     }
+  },
+  "packToggle": "Gamitin ang {{name}} pack",
+  "date": {
+    "short": "{{weekday}}, {{day}} {{month}}",
+    "withYear": "{{weekday}}, {{day}} {{month}} {{year}}",
+    "weekdays": {
+      "0": "Lin",
+      "1": "Lun",
+      "2": "Mar",
+      "3": "Miy",
+      "4": "Huw",
+      "5": "Biy",
+      "6": "Sab"
+    },
+    "months": {
+      "1": "Ene",
+      "2": "Peb",
+      "3": "Mar",
+      "4": "Abr",
+      "5": "May",
+      "6": "Hun",
+      "7": "Hul",
+      "8": "Ago",
+      "9": "Set",
+      "10": "Okt",
+      "11": "Nob",
+      "12": "Dis"
+    }
   }
 }

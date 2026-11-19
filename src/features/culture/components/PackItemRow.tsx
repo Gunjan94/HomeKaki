@@ -6,7 +6,7 @@ import { AppText, Button, Pill, Row, TextField, TranslatedText } from '@/core/ui
 
 import { STANDING, acceptKey } from '../domain/accept';
 import type { ResolvedItem, Translate } from '../domain/types';
-import { useAcceptBy, useCultureT } from '../hooks';
+import { useAcceptBy, useActor, useCultureT } from '../hooks';
 import { useCultureStore } from '../store';
 
 export interface PackItemRowProps {
@@ -32,6 +32,7 @@ export function timingLabel(item: ResolvedItem, t: Translate): string {
 export function PackItemRow({ item, canConfigure, detail, added }: PackItemRowProps) {
   const { t } = useCultureT();
   const by = useAcceptBy();
+  const actor = useActor();
   const setItemEnabled = useCultureStore((s) => s.setItemEnabled);
   const editItem = useCultureStore((s) => s.editItem);
   const resetItem = useCultureStore((s) => s.resetItem);
@@ -55,8 +56,8 @@ export function PackItemRow({ item, canConfigure, detail, added }: PackItemRowPr
   };
 
   const save = () => {
-    const result = editItem(item.id, { title, daysBefore: days }, by.lang);
-    if (result.ok) {
+    const result = editItem(item.id, { title, daysBefore: days }, by.lang, actor);
+    if (result === 'forbidden' || result.ok) {
       setEditing(false);
       return;
     }
@@ -100,7 +101,7 @@ export function PackItemRow({ item, canConfigure, detail, added }: PackItemRowPr
             <Button compact kind="ghost" label={t('item.edit')} onPress={startEdit} testID={`edit-${item.id}`} />
           ) : null}
           <Button compact kind="secondary" label={item.enabled ? t('item.switchOff') : t('item.switchOn')}
-            onPress={() => setItemEnabled(item.id, !item.enabled)} testID={`toggle-${item.id}`} />
+            onPress={() => setItemEnabled(item.id, !item.enabled, actor)} testID={`toggle-${item.id}`} />
           {item.repeat && item.enabled && !standingAdded ? (
             <Button compact label={t('item.addTask')} testID={`standing-${item.id}`}
               onPress={() => setStandingFailed(!acceptStanding(item.id, by))} />
@@ -122,7 +123,7 @@ export function PackItemRow({ item, canConfigure, detail, added }: PackItemRowPr
             <Button compact label={t('item.save')} onPress={save} testID={`save-${item.id}`} />
             <Button compact kind="ghost" label={t('item.cancel')} onPress={() => setEditing(false)} />
             {item.edited ? (
-              <Button compact kind="ghost" label={t('item.reset')} onPress={() => { resetItem(item.id); setEditing(false); }} />
+              <Button compact kind="ghost" label={t('item.reset')} onPress={() => { resetItem(item.id, actor); setEditing(false); }} />
             ) : null}
           </Row>
         </View>

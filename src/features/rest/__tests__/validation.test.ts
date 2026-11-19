@@ -57,6 +57,15 @@ describe('proposalInputSchema / validateProposal', () => {
     expect(validateProposal({ date: '2026-11-22', swapTo: '2026-11-25' }, { ...base, proposals: [pending] }, TODAY)).toEqual({ ok: false, error: 'duplicate' });
   });
 
+  it('rejects a pending proposal that lands on the same target day', () => {
+    const swap: RestProposal = { id: 'p', date: '2026-11-22', swapTo: '2026-11-25', status: 'pending', proposedBy: 'h', createdAt: '' };
+    expect(validateProposal({ date: '2026-11-29', swapTo: '2026-11-25' }, { ...base, proposals: [swap] }, TODAY)).toEqual({ ok: false, error: 'duplicate' });
+    expect(validateProposal({ date: '2026-11-25' }, { ...base, proposals: [swap] }, TODAY)).toEqual({ ok: false, error: 'duplicate' });
+    const plan: RestProposal = { id: 'q', date: '2026-11-26', status: 'pending', proposedBy: 'h', createdAt: '' };
+    expect(validateProposal({ date: '2026-11-29', swapTo: '2026-11-26' }, { ...base, proposals: [plan] }, TODAY)).toEqual({ ok: false, error: 'duplicate' });
+    expect(validateProposal({ date: '2026-11-29', swapTo: '2026-11-27' }, { ...base, proposals: [swap, plan] }, TODAY).ok).toBe(true);
+  });
+
   it('rejects dates during approved leave', () => {
     const l: LeaveRecord = { id: 'l', type: 'annual', from: '2026-11-25', to: '2026-11-26', status: 'approved', createdBy: 'h', createdAt: '' };
     expect(validateProposal({ date: '2026-11-22', swapTo: '2026-11-25' }, { ...base, leave: [l] }, TODAY)).toEqual({ ok: false, error: 'onLeave' });

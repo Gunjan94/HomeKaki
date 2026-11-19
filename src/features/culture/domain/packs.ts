@@ -35,8 +35,14 @@ export function resolveItem(template: PackItemTemplate, override: ItemOverride |
     enabled: override?.enabled ?? true,
     daysBefore: override?.daysBefore ?? template.daysBefore,
     ...(override?.title ? { customTitle: override.title } : {}),
-    edited: !!override && Object.keys(override).length > 0,
+    edited: isEdited(template, override),
   };
+}
+
+function isEdited(template: PackItemTemplate, override: ItemOverride | undefined): boolean {
+  if (!override) return false;
+  const daysChanged = override.daysBefore !== undefined && override.daysBefore !== template.daysBefore;
+  return override.enabled === false || !!override.title || daysChanged;
 }
 
 export function resolveItems(templates: readonly PackItemTemplate[], overrides: Overrides): ResolvedItem[] {
