@@ -33,3 +33,15 @@ export function registerTaskCreator(fn: Creator): void {
 export function createTask(draft: TaskDraft): string | null {
   return creator(draft);
 }
+
+/** Remove a task another feature created (e.g. a deleted care routine or timetable entry). */
+type Remover = (taskId: string) => boolean;
+let remover: Remover = () => false;
+
+export function registerTaskRemover(fn: Remover): void {
+  remover = fn;
+}
+
+export function removeTask(taskId: string): boolean {
+  return remover(taskId);
+}

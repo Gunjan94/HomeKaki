@@ -1,5 +1,5 @@
 import { alertVisibleTo, notifyFamily, notifyHelper, openAlertsFor, registerAlertListener, useAlerts } from '@/core/alerts/store';
-import { createTask, registerTaskCreator } from '@/core/contracts/tasks';
+import { createTask, registerTaskCreator, registerTaskRemover, removeTask } from '@/core/contracts/tasks';
 import { resetAllStores } from '@/core/data/persisted-store';
 import { seedHousehold } from '@/core/demo/household-seed';
 import { careEnabled } from '@/core/session/types';
@@ -39,9 +39,10 @@ describe('tasks contract', () => {
 });
 
 describe('care profile', () => {
-  it('is on for the demo household and off when missing', () => {
+  it('is on for the demo household, on for legacy households without a profile, and respects off', () => {
     expect(careEnabled(seedHousehold(), 'elderly')).toBe(true);
-    expect(careEnabled({ ...seedHousehold(), care: undefined }, 'pets')).toBe(false);
+    expect(careEnabled({ ...seedHousehold(), care: undefined }, 'pets')).toBe(true);
+    expect(careEnabled({ ...seedHousehold(), care: { elderly: false, children: true, pets: true } }, 'elderly')).toBe(false);
     expect(careEnabled(null, 'children')).toBe(false);
   });
 });
@@ -56,5 +57,14 @@ describe('alert audience', () => {
     expect(openAlertsFor(all, 'o', 'owner').map((a) => a.title)).toEqual(['Swap proposed']);
     expect(openAlertsFor(all, 'v', 'viewer').map((a) => a.title)).toEqual(['Swap proposed']);
     expect(alertVisibleTo({ ...all[0], audience: 'all' }, 'helper')).toBe(true);
+  });
+});
+
+describe('task remover contract', () => {
+  it('returns false until registered, then delegates', () => {
+    expect(removeTask('t1')).toBe(false);
+    registerTaskRemover((id) => id === 't1');
+    expect(removeTask('t1')).toBe(true);
+    expect(removeTask('t2')).toBe(false);
   });
 });

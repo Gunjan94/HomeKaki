@@ -20,10 +20,10 @@ export interface ScreenProps {
 }
 
 export function Screen({ title, subtitle, children, scroll = true, footer, headerRight, hideHelp, testID }: ScreenProps) {
-  const header = title ? (
+  const header = title || !hideHelp ? (
     <View style={styles.header}>
       <View style={{ flex: 1 }}>
-        <AppText variant="display" accessibilityRole="header">{title}</AppText>
+        {title ? <AppText variant="display" accessibilityRole="header">{title}</AppText> : null}
         {subtitle ? <AppText muted>{subtitle}</AppText> : null}
       </View>
       {headerRight}

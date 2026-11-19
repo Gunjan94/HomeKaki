@@ -24,6 +24,6 @@ export function HelpButton() {
 const styles = StyleSheet.create({
   btn: {
     minWidth: minTouch, minHeight: minTouch, borderRadius: radius.pill, alignItems: 'center', justifyContent: 'center',
-    backgroundColor: '#FDECEC', borderWidth: 1, borderColor: colors.danger,
+    backgroundColor: colors.dangerSoft, borderWidth: 1, borderColor: colors.danger,
   },
 });

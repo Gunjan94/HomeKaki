@@ -1,4 +1,4 @@
-import { registerTaskCreator, type TaskDraft } from '@/core/contracts/tasks';
+import { registerTaskCreator, registerTaskRemover, type TaskDraft } from '@/core/contracts/tasks';
 import { todayKey } from '@/core/data/clock';
 import { useTasks } from './store';
 
@@ -22,4 +22,9 @@ export function createTaskFromDraft(draft: TaskDraft): string | null {
 /** Called once at app start. Register this feature's contract implementations here. */
 export function register(): void {
   registerTaskCreator(createTaskFromDraft);
+  registerTaskRemover((id) => {
+    if (!useTasks.getState().tasks.some((t) => t.id === id)) return false;
+    useTasks.getState().deleteTask(id);
+    return true;
+  });
 }

@@ -21,7 +21,11 @@ export type Action =
   | 'care.configure'
   | 'care.log'
   | 'culture.configure'
-  | 'privateNotes.own';
+  | 'privateNotes.own'
+  | 'household.create'
+  | 'help.configure'
+  | 'content.reviewFeedback'
+  | 'care.emergency';
 
 const FAMILY_EDIT: readonly Action[] = [
   'tasks.create',
@@ -35,16 +39,18 @@ const MATRIX: Readonly<Record<Role, readonly Action[]>> = {
   owner: [
     'household.manage', 'members.invite', 'members.remove', ...FAMILY_EDIT,
     'pettyCash.topUp', 'pettyCash.approve', 'rest.configure', 'rest.approve',
-    'care.configure', 'care.log', 'culture.configure',
+    'care.configure', 'care.log', 'culture.configure', 'household.create', 'help.configure',
+    'content.reviewFeedback', 'care.emergency',
   ],
   coEmployer: [
     'members.invite', ...FAMILY_EDIT, 'pettyCash.topUp', 'pettyCash.approve',
-    'rest.approve', 'care.configure', 'care.log', 'culture.configure',
+    'rest.approve', 'care.configure', 'care.log', 'culture.configure', 'help.configure',
+    'content.reviewFeedback', 'care.emergency',
   ],
-  family: [...FAMILY_EDIT, 'care.log'],
+  family: [...FAMILY_EDIT, 'care.log', 'care.emergency'],
   helper: [
     'tasks.complete', 'requests.create', 'shopping.edit', 'shopping.checkOff',
-    'pettyCash.spend', 'rest.propose', 'care.log', 'privateNotes.own',
+    'pettyCash.spend', 'rest.propose', 'care.log', 'privateNotes.own', 'care.emergency',
   ],
   viewer: [],
 };

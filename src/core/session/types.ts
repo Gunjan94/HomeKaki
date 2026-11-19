@@ -40,7 +40,12 @@ export interface Household {
 
 export type CareArea = keyof CareProfile;
 
-/** Is a care area switched on for this household? (Missing profile = off.) */
+/**
+ * Is a care area switched on for this household?
+ * Households saved before the care profile existed have no `care` → treat every area as on
+ * (nothing disappears after an update); no household at all → off.
+ */
 export function careEnabled(household: Household | null | undefined, area: CareArea): boolean {
-  return household?.care?.[area] ?? false;
+  if (!household) return false;
+  return household.care?.[area] ?? true;
 }
