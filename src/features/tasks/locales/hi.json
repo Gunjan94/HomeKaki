@@ -58,7 +58,8 @@
     "newStep": "चरण जोड़ें",
     "photo": "संदर्भ फ़ोटो",
     "proofRequired": "पूरा होने पर फ़ोटो माँगें",
-    "urgent": "ज़रूरी (आराम के दिन भी दिखेगा)"
+    "urgent": "ज़रूरी (आराम के दिन भी दिखेगा)",
+    "removeStep": "चरण {{n}} हटाएँ"
   },
   "templatesPicker": {
     "search": "काम की सूची में खोजें"
@@ -86,7 +87,9 @@
     "title": "काम",
     "by": "{{name}} की ओर से",
     "proofNeeded": "फ़ोटो चाहिए",
-    "responseBy": "{{status}} — {{name}}"
+    "responseBy": "{{status}} — {{name}}",
+    "deleteTitle": "यह काम हटाएँ?",
+    "deleteBody": "इसका इतिहास, टिप्पणियाँ और जवाब भी हट जाएँगे।"
   },
   "respond": {
     "done": "हो गया",
@@ -174,7 +177,10 @@
     "notFound": "यह काम अब नहीं है",
     "proofRequired": "पहले सबूत की फ़ोटो लें",
     "alreadyDone": "पहले ही हो चुका",
-    "invalid": "कृपया जो लिखा है उसे जाँचें"
+    "invalid": "कृपया जो लिखा है उसे जाँचें",
+    "forbidden": "आपको ऐसा करने की अनुमति नहीं है",
+    "notScheduled": "यह काम उस दिन के लिए तय नहीं है",
+    "convertFailed": "यह अनुरोध बदला नहीं जा सका"
   },
   "templates": {
     "sweepFloor": "झाड़ू लगाएँ",

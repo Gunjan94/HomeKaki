@@ -1,6 +1,6 @@
 import { Stack } from 'expo-router';
 import { useState } from 'react';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { Alert, Pressable, StyleSheet, View } from 'react-native';
 
 import { useT } from '@/core/i18n';
 import { can } from '@/core/session/permissions';
@@ -27,6 +27,12 @@ export function PantryScreen() {
   const [name, setName] = useState('');
   const canEdit = can(role, 'shopping.edit');
   const memberId = me?.id ?? '';
+
+  const confirmRemove = (p: PantryItem) =>
+    Alert.alert(t('pantry.removeTitle', { name: p.name.text }), undefined, [
+      { text: t('common:actions.cancel'), style: 'cancel' },
+      { text: t('common:actions.delete'), style: 'destructive', onPress: () => removePantryItem(p.id, memberId) },
+    ]);
 
   const onList = (p: PantryItem) =>
     items.some((i) => !i.checked && (i.pantryItemId === p.id || sameItemName(i.name.text, p.name.text)));
@@ -74,7 +80,7 @@ export function PantryScreen() {
             })}
             {canEdit ? (
               <Pressable accessibilityRole="button" accessibilityLabel={t('pantry.remove', { name: p.name.text })}
-                onPress={() => removePantryItem(p.id, memberId)} style={styles.remove} testID={`pantry-remove-${p.id}`}>
+                onPress={() => confirmRemove(p)} style={styles.remove} testID={`pantry-remove-${p.id}`}>
                 <AppText>🗑️</AppText>
               </Pressable>
             ) : null}

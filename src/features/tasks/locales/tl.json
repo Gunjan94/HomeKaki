@@ -58,7 +58,8 @@
     "newStep": "Magdagdag ng hakbang",
     "photo": "Litratong gabay",
     "proofRequired": "Humingi ng litrato kapag tapos na",
-    "urgent": "Madalian (lalabas kahit araw ng pahinga)"
+    "urgent": "Madalian (lalabas kahit araw ng pahinga)",
+    "removeStep": "Alisin ang hakbang {{n}}"
   },
   "templatesPicker": {
     "search": "Hanapin sa library ng gawain"
@@ -86,7 +87,9 @@
     "title": "Gawain",
     "by": "mula kay {{name}}",
     "proofNeeded": "Kailangan ng litrato",
-    "responseBy": "{{status}} — {{name}}"
+    "responseBy": "{{status}} — {{name}}",
+    "deleteTitle": "Burahin ang gawaing ito?",
+    "deleteBody": "Mabubura rin ang kasaysayan, mga komento at mga sagot nito."
   },
   "respond": {
     "done": "Tapos na",
@@ -174,7 +177,10 @@
     "notFound": "Wala na ang gawaing ito",
     "proofRequired": "Kumuha muna ng litrato bilang patunay",
     "alreadyDone": "Tapos na",
-    "invalid": "Pakisuri ang inilagay mo"
+    "invalid": "Pakisuri ang inilagay mo",
+    "forbidden": "Wala kang pahintulot na gawin ito",
+    "notScheduled": "Hindi nakaplano ang gawaing ito sa araw na iyon",
+    "convertFailed": "Hindi ma-convert ang kahilingang ito"
   },
   "templates": {
     "sweepFloor": "Walisin ang sahig",

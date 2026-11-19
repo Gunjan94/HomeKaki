@@ -2,20 +2,27 @@ import { Stack, useLocalSearchParams } from 'expo-router';
 import { useMemo, useState } from 'react';
 import { Image, StyleSheet, View } from 'react-native';
 
-import { now } from '@/core/data/clock';
+import { now, toDateKey } from '@/core/data/clock';
 import { useT } from '@/core/i18n';
 import { can } from '@/core/session/permissions';
 import { memberName, useCurrentMember, useCurrentRole, useSession } from '@/core/session/session-store';
 import { colors, radius } from '@/core/theme/tokens';
+import { useTranslatedText } from '@/core/translate/use-translated-text';
 import { AppText, Button, Card, Chip, EmptyState, ListRow, Pill, Row, Screen, SectionHeader, TextField, TranslatedText } from '@/core/ui';
 import { SHOP_ICONS } from '../domain/categories';
 import {
-  formatSGD, monthKeyOf, monthlySummary, parseAmountToCents, pendingSpends, runningBalance, shiftMonth, walletBalance,
-  type Spend, type SpendStatus,
+  formatSGD, MAX_AMOUNT_CENTS, monthKeyOf, monthlySummary, parseAmountToCents, pendingSpends, runningBalance, shiftMonth, walletBalance,
+  type LedgerRow, type Spend, type SpendStatus,
 } from '../domain/petty-cash';
+import type { LangText } from '../domain/items';
+import { GroceryName } from '../components/GroceryName';
 import { PhotoField } from '../components/PhotoField';
 import { useShopping } from '../store';
 import { useWallet } from '../wallet-store';
+
+/** Stored times are UTC ISO strings; show the reader's local calendar day (same rule as monthKeyOf). */
+const localDay = (iso: string) => toDateKey(new Date(iso));
+const validAmount = (cents: number | null): cents is number => cents !== null && cents > 0 && cents <= MAX_AMOUNT_CENTS;
 
 const STATUS_TONE: Record<SpendStatus, 'warning' | 'success' | 'danger'> = { pending: 'warning', approved: 'success', rejected: 'danger' };
 
@@ -66,7 +73,7 @@ function SpendForm({ initialTripId }: { initialTripId?: string }) {
   const [error, setError] = useState<string | undefined>();
 
   const save = () => {
-    if (amount.cents === null || amount.cents <= 0) return setError(t('money.invalidAmount'));
+    if (!validAmount(amount.cents)) return setError(t('money.invalidAmount'));
     if (!note.trim()) return setError(t('money.noteRequired'));
     const id = recordSpend({ amountCents: amount.cents, note: { text: note.trim(), lang: me?.language ?? 'en' }, receiptUri, tripId }, me?.id ?? '');
     if (!id) return setError(t('money.invalidAmount'));
@@ -89,7 +96,7 @@ function SpendForm({ initialTripId }: { initialTripId?: string }) {
         {trips.slice(0, 5).map((trip) => (
           <Chip key={trip.id} testID={`trip-${trip.id}`} selected={tripId === trip.id} onPress={() => setTripId(trip.id)}
             icon={trip.shop ? SHOP_ICONS[trip.shop] : '🛒'}
-            label={t('money.trip', { shop: trip.shop ? t(`shops.${trip.shop}`) : t('allShops'), date: trip.at.slice(5, 10) })} />
+            label={t('money.trip', { shop: trip.shop ? t(`shops.${trip.shop}`) : t('allShops'), date: localDay(trip.at).slice(5) })} />
         ))}
       </Row>
       <Button label={t('money.spendSave')} icon="💾" onPress={save} testID="save-spend" />
@@ -105,9 +112,10 @@ function RequestTopUpForm() {
   const [reason, setReason] = useState('');
   const [error, setError] = useState<string | undefined>();
   const send = () => {
-    if (amount.cents === null) return setError(t('money.invalidAmount'));
+    if (!validAmount(amount.cents)) return setError(t('money.invalidAmount'));
+    if (!reason.trim()) return setError(t('money.noteRequired'));
     const id = requestTopUp({ amountCents: amount.cents, reason: reason.trim(), lang: me?.language ?? 'en', requestedBy: me?.id ?? '' });
-    if (!id) return setError(t('money.noteRequired'));
+    if (!id) return setError(t('money.requestFailed'));
     amount.setText('');
     setReason('');
     setError(undefined);
@@ -130,7 +138,7 @@ function TopUpForm() {
   const [note, setNote] = useState('');
   const [error, setError] = useState<string | undefined>();
   const save = () => {
-    if (amount.cents === null) return setError(t('money.invalidAmount'));
+    if (!validAmount(amount.cents)) return setError(t('money.invalidAmount'));
     const reason = note.trim() ? { text: note.trim(), lang: me?.language ?? 'en' } : undefined;
     if (!topUp(amount.cents, reason, me?.id ?? '')) return setError(t('money.invalidAmount'));
     amount.setText('');
@@ -185,9 +193,14 @@ function SpendDetails({ spend }: { spend: Spend }) {
       </Row>
       <TranslatedText text={spend.note.text} lang={spend.note.lang} variant="body" />
       <AppText variant="caption" muted>
-        {memberName(members, spend.spentBy)} · {spend.at.slice(0, 10)}
-        {trip ? ` · ${trip.shop ? SHOP_ICONS[trip.shop] : '🛒'} ${trip.itemNames.map((n) => n.text).join(', ')}` : ''}
+        {memberName(members, spend.spentBy)} · {localDay(spend.at)}
+        {trip ? ` · ${trip.shop ? SHOP_ICONS[trip.shop] : '🛒'}` : ''}
       </AppText>
+      {trip ? (
+        <Row wrap>
+          {trip.itemNames.map((n, i) => <GroceryName key={`${i}-${n.text}`} name={n} variant="caption" muted />)}
+        </Row>
+      ) : null}
       {spend.receiptUri ? (
         <Image source={{ uri: spend.receiptUri }} style={styles.receipt} accessibilityLabel={t('money.receiptOf', { note: spend.note.text })} />
       ) : null}
@@ -236,9 +249,9 @@ function MonthlySummaryCard() {
     <Card testID="monthly-summary">
       <SectionHeader title={`📅 ${t('money.summary')}`} />
       <Row>
-        <Button compact kind="ghost" label="◀" accessibilityHint={t('money.prevMonth')} onPress={() => setMonth(shiftMonth(month, -1))} testID="prev-month" />
+        <Button compact kind="ghost" icon="◀" label={t('money.prevMonth')} onPress={() => setMonth(shiftMonth(month, -1))} testID="prev-month" />
         <AppText variant="bodyLarge" bold style={{ flex: 1, textAlign: 'center' }} testID="summary-month">{month}</AppText>
-        <Button compact kind="ghost" label="▶" accessibilityHint={t('money.nextMonth')} onPress={() => setMonth(shiftMonth(month, 1))} testID="next-month" />
+        <Button compact kind="ghost" icon="▶" label={t('money.nextMonth')} onPress={() => setMonth(shiftMonth(month, 1))} testID="next-month" />
       </Row>
       {line(t('money.opening'), sum.openingCents)}
       {line(t('money.toppedUp'), sum.toppedUpCents)}
@@ -264,13 +277,20 @@ function History() {
       {rows.map((r) => {
         const top = r.kind === 'topUp' ? topUps.find((x) => x.id === r.id) : undefined;
         const sp = r.kind === 'spend' ? spends.find((x) => x.id === r.id) : undefined;
-        const who = top ? t('money.topUpBy', { name: memberName(members, top.completedBy) }) : `${memberName(members, sp?.spentBy)} · ${sp?.note.text ?? ''}`;
-        return (
-          <ListRow key={r.id} icon={top ? '💵' : '🧾'} title={who} subtitle={`${r.at.slice(0, 10)} · ${t('money.balanceAfter', { amount: formatSGD(r.balanceCents) })}`}
-            right={<AppText bold color={r.deltaCents > 0 ? colors.success : colors.text}>{r.deltaCents > 0 ? '+' : ''}{formatSGD(r.deltaCents)}</AppText>} />
-        );
+        const who = top ? t('money.topUpBy', { name: memberName(members, top.completedBy) }) : memberName(members, sp?.spentBy);
+        return <HistoryRow key={r.id} row={r} who={who} note={sp?.note} icon={top ? '💵' : '🧾'} />;
       })}
     </Card>
+  );
+}
+
+function HistoryRow({ row, who, note, icon }: { row: LedgerRow; who: string; note?: LangText; icon: string }) {
+  const { t } = useT('shopping');
+  const translated = useTranslatedText(note?.text ?? '', note?.lang).display;
+  return (
+    <ListRow icon={icon} title={note ? `${who} · ${translated}` : who}
+      subtitle={`${localDay(row.at)} · ${t('money.balanceAfter', { amount: formatSGD(row.balanceCents) })}`}
+      right={<AppText bold color={row.deltaCents > 0 ? colors.success : colors.text}>{row.deltaCents > 0 ? '+' : ''}{formatSGD(row.deltaCents)}</AppText>} />
   );
 }
 

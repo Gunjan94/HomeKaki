@@ -77,7 +77,13 @@
     "photo": "Photo of the exact product",
     "delete": "Remove from list",
     "notFound": "This item is no longer on the list.",
-    "readOnly": "You can view the list but not change it."
+    "readOnly": "You can view the list but not change it.",
+    "nameTooLong": "That name is too long",
+    "quantityTooLong": "Quantity is too long",
+    "brandTooLong": "That note is too long",
+    "invalid": "Please check the details",
+    "noPermission": "You can't change the shopping list",
+    "deleteTitle": "Remove {{name}} from the list?"
   },
   "photo": {
     "take": "Take photo",
@@ -121,7 +127,8 @@
       "full": "Full",
       "low": "Low",
       "out": "Out"
-    }
+    },
+    "removeTitle": "Remove {{name}} from the pantry?"
   },
   "money": {
     "title": "Petty cash",
@@ -175,6 +182,7 @@
       "requested": "Requested",
       "completed": "Done",
       "declined": "Declined"
-    }
+    },
+    "requestFailed": "Couldn't send the request"
   }
 }

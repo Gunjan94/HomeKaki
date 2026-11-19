@@ -1,7 +1,7 @@
 import { z } from 'zod';
 
 import { isDateKey, isTime } from './dates';
-import { REQUEST_KINDS } from './requests';
+import { addsToShopping, REQUEST_KINDS } from './requests';
 import type { RequestKind } from './types';
 
 const dateKey = z.string().refine(isDateKey, 'invalidDate');
@@ -50,6 +50,9 @@ export type ResponseInput = z.input<typeof responseSchema>;
 
 export const commentSchema = z.object({ text: text(500), lang: z.string().min(2) });
 
+/** Shopping list names are capped at 200 characters; longer grocery requests would be dropped there. */
+export const SHOPPING_TEXT_MAX = 200;
+
 export const requestInputSchema = z
   .object({
     kind: z.enum(REQUEST_KINDS as [RequestKind, ...RequestKind[]]),
@@ -57,7 +60,8 @@ export const requestInputSchema = z
     lang: z.string().min(2),
     amountCents: z.number().int().positive().max(1_000_000).optional(),
   })
-  .refine((r) => r.kind !== 'needMoney' || r.amountCents !== undefined, { message: 'amountRequired', path: ['amountCents'] });
+  .refine((r) => r.kind !== 'needMoney' || r.amountCents !== undefined, { message: 'amountRequired', path: ['amountCents'] })
+  .refine((r) => !addsToShopping(r.kind) || r.text.length <= SHOPPING_TEXT_MAX, { message: 'tooLong', path: ['text'] });
 export type RequestInput = z.input<typeof requestInputSchema>;
 
 /** First error message key for a failed parse (messages are i18n keys under `errors`). */

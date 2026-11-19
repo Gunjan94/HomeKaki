@@ -7,8 +7,9 @@ import { newId } from '@/core/data/ids';
 import { createPersistedStore } from '@/core/data/persisted-store';
 import { i18n } from '@/core/i18n';
 import { useSession } from '@/core/session/session-store';
+import { memberCan } from '@/features/shopping/member-can';
 import { seedTasksData } from './demo-seed';
-import { occurrencesOnDate, rescheduleOccurrence, skipOccurrence } from './domain/recurrence';
+import { occurrencesOnDate, occursOn, rescheduleOccurrence, skipOccurrence } from './domain/recurrence';
 import { addsToShopping, canAdvance, REQUEST_ICONS } from './domain/requests';
 import { shouldNudge } from './domain/schedule';
 import {
@@ -49,8 +50,8 @@ export type Result<T> = { readonly ok: true; readonly value: T } | { readonly ok
 
 export interface TasksActions {
   addTask: (input: TaskInput) => Result<string>;
-  updateTask: (id: string, input: TaskInput) => Result<string>;
-  deleteTask: (id: string) => void;
+  updateTask: (id: string, input: TaskInput, memberId: string) => Result<string>;
+  deleteTask: (id: string, memberId: string) => boolean;
   respond: (taskId: string, originalDateKey: string, memberId: string, input: ResponseInput) => Result<Completion>;
   undoResponse: (taskId: string, originalDateKey: string) => void;
   toggleStep: (taskId: string, originalDateKey: string, stepId: string) => void;
@@ -59,15 +60,41 @@ export interface TasksActions {
   skip: (taskId: string, originalDateKey: string) => boolean;
   addRequest: (memberId: string, input: RequestInput) => Result<string>;
   markSeen: (ids: readonly string[]) => void;
-  setRequestStatus: (id: string, status: RequestStatus) => boolean;
-  resolveRequest: (id: string, kind: RequestResolutionKind, memberId: string) => Result<string | null>;
+  setRequestStatus: (id: string, status: RequestStatus, memberId: string) => boolean;
+  resolveRequest: (id: string, kind: RequestResolutionKind, memberId: string) => Result<string>;
   runNudges: () => number;
 }
 
 const tt = (key: string, opts?: Record<string, unknown>) => i18n.t(`tasks:${key}`, opts ?? {});
+const FORBIDDEN = { ok: false, error: 'forbidden' } as const;
+
+/** Edited steps keep their ids (and ticks); each previous id is reused at most once so duplicates stay distinct. */
+function keepStepIds(texts: readonly string[], prevSteps: Task['steps']): Task['steps'] {
+  const used = new Set<string>();
+  return texts.map((text, i) => {
+    const id = prevSteps.find((s) => s.text === text && !used.has(s.id))?.id ?? `s${i}_${newId('st').slice(-6)}`;
+    used.add(id);
+    return { id, text };
+  });
+}
+
+const belongsTo = (taskId: string) => (key: string) => key.startsWith(`${taskId}@`);
+
+/** Everything stored for a task, removed (immutably). Used by the guarded action and the cross-feature remover. */
+export function withoutTask(data: TasksData, taskId: string): Partial<TasksData> {
+  const own = belongsTo(taskId);
+  return {
+    tasks: data.tasks.filter((t) => t.id !== taskId),
+    exceptions: data.exceptions.filter((e) => e.taskId !== taskId),
+    completions: data.completions.filter((c) => c.taskId !== taskId),
+    comments: data.comments.filter((c) => c.taskId !== taskId),
+    stepChecks: Object.fromEntries(Object.entries(data.stepChecks).filter(([k]) => !own(k))),
+    nudged: data.nudged.filter((k) => !own(k)),
+  };
+}
 
 function toTask(v: ValidTaskInput, id: string, createdAt: string, prevSteps: Task['steps'] = []): Task {
-  const steps = v.steps.map((text, i) => ({ id: prevSteps.find((s) => s.text === text)?.id ?? `s${i}_${newId('st').slice(-6)}`, text }));
+  const steps = keepStepIds(v.steps, prevSteps);
   return {
     id,
     title: v.title,
@@ -103,7 +130,8 @@ export const useTasks = createPersistedStore<TasksData, TasksActions>('tasks', s
     set({ tasks: [...get().tasks, task] });
     return { ok: true, value: task.id };
   },
-  updateTask: (id, input) => {
+  updateTask: (id, input, memberId) => {
+    if (!memberCan(memberId, 'tasks.create')) return FORBIDDEN;
     const existing = get().tasks.find((t) => t.id === id);
     if (!existing) return { ok: false, error: 'notFound' };
     const parsed = taskInputSchema.safeParse(input);
@@ -112,16 +140,16 @@ export const useTasks = createPersistedStore<TasksData, TasksActions>('tasks', s
     set({ tasks: get().tasks.map((t) => (t.id === id ? next : t)) });
     return { ok: true, value: id };
   },
-  deleteTask: (id) =>
-    set({
-      tasks: get().tasks.filter((t) => t.id !== id),
-      exceptions: get().exceptions.filter((e) => e.taskId !== id),
-      completions: get().completions.filter((c) => c.taskId !== id),
-      comments: get().comments.filter((c) => c.taskId !== id),
-    }),
+  deleteTask: (id, memberId) => {
+    if (!memberCan(memberId, 'tasks.create') || !get().tasks.some((t) => t.id === id)) return false;
+    set(withoutTask(get(), id));
+    return true;
+  },
   respond: (taskId, originalDateKey, memberId, input) => {
+    if (!memberCan(memberId, 'tasks.complete')) return FORBIDDEN;
     const task = get().tasks.find((t) => t.id === taskId);
     if (!task) return { ok: false, error: 'notFound' };
+    if (!occursOn(task.repeat, originalDateKey, task.startDateKey)) return { ok: false, error: 'notScheduled' };
     const parsed = responseSchema.safeParse(input);
     if (!parsed.success) return { ok: false, error: firstError(parsed.error) };
     const r = parsed.data;
@@ -191,6 +219,7 @@ export const useTasks = createPersistedStore<TasksData, TasksActions>('tasks', s
     return true;
   },
   addRequest: (memberId, input) => {
+    if (!memberCan(memberId, 'requests.create')) return FORBIDDEN;
     const parsed = requestInputSchema.safeParse(input);
     if (!parsed.success) return { ok: false, error: firstError(parsed.error) };
     const v = parsed.data;
@@ -228,18 +257,19 @@ export const useTasks = createPersistedStore<TasksData, TasksActions>('tasks', s
     const at = now().toISOString();
     set({ requests: get().requests.map((r) => (ids.includes(r.id) && r.status === 'new' ? { ...r, status: 'seen', updatedAt: at } : r)) });
   },
-  setRequestStatus: (id, status) => {
+  setRequestStatus: (id, status, memberId) => {
     const r = get().requests.find((x) => x.id === id);
-    if (!r || !canAdvance(r.status, status)) return false;
+    if (!r || !memberCan(memberId, 'requests.resolve') || !canAdvance(r.status, status)) return false;
     const at = now().toISOString();
     set({ requests: get().requests.map((x) => (x.id === id ? { ...x, status, updatedAt: at } : x)) });
     return true;
   },
   resolveRequest: (id, kind, memberId) => {
+    if (!memberCan(memberId, 'requests.resolve')) return FORBIDDEN;
     const r = get().requests.find((x) => x.id === id);
     if (!r) return { ok: false, error: 'notFound' };
     if (r.status === 'done') return { ok: false, error: 'alreadyDone' };
-    let refId: string | null = null;
+    let refId: string | null;
     if (kind === 'task') {
       const res = get().addTask({
         title: r.text,
@@ -256,6 +286,7 @@ export const useTasks = createPersistedStore<TasksData, TasksActions>('tasks', s
       if (r.amountCents === undefined) return { ok: false, error: 'amountRequired' };
       refId = requestTopUp({ amountCents: r.amountCents, reason: r.text, lang: r.lang, requestedBy: r.createdBy });
     }
+    if (refId === null) return { ok: false, error: 'convertFailed' };
     const status: RequestStatus = canAdvance(r.status, 'approved') ? 'approved' : r.status;
     set({
       requests: get().requests.map((x) =>
@@ -269,15 +300,22 @@ export const useTasks = createPersistedStore<TasksData, TasksActions>('tasks', s
     const { tasks, exceptions, completions, nudged } = get();
     const ctx = { now: now(), todayKey: day, helperOff: isHelperOff(day), quietHours: useSession.getState().household?.quietHours };
     const answered = new Set(completions.map((c) => c.occurrenceKey));
-    const due = occurrencesOnDate(tasks, day, exceptions).filter((o) => {
+    const todays = occurrencesOnDate(tasks, day, exceptions);
+    // Nudges only ever concern today's occurrences, so older keys can go (keeps AsyncStorage bounded).
+    const todaysKeys = new Set(todays.map((o) => o.key));
+    const kept = nudged.filter((k) => todaysKeys.has(k));
+    const due = todays.filter((o) => {
       const task = tasks.find((t) => t.id === o.taskId);
       return !!task && shouldNudge(
         { dateKey: o.dateKey, time: o.time, urgent: task.urgent, responded: answered.has(o.key), alreadyNudged: nudged.includes(o.key) },
         ctx,
       );
     });
-    if (due.length === 0) return 0;
-    set({ nudged: [...nudged, ...due.map((o) => o.key)] });
+    if (due.length === 0) {
+      if (kept.length !== nudged.length) set({ nudged: kept });
+      return 0;
+    }
+    set({ nudged: [...kept, ...due.map((o) => o.key)] });
     for (const o of due) {
       const task = tasks.find((t) => t.id === o.taskId);
       if (!task) continue;

@@ -1,4 +1,4 @@
-import { addOrMerge, awaitingAnswer, buildItem, buildPantryItem, groupByCategory, needsRestock, openCount, sameItemName, type ShoppingItem } from '../domain/items';
+import { addOrMerge, availableAt, awaitingAnswer, buildItem, buildPantryItem, groupByCategory, itemInputError, needsRestock, openCount, sameItemName, type ShoppingItem } from '../domain/items';
 import { categoryRank, isCategory } from '../domain/categories';
 
 const at = '2026-11-19T02:00:00.000Z';
@@ -98,5 +98,25 @@ describe('pantry (D5)', () => {
     expect(needsRestock(p, [item('a', 'rice')])).toBe(false);
     expect(needsRestock(p, [item('a', 'Rice', { checked: true })])).toBe(true);
     expect(needsRestock(p, [item('a', 'Beras', { pantryItemId: 'p1' })])).toBe(false);
+  });
+});
+
+describe('itemInputError / availableAt', () => {
+  const name = { text: 'Rice', lang: 'en' };
+  it('names the field that needs fixing', () => {
+    expect(itemInputError({ name })).toBeNull();
+    expect(itemInputError({ name: { text: ' ', lang: 'en' } })).toBe('nameRequired');
+    expect(itemInputError({ name: { text: 'x'.repeat(201), lang: 'en' } })).toBe('nameTooLong');
+    expect(itemInputError({ name, quantity: 'x'.repeat(21) })).toBe('quantityTooLong');
+    expect(itemInputError({ name, brandNote: 'x'.repeat(201) })).toBe('brandTooLong');
+    expect(itemInputError({ name: { text: 'Rice', lang: 'x' } })).toBe('invalid');
+  });
+  it('matches items without a shop or for the chosen shop', () => {
+    const anyShop = item('a', 'Milk');
+    const eggs = item('b', 'Eggs', { shop: 'shengSiong' });
+    expect(availableAt(eggs, undefined)).toBe(true);
+    expect(availableAt(eggs, 'shengSiong')).toBe(true);
+    expect(availableAt(eggs, 'wetMarket')).toBe(false);
+    expect(availableAt(anyShop, 'wetMarket')).toBe(true);
   });
 });

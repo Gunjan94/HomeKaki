@@ -110,7 +110,7 @@ export function TaskForm({ initial, onSaved }: { readonly initial: TaskFormValue
       templateId: initial.templateId,
       source: task?.source ?? 'manual',
     };
-    const res = task ? useTasks.getState().updateTask(task.id, input) : useTasks.getState().addTask(input);
+    const res = task ? useTasks.getState().updateTask(task.id, input, me.id) : useTasks.getState().addTask(input);
     if (res.ok) onSaved(res.value);
     else setError(res.error);
   };
@@ -173,7 +173,7 @@ export function TaskForm({ initial, onSaved }: { readonly initial: TaskFormValue
         {steps.map((s, i) => (
           <Row key={`${i}-${s}`}>
             <AppText style={{ flex: 1 }}>{`${i + 1}. ${s}`}</AppText>
-            <Button compact kind="ghost" label="✕" onPress={() => setSteps(steps.filter((_, j) => j !== i))} testID={`remove-step-${i}`} />
+            <Button compact kind="ghost" icon="✕" label={t('form.removeStep', { n: i + 1 })} onPress={() => setSteps(steps.filter((_, j) => j !== i))} testID={`remove-step-${i}`} />
           </Row>
         ))}
         <Row>

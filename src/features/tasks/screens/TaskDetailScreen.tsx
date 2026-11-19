@@ -1,11 +1,11 @@
 import { router, Stack, useLocalSearchParams } from 'expo-router';
-import { Pressable, View } from 'react-native';
+import { Alert, Pressable, View } from 'react-native';
 
 import { now, todayKey } from '@/core/data/clock';
 import { useT } from '@/core/i18n';
 import { isLanguageCode } from '@/core/i18n/languages';
 import { can } from '@/core/session/permissions';
-import { memberName, useCurrentRole, useSession } from '@/core/session/session-store';
+import { memberName, useCurrentMember, useCurrentRole, useSession } from '@/core/session/session-store';
 import { colors, minTouch, spacing } from '@/core/theme/tokens';
 import { AppText, Button, Card, EmptyState, Pill, Row, Screen, SectionHeader, SpeakButton, TranslatedText } from '@/core/ui';
 import { CommentThread } from '../components/CommentThread';
@@ -14,6 +14,7 @@ import { PhotoView } from '../components/PhotoField';
 import { ResponsePanel } from '../components/ResponsePanel';
 import { StatusPill } from '../components/StatusPill';
 import { isDateKey } from '../domain/dates';
+import { occurrenceDate } from '../domain/recurrence';
 import { liveStatus } from '../domain/schedule';
 import { occurrenceKey } from '../domain/types';
 import { completionFor, useTasks } from '../store';
@@ -25,9 +26,11 @@ export function TaskDetailScreen() {
   const { t } = useT('tasks');
   const { id, date } = useLocalSearchParams<{ id: string; date?: string }>();
   const role = useCurrentRole();
+  const me = useCurrentMember();
   const members = useSession((s) => s.members);
   const task = useTasks((s) => s.tasks.find((x) => x.id === id));
   const completions = useTasks((s) => s.completions);
+  const exceptions = useTasks((s) => s.exceptions);
   const today = todayKey();
   const dateKey = date && isDateKey(date) ? date : today;
   const checks = useTasks((s) => s.stepChecks[occurrenceKey(id, dateKey)] ?? NO_CHECKS);
@@ -40,10 +43,24 @@ export function TaskDetailScreen() {
       </Screen>
     );
   }
+  // `dateKey` identifies the occurrence (completions, steps); `shownDate` is where it falls after a move.
+  const shownDate = occurrenceDate(task, dateKey, exceptions);
+  const scheduled = shownDate !== null;
   const completion = completionFor(completions, task.id, dateKey);
-  const status = liveStatus(completion?.status, { dateKey, time: task.time }, now(), today);
+  const status = liveStatus(completion?.status, { dateKey: shownDate ?? dateKey, time: task.time }, now(), today);
   const canComplete = can(role, 'tasks.complete');
   const canManage = can(role, 'tasks.create');
+  const confirmDelete = () =>
+    Alert.alert(t('detail.deleteTitle'), t('detail.deleteBody'), [
+      { text: t('common:actions.cancel'), style: 'cancel' },
+      {
+        text: t('common:actions.delete'),
+        style: 'destructive',
+        onPress: () => {
+          if (me && useTasks.getState().deleteTask(task.id, me.id)) router.back();
+        },
+      },
+    ]);
 
   return (
     <Screen testID="task-detail">
@@ -54,7 +71,7 @@ export function TaskDetailScreen() {
           <View style={{ flex: 1 }}>
             <TranslatedText text={task.title} lang={task.lang} variant="title" />
             <AppText variant="caption" muted>
-              {[formatDay(dateKey, today, t), task.time ?? t('anytime'), describeRepeat(task.repeat, today, t), t('detail.by', { name: memberName(members, task.createdBy) })].join(' · ')}
+              {[formatDay(shownDate ?? dateKey, today, t), task.time ?? t('anytime'), describeRepeat(task.repeat, today, t), t('detail.by', { name: memberName(members, task.createdBy) })].join(' · ')}
             </AppText>
           </View>
           {isLanguageCode(task.lang) ? <SpeakButton text={task.title} language={task.lang} /> : null}
@@ -94,13 +111,13 @@ export function TaskDetailScreen() {
         </Card>
       ) : null}
 
-      {canComplete ? <ResponsePanel task={task} dateKey={dateKey} completion={completion} /> : null}
+      {canComplete && scheduled ? <ResponsePanel task={task} dateKey={dateKey} completion={completion} /> : null}
 
       {canManage ? (
         <Row wrap>
           <Button compact kind="secondary" label={t('common:actions.edit')} onPress={() => router.push(`/tasks/new?id=${task.id}` as never)} testID="task-edit" />
-          <Button compact kind="secondary" label={t('week.skip')} onPress={() => useTasks.getState().skip(task.id, dateKey)} testID="task-skip" />
-          <Button compact kind="danger" label={t('common:actions.delete')} onPress={() => { useTasks.getState().deleteTask(task.id); router.back(); }} testID="task-delete" />
+          {scheduled ? <Button compact kind="secondary" label={t('week.skip')} onPress={() => useTasks.getState().skip(task.id, dateKey)} testID="task-skip" /> : null}
+          <Button compact kind="danger" label={t('common:actions.delete')} onPress={confirmDelete} testID="task-delete" />
         </Row>
       ) : null}
 

@@ -77,7 +77,13 @@
     "photo": "Litrato ng eksaktong produkto",
     "delete": "Alisin sa listahan",
     "notFound": "Wala na sa listahan ang bilihing ito.",
-    "readOnly": "Maaari mong tingnan ang listahan pero hindi baguhin."
+    "readOnly": "Maaari mong tingnan ang listahan pero hindi baguhin.",
+    "nameTooLong": "Masyadong mahaba ang pangalan",
+    "quantityTooLong": "Masyadong mahaba ang dami",
+    "brandTooLong": "Masyadong mahaba ang tala",
+    "invalid": "Pakisuri ang mga detalye",
+    "noPermission": "Hindi mo mababago ang listahan ng pamimili",
+    "deleteTitle": "Alisin ang {{name}} sa listahan?"
   },
   "photo": {
     "take": "Kumuha ng litrato",
@@ -121,7 +127,8 @@
       "full": "Puno",
       "low": "Paubos",
       "out": "Ubos na"
-    }
+    },
+    "removeTitle": "Alisin ang {{name}} sa pantry?"
   },
   "money": {
     "title": "Petty cash",
@@ -175,6 +182,7 @@
       "requested": "Hiniling",
       "completed": "Tapos na",
       "declined": "Tinanggihan"
-    }
+    },
+    "requestFailed": "Hindi maipadala ang kahilingan"
   }
 }

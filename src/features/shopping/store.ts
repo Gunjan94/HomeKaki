@@ -5,7 +5,7 @@ import { createPersistedStore } from '@/core/data/persisted-store';
 import { DEMO_IDS } from '@/core/demo/household-seed';
 import type { Shop } from './domain/categories';
 import {
-  addOrMerge, buildItem, buildPantryItem, itemInputSchema, langTextSchema, needsRestock, pantryInputSchema,
+  addOrMerge, availableAt, buildItem, buildPantryItem, itemInputSchema, langTextSchema, needsRestock, pantryInputSchema,
   type ItemInput, type LangText, type PantryInput, type PantryItem, type ShoppingItem, type StockLevel,
 } from './domain/items';
 import { memberCan, memberIsFamily } from './member-can';
@@ -152,10 +152,11 @@ export const useShopping = createPersistedStore<ShoppingData, ShoppingActions>('
     },
     finishTrip: (shop, by) => {
       if (!memberCan(by, 'shopping.checkOff')) return null;
-      const bought = get().items.filter((i) => i.checked);
+      const isBought = (i: ShoppingItem) => i.checked && availableAt(i, shop);
+      const bought = get().items.filter(isBought);
       if (bought.length === 0) return null;
       const trip: ShoppingTrip = { id: newId('trip'), at: at(), shop, by, itemNames: bought.map((i) => i.name) };
-      set({ trips: [trip, ...get().trips].slice(0, 50), items: get().items.filter((i) => !i.checked) });
+      set({ trips: [trip, ...get().trips].slice(0, 50), items: get().items.filter((i) => !isBought(i)) });
       return trip.id;
     },
     addPantryItem: (input, by) => {

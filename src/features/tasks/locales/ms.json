@@ -58,7 +58,8 @@
     "newStep": "Tambah langkah",
     "photo": "Foto rujukan",
     "proofRequired": "Minta foto bila siap",
-    "urgent": "Segera (muncul walaupun hari rehat)"
+    "urgent": "Segera (muncul walaupun hari rehat)",
+    "removeStep": "Buang langkah {{n}}"
   },
   "templatesPicker": {
     "search": "Cari dalam perpustakaan tugas"
@@ -86,7 +87,9 @@
     "title": "Tugas",
     "by": "daripada {{name}}",
     "proofNeeded": "Foto diperlukan",
-    "responseBy": "{{status}} — {{name}}"
+    "responseBy": "{{status}} — {{name}}",
+    "deleteTitle": "Padam tugasan ini?",
+    "deleteBody": "Sejarah, komen dan jawapannya juga akan dipadam."
   },
   "respond": {
     "done": "Siap",
@@ -174,7 +177,10 @@
     "notFound": "Tugas ini tidak wujud lagi",
     "proofRequired": "Sila ambil foto bukti dahulu",
     "alreadyDone": "Sudah siap",
-    "invalid": "Sila semak input anda"
+    "invalid": "Sila semak input anda",
+    "forbidden": "Anda tiada kebenaran untuk melakukan ini",
+    "notScheduled": "Tugasan ini tidak dirancang pada hari itu",
+    "convertFailed": "Permintaan ini tidak dapat ditukar"
   },
   "templates": {
     "sweepFloor": "Sapu lantai",

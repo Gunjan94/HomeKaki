@@ -25,7 +25,3 @@ export function describeRepeat(repeat: TaskRepeat, today: string, t: TFunction):
       return t('repeat.monthlyOn', { day: repeat.dayOfMonth });
   }
 }
-
-export function formatCents(cents: number): string {
-  return `S$${(cents / 100).toFixed(2)}`;
-}

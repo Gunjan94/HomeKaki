@@ -3,7 +3,7 @@ import { Image, Pressable, StyleSheet, View } from 'react-native';
 import { useT } from '@/core/i18n';
 import { memberName, useSession } from '@/core/session/session-store';
 import { colors, minTouch, radius, spacing } from '@/core/theme/tokens';
-import { AppText, Pill, Row } from '@/core/ui';
+import { AppText, Pill, Row, TranslatedText } from '@/core/ui';
 import { SHOP_ICONS } from '../domain/categories';
 import type { ShoppingItem } from '../domain/items';
 import { DietBadges } from './DietBadges';
@@ -54,8 +54,9 @@ export function ItemRow({ item, onToggle, onPress, large }: Props) {
           <DietBadges diet={item.diet} />
           {item.source !== 'manual' ? <Pill label={t(`sources.${item.source}`)} /> : null}
           {sub && !sub.answer ? <Pill tone="warning" label={t('substitution.waiting')} /> : null}
-          {sub?.answer ? <Pill tone="info" label={`💬 ${sub.answer.text}`} /> : null}
+          {sub?.answer ? <Pill tone="info" label={`💬 ${t('substitution.answer')}`} /> : null}
         </Row>
+        {sub?.answer ? <TranslatedText text={sub.answer.text} lang={sub.answer.lang} variant="caption" /> : null}
         {item.requestedBy && !large ? (
           <AppText variant="caption" muted>{t('requestedBy', { name: memberName(members, item.requestedBy) })}</AppText>
         ) : null}
