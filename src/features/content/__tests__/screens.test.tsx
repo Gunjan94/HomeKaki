@@ -100,6 +100,16 @@ describe('FeedbackReviewScreen', () => {
     expect(s.queryByTestId('resolve-fb_demo_porridge')).toBeNull();
   });
 
+  it('formats report dates in the reader’s language', async () => {
+    initI18n('zh-Hans');
+    const s = await render(<FeedbackReviewScreen />);
+    const created = useTranslationFeedback.getState().items[0].createdAt;
+    const expected = new Intl.DateTimeFormat('zh-Hans', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }).format(new Date(created));
+    expect(s.getByText(new RegExp(expected.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')))).toBeTruthy();
+    await s.unmount();
+    initI18n('en');
+  });
+
   it('shows an empty state to members without reports', async () => {
     as(DEMO_IDS.family);
     const s = await render(<FeedbackReviewScreen />);

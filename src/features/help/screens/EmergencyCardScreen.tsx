@@ -5,9 +5,10 @@ import { Modal, Pressable, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { useT } from '@/core/i18n';
-import { useCurrentRole, useSession } from '@/core/session/session-store';
+import { useCurrentMember, useCurrentRole, useSession } from '@/core/session/session-store';
 import { colors, minTouch, spacing } from '@/core/theme/tokens';
 import { AppText, Button, Card, EmptyState, Row, Screen, SectionHeader, TextField } from '@/core/ui';
+import { FlaggableTranslatedText } from '@/features/content';
 import { DialRow } from '../components/DialRow';
 import { canManageEmergencyContacts } from '../domain/contacts';
 import { buildEmergencyCard, cardToText } from '../domain/emergency-card';
@@ -62,16 +63,22 @@ export function EmergencyCardScreen() {
         <EmptyState icon="📇" message={t('card.noContacts')} />
       ) : (
         <Card>
-          {card.contacts.map((c) => (
+          {card.contacts.map((c) => {
+            const custom = c.role ? undefined : extra.find((e) => e.id === c.id);
+            return (
             <View key={c.id}>
               <DialRow testID={`contact-${c.id}`} name={c.name} phone={c.phone}
-                description={c.role ? t(`common:roles.${c.role}`) : extra.find((e) => e.id === c.id)?.note} />
+                description={c.role ? t(`common:roles.${c.role}`) : undefined} />
+              {custom?.note ? (
+                <FlaggableTranslatedText testID={`contact-note-${c.id}`} text={custom.note} lang={custom.lang} context="help" muted />
+              ) : null}
               {canEdit && !c.role ? (
                 <Button compact kind="ghost" testID={`remove-${c.id}`} label={t('card.remove', { name: c.name })}
                   onPress={() => removeContact(role, c.id)} />
               ) : null}
             </View>
-          ))}
+            );
+          })}
         </Card>
       )}
 
@@ -99,6 +106,7 @@ export function EmergencyCardScreen() {
 function AddContactForm({ householdId }: { householdId: string }) {
   const { t } = useT('help');
   const role = useCurrentRole();
+  const me = useCurrentMember();
   const addContact = useHelpStore((s) => s.addContact);
   const [label, setLabel] = useState('');
   const [phone, setPhone] = useState('');
@@ -106,7 +114,7 @@ function AddContactForm({ householdId }: { householdId: string }) {
   const [error, setError] = useState<string | undefined>();
 
   const submit = () => {
-    const r = addContact(role, householdId, { label, phone, note });
+    const r = addContact(role, householdId, { label, phone, note, lang: me?.language });
     if (!r.ok) {
       setError(t(`card.errors.${r.error}`));
       return;

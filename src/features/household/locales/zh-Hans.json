@@ -79,7 +79,8 @@
     "members": "成员",
     "pendingInvites": "待接受的邀请",
     "revoke": "取消邀请",
-    "expires": "{{date}} 过期"
+    "expires": "{{date}} 过期",
+    "notAllowed": "只有户主可以编辑家庭资料。"
   },
   "errors": {
     "nameRequired": "请输入名字",
@@ -109,7 +110,11 @@
     "selected": "已选 {{count}} 项任务",
     "finish": "创建家庭",
     "back": "上一步",
-    "next": "下一步"
+    "next": "下一步",
+    "notAllowed": "只有家庭户主才能创建新家庭。",
+    "replaceWarn": "这将替换“{{name}}”，并从这部手机上移除其中的所有成员。此操作无法撤销。",
+    "replaceConfirm": "是的，替换",
+    "memberLanguage": "对方的语言"
   },
   "starter": {
     "petFeed": "喂宠物",
@@ -215,6 +220,7 @@
     "removeConfirm": "再点一次确认移除",
     "exportLeave": "导出她的请假记录",
     "exportLeaveHint": "她离开时，把休息日和请假记录分享给她。",
-    "notFound": "该成员已不在这个家庭中。"
+    "notFound": "该成员已不在这个家庭中。",
+    "exportFailed": "无法导出，请重试。"
   }
 }

@@ -5,6 +5,7 @@ import { useT } from '@/core/i18n';
 import { LANGUAGES } from '@/core/i18n/languages';
 import { can } from '@/core/session/permissions';
 import { useCurrentMember, useCurrentRole, useSession } from '@/core/session/session-store';
+import { colors } from '@/core/theme/tokens';
 import { AppText, Button, Card, EmptyState, ListRow, Screen } from '@/core/ui';
 import { exportLeaveHistory } from '@/features/settings/services';
 import { NavTitle } from '../components/NavTitle';
@@ -18,6 +19,8 @@ export function MemberScreen() {
   const me = useCurrentMember();
   const role = useCurrentRole();
   const [confirming, setConfirming] = useState(false);
+  const [exporting, setExporting] = useState(false);
+  const [exportFailed, setExportFailed] = useState(false);
 
   if (!member) {
     return (
@@ -34,6 +37,19 @@ export function MemberScreen() {
   const canExportLeave = member.role === 'helper' && (can(role, 'rest.approve') || isMe);
   const language = LANGUAGES.find((l) => l.code === member.language)?.nativeName ?? member.language;
 
+  const exportLeave = async () => {
+    if (exporting) return;
+    setExporting(true);
+    setExportFailed(false);
+    try {
+      await shareText(await exportLeaveHistory(member), t('member.exportLeave'));
+    } catch {
+      setExportFailed(true);
+    } finally {
+      setExporting(false);
+    }
+  };
+
   return (
     <Screen title={`${member.avatarEmoji} ${member.displayName}`} subtitle={isMe ? t('member.you') : undefined} testID="member-screen">
       <NavTitle title={t('member.title')} />
@@ -45,8 +61,8 @@ export function MemberScreen() {
       {canExportLeave ? (
         <Card>
           <AppText muted>{t('member.exportLeaveHint')}</AppText>
-          <Button testID="member-export-leave" icon="📤" label={t('member.exportLeave')}
-            onPress={() => void exportLeaveHistory(member).then((json) => shareText(json, t('member.exportLeave')))} />
+          <Button testID="member-export-leave" icon="📤" label={t('member.exportLeave')} loading={exporting} onPress={() => void exportLeave()} />
+          {exportFailed ? <AppText color={colors.danger} accessibilityRole="alert">{t('member.exportFailed')}</AppText> : null}
         </Card>
       ) : null}
       {canRemove ? (

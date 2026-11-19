@@ -21,7 +21,7 @@ export function EditProfileScreen() {
     return (
       <Screen title={t('profile.edit')}>
         <NavTitle title={t('profile.edit')} />
-        <EmptyState icon="🔒" message={t('invite.notAllowed')} />
+        <EmptyState icon="🔒" message={t('profile.notAllowed')} />
       </Screen>
     );
   }

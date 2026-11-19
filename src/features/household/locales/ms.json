@@ -79,7 +79,8 @@
     "members": "Ahli",
     "pendingInvites": "Jemputan belum diterima",
     "revoke": "Batalkan jemputan",
-    "expires": "Tamat {{date}}"
+    "expires": "Tamat {{date}}",
+    "notAllowed": "Hanya pemilik boleh mengedit profil isi rumah."
   },
   "errors": {
     "nameRequired": "Sila masukkan nama",
@@ -109,7 +110,11 @@
     "selected": "{{count}} tugas dipilih",
     "finish": "Cipta isi rumah",
     "back": "Kembali",
-    "next": "Seterusnya"
+    "next": "Seterusnya",
+    "notAllowed": "Hanya pemilik isi rumah boleh mencipta isi rumah baharu.",
+    "replaceWarn": "Ini akan menggantikan “{{name}}” dan membuang semua ahlinya daripada telefon ini. Ia tidak boleh dibatalkan.",
+    "replaceConfirm": "Ya, gantikan",
+    "memberLanguage": "Bahasa mereka"
   },
   "starter": {
     "petFeed": "Beri makan haiwan peliharaan",
@@ -215,6 +220,7 @@
     "removeConfirm": "Tekan lagi untuk buang",
     "exportLeave": "Eksport sejarah cutinya",
     "exportLeaveHint": "Kongsi rekod hari rehat dan cutinya dengannya apabila dia berhenti.",
-    "notFound": "Ahli ini tiada lagi dalam isi rumah."
+    "notFound": "Ahli ini tiada lagi dalam isi rumah.",
+    "exportFailed": "Tidak dapat dieksport. Sila cuba lagi."
   }
 }

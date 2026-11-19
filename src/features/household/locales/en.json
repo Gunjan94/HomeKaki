@@ -79,7 +79,8 @@
     "members": "Members",
     "pendingInvites": "Pending invites",
     "revoke": "Cancel invite",
-    "expires": "Expires {{date}}"
+    "expires": "Expires {{date}}",
+    "notAllowed": "Only the owner can edit the household profile."
   },
   "errors": {
     "nameRequired": "Please enter a name",
@@ -109,7 +110,11 @@
     "selected": "{{count}} tasks selected",
     "finish": "Create household",
     "back": "Back",
-    "next": "Next"
+    "next": "Next",
+    "notAllowed": "Only the household owner can create a new household.",
+    "replaceWarn": "This replaces “{{name}}” and removes everyone in it from this phone. It cannot be undone.",
+    "replaceConfirm": "Yes, replace it",
+    "memberLanguage": "Their language"
   },
   "starter": {
     "petFeed": "Feed the pet",
@@ -215,6 +220,7 @@
     "removeConfirm": "Tap again to remove",
     "exportLeave": "Export her leave history",
     "exportLeaveHint": "Share her rest-day and leave records with her when she leaves.",
-    "notFound": "This member is no longer in the household."
+    "notFound": "This member is no longer in the household.",
+    "exportFailed": "Could not export. Please try again."
   }
 }

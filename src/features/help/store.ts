@@ -20,6 +20,7 @@ export interface HelpActions {
   removeContact: (role: Role, id: string) => void;
   setNationality: (memberId: string, nationality: Nationality) => void;
   contactsFor: (householdId: string) => EmergencyContact[];
+  wipeMember: (memberId: string) => void;
 }
 
 const DAY_MS = 24 * 3600 * 1000;
@@ -28,7 +29,7 @@ const seed = (): HelpData => ({
   contacts: [
     {
       id: 'ec_demo_neighbour', householdId: DEMO_HOUSEHOLD_ID, label: 'Auntie Lee (neighbour #08-458)',
-      phone: '+6590001111', note: 'Has a spare key', createdAt: new Date(now().getTime() - 7 * DAY_MS).toISOString(),
+      phone: '+6590001111', note: 'Has a spare key', lang: 'en', createdAt: new Date(now().getTime() - 7 * DAY_MS).toISOString(),
     },
   ],
   nationalityByMember: {},
@@ -50,4 +51,6 @@ export const useHelpStore = createPersistedStore<HelpData, HelpActions>('help', 
   setNationality: (memberId, nationality) =>
     set({ nationalityByMember: { ...get().nationalityByMember, [memberId]: nationality } }),
   contactsFor: (householdId) => get().contacts.filter((c) => c.householdId === householdId),
+  wipeMember: (memberId) =>
+    set({ nationalityByMember: Object.fromEntries(Object.entries(get().nationalityByMember).filter(([id]) => id !== memberId)) }),
 }));

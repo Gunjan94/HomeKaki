@@ -12,7 +12,7 @@ describe('emergency card', () => {
 
   it('appends household extra contacts after members', () => {
     const card = buildEmergencyCard(seedHousehold(), seedMembers(), [
-      { id: 'c1', householdId: 'hh', label: 'Auntie Lee', phone: '+6590001111', createdAt: 'x' },
+      { id: 'c1', householdId: 'hh', label: 'Auntie Lee', phone: '+6590001111', lang: 'en', createdAt: 'x' },
     ]);
     expect(card.contacts.at(-1)).toEqual({ id: 'c1', name: 'Auntie Lee', phone: '+6590001111' });
   });

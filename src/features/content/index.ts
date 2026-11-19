@@ -6,3 +6,4 @@ export { SyncStatusIndicator } from './sync/SyncStatusIndicator';
 export { enqueueMutation, registerOutboxTransport, useOutbox, type OutboxTransport } from './sync/store';
 export type { OutboxEntry, OutboxStatus } from './domain/outbox';
 export { NotificationScheduler } from './notifications/NotificationScheduler';
+export { wipeContentMember } from './privacy';

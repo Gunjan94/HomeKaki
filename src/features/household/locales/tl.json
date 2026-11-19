@@ -79,7 +79,8 @@
     "members": "Mga miyembro",
     "pendingInvites": "Mga nakabinbing imbitasyon",
     "revoke": "Kanselahin ang imbitasyon",
-    "expires": "Mag-e-expire sa {{date}}"
+    "expires": "Mag-e-expire sa {{date}}",
+    "notAllowed": "Ang may-ari lang ang puwedeng mag-edit ng profile ng sambahayan."
   },
   "errors": {
     "nameRequired": "Pakilagay ang pangalan",
@@ -109,7 +110,11 @@
     "selected": "{{count}} gawain ang napili",
     "finish": "Gawin ang sambahayan",
     "back": "Bumalik",
-    "next": "Susunod"
+    "next": "Susunod",
+    "notAllowed": "Ang may-ari lang ng sambahayan ang puwedeng gumawa ng bagong sambahayan.",
+    "replaceWarn": "Papalitan nito ang “{{name}}” at aalisin ang lahat ng miyembro nito sa teleponong ito. Hindi na ito maibabalik.",
+    "replaceConfirm": "Oo, palitan",
+    "memberLanguage": "Kanilang wika"
   },
   "starter": {
     "petFeed": "Pakainin ang alaga",
@@ -215,6 +220,7 @@
     "removeConfirm": "Pindutin ulit para alisin",
     "exportLeave": "I-export ang kasaysayan ng leave niya",
     "exportLeaveHint": "Ibahagi sa kanya ang mga talaan ng araw ng pahinga at leave kapag aalis na siya.",
-    "notFound": "Wala na ang miyembrong ito sa sambahayan."
+    "notFound": "Wala na ang miyembrong ito sa sambahayan.",
+    "exportFailed": "Hindi ma-export. Pakisubukang muli."
   }
 }

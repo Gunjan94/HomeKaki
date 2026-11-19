@@ -80,6 +80,16 @@ describe('outbox store', () => {
     expect(useOutbox.getState().entries[0].status).toBe('sent');
   });
 
+  it('flushes entries left from an earlier session as soon as a transport registers', async () => {
+    const t = new Date(T0).toISOString();
+    useOutbox.setState({ entries: [{ id: 'ob_old', kind: 'tasks.complete', payload: { id: 't1' }, status: 'queued', attempts: 0, createdAt: t, nextAttemptAt: t }] });
+    const send = jest.fn(async () => undefined);
+    registerOutboxTransport(send);
+    await jest.advanceTimersByTimeAsync(0);
+    expect(send).toHaveBeenCalledWith(expect.objectContaining({ id: 'ob_old' }));
+    expect(useOutbox.getState().entries[0].status).toBe('sent');
+  });
+
   it('waits while offline and flushes when back online', async () => {
     const send = jest.fn(async () => undefined);
     registerOutboxTransport(send);

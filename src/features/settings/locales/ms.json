@@ -12,12 +12,7 @@
     "preview": "Beginilah rupa teks nanti."
   },
   "notifications": {
-    "title": "Pemberitahuan",
-    "placeholder": "Pemberitahuan telefon akan tiba dalam kemas kini kemudian. Pilihan anda disimpan sekarang.",
-    "taskReminders": "Peringatan tugas",
-    "familyAlerts": "Amaran keluarga",
-    "festivalTips": "Petua perayaan",
-    "respectQuietHours": "Hormati waktu senyap"
+    "title": "Pemberitahuan"
   },
   "privacy": {
     "title": "Privasi & data saya",
@@ -48,10 +43,14 @@
     "empty": "Belum ada nota",
     "notAllowed": "Nota peribadi untuk pembantu.",
     "noteRequired": "Sila tulis sesuatu",
-    "noteTooLong": "Nota ini terlalu panjang"
+    "noteTooLong": "Nota ini terlalu panjang",
+    "saveFailed": "Nota ini tidak dapat disimpan. Sila cuba lagi."
   },
   "account": {
     "title": "Akaun",
     "signIn": "Log masuk / tukar akaun"
+  },
+  "errors": {
+    "generic": "Sesuatu tidak kena. Sila cuba lagi."
   }
 }

@@ -39,10 +39,20 @@ export function NotesScreen() {
       setError(t(`notes.${parsed.error.issues[0].message}`));
       return;
     }
-    if (editing) updateNote(me.id, editing, parsed.data);
-    else addNote(me.id, parsed.data, me.language);
+    const saved = editing ? updateNote(me.id, editing, parsed.data) : addNote(me.id, parsed.data, me.language) !== null;
+    if (!saved) {
+      setError(t('notes.saveFailed'));
+      return;
+    }
     setText('');
     setEditing(null);
+    setError(undefined);
+  };
+
+  const remove = (id: string) => {
+    if (!deleteNote(me.id, id) || editing !== id) return;
+    setEditing(null);
+    setText('');
     setError(undefined);
   };
 
@@ -71,7 +81,7 @@ export function NotesScreen() {
           <Row>
             <Button compact kind="secondary" label={t('notes.edit')} testID={`note-edit-${n.id}`}
               onPress={() => { setEditing(n.id); setText(n.text); }} />
-            <Button compact kind="ghost" label={t('notes.delete')} testID={`note-delete-${n.id}`} onPress={() => deleteNote(me.id, n.id)} />
+            <Button compact kind="ghost" label={t('notes.delete')} testID={`note-delete-${n.id}`} onPress={() => remove(n.id)} />
           </Row>
         </Card>
       ))}

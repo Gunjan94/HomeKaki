@@ -8,6 +8,7 @@ interface PrefsData {
 interface PrefsActions {
   /** Each member edits only their own prefs (same rule as the notification_prefs RLS policy). */
   update: (memberId: string, patch: Partial<NotificationPrefs>) => boolean;
+  wipeMember: (memberId: string) => void;
 }
 
 const seed = (): PrefsData => ({
@@ -25,4 +26,5 @@ export const useNotificationPrefs = createPersistedStore<PrefsData, PrefsActions
     set({ byMember: { ...get().byMember, [memberId]: { ...current, ...valid } } });
     return true;
   },
+  wipeMember: (memberId) => set({ byMember: Object.fromEntries(Object.entries(get().byMember).filter(([id]) => id !== memberId)) }),
 }));

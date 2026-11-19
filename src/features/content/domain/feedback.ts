@@ -1,6 +1,7 @@
 import { z } from 'zod';
 
 import { isLanguageCode, type LanguageCode } from '@/core/i18n/languages';
+import { can } from '@/core/session/permissions';
 import type { Role } from '@/core/session/types';
 
 export const MAX_TEXT = 2000;
@@ -75,7 +76,7 @@ export function resolveFeedback(list: readonly TranslationFeedback[], id: string
 
 /** Mirrors the translation_feedback RLS policy: employers review everything. */
 export function canReviewFeedback(role: Role): boolean {
-  return role === 'owner' || role === 'coEmployer';
+  return can(role, 'content.reviewFeedback');
 }
 
 /** Employers see every report; everyone else sees only their own (same rule as RLS). */

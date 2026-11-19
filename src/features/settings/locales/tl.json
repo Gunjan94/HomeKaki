@@ -12,12 +12,7 @@
     "preview": "Ganito ang magiging itsura ng text."
   },
   "notifications": {
-    "title": "Mga notification",
-    "placeholder": "Darating sa susunod na update ang mga notification sa telepono. Naka-save na ang mga pinili mo.",
-    "taskReminders": "Mga paalala sa gawain",
-    "familyAlerts": "Mga alerto ng pamilya",
-    "festivalTips": "Mga tip sa pista",
-    "respectQuietHours": "Igalang ang tahimik na oras"
+    "title": "Mga notification"
   },
   "privacy": {
     "title": "Privacy at data ko",
@@ -48,10 +43,14 @@
     "empty": "Wala pang tala",
     "notAllowed": "Ang pribadong tala ay para sa mga helper.",
     "noteRequired": "Pakisulatan muna",
-    "noteTooLong": "Masyadong mahaba ang tala"
+    "noteTooLong": "Masyadong mahaba ang tala",
+    "saveFailed": "Hindi ma-save ang talang ito. Pakisubukang muli."
   },
   "account": {
     "title": "Account",
     "signIn": "Mag-sign in / palitan ang account"
+  },
+  "errors": {
+    "generic": "May nangyaring mali. Pakisubukang muli."
   }
 }

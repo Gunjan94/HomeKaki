@@ -47,7 +47,7 @@ export function MoreScreen() {
         <ListRow testID="more-notifications" icon="🔔" title={t('more.notifications')} onPress={go('/content/notifications')} />
         <ListRow testID="more-feedback" icon="💬" title={t('more.feedback')} onPress={go('/content/feedback')} />
         <ListRow testID="more-sign-in" icon="🔑" title={t('more.signIn')} onPress={go('/household/sign-in')} />
-        {role !== 'helper' ? (
+        {can(role, 'household.create') || !household ? (
           <ListRow testID="more-new-household" icon="➕" title={t('more.newHousehold')} onPress={go('/household/onboarding')} />
         ) : null}
       </Card>

@@ -10,9 +10,9 @@ import { selectCurrentMember, useSession } from '@/core/session/session-store';
 import { LanguageScreen } from '../screens/LanguageScreen';
 import { LargeTextScreen } from '../screens/LargeTextScreen';
 import { NotesScreen } from '../screens/NotesScreen';
-import { NotificationsScreen } from '../screens/NotificationsScreen';
 import { PrivacyScreen } from '../screens/PrivacyScreen';
 import { SettingsScreen } from '../screens/SettingsScreen';
+import * as services from '../services';
 import { useSettingsStore } from '../store';
 
 jest.mock('expo-router', () => ({
@@ -76,14 +76,6 @@ describe('LargeTextScreen (J6)', () => {
   });
 });
 
-describe('NotificationsScreen', () => {
-  it('stores my preferences', async () => {
-    await render(<NotificationsScreen />);
-    await fireEvent(screen.getByTestId('pref-festivalTips'), 'valueChange', false);
-    expect(useSettingsStore.getState().notificationPrefs[DEMO_IDS.owner].festivalTips).toBe(false);
-  });
-});
-
 describe('NotesScreen (O3)', () => {
   it('is not available to the owner, who never sees the helper’s notes', async () => {
     await render(<NotesScreen />);
@@ -107,6 +99,28 @@ describe('NotesScreen (O3)', () => {
     expect(screen.getByText('Beli sabun cuci')).toBeTruthy();
     await fireEvent.press(screen.getByTestId(`note-delete-${added.id}`));
     expect(screen.queryByText('Beli sabun cuci')).toBeNull();
+  });
+
+  it('stops editing a note that gets deleted, so the next save adds a new note', async () => {
+    await as(DEMO_IDS.helper);
+    await render(<NotesScreen />);
+    await fireEvent.press(screen.getByTestId('note-edit-pn_siti_1'));
+    await fireEvent.press(screen.getByTestId('note-delete-pn_siti_1'));
+    expect(screen.getByTestId('note-input').props.value).toBe('');
+    await fireEvent.changeText(screen.getByTestId('note-input'), 'Telepon ibu');
+    await fireEvent.press(screen.getByTestId('note-save'));
+    expect(useSettingsStore.getState().privateNotes[0]).toMatchObject({ text: 'Telepon ibu', ownerId: DEMO_IDS.helper });
+  });
+
+  it('keeps the typed text and says so when an edit cannot be saved', async () => {
+    await as(DEMO_IDS.helper);
+    await render(<NotesScreen />);
+    await fireEvent.press(screen.getByTestId('note-edit-pn_siti_1'));
+    await fireEvent.changeText(screen.getByTestId('note-input'), 'Kirim uang tanggal 26');
+    await act(() => useSettingsStore.setState({ privateNotes: useSettingsStore.getState().privateNotes.filter((n) => n.id !== 'pn_siti_1') }));
+    await fireEvent.press(screen.getByTestId('note-save'));
+    expect(screen.getByTestId('note-input').props.value).toBe('Kirim uang tanggal 26');
+    expect(screen.getByText('This note could not be saved. Please try again.')).toBeTruthy();
   });
 });
 
@@ -133,6 +147,38 @@ describe('PrivacyScreen (O2)', () => {
     expect(useSession.getState().members.some((m) => m.id === DEMO_IDS.helper)).toBe(false);
     expect(useSettingsStore.getState().privateNotes).toEqual([]);
     expect(router.replace).toHaveBeenCalledWith('/household/sign-in');
+  });
+
+  it('shows an error when the export fails', async () => {
+    const spy = jest.spyOn(services, 'exportMyData').mockRejectedValueOnce(new Error('storage full'));
+    await render(<PrivacyScreen />);
+    await fireEvent.press(screen.getByTestId('privacy-export'));
+    await waitFor(() => expect(screen.getByTestId('privacy-error')).toBeTruthy());
+    expect(screen.getByText('Something went wrong. Please try again.')).toBeTruthy();
+    expect(screen.queryByTestId('privacy-export-ready')).toBeNull();
+    spy.mockRestore();
+  });
+
+  it('deletes only once even if the final button is tapped twice, and reports failures', async () => {
+    let finish: (v: services.DeleteOutcome) => void = () => undefined;
+    const spy = jest.spyOn(services, 'deleteMyAccount').mockImplementationOnce(() => new Promise((r) => (finish = r)));
+    await as(DEMO_IDS.helper);
+    await render(<PrivacyScreen />);
+    await fireEvent.press(screen.getByTestId('privacy-delete'));
+    await fireEvent.press(screen.getByTestId('privacy-delete-continue'));
+    await fireEvent.press(screen.getByTestId('privacy-delete-final'));
+    await fireEvent.press(screen.getByTestId('privacy-delete-final'));
+    expect(spy).toHaveBeenCalledTimes(1);
+    await act(async () => finish('memberDeleted'));
+    expect(router.replace).toHaveBeenCalledTimes(1);
+
+    spy.mockRejectedValueOnce(new Error('nope'));
+    await fireEvent.press(screen.getByTestId('privacy-delete'));
+    await fireEvent.press(screen.getByTestId('privacy-delete-continue'));
+    await fireEvent.press(screen.getByTestId('privacy-delete-final'));
+    await waitFor(() => expect(screen.getByTestId('privacy-error')).toBeTruthy());
+    expect(router.replace).toHaveBeenCalledTimes(1);
+    spy.mockRestore();
   });
 
   it('warns the owner that the whole household goes', async () => {

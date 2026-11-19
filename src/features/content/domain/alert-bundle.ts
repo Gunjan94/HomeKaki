@@ -43,6 +43,13 @@ export interface AlertDelivery {
   readonly notification: PlannedNotification;
   /** Alerts held back until quiet hours end (re-sent together as one notification). */
   readonly deferred: readonly FamilyAlert[];
+  /** When the deferred alerts are delivered; after that they must not be bundled again. */
+  readonly deferredUntil: Date | null;
+}
+
+/** Deferred alerts still waiting for their quiet-hours notification (none once it has gone out). */
+export function liveDeferred(deferred: readonly FamilyAlert[], until: Date | null, now: Date): readonly FamilyAlert[] {
+  return until && now.getTime() >= until.getTime() ? [] : deferred;
 }
 
 /**
@@ -61,15 +68,18 @@ export function planAlertDelivery(
   if (quietNow && !urgent) {
     const all = [...deferred, ...bundle];
     const c = composeBundle(all, copy);
+    const until = quietHoursEnd(now, quiet);
     return {
-      notification: { id: QUIET_BUNDLE_ID, at: quietHoursEnd(now, quiet), title: c.title, body: c.body, silent: false, ...(c.href ? { data: { href: c.href } } : {}) },
+      notification: { id: QUIET_BUNDLE_ID, at: until, title: c.title, body: c.body, silent: false, ...(c.href ? { data: { href: c.href } } : {}) },
       deferred: all,
+      deferredUntil: until,
     };
   }
   const c = composeBundle(bundle, copy);
   return {
     notification: { id: `hk-alert-${bundle[0].id}`, at: now, title: c.title, body: c.body, silent: quietNow, ...(c.href ? { data: { href: c.href } } : {}) },
     deferred: quietNow ? deferred : [],
+    deferredUntil: quietNow && deferred.length > 0 ? quietHoursEnd(now, quiet) : null,
   };
 }
 

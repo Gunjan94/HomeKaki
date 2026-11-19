@@ -1,7 +1,10 @@
 {
   "title": "Pengaturan",
   "demoNote": "Mode demo: data Anda tetap di ponsel ini.",
-  "language": { "title": "Bahasa aplikasi", "hint": "Hanya mengubah aplikasi untuk Anda. Setiap orang memilih sendiri." },
+  "language": {
+    "title": "Bahasa aplikasi",
+    "hint": "Hanya mengubah aplikasi untuk Anda. Setiap orang memilih sendiri."
+  },
   "largeText": {
     "title": "Teks besar",
     "hint": "Teks lebih besar di semua layar agar mudah dibaca.",
@@ -9,12 +12,7 @@
     "preview": "Seperti inilah tampilan teksnya."
   },
   "notifications": {
-    "title": "Notifikasi",
-    "placeholder": "Notifikasi ponsel hadir di pembaruan berikutnya. Pilihan Anda disimpan sekarang.",
-    "taskReminders": "Pengingat tugas",
-    "familyAlerts": "Peringatan keluarga",
-    "festivalTips": "Tips perayaan",
-    "respectQuietHours": "Hormati jam tenang"
+    "title": "Notifikasi"
   },
   "privacy": {
     "title": "Privasi & data saya",
@@ -45,7 +43,14 @@
     "empty": "Belum ada catatan",
     "notAllowed": "Catatan pribadi untuk pekerja rumah tangga.",
     "noteRequired": "Silakan tulis sesuatu",
-    "noteTooLong": "Catatan terlalu panjang"
+    "noteTooLong": "Catatan terlalu panjang",
+    "saveFailed": "Catatan ini tidak bisa disimpan. Silakan coba lagi."
   },
-  "account": { "title": "Akun", "signIn": "Masuk / ganti akun" }
+  "account": {
+    "title": "Akun",
+    "signIn": "Masuk / ganti akun"
+  },
+  "errors": {
+    "generic": "Terjadi kesalahan. Silakan coba lagi."
+  }
 }

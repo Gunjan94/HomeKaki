@@ -7,7 +7,11 @@ import { useSession } from '@/core/session/session-store';
 import type { Member } from '@/core/session/types';
 import { notesVisibleTo } from '../domain/notes';
 import { deleteMyAccount, exportLeaveHistory, exportMyData } from '../services';
-import { DEFAULT_PREFS, prefsFor, useSettingsStore } from '../store';
+import { useTranslationFeedback } from '@/features/content/feedback/store';
+import { useNotificationPrefs } from '@/features/content/notifications/prefs-store';
+import { useHelpStore } from '@/features/help/store';
+import { useHouseholdStore } from '@/features/household/store';
+import { useSettingsStore } from '../store';
 
 const member = (id: string): Member => useSession.getState().members.find((m) => m.id === id)!;
 
@@ -41,17 +45,10 @@ describe('settings store', () => {
     expect(useSettingsStore.getState().privateNotes.some((n) => n.id === id)).toBe(false);
   });
 
-  it('stores notification prefs per member', () => {
-    expect(prefsFor({}, DEMO_IDS.helper)).toBe(DEFAULT_PREFS);
-    useSettingsStore.getState().setNotificationPref(DEMO_IDS.helper, 'festivalTips', false);
-    const prefs = useSettingsStore.getState().notificationPrefs;
-    expect(prefsFor(prefs, DEMO_IDS.helper)).toEqual({ ...DEFAULT_PREFS, festivalTips: false });
-    expect(prefsFor(prefs, DEMO_IDS.owner)).toBe(DEFAULT_PREFS);
-  });
-
-  it('stores "translation unclear" feedback (J5)', () => {
-    const id = useSettingsStore.getState().reportUnclearTranslation({ memberId: DEMO_IDS.helper, text: 'Wipe the altar', lang: 'en', readerLang: 'id' });
-    expect(useSettingsStore.getState().translationFeedback[0]).toMatchObject({ id, readerLang: 'id', createdAt: '2026-11-19T02:00:00.000Z' });
+  it('no longer keeps its own copies of notification prefs or translation feedback', () => {
+    const s = useSettingsStore.getState() as unknown as Record<string, unknown>;
+    expect(s.notificationPrefs).toBeUndefined();
+    expect(s.translationFeedback).toBeUndefined();
   });
 
   it('exports my data without other members’ notes', async () => {
@@ -65,12 +62,24 @@ describe('settings store', () => {
     expect(mine.stores.settings.privateNotes).toHaveLength(2);
   });
 
-  it('deletes a non-owner account and their private data', async () => {
-    useSettingsStore.getState().setNotificationPref(DEMO_IDS.helper, 'taskReminders', false);
+  it('deletes a non-owner account and their data in every store', async () => {
+    useHelpStore.getState().setNationality(DEMO_IDS.helper, 'philippines');
+    useHelpStore.getState().setNationality(DEMO_IDS.owner, 'india');
+    useHouseholdStore.getState().completeTour(DEMO_IDS.helper);
+    useHouseholdStore.getState().recordSignIn('phoneOtp', DEMO_IDS.helper);
+    expect(useTranslationFeedback.getState().items.some((f) => f.reporterId === DEMO_IDS.helper)).toBe(true);
+    expect(useNotificationPrefs.getState().byMember[DEMO_IDS.helper]).toBeDefined();
+
     expect(await deleteMyAccount(member(DEMO_IDS.helper))).toBe('memberDeleted');
     expect(useSession.getState().members.some((m) => m.id === DEMO_IDS.helper)).toBe(false);
     expect(useSettingsStore.getState().privateNotes).toEqual([]);
-    expect(useSettingsStore.getState().notificationPrefs).toEqual({});
+    expect(useTranslationFeedback.getState().items.some((f) => f.reporterId === DEMO_IDS.helper)).toBe(false);
+    expect(useTranslationFeedback.getState().items.length).toBeGreaterThan(0);
+    expect(useNotificationPrefs.getState().byMember[DEMO_IDS.helper]).toBeUndefined();
+    expect(useNotificationPrefs.getState().byMember[DEMO_IDS.viewer]).toBeDefined();
+    expect(useHelpStore.getState().nationalityByMember).toEqual({ [DEMO_IDS.owner]: 'india' });
+    expect(useHouseholdStore.getState().tourCompletedBy).toEqual([]);
+    expect(useHouseholdStore.getState().lastSignIn).toBeNull();
   });
 
   it('wipes everything when the owner deletes the account', async () => {

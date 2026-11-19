@@ -13,6 +13,7 @@ interface FeedbackData {
 interface FeedbackActions {
   submit: (input: FeedbackInput) => { ok: true; id: string } | { ok: false; error: FeedbackError };
   resolve: (id: string, memberId: string) => void;
+  wipeMember: (memberId: string) => void;
 }
 
 const hoursAgo = (h: number) => new Date(now().getTime() - h * 3_600_000).toISOString();
@@ -58,4 +59,5 @@ export const useTranslationFeedback = createPersistedStore<FeedbackData, Feedbac
     return { ok: true, id };
   },
   resolve: (id, memberId) => set({ items: resolveFeedback(get().items, id, memberId, now()) }),
+  wipeMember: (memberId) => set({ items: get().items.filter((f) => f.reporterId !== memberId) }),
 }));
