@@ -36,5 +36,9 @@
   },
   "empty": "Belum ada apa-apa",
   "today": "Hari ini",
-  "tomorrow": "Besok"
+  "tomorrow": "Besok",
+  "alerts": {
+    "title": "Peringatan",
+    "ack": "Mengerti"
+  }
 }

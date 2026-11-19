@@ -36,5 +36,9 @@
   },
   "empty": "暂无内容",
   "today": "今天",
-  "tomorrow": "明天"
+  "tomorrow": "明天",
+  "alerts": {
+    "title": "提醒",
+    "ack": "知道了"
+  }
 }

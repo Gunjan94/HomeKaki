@@ -36,5 +36,9 @@
   },
   "empty": "Nothing here yet",
   "today": "Today",
-  "tomorrow": "Tomorrow"
+  "tomorrow": "Tomorrow",
+  "alerts": {
+    "title": "Alerts",
+    "ack": "Got it"
+  }
 }

@@ -1,6 +1,7 @@
 import { router } from 'expo-router';
 import { Pressable, StyleSheet, View } from 'react-native';
 
+import { AlertsBanner } from '@/core/alerts/AlertsBanner';
 import { useT } from '@/core/i18n';
 import { useCurrentMember } from '@/core/session/session-store';
 import { colors, minTouch, radius, spacing } from '@/core/theme/tokens';
@@ -16,6 +17,7 @@ export function TodayScreen() {
   const done = items.filter((i) => i.status === 'done').length;
   return (
     <Screen title={t('tabs.today')} subtitle={`${me?.avatarEmoji ?? ''} ${me?.displayName ?? ''} · ${done}/${items.length}`} testID="today-screen">
+      <AlertsBanner />
       {items.length === 0 ? <EmptyState icon="☀️" message={t('empty')} /> : null}
       {items.map((item) => (
         <TodayRow key={item.id} item={item} />

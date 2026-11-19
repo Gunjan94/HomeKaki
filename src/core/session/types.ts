@@ -18,6 +18,13 @@ export interface Member {
   readonly phone?: string;
 }
 
+/** A2 — which care areas are on. Turns on the Care tab sections and care templates (M). */
+export interface CareProfile {
+  readonly elderly: boolean;
+  readonly children: boolean;
+  readonly pets: boolean;
+}
+
 export interface Household {
   readonly id: string;
   readonly name: string;
@@ -26,6 +33,14 @@ export interface Household {
   readonly address?: string;
   /** Helper's agreed weekly rest day, 0 = Sunday … 6 = Saturday. */
   readonly restDayOfWeek?: number;
+  readonly care?: CareProfile;
   readonly quietHours: { readonly start: string; readonly end: string }; // "22:00" – "06:30"
   readonly createdAt: string;
+}
+
+export type CareArea = keyof CareProfile;
+
+/** Is a care area switched on for this household? (Missing profile = off.) */
+export function careEnabled(household: Household | null | undefined, area: CareArea): boolean {
+  return household?.care?.[area] ?? false;
 }

@@ -1,0 +1,47 @@
+import { notifyFamily, openAlertsFor, registerAlertListener, useAlerts } from '@/core/alerts/store';
+import { createTask, registerTaskCreator } from '@/core/contracts/tasks';
+import { resetAllStores } from '@/core/data/persisted-store';
+import { seedHousehold } from '@/core/demo/household-seed';
+import { careEnabled } from '@/core/session/types';
+
+describe('family alerts', () => {
+  beforeEach(() => resetAllStores());
+
+  it('notifies, lists open alerts per member and acknowledges immutably', () => {
+    const heard: string[] = [];
+    const off = registerAlertListener((a) => heard.push(a.title));
+    const id = notifyFamily({ source: 'careElderly', severity: 'urgent', icon: '🚨', title: 'Needs help now' });
+    const before = useAlerts.getState().alerts;
+    expect(heard).toEqual(['Needs help now']);
+    expect(openAlertsFor(before, 'm1').map((a) => a.id)).toEqual([id]);
+    useAlerts.getState().acknowledge(id, 'm1');
+    const after = useAlerts.getState().alerts;
+    expect(after).not.toBe(before);
+    expect(openAlertsFor(after, 'm1')).toEqual([]);
+    expect(openAlertsFor(after, 'm2')).toHaveLength(1);
+    useAlerts.getState().acknowledge(id, 'm1');
+    expect(useAlerts.getState().alerts[0].acknowledgedBy).toEqual(['m1']);
+    useAlerts.getState().clear(id);
+    expect(useAlerts.getState().alerts).toEqual([]);
+    off();
+    notifyFamily({ source: 'tasks', severity: 'info', icon: 'i', title: 'x' });
+    expect(heard).toHaveLength(1);
+  });
+});
+
+describe('tasks contract', () => {
+  it('returns null until the tasks feature registers', () => {
+    const draft = { title: 'Sweep', lang: 'en', icon: '🧹', repeat: { kind: 'daily' } as const, createdBy: 'm' };
+    expect(createTask(draft)).toBeNull();
+    registerTaskCreator((d) => `task:${d.title}`);
+    expect(createTask(draft)).toBe('task:Sweep');
+  });
+});
+
+describe('care profile', () => {
+  it('is on for the demo household and off when missing', () => {
+    expect(careEnabled(seedHousehold(), 'elderly')).toBe(true);
+    expect(careEnabled({ ...seedHousehold(), care: undefined }, 'pets')).toBe(false);
+    expect(careEnabled(null, 'children')).toBe(false);
+  });
+});

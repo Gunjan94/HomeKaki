@@ -19,6 +19,7 @@ export function seedHousehold(): Household {
     cultures: ['chinese'],
     address: 'Blk 123 Tampines Street 11, #08-456, Singapore 521123',
     restDayOfWeek: 0,
+    care: { elderly: true, children: true, pets: true },
     quietHours: { start: '22:00', end: '06:30' },
     createdAt: '2026-11-01T09:00:00.000Z',
   };
