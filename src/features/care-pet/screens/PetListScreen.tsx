@@ -32,7 +32,7 @@ export function PetListScreen() {
       {access.canConfigure ? (
         adding ? (
           <Card>
-            <PetForm lang={access.lang} onSubmit={(input) => { addPet(input); setAdding(false); }} onCancel={() => setAdding(false)} />
+            <PetForm lang={access.lang} onSubmit={(input) => { addPet(input, access.actor); setAdding(false); }} onCancel={() => setAdding(false)} />
           </Card>
         ) : (
           <Button icon="➕" label={t('list.add')} onPress={() => setAdding(true)} testID="add-pet" />

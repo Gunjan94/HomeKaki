@@ -40,7 +40,7 @@
     "photoOf": "Photo of {{food}}",
     "empty": "No feeds scheduled"
   },
-  "care": { "title": "Daily care", "done": "Done", "noDuties": "No routine care for this pet type", "every": "every {{count}} days", "daily": "daily" },
+  "care": { "title": "Daily care", "done": "Done", "noDuties": "No routine care for this pet type", "every": "every {{count}} days", "daily": "daily", "completed": "Done ✓" },
   "grooming": { "title": "Grooming & bath", "kind": "Kind", "everyWeeks": "Every how many weeks", "lastDone": "Last done (YYYY-MM-DD, optional)", "nextDue": "Next: {{date}}", "add": "Add grooming", "markDone": "Done today", "every": "every {{count}} weeks" },
   "meds": {
     "title": "Medication, vaccines & licence",

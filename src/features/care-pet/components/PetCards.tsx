@@ -41,7 +41,7 @@ export function FeedingCard({ pet }: { pet: Pet }) {
   const pickPhoto = async (id: string) => {
     const res = await ImagePicker.launchImageLibraryAsync({ mediaTypes: ['images'], quality: 0.6, allowsEditing: true });
     const uri = res.canceled ? undefined : res.assets[0]?.uri;
-    if (uri) setFeedingPhoto(id, uri);
+    if (uri) setFeedingPhoto(id, uri, access.actor);
   };
 
   return (
@@ -62,20 +62,20 @@ export function FeedingCard({ pet }: { pet: Pet }) {
             />
             <Row wrap>
               {fed ? <Pill label={t('feeding.fedDone')} tone="success" /> : null}
-              {!fed && access.canLog && access.memberId ? (
-                <Button compact kind="success" icon="✅" label={t('feeding.fed')} onPress={() => logFed(f.id, access.memberId as string)} testID={`fed-${f.id}`} />
+              {!fed && access.canLog ? (
+                <Button compact kind="success" icon="✅" label={t('feeding.fed')} onPress={() => logFed(f.id, access.actor)} testID={`fed-${f.id}`} />
               ) : null}
               {access.canConfigure ? (
                 <>
                   <Button compact kind="secondary" icon="📷" label={f.photoUri ? t('feeding.changePhoto') : t('feeding.addPhoto')} onPress={() => void pickPhoto(f.id)} testID={`photo-${f.id}`} />
-                  <Button compact kind="ghost" label={t('actions.delete')} onPress={() => removeFeeding(f.id)} testID={`feed-remove-${f.id}`} />
+                  <Button compact kind="ghost" label={t('actions.delete')} onPress={() => removeFeeding(f.id, access.actor)} testID={`feed-remove-${f.id}`} />
                 </>
               ) : null}
             </Row>
           </View>
         );
       })}
-      {access.canConfigure ? <FeedingForm petId={pet.id} lang={access.lang} onSubmit={addFeeding} /> : null}
+      {access.canConfigure ? <FeedingForm petId={pet.id} lang={access.lang} onSubmit={(input) => addFeeding(input, access.actor)} /> : null}
     </Card>
   );
 }
@@ -107,8 +107,8 @@ export function DailyCareCard({ pet }: { pet: Pet }) {
             icon={e.icon}
             title={describeEntry(e, pet.name, asTranslate(t)).title}
             subtitle={e.time}
-            right={e.done ? <Pill label="✓" tone="success" /> : access.canLog && access.memberId ? (
-              <Button compact kind="success" label={t('care.done')} onPress={() => logCare(pet.id, e.duty, e.slot, access.memberId as string)} testID={`duty-${e.duty}-${e.slot}`} />
+            right={e.done ? <Pill label={t('care.completed')} tone="success" /> : access.canLog ? (
+              <Button compact kind="success" label={t('care.done')} onPress={() => logCare(pet.id, e.duty, e.slot, access.actor)} testID={`duty-${e.duty}-${e.slot}`} />
             ) : undefined}
           />
         ) : null
@@ -134,14 +134,14 @@ export function GroomingCard({ pet }: { pet: Pet }) {
             <ListRow title={t(`groomKinds.${g.kind}`)} subtitle={`${t('grooming.every', { count: g.everyWeeks })} · ${t('grooming.nextDue', { date: formatDateKey(due) })}`} right={<DuePill due={due} />} />
             <Row wrap>
               {access.canLog && g.lastDone !== todayKey() ? (
-                <Button compact kind="success" label={t('grooming.markDone')} onPress={() => markGroomed(g.id)} testID={`groom-done-${g.id}`} />
+                <Button compact kind="success" label={t('grooming.markDone')} onPress={() => markGroomed(g.id, access.actor)} testID={`groom-done-${g.id}`} />
               ) : null}
-              {access.canConfigure ? <Button compact kind="ghost" label={t('actions.delete')} onPress={() => removeGrooming(g.id)} /> : null}
+              {access.canConfigure ? <Button compact kind="ghost" label={t('actions.delete')} onPress={() => removeGrooming(g.id, access.actor)} /> : null}
             </Row>
           </View>
         );
       })}
-      {access.canConfigure ? <GroomingForm petId={pet.id} onSubmit={addGrooming} /> : null}
+      {access.canConfigure ? <GroomingForm petId={pet.id} onSubmit={(input) => addGrooming(input, access.actor)} /> : null}
     </Card>
   );
 }
@@ -166,13 +166,13 @@ export function MedicationCard({ pet }: { pet: Pet }) {
           />
           <Row wrap>
             {m.active && access.canLog && m.lastDone !== todayKey() ? (
-              <Button compact kind="success" label={t('meds.markDone')} onPress={() => markMedicationDone(m.id)} testID={`med-done-${m.id}`} />
+              <Button compact kind="success" label={t('meds.markDone')} onPress={() => markMedicationDone(m.id, access.actor)} testID={`med-done-${m.id}`} />
             ) : null}
-            {access.canConfigure ? <Button compact kind="ghost" label={t('actions.delete')} onPress={() => removeMedication(m.id)} /> : null}
+            {access.canConfigure ? <Button compact kind="ghost" label={t('actions.delete')} onPress={() => removeMedication(m.id, access.actor)} /> : null}
           </Row>
         </View>
       ))}
-      {access.canConfigure ? <MedicationForm petId={pet.id} lang={access.lang} onSubmit={addMedication} /> : null}
+      {access.canConfigure ? <MedicationForm petId={pet.id} lang={access.lang} onSubmit={(input) => addMedication(input, access.actor)} /> : null}
     </Card>
   );
 }
@@ -191,12 +191,12 @@ export function AppointmentsCard({ pet }: { pet: Pet }) {
         <View key={a.id} style={{ gap: spacing.xs }} testID={`appt-${a.id}`}>
           <ListRow title={a.reason} subtitle={`${formatDateKey(a.date)} ${a.time} · ${a.clinic}`} right={<DuePill due={a.date} />} />
           <Row wrap>
-            {access.canLog ? <Button compact kind="success" label={t('appointments.markDone')} onPress={() => completeAppointment(a.id)} testID={`appt-done-${a.id}`} /> : null}
-            {access.canConfigure ? <Button compact kind="ghost" label={t('actions.delete')} onPress={() => removeAppointment(a.id)} /> : null}
+            {access.canLog ? <Button compact kind="success" label={t('appointments.markDone')} onPress={() => completeAppointment(a.id, access.actor)} testID={`appt-done-${a.id}`} /> : null}
+            {access.canConfigure ? <Button compact kind="ghost" label={t('actions.delete')} onPress={() => removeAppointment(a.id, access.actor)} /> : null}
           </Row>
         </View>
       ))}
-      {access.canConfigure ? <AppointmentForm petId={pet.id} lang={access.lang} defaultClinic={pet.vetClinic} onSubmit={addAppointment} /> : null}
+      {access.canConfigure ? <AppointmentForm petId={pet.id} lang={access.lang} defaultClinic={pet.vetClinic} onSubmit={(input) => addAppointment(input, access.actor)} /> : null}
     </Card>
   );
 }
@@ -211,8 +211,7 @@ export function SuppliesCard({ pet }: { pet: Pet }) {
   const [quantity, setQuantity] = useState('');
   const [bad, setBad] = useState(false);
   const [status, setStatus] = useState<'added' | 'unavailable' | null>(null);
-  if (!access.canLog || !access.memberId) return null;
-  const memberId = access.memberId;
+  if (!access.canLog) return null;
   const foods = feedings
     .filter((f) => f.petId === pet.id)
     .filter((f, i, all) => all.findIndex((x) => x.food === f.food) === i);
@@ -224,7 +223,7 @@ export function SuppliesCard({ pet }: { pet: Pet }) {
       return;
     }
     setBad(false);
-    setStatus(reportLowSupply(r.data, memberId) ? 'added' : 'unavailable');
+    setStatus(reportLowSupply(r.data, access.actor).ok ? 'added' : 'unavailable');
     setName('');
     setQuantity('');
   };

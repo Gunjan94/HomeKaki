@@ -1,5 +1,5 @@
 import { notifyFamily } from '@/core/alerts/store';
-import { createTask } from '@/core/contracts/tasks';
+import { createTask, removeTask } from '@/core/contracts/tasks';
 import { now, todayKey } from '@/core/data/clock';
 import { newId } from '@/core/data/ids';
 import { createPersistedStore } from '@/core/data/persisted-store';
@@ -88,6 +88,9 @@ const MAX_COMPLETIONS = 500;
 const FORBIDDEN: ActionResult = { ok: false, issues: ['forbidden'] };
 const NOT_FOUND: ActionResult = { ok: false, issues: ['notFound'] };
 
+/** Helper-to-parent messages (ask a parent, daily note) — the matrix grants this to the helper only. */
+export const REPORT_TO_PARENTS: Action = 'requests.create';
+
 export function completionKey(dateKey: string, key: string): string {
   return `${dateKey}|${key}`;
 }
@@ -100,6 +103,15 @@ function alertText(key: string, vars: Record<string, string>): { title: string; 
 export const useCareChild = createPersistedStore<CareChildData, CareChildActions>('careChild', seed, (set, get) => {
   const allowed = (actor: Actor, action: Action) => can(actor.role, action);
   const childOf = (id: string) => get().children.find((c) => c.id === id);
+  const exists = (xs: readonly { id: string }[], id: string) => xs.some((x) => x.id === id);
+
+  const unlinkTasks = (entryIds: readonly string[]): Readonly<Record<string, string>> => {
+    const links = get().timetableTaskIds;
+    entryIds.forEach((id) => {
+      if (links[id]) removeTask(links[id]);
+    });
+    return Object.fromEntries(Object.entries(links).filter(([entryId]) => !entryIds.includes(entryId)));
+  };
 
   const createTasksFor = (child: Child, entries: readonly TimetableEntry[], actor: Actor, labels: LabelsInput): number => {
     const created: Record<string, string> = {};
@@ -130,10 +142,13 @@ export const useCareChild = createPersistedStore<CareChildData, CareChildActions
 
     removeChild: (id, actor) => {
       if (!allowed(actor, 'care.configure')) return FORBIDDEN;
+      if (!childOf(id)) return NOT_FOUND;
       const s = get();
+      const timetableTaskIds = unlinkTasks(s.timetable.filter((e) => e.childId === id).map((e) => e.id));
       set({
         children: s.children.filter((c) => c.id !== id),
         timetable: s.timetable.filter((e) => e.childId !== id),
+        timetableTaskIds,
         meals: s.meals.filter((m) => m.childId !== id),
         routines: s.routines.filter((r) => r.childId !== id),
         schoolItems: s.schoolItems.filter((i) => i.childId !== id),
@@ -166,8 +181,8 @@ export const useCareChild = createPersistedStore<CareChildData, CareChildActions
 
     removeTimetableEntry: (id, actor) => {
       if (!allowed(actor, 'care.configure')) return FORBIDDEN;
-      const taskIds = Object.fromEntries(Object.entries(get().timetableTaskIds).filter(([entryId]) => entryId !== id));
-      set({ timetable: get().timetable.filter((e) => e.id !== id), timetableTaskIds: taskIds });
+      if (!exists(get().timetable, id)) return NOT_FOUND;
+      set({ timetable: get().timetable.filter((e) => e.id !== id), timetableTaskIds: unlinkTasks([id]) });
       return { ok: true, id };
     },
 
@@ -211,6 +226,7 @@ export const useCareChild = createPersistedStore<CareChildData, CareChildActions
 
     removeMeal: (id, actor) => {
       if (!allowed(actor, 'care.log')) return FORBIDDEN;
+      if (!exists(get().meals, id)) return NOT_FOUND;
       set({ meals: get().meals.filter((m) => m.id !== id) });
       return { ok: true, id };
     },
@@ -227,6 +243,7 @@ export const useCareChild = createPersistedStore<CareChildData, CareChildActions
 
     removeRoutine: (id, actor) => {
       if (!allowed(actor, 'care.configure')) return FORBIDDEN;
+      if (!exists(get().routines, id)) return NOT_FOUND;
       set({ routines: get().routines.filter((r) => r.id !== id) });
       return { ok: true, id };
     },
@@ -271,12 +288,13 @@ export const useCareChild = createPersistedStore<CareChildData, CareChildActions
 
     setSchoolItemDone: (id, actor) => {
       if (!allowed(actor, 'care.log')) return FORBIDDEN;
+      if (!exists(get().schoolItems, id)) return NOT_FOUND;
       set({ schoolItems: get().schoolItems.map((i) => (i.id === id ? { ...i, status: 'done' } : i)) });
       return { ok: true, id };
     },
 
     askParent: (id, actor) => {
-      if (!allowed(actor, 'care.log')) return FORBIDDEN;
+      if (!allowed(actor, REPORT_TO_PARENTS)) return FORBIDDEN;
       const item = get().schoolItems.find((i) => i.id === id);
       const child = item && childOf(item.childId);
       if (!item || !child) return NOT_FOUND;
@@ -301,12 +319,13 @@ export const useCareChild = createPersistedStore<CareChildData, CareChildActions
 
     markAppointmentDone: (id, actor) => {
       if (!allowed(actor, 'care.log')) return FORBIDDEN;
+      if (!exists(get().appointments, id)) return NOT_FOUND;
       set({ appointments: get().appointments.map((a) => (a.id === id ? { ...a, done: true } : a)) });
       return { ok: true, id };
     },
 
     sendDailyNote: (childId, input, actor) => {
-      if (!allowed(actor, 'care.log')) return FORBIDDEN;
+      if (!allowed(actor, REPORT_TO_PARENTS)) return FORBIDDEN;
       const child = childOf(childId);
       if (!child) return NOT_FOUND;
       if (!canSendDailyNote(child)) return { ok: false, issues: ['disabled'] };

@@ -29,7 +29,11 @@
     "dateKey": "දිනය (YYYY-MM-DD)",
     "remindDaysBefore": "දින කීයකට කලින් මතක් කරන්නද",
     "ml": "ml",
-    "celsius": "උෂ්ණත්වය °C"
+    "celsius": "උෂ්ණත්වය °C",
+    "childId": "දරුවා",
+    "slot": "ආහාර වේල",
+    "kind": "වර්ගය",
+    "wet": "තෙත් හෝ අපිරිසිදු"
   },
   "errors": {
     "check": "කරුණාකර බලන්න: {{fields}}",

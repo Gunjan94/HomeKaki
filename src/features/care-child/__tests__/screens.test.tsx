@@ -229,7 +229,8 @@ describe('TimetableScreen', () => {
     expect(created).toHaveBeenCalledWith(expect.objectContaining({
       title: 'Chloe: English tuition', repeat: { kind: 'weekly', daysOfWeek: [5] }, time: '17:00', source: 'careChild',
     }));
-    expect(screen.getByText('Daily task created')).toBeTruthy();
+    expect(screen.getAllByText('Daily task created')).toHaveLength(2);
+    expect(screen.queryByText('✓')).toBeNull();
     await fireEvent.press(screen.getByTestId('cc-tt-create-tasks'));
     expect(screen.getByText('3 daily tasks created')).toBeTruthy();
   });

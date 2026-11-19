@@ -29,7 +29,11 @@
     "dateKey": "Petsa (YYYY-MM-DD)",
     "remindDaysBefore": "Ipaalala ilang araw bago",
     "ml": "ml",
-    "celsius": "Temperatura °C"
+    "celsius": "Temperatura °C",
+    "childId": "Anak",
+    "slot": "Kainan",
+    "kind": "Uri",
+    "wet": "Basa o marumi"
   },
   "errors": {
     "check": "Pakisuri: {{fields}}",

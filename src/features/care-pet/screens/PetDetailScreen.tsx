@@ -33,7 +33,7 @@ export function PetDetailScreen() {
       <Card testID="profile-card">
         <SectionHeader title={t('profile.title')} right={!access.canConfigure ? <Pill label={t('viewOnly')} /> : undefined} />
         {editing ? (
-          <PetForm initial={pet} lang={access.lang} onSubmit={(input) => { updatePet(pet.id, input); setEditing(false); }} onCancel={() => setEditing(false)} />
+          <PetForm initial={pet} lang={access.lang} onSubmit={(input) => { updatePet(pet.id, input, access.actor); setEditing(false); }} onCancel={() => setEditing(false)} />
         ) : (
           <>
             <ListRow icon="🍽️" title={t('profile.diet')} subtitle={pet.diet ?? '—'} />
@@ -43,7 +43,7 @@ export function PetDetailScreen() {
             {access.canConfigure ? (
               <Row wrap>
                 <Button compact kind="secondary" label={t('profile.edit')} onPress={() => setEditing(true)} testID="edit-pet" />
-                <Button compact kind="danger" label={t('profile.remove')} onPress={() => { removePet(pet.id); router.back(); }} testID="remove-pet" />
+                <Button compact kind="danger" label={t('profile.remove')} onPress={() => { removePet(pet.id, access.actor); router.back(); }} testID="remove-pet" />
               </Row>
             ) : null}
           </>

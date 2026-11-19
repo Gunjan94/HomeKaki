@@ -28,7 +28,9 @@ export function scheduledDoses(meds: readonly Medication[], dateKey: string): Sc
   return meds
     .filter((m) => m.active)
     .flatMap((m) =>
-      m.times.map((time) => ({ key: doseKey(m.id, dateKey, time), medicationId: m.id, elderlyId: m.elderlyId, dateKey, time })),
+      m.times
+        .filter((time) => !m.startedAt || timeOnDate(dateKey, time).getTime() >= new Date(m.startedAt).getTime())
+        .map((time) => ({ key: doseKey(m.id, dateKey, time), medicationId: m.id, elderlyId: m.elderlyId, dateKey, time })),
     )
     .sort((a, b) => a.time.localeCompare(b.time));
 }

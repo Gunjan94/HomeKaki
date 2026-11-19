@@ -29,7 +29,11 @@
     "dateKey": "日期（YYYY-MM-DD）",
     "remindDaysBefore": "提前几天提醒",
     "ml": "毫升",
-    "celsius": "体温 °C"
+    "celsius": "体温 °C",
+    "childId": "孩子",
+    "slot": "餐次",
+    "kind": "类型",
+    "wet": "湿或脏"
   },
   "errors": {
     "check": "请检查：{{fields}}",

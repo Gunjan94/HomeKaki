@@ -30,14 +30,15 @@ function PetSection() {
   const reminders = upcomingReminders({ medications, appointments, grooming }, today);
   const petName = (id: string) => pets.find((p) => p.id === id)?.name ?? '';
   const reminderName = (r: Reminder) => (r.kind === 'grooming' ? t(`groomKinds.${r.name}`) : r.name);
-  const { lang } = access;
+  const { lang, actor } = access;
 
   useEffect(() => {
     sendDueReminders(
       (r) => t('reminder', { pet: pets.find((p) => p.id === r.petId)?.name ?? '', name: r.name, date: formatDateKey(r.due) }),
       lang,
+      actor,
     );
-  }, [sendDueReminders, medications, pets, t, lang]);
+  }, [sendDueReminders, medications, pets, t, lang, actor]);
 
   return (
     <Card testID="care-pet-section">

@@ -84,7 +84,8 @@
     "done": "Siap",
     "noDuties": "Tiada penjagaan rutin untuk jenis haiwan ini",
     "every": "setiap {{count}} hari",
-    "daily": "setiap hari"
+    "daily": "setiap hari",
+    "completed": "Selesai ✓"
   },
   "grooming": {
     "title": "Dandanan & mandi",

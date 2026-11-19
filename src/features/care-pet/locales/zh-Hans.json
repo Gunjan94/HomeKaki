@@ -40,7 +40,7 @@
     "photoOf": "{{food}} 的照片",
     "empty": "没有喂食安排"
   },
-  "care": { "title": "日常照顾", "done": "完成", "noDuties": "这种宠物没有固定的日常照顾", "every": "每 {{count}} 天", "daily": "每天" },
+  "care": { "title": "日常照顾", "done": "完成", "noDuties": "这种宠物没有固定的日常照顾", "every": "每 {{count}} 天", "daily": "每天", "completed": "已完成 ✓" },
   "grooming": { "title": "美容与洗澡", "kind": "类型", "everyWeeks": "每隔几周", "lastDone": "上次日期（YYYY-MM-DD，可选）", "nextDue": "下次：{{date}}", "add": "添加美容安排", "markDone": "今天已完成", "every": "每 {{count}} 周" },
   "meds": {
     "title": "药物、疫苗与执照",

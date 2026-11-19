@@ -1,19 +1,23 @@
 import { router } from 'expo-router';
+import { useMemo } from 'react';
 
 import { useT } from '@/core/i18n';
 import { can } from '@/core/session/permissions';
 import { useCurrentMember } from '@/core/session/session-store';
 import { AppText, Card } from '@/core/ui';
 import { parseDateKey } from '../domain/dates';
+import type { Actor } from '../store';
+
+const NOBODY: Actor = { id: '', role: 'viewer' };
 
 export function usePetAccess() {
   const me = useCurrentMember();
-  const role = me?.role ?? 'viewer';
+  const actor = useMemo<Actor>(() => (me ? { id: me.id, role: me.role } : NOBODY), [me]);
   return {
-    memberId: me?.id,
+    actor,
     lang: me?.language ?? 'en',
-    canConfigure: can(role, 'care.configure'),
-    canLog: can(role, 'care.log') && !!me,
+    canConfigure: can(actor.role, 'care.configure'),
+    canLog: can(actor.role, 'care.log') && !!me,
   };
 }
 

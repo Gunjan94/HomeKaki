@@ -29,7 +29,11 @@
     "dateKey": "तारीख़ (YYYY-MM-DD)",
     "remindDaysBefore": "कितने दिन पहले याद दिलाएँ",
     "ml": "मि.ली.",
-    "celsius": "तापमान °C"
+    "celsius": "तापमान °C",
+    "childId": "बच्चा",
+    "slot": "भोजन का समय",
+    "kind": "प्रकार",
+    "wet": "गीला या गंदा"
   },
   "errors": {
     "check": "कृपया जाँचें: {{fields}}",

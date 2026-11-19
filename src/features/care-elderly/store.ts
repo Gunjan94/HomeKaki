@@ -1,5 +1,5 @@
 import { notifyFamily } from '@/core/alerts/store';
-import { createTask } from '@/core/contracts/tasks';
+import { createTask, removeTask } from '@/core/contracts/tasks';
 import { addToShopping } from '@/core/contracts/shopping';
 import { now, todayKey } from '@/core/data/clock';
 import { newId } from '@/core/data/ids';
@@ -75,6 +75,7 @@ export const useCareElderly = createPersistedStore<CareElderlyData, CareElderlyA
 
   const updateAppointment = (id: string, fn: (a: CareElderlyData['appointments'][number]) => CareElderlyData['appointments'][number]) =>
     set({ appointments: get().appointments.map((a) => (a.id === id ? fn(a) : a)) });
+  const findAppointment = (id: string) => get().appointments.find((a) => a.id === id);
 
   return {
     saveProfile: (input, id) => {
@@ -90,6 +91,9 @@ export const useCareElderly = createPersistedStore<CareElderlyData, CareElderlyA
     removeProfile: (id) => {
       if (denied('care.configure')) return fail('errors.denied');
       const s = get();
+      s.routines.forEach((r) => {
+        if (r.elderlyId === id && r.taskId) removeTask(r.taskId);
+      });
       set({
         profiles: s.profiles.filter((p) => p.id !== id),
         medications: s.medications.filter((m) => m.elderlyId !== id),
@@ -115,7 +119,7 @@ export const useCareElderly = createPersistedStore<CareElderlyData, CareElderlyA
       if (!hasProfile(elderlyId)) return fail('errors.notFound');
       const parsed = medicationInputSchema.safeParse(input);
       if (!parsed.success) return fail(firstErrorKey(parsed) as string);
-      const med = { ...parsed.data, id: newId('med'), elderlyId, active: true };
+      const med = { ...parsed.data, id: newId('med'), elderlyId, active: true, startedAt: now().toISOString() };
       set({ medications: [...get().medications, med] });
       return ok(med.id);
     },
@@ -131,6 +135,7 @@ export const useCareElderly = createPersistedStore<CareElderlyData, CareElderlyA
     },
     stopMedication: (id) => {
       if (denied('care.configure')) return fail('errors.denied');
+      if (!get().medications.some((m) => m.id === id)) return fail('errors.notFound');
       set({ medications: get().medications.map((m) => (m.id === id ? { ...m, active: false } : m)) });
       return ok(true);
     },
@@ -141,8 +146,12 @@ export const useCareElderly = createPersistedStore<CareElderlyData, CareElderlyA
       if (!med) return fail('errors.notFound');
       const existing = get().doses.find((d) => d.medicationId === medicationId && d.dateKey === dateKey && d.time === time);
       if (existing) return ok(existing.id);
-      const dose = { id: newId('dose'), medicationId, elderlyId: med.elderlyId, dateKey, time, givenAt: now().toISOString(), givenBy: who.id };
-      const nextMed = { ...med, stock: remainingAfterDose(med) };
+      const stock = remainingAfterDose(med);
+      const dose = {
+        id: newId('dose'), medicationId, elderlyId: med.elderlyId, dateKey, time, givenAt: now().toISOString(), givenBy: who.id,
+        stockUsed: (med.stock ?? 0) - (stock ?? 0),
+      };
+      const nextMed = { ...med, stock };
       set({ doses: [...get().doses, dose], medications: get().medications.map((m) => (m.id === medicationId ? nextMed : m)) });
       if (needsRestockRequest(nextMed)) requestRestock(medicationId);
       return ok(dose.id);
@@ -155,7 +164,7 @@ export const useCareElderly = createPersistedStore<CareElderlyData, CareElderlyA
       set({
         doses: get().doses.filter((d) => d.id !== doseId),
         medications: get().medications.map((m) =>
-          m.id === dose.medicationId && m.stock !== undefined ? { ...m, stock: m.stock + m.unitsPerDose } : m,
+          m.id === dose.medicationId && m.stock !== undefined ? { ...m, stock: m.stock + (dose.stockUsed ?? m.unitsPerDose) } : m,
         ),
       });
       return ok(true);
@@ -235,16 +244,19 @@ export const useCareElderly = createPersistedStore<CareElderlyData, CareElderlyA
     },
     removeAppointment: (id) => {
       if (denied('care.configure')) return fail('errors.denied');
+      if (!findAppointment(id)) return fail('errors.notFound');
       set({ appointments: get().appointments.filter((a) => a.id !== id) });
       return ok(true);
     },
     toggleChecklist: (appointmentId, itemId) => {
       if (denied('care.log')) return fail('errors.denied');
+      if (!findAppointment(appointmentId)?.checklist.some((i) => i.id === itemId)) return fail('errors.notFound');
       updateAppointment(appointmentId, (a) => toggleItem(a, itemId));
       return ok(true);
     },
     markAttended: (appointmentId) => {
       if (denied('care.log')) return fail('errors.denied');
+      if (!findAppointment(appointmentId)) return fail('errors.notFound');
       updateAppointment(appointmentId, (a) => ({ ...a, attended: true }));
       return ok(true);
     },
@@ -270,6 +282,9 @@ export const useCareElderly = createPersistedStore<CareElderlyData, CareElderlyA
     },
     removeRoutine: (id) => {
       if (denied('care.configure')) return fail('errors.denied');
+      const routine = get().routines.find((r) => r.id === id);
+      if (!routine) return fail('errors.notFound');
+      if (routine.taskId) removeTask(routine.taskId);
       set({ routines: get().routines.filter((r) => r.id !== id) });
       return ok(true);
     },
@@ -302,7 +317,7 @@ export const useCareElderly = createPersistedStore<CareElderlyData, CareElderlyA
       return ok(saved?.id ?? check.id);
     },
     needsHelpNow: (elderlyId) => {
-      if (!me()) return fail('errors.denied');
+      if (!me() || denied('care.emergency')) return fail('errors.denied');
       if (!hasProfile(elderlyId)) return fail('errors.notFound');
       const id = alert({
         severity: 'urgent', icon: '🚨',

@@ -1,4 +1,5 @@
 import { useMemo } from 'react';
+import { useShallow } from 'zustand/react/shallow';
 
 import { now, todayKey } from '@/core/data/clock';
 import { useT } from '@/core/i18n';
@@ -14,8 +15,12 @@ import { useCareElderly, type CareElderlyState } from './store';
 
 type Translate = (key: string, opts?: Record<string, unknown>) => string;
 
+export type TodaySlice = Pick<
+  CareElderlyState, 'profiles' | 'medications' | 'doses' | 'routines' | 'routineDone' | 'appointments' | 'markGiven' | 'markRoutineDone' | 'markAttended'
+>;
+
 /** Today's doses, routines (not already handed to the tasks feature) and appointments. */
-export function buildTodayItems(s: CareElderlyState, ctx: { t: Translate; canLog: boolean; at: Date; dateKey: string }): TodayItem[] {
+export function buildTodayItems(s: TodaySlice, ctx: { t: Translate; canLog: boolean; at: Date; dateKey: string }): TodayItem[] {
   const { t, canLog, at, dateKey } = ctx;
   const nameOf = (id: string) => s.profiles.find((p) => p.id === id)?.name ?? '';
   const known = new Set(s.profiles.map((p) => p.id));
@@ -77,7 +82,12 @@ export function useTodayItems(): readonly TodayItem[] {
   const { t } = useT('careElderly');
   const enabled = useElderlyEnabled();
   const canLog = can(useCurrentRole(), 'care.log');
-  const state = useCareElderly();
+  const state = useCareElderly(
+    useShallow((s): TodaySlice => ({
+      profiles: s.profiles, medications: s.medications, doses: s.doses, routines: s.routines, routineDone: s.routineDone,
+      appointments: s.appointments, markGiven: s.markGiven, markRoutineDone: s.markRoutineDone, markAttended: s.markAttended,
+    })),
+  );
   useMissedDoseWatcher(enabled);
   const dateKey = todayKey();
   return useMemo(

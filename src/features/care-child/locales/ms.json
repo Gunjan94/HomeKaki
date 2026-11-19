@@ -29,7 +29,11 @@
     "dateKey": "Tarikh (YYYY-MM-DD)",
     "remindDaysBefore": "Ingatkan beberapa hari sebelum",
     "ml": "ml",
-    "celsius": "Suhu °C"
+    "celsius": "Suhu °C",
+    "childId": "Anak",
+    "slot": "Waktu makan",
+    "kind": "Jenis",
+    "wet": "Basah atau kotor"
   },
   "errors": {
     "check": "Sila semak: {{fields}}",

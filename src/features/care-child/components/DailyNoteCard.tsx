@@ -11,7 +11,7 @@ import { AppText, Button, Card, Row, SectionHeader, TextField, TranslatedText } 
 import { canSendDailyNote } from '../domain/daily-notes';
 import type { Child } from '../domain/profile';
 import { hhmm } from '../domain/time';
-import { useCareChild } from '../store';
+import { REPORT_TO_PARENTS, useCareChild } from '../store';
 import { Message, resultMessage } from './form';
 import { useActor } from './use-actor';
 
@@ -50,7 +50,7 @@ export function DailyNoteCard({ child, lang }: { child: Child; lang: string }) {
             onPress={() => setEnabled(child.id, !enabled, actor)} testID="cc-notes-toggle" />
         ) : undefined} />
       {!enabled ? <AppText muted testID="cc-notes-off">{t('notes.off', { name: child.name })}</AppText> : null}
-      {enabled && actor.role === 'helper' ? (
+      {enabled && can(actor.role, REPORT_TO_PARENTS) ? (
         <>
           <TextField label={t('notes.title')} placeholder={t('notes.placeholder')} value={text} onChangeText={setText} multiline testID="cc-note-text" />
           {photoUri ? <Image source={{ uri: photoUri }} style={styles.photo} accessibilityLabel={t('notes.photo')} /> : null}
