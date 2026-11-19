@@ -1,1 +1,210 @@
-{}
+{
+  "title": "Children",
+  "list": {
+    "add": "Add child",
+    "empty": "No children added yet",
+    "open": "Open {{name}}",
+    "all": "All children"
+  },
+  "age": "{{years}} yrs {{months}} mths",
+  "fields": {
+    "name": "Name",
+    "dateOfBirth": "Date of birth (YYYY-MM-DD)",
+    "school": "School",
+    "className": "Class",
+    "allergies": "Allergies (comma separated)",
+    "diet": "Diet",
+    "avatarEmoji": "Emoji",
+    "emergencyContacts": "Emergency contacts",
+    "pickupAllowList": "Allowed to pick up",
+    "relationship": "Relationship",
+    "phone": "Phone",
+    "label": "Name (optional)",
+    "time": "Time (HH:mm)",
+    "place": "Place (optional)",
+    "daysOfWeek": "Days",
+    "minutes": "Minutes",
+    "text": "Description",
+    "dueDateKey": "Due date (YYYY-MM-DD, optional)",
+    "dateKey": "Date (YYYY-MM-DD)",
+    "remindDaysBefore": "Remind days before",
+    "ml": "ml",
+    "celsius": "Temperature °C"
+  },
+  "errors": {
+    "check": "Please check: {{fields}}",
+    "forbidden": "You don't have permission to do this",
+    "notAuthorized": "{{name}} is not on the pick-up list",
+    "napInProgress": "A nap is already in progress",
+    "disabled": "Daily notes are switched off",
+    "notFound": "Not found"
+  },
+  "profile": {
+    "title": "Profile",
+    "edit": "Edit profile",
+    "new": "New child",
+    "noAllergies": "No known allergies",
+    "allergyBadge": "Allergy: {{allergens}}",
+    "pickupHint": "Only these people may collect the child. Check ID if unsure.",
+    "addContact": "Add contact",
+    "addPickup": "Add person",
+    "remove": "Remove",
+    "removeChild": "Remove child",
+    "saved": "Saved"
+  },
+  "checkin": {
+    "title": "Pick-up & drop-off",
+    "pickedUp": "Picked up",
+    "droppedOff": "Dropped off",
+    "last": "Last: {{kind}} at {{time}}",
+    "none": "No check-in yet today",
+    "collectedBy": "Collected by someone else? (name or phone)",
+    "sent": "Parents notified"
+  },
+  "alerts": {
+    "pickedUp": "{{name}} picked up at {{time}}",
+    "droppedOff": "{{name}} dropped off at {{time}}",
+    "fever": "{{name}} has a temperature of {{temp}}°C",
+    "needsParent": "{{name}}: a parent is needed",
+    "dailyNote": "Daily note about {{name}}"
+  },
+  "timetable": {
+    "title": "Timetable",
+    "open": "Timetable",
+    "add": "Add to timetable",
+    "empty": "Nothing on the timetable yet",
+    "createTasks": "Create daily tasks",
+    "tasksCreated_one": "{{count}} daily task created",
+    "tasksCreated_other": "{{count}} daily tasks created",
+    "taskLinked": "Daily task created",
+    "kinds": {
+      "schoolBus": "School bus",
+      "dropOff": "Drop-off",
+      "pickUp": "Pick-up",
+      "tuition": "Tuition",
+      "cca": "CCA",
+      "enrichment": "Enrichment",
+      "pe": "PE lesson"
+    },
+    "days": {
+      "0": "Sun",
+      "1": "Mon",
+      "2": "Tue",
+      "3": "Wed",
+      "4": "Thu",
+      "5": "Fri",
+      "6": "Sat"
+    },
+    "remove": "Remove {{name}}"
+  },
+  "today": {
+    "pickedUp": "Pick up {{name}}",
+    "droppedOff": "Drop off {{name}}",
+    "lunchbox": "Pack {{name}}'s lunchbox",
+    "routine": {
+      "bath": "{{name}}: bath time",
+      "homework": "{{name}}: homework time",
+      "screenTime": "{{name}}: screen time",
+      "bedtime": "{{name}}: bedtime"
+    },
+    "schedule": "Today's schedule",
+    "nothing": "Nothing scheduled today"
+  },
+  "routines": {
+    "title": "Routines",
+    "add": "Add routine",
+    "empty": "No routines yet",
+    "minutes_one": "{{count}} min",
+    "minutes_other": "{{count}} min",
+    "kinds": {
+      "bath": "Bath",
+      "homework": "Homework",
+      "screenTime": "Screen-time limit",
+      "bedtime": "Bedtime"
+    }
+  },
+  "meals": {
+    "title": "Meals & lunchbox",
+    "add": "Add meal",
+    "empty": "No meals planned",
+    "warning": "Allergy: {{allergens}}",
+    "slots": {
+      "breakfast": "Breakfast",
+      "lunchbox": "Lunchbox",
+      "snack": "Snack",
+      "dinner": "Dinner"
+    }
+  },
+  "schoolItems": {
+    "title": "School checklist",
+    "add": "Add item",
+    "empty": "Nothing to bring",
+    "uniform": {
+      "pe": "👟 PE attire today",
+      "school": "👕 School uniform today",
+      "none": "No school today"
+    },
+    "kinds": {
+      "libraryBook": "Library book",
+      "form": "Form to sign",
+      "item": "Item"
+    },
+    "due": "Due {{date}}",
+    "needsParent": "Needs a parent",
+    "askParent": "Ask parent",
+    "requested": "Parent asked",
+    "markDone": "Done"
+  },
+  "appointments": {
+    "title": "Doctor & vaccinations",
+    "add": "Add appointment",
+    "empty": "No upcoming appointments",
+    "today": "Today",
+    "inDays_one": "Tomorrow",
+    "inDays_other": "In {{count}} days",
+    "markDone": "Mark done",
+    "kinds": {
+      "doctor": "Doctor",
+      "vaccination": "Vaccination",
+      "dental": "Dental"
+    }
+  },
+  "notes": {
+    "title": "Daily note to parents",
+    "placeholder": "e.g. Ate well, finished homework",
+    "send": "Send note",
+    "sent": "Note sent",
+    "off": "Daily notes are switched off for {{name}}",
+    "toggleOn": "Daily notes: on",
+    "toggleOff": "Daily notes: off",
+    "addPhoto": "Add photo",
+    "removePhoto": "Remove photo",
+    "photo": "Photo",
+    "recent": "Recent notes"
+  },
+  "baby": {
+    "title": "Baby log",
+    "open": "Baby log",
+    "feed": "Milk feed",
+    "feedMl": "🍼 {{ml}} ml",
+    "diaper": "Diaper",
+    "wet": "💧 Wet",
+    "dirty": "💩 Dirty",
+    "both": "Wet + dirty",
+    "nap": "Nap",
+    "napStart": "😴 Start nap",
+    "napEnd": "⏰ End nap",
+    "napping": "Napping since {{time}}",
+    "temperature": "Temperature",
+    "logTemp": "Log temperature",
+    "totals": "Today's totals",
+    "totalFeeds": "{{count}} feeds · {{ml}} ml",
+    "totalDiapers": "{{wet}} wet · {{dirty}} dirty",
+    "totalNaps": "{{count}} naps · {{minutes}} min",
+    "totalTemp": "Highest {{temp}}°C",
+    "fever": "Fever — parents have been alerted",
+    "recent": "Recent",
+    "logged": "Logged",
+    "chooseChild": "Choose child"
+  }
+}
