@@ -57,7 +57,7 @@ create index leave_records_household_idx on public.leave_records (household_id, 
 -- Policies can't compare OLD and NEW, so these guards keep the record itself immutable:
 -- only the decision columns change after insert (and leave details only by an employer).
 create or replace function public.rest_proposals_guard() returns trigger
-language plpgsql as $$
+language plpgsql set search_path = public as $$
 begin
   if (new.household_id, new.rest_date, new.swap_to, new.note_text, new.note_lang, new.proposed_by, new.created_at)
      is distinct from
@@ -67,9 +67,18 @@ begin
   return new;
 end $$;
 
+-- Also stamps who decided (never trusting the client) and only lets status move forward:
+-- pending → approved / declined / cancelled, approved → cancelled.
 create or replace function public.leave_records_guard() returns trigger
-language plpgsql as $$
+language plpgsql set search_path = public as $$
 begin
+  if tg_op = 'INSERT' then
+    if new.status in ('approved', 'declined') then
+      new.decided_by := auth.uid();
+      new.decided_at := now();
+    end if;
+    return new;
+  end if;
   if (new.household_id, new.created_by, new.created_at) is distinct from (old.household_id, old.created_by, old.created_at) then
     raise exception 'leave record owner is immutable';
   end if;
@@ -78,12 +87,23 @@ begin
          is distinct from (old.leave_type, old.from_date, old.to_date, old.note_text, old.note_lang, old.photo_path) then
     raise exception 'only employers can edit leave details';
   end if;
+  if new.status is distinct from old.status
+     and not (old.status = 'pending' or (old.status = 'approved' and new.status = 'cancelled')) then
+    raise exception 'leave status cannot move from % to %', old.status, new.status;
+  end if;
+  if new.status is distinct from old.status and new.status in ('approved', 'declined') then
+    new.decided_by := auth.uid();
+    new.decided_at := now();
+  else
+    new.decided_by := old.decided_by;
+    new.decided_at := old.decided_at;
+  end if;
   return new;
 end $$;
 
 create trigger rest_proposals_guard before update on public.rest_proposals
   for each row execute function public.rest_proposals_guard();
-create trigger leave_records_guard before update on public.leave_records
+create trigger leave_records_guard before insert or update on public.leave_records
   for each row execute function public.leave_records_guard();
 
 -- ---------- RLS ----------
@@ -129,7 +149,7 @@ create policy leave_records_insert_employer on public.leave_records for insert t
               and status in ('pending', 'approved') and (decided_by is null or decided_by = auth.uid()));
 create policy leave_records_update_employer on public.leave_records for update to authenticated
   using (public.is_employer(household_id))
-  with check (public.is_employer(household_id) and (decided_by is null or decided_by = auth.uid()));
+  with check (public.is_employer(household_id) and (status not in ('approved', 'declined') or decided_by is not null));
 create policy leave_records_withdraw on public.leave_records for update to authenticated
   using (public.is_helper(household_id) and created_by = auth.uid() and status = 'pending')
   with check (created_by = auth.uid() and status = 'cancelled' and decided_by is null);

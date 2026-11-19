@@ -4,12 +4,12 @@
 -- the pet by (id, household_id) so a row can never point at another household's pet.
 
 create or replace function public.is_pet_carer(hh uuid) returns boolean
-language sql stable as $$ select public.has_role(hh, array['owner','coEmployer','family','helper']::public.member_role[]) $$;
+language sql stable set search_path = public as $$ select public.has_role(hh, array['owner','coEmployer','family','helper']::public.member_role[]) $$;
 grant execute on function public.is_pet_carer(uuid) to authenticated;
 
 -- Non-employers may only change the "done" columns named in the trigger arguments.
 create or replace function public.pet_guard_carer_update() returns trigger
-language plpgsql as $$
+language plpgsql set search_path = public as $$
 begin
   if public.is_employer(old.household_id) then return new; end if;
   if (to_jsonb(new) - tg_argv::text[]) is distinct from (to_jsonb(old) - tg_argv::text[]) then

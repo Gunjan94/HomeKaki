@@ -6,6 +6,7 @@ describe('tasks + helper requests (RLS)', () => {
   const family = uid(12);
   const helper = uid(13);
   const viewer = uid(14);
+  const helper2 = uid(15);
   const otherOwner = uid(21);
   const otherHelper = uid(22);
   let hh: string;
@@ -18,7 +19,7 @@ describe('tasks + helper requests (RLS)', () => {
 
   beforeAll(async () => {
     t = await createTestDb();
-    for (const u of [owner, family, helper, viewer, otherOwner, otherHelper]) await t.createUser(u);
+    for (const u of [owner, family, helper, helper2, viewer, otherOwner, otherHelper]) await t.createUser(u);
     [{ id: hh }] = await t.as<{ id: string }>(owner, `select public.create_household('Tan', 'Mei Ling') as id`);
     [{ id: hh2 }] = await t.as<{ id: string }>(otherOwner, `select public.create_household('Lim', 'Grace') as id`);
     const add = (h: string, u: string, role: string) =>
@@ -26,6 +27,7 @@ describe('tasks + helper requests (RLS)', () => {
     await add(hh, family, 'family');
     await add(hh, helper, 'helper');
     await add(hh, viewer, 'viewer');
+    await add(hh, helper2, 'helper');
     await add(hh2, otherHelper, 'helper');
     [{ id: taskId }] = await insertTask(owner, hh);
     [{ id: task2 }] = await insertTask(otherOwner, hh2, 'Other household task');
@@ -59,6 +61,14 @@ describe('tasks + helper requests (RLS)', () => {
       expect(await t.as(otherOwner, `update tasks set title = 'hacked' where id = $1 returning id`, [taskId])).toEqual([]);
       await expect(insertTask(otherOwner, hh)).rejects.toThrow();
     });
+    it('only stores bounded storage paths inside the household as task photos', async () => {
+      const photo = (url: string) =>
+        t.as(owner, `insert into tasks (household_id, title, repeat, photo_url) values ($1, 'Photo', '{"kind":"daily"}', $2) returning id`, [hh, url]);
+      expect(await photo(`${hh}/tasks/sweep.jpg`)).toHaveLength(1);
+      for (const bad of ['https://evil.example/x.png', `${hh2}/tasks/x.jpg`, `${hh}/../${hh2}/x.jpg`, `${hh}/${'a'.repeat(2000)}`]) {
+        await expect(photo(bad)).rejects.toThrow(/check constraint/);
+      }
+    });
     it('rejects malformed repeat rules', async () => {
       await expect(t.as(owner, `insert into tasks (household_id, title, repeat) values ($1, 'x', '{"kind":"yearly"}')`, [hh])).rejects.toThrow();
     });
@@ -85,6 +95,20 @@ describe('tasks + helper requests (RLS)', () => {
       await expect(t.as(otherHelper,
         `insert into task_completions (task_id, household_id, occurrence_date, status) values ($1, $2, '2026-11-22', 'done')`, [taskId, hh])).rejects.toThrow();
       expect(await t.as(otherHelper, 'select id from task_completions')).toEqual([]);
+    });
+    it('only stores household storage paths as proof photos', async () => {
+      await expect(t.as(helper,
+        `insert into task_completions (task_id, household_id, occurrence_date, status, proof_url) values ($1, $2, '2026-11-25', 'done', 'https://evil.example/p.jpg')`,
+        [taskId, hh])).rejects.toThrow(/check constraint/);
+      expect(await t.as(helper,
+        `insert into task_completions (task_id, household_id, occurrence_date, status, proof_url) values ($1, $2, '2026-11-25', 'done', $3) returning id`,
+        [taskId, hh, `${hh}/proofs/1.jpg`])).toHaveLength(1);
+    });
+    it("a helper cannot edit or delete another helper's step checks", async () => {
+      await t.as(helper, `insert into task_step_checks (task_id, household_id, occurrence_date, step_id) values ($1, $2, '2026-11-26', 's1')`, [taskId, hh]);
+      expect(await t.as(helper2, `delete from task_step_checks where occurrence_date = '2026-11-26' returning step_id`)).toEqual([]);
+      expect(await t.as(helper2, `update task_step_checks set step_id = 's9' where occurrence_date = '2026-11-26' returning step_id`)).toEqual([]);
+      expect(await t.as(helper, `delete from task_step_checks where occurrence_date = '2026-11-26' returning step_id`)).toEqual([{ step_id: 's1' }]);
     });
     it('helper ticks steps; family reads them', async () => {
       await t.as(helper, `insert into task_step_checks (task_id, household_id, occurrence_date, step_id) values ($1, $2, '2026-11-19', 's1')`, [taskId, hh]);
@@ -146,11 +170,21 @@ describe('tasks + helper requests (RLS)', () => {
       expect(await t.as(otherOwner, 'select id from helper_requests')).toEqual([]);
       expect(await t.as(otherOwner, `update helper_requests set status = 'done' where id = $1 returning id`, [reqId])).toEqual([]);
     });
+    it('caps the number of resolutions on a request', async () => {
+      const [{ id }] = await t.as<{ id: string }>(helper, `insert into helper_requests (household_id, kind, body, lang) values ($1, 'question', 'Lagi?', 'id') returning id`, [hh]);
+      await expect(t.as(owner, `update helper_requests set resolutions = (select jsonb_agg(i) from generate_series(1, 51) i) where id = $1`, [id]))
+        .rejects.toThrow(/check constraint/);
+    });
     it('helper withdraws only while still new', async () => {
       expect(await t.as(helper, 'delete from helper_requests where id = $1 returning id', [reqId])).toEqual([]);
       const [{ id }] = await t.as<{ id: string }>(helper, `insert into helper_requests (household_id, kind, body, lang) values ($1, 'question', 'Boleh?', 'id') returning id`, [hh]);
       expect(await t.as(helper, 'delete from helper_requests where id = $1 returning id', [id])).toEqual([{ id }]);
     });
+  });
+
+  it('pins search_path on the request guard', async () => {
+    const [row] = await t.admin<{ proconfig: string[] | null }>(`select proconfig from pg_proc where proname = 'helper_requests_guard'`);
+    expect(row.proconfig).toContain('search_path=public');
   });
 
   it('deleting a task cascades to its rows', async () => {

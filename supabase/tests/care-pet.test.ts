@@ -96,6 +96,12 @@ describe('care-pet: RLS for pets, schedules, logs and health notes', () => {
     expect(await t.as(owner, `update pet_grooming set every_weeks = 3 where id = $1 returning every_weeks`, [grooming])).toEqual([{ every_weeks: 3 }]);
   });
 
+  it('pins search_path on the carer guard and the carer check', async () => {
+    const rows = await t.admin<{ proconfig: string[] | null }>(`select proconfig from pg_proc where proname in ('pet_guard_carer_update', 'is_pet_carer')`);
+    expect(rows).toHaveLength(2);
+    for (const r of rows) expect(r.proconfig).toContain('search_path=public');
+  });
+
   it('isolates households completely', async () => {
     for (const u of [otherOwner, otherHelper]) {
       for (const table of ['pet_profiles', 'pet_feeding_schedule', 'pet_feed_logs', 'pet_care_logs', 'pet_grooming', 'pet_medications', 'pet_appointments', 'pet_health_notes']) {

@@ -49,6 +49,28 @@ describe('care-child (RLS)', () => {
       expect(await t.as(outsider, `update child_profiles set name = 'X' where id = $1 returning id`, [child])).toEqual([]);
     });
 
+    it('does not reveal a child\'s pick-up list or note switch to outsiders', async () => {
+      expect(await t.as(outsider, `select public.child_pickup_allowed($1, 'Grace Tan') as ok`, [child])).toEqual([{ ok: false }]);
+      expect(await t.as(outsider, 'select public.child_daily_notes_enabled($1) as ok', [child])).toEqual([{ ok: false }]);
+      expect(await t.as(helper, `select public.child_pickup_allowed($1, 'Grace Tan') as ok`, [child])).toEqual([{ ok: true }]);
+      expect(await t.as(helper, 'select public.child_daily_notes_enabled($1) as ok', [child])).toEqual([{ ok: true }]);
+    });
+
+    it('cannot link a check-in to another household\'s timetable entry', async () => {
+      const [{ id: otherChild }] = await t.as<{ id: string }>(outsider,
+        `insert into child_profiles (household_id, name, date_of_birth) values ($1, 'Ryan', '2018-05-05') returning id`, [otherHh]);
+      const [{ id: otherEntry }] = await t.as<{ id: string }>(outsider,
+        `insert into child_timetable (household_id, child_id, kind, days_of_week, starts_at) values ($1, $2, 'pickUp', '{1}', '13:30') returning id`,
+        [otherHh, otherChild]);
+      await expect(t.as(helper, `insert into child_checkins (household_id, child_id, kind, timetable_id) values ($1, $2, 'droppedOff', $3)`, [hh, child, otherEntry]))
+        .rejects.toThrow(/foreign key/);
+    });
+
+    it('pins search_path on the appointment guard', async () => {
+      const [row] = await t.admin<{ proconfig: string[] | null }>(`select proconfig from pg_proc where proname = 'child_appointments_guard'`);
+      expect(row.proconfig).toContain('search_path=public');
+    });
+
     it('cannot attach another household\'s child to your own household', async () => {
       await expect(t.as(outsider,
         `insert into child_timetable (household_id, child_id, kind, days_of_week, starts_at) values ($1, $2, 'pickUp', '{1}', '13:30')`,
@@ -139,6 +161,14 @@ describe('care-child (RLS)', () => {
       await expect(t.as(helper, `insert into baby_logs (household_id, child_id, kind) values ($1, $2, 'diaper')`, [hh, baby])).rejects.toThrow(/check constraint/);
       await expect(t.as(helper, `insert into baby_logs (household_id, child_id, kind, celsius, logged_by) values ($1, $2, 'temperature', 38.5, $3)`, [hh, baby, owner]))
         .rejects.toThrow(/row-level security/);
+    });
+
+    it('lets a carer edit only her own baby log entries, and never re-attribute them', async () => {
+      const [{ id: ownerFeed }] = await t.as<{ id: string }>(owner, `insert into baby_logs (household_id, child_id, kind, ml) values ($1, $2, 'feed', 90) returning id`, [hh, baby]);
+      expect(await t.as(helper, `update baby_logs set ml = 10 where id = $1 returning id`, [ownerFeed])).toEqual([]);
+      const [{ id: own }] = await t.as<{ id: string }>(helper, `insert into baby_logs (household_id, child_id, kind, ml) values ($1, $2, 'feed', 60) returning id`, [hh, baby]);
+      await expect(t.as(helper, `update baby_logs set logged_by = $2 where id = $1`, [own, owner])).rejects.toThrow(/row-level security/);
+      expect(await t.as(owner, `update baby_logs set ml = 70, logged_by = $2 where id = $1 returning ml`, [own, owner])).toEqual([{ ml: 70 }]);
     });
 
     it('lets the helper plan meals and raise school items, but only employers delete items', async () => {

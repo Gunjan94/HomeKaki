@@ -157,6 +157,27 @@ describe('rest: rest_settings, rest_proposals, leave_records (RLS)', () => {
       expect(await t.as(helper, `update leave_records set status = 'cancelled' where id = $1 returning id`, [id])).toEqual([]);
     });
 
+    it('stamps the deciding employer and only moves status forward', async () => {
+      const [{ id }] = await addLeave(helper, 'pending', '2027-02-01', '2027-02-02');
+      expect(await t.as(owner, `update leave_records set status = 'approved' where id = $1 returning decided_by`, [id])).toEqual([{ decided_by: owner }]);
+      expect(await t.as(co, `update leave_records set note_text = 'Ok', decided_by = $2 where id = $1 returning decided_by`, [id, co])).toEqual([{ decided_by: owner }]);
+      await expect(t.as(owner, `update leave_records set status = 'pending' where id = $1`, [id])).rejects.toThrow(/cannot move/);
+      expect(await t.as(owner, `update leave_records set status = 'cancelled' where id = $1 returning status`, [id])).toEqual([{ status: 'cancelled' }]);
+      await expect(t.as(owner, `update leave_records set status = 'approved' where id = $1`, [id])).rejects.toThrow(/cannot move/);
+      const [{ id: declined }] = await addLeave(helper, 'pending', '2027-02-08', '2027-02-08');
+      expect(await t.as(co, `update leave_records set status = 'declined', decided_by = $2 where id = $1 returning decided_by`, [declined, owner])).toEqual([{ decided_by: co }]);
+      await expect(t.as(owner, `update leave_records set status = 'approved' where id = $1`, [declined])).rejects.toThrow(/cannot move/);
+      const [approved] = await t.as<{ decided_by: string }>(owner,
+        `insert into leave_records (household_id, leave_type, from_date, to_date, status) values ($1, 'annual', '2027-03-01', '2027-03-02', 'approved') returning decided_by`, [hh]);
+      expect(approved.decided_by).toBe(owner);
+    });
+
+    it('pins search_path on both guards', async () => {
+      const rows = await t.admin<{ proconfig: string[] | null }>(`select proconfig from pg_proc where proname in ('rest_proposals_guard', 'leave_records_guard')`);
+      expect(rows).toHaveLength(2);
+      for (const r of rows) expect(r.proconfig).toContain('search_path=public');
+    });
+
     it('lets the helper withdraw her own pending leave', async () => {
       const [{ id }] = await addLeave(helper, 'pending', '2027-01-11', '2027-01-12');
       expect(await t.as(helper, `update leave_records set status = 'cancelled' where id = $1 returning status`, [id])).toEqual([{ status: 'cancelled' }]);

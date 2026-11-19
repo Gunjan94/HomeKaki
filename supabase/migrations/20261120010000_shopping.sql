@@ -19,7 +19,7 @@ create table public.shopping_trips (
   id uuid primary key default gen_random_uuid(),
   household_id uuid not null references public.households (id) on delete cascade,
   shop text check (shop in ('fairprice', 'shengSiong', 'giant', 'wetMarket', 'mustafa', 'online')),
-  item_names text[] not null default '{}',
+  item_names text[] not null default '{}' check (cardinality(item_names) <= 200),
   finished_by uuid not null default auth.uid() references auth.users (id),
   finished_at timestamptz not null default now(),
   unique (household_id, id)
@@ -98,34 +98,62 @@ create table public.petty_cash_spends (
 create index petty_cash_spends_household_idx on public.petty_cash_spends (household_id, spent_at);
 
 -- ---------- guards ----------
--- Stamp who checked / asked / answered, keep ownership columns immutable, and only let family answer (D4).
+-- Stamp who checked / asked / answered (never trusting client-sent stamps), keep ownership columns
+-- immutable, and only let family answer (D4).
 create or replace function public.shopping_items_guard() returns trigger
 language plpgsql set search_path = public as $$
 begin
+  if tg_op = 'INSERT' then
+    new.checked_by := case when new.checked then auth.uid() end;
+    new.checked_at := case when new.checked then now() end;
+    new.sub_asked_by := case when new.sub_question is not null then auth.uid() end;
+    new.sub_asked_at := case when new.sub_question is not null then now() end;
+    if new.sub_answer is not null and public.is_family(new.household_id) then
+      new.sub_answered_by := auth.uid();
+      new.sub_answered_at := now();
+    else
+      new.sub_answer := null;
+      new.sub_answer_lang := null;
+      new.sub_answered_by := null;
+      new.sub_answered_at := null;
+    end if;
+    return new;
+  end if;
+
   new.household_id := old.household_id;
   new.created_by := old.created_by;
   if new.checked is distinct from old.checked then
     new.checked_by := case when new.checked then auth.uid() end;
     new.checked_at := case when new.checked then now() end;
+  else
+    new.checked_by := old.checked_by;
+    new.checked_at := old.checked_at;
   end if;
   if new.sub_question is distinct from old.sub_question then
-    new.sub_asked_by := auth.uid();
-    new.sub_asked_at := now();
+    new.sub_asked_by := case when new.sub_question is not null then auth.uid() end;
+    new.sub_asked_at := case when new.sub_question is not null then now() end;
     new.sub_answer := null;
     new.sub_answer_lang := null;
     new.sub_answered_by := null;
     new.sub_answered_at := null;
-  elsif new.sub_answer is distinct from old.sub_answer then
-    if not public.is_family(old.household_id) then
-      raise exception 'only family can answer a substitution question';
+  else
+    new.sub_asked_by := old.sub_asked_by;
+    new.sub_asked_at := old.sub_asked_at;
+    if new.sub_answer is distinct from old.sub_answer then
+      if not public.is_family(old.household_id) then
+        raise exception 'only family can answer a substitution question';
+      end if;
+      new.sub_answered_by := case when new.sub_answer is not null then auth.uid() end;
+      new.sub_answered_at := case when new.sub_answer is not null then now() end;
+    else
+      new.sub_answered_by := old.sub_answered_by;
+      new.sub_answered_at := old.sub_answered_at;
     end if;
-    new.sub_answered_by := auth.uid();
-    new.sub_answered_at := now();
   end if;
   return new;
 end $$;
 
-create trigger shopping_items_guard before update on public.shopping_items
+create trigger shopping_items_guard before insert or update on public.shopping_items
   for each row execute function public.shopping_items_guard();
 
 -- Everyone in the household sees the same running balance (E1).
@@ -180,7 +208,8 @@ create policy shopping_trips_insert on public.shopping_trips for insert to authe
 create policy topups_select on public.petty_cash_topups for select to authenticated using (public.is_member(household_id));
 create policy topups_insert on public.petty_cash_topups for insert to authenticated
   with check (
-    (public.is_employer(household_id) and status = 'completed' and completed_by = auth.uid())
+    (public.is_employer(household_id) and status = 'completed' and completed_by = auth.uid()
+      and (requested_by is null or requested_by = auth.uid()))
     or (public.is_helper(household_id) and status = 'requested' and requested_by = auth.uid() and completed_by is null)
   );
 create policy topups_settle on public.petty_cash_topups for update to authenticated

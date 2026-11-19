@@ -1,7 +1,7 @@
 -- HomeKaki tasks engine (B1–B12) and helper requests (C1–C3).
 -- Family (owner / co-employer / family) plans tasks; the helper answers them, comments and raises requests;
 -- viewers read only. Child rows carry household_id and a composite FK to their task, so a row can never
--- point at another household's task.
+-- point at another household's task. Photos are Supabase Storage paths under the household's own folder.
 
 create table public.tasks (
   id uuid primary key default gen_random_uuid(),
@@ -15,7 +15,8 @@ create table public.tasks (
   time_of_day time,
   duration_min smallint not null default 30 check (duration_min between 5 and 480),
   steps jsonb not null default '[]' check (jsonb_typeof(steps) = 'array' and jsonb_array_length(steps) <= 20),
-  photo_url text,
+  photo_url text check (photo_url is null or (char_length(photo_url) <= 2000
+    and starts_with(photo_url, household_id::text || '/') and position('..' in photo_url) = 0)),
   proof_required boolean not null default false,
   urgent boolean not null default false,
   assignee_id uuid references auth.users (id) on delete set null,
@@ -50,7 +51,8 @@ create table public.task_completions (
   reason text check (char_length(reason) <= 300),
   reason_lang text,
   item_name text check (char_length(item_name) <= 80),
-  proof_url text,
+  proof_url text check (proof_url is null or (char_length(proof_url) <= 2000
+    and starts_with(proof_url, household_id::text || '/') and position('..' in proof_url) = 0)),
   completed_by uuid not null default auth.uid() references auth.users (id),
   created_at timestamptz not null default now(),
   unique (task_id, occurrence_date),
@@ -92,7 +94,7 @@ create table public.helper_requests (
   lang text not null,
   amount_cents integer check (amount_cents > 0),
   status text not null default 'new' check (status in ('new', 'seen', 'approved', 'done')),
-  resolutions jsonb not null default '[]' check (jsonb_typeof(resolutions) = 'array'),
+  resolutions jsonb not null default '[]' check (jsonb_typeof(resolutions) = 'array' and jsonb_array_length(resolutions) <= 50),
   created_by uuid not null default auth.uid() references auth.users (id),
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now(),
@@ -102,7 +104,7 @@ create index helper_requests_household_idx on public.helper_requests (household_
 
 -- C3: status only moves forward (new → seen → approved → done); the request itself is immutable for the family.
 create or replace function public.helper_requests_guard() returns trigger
-language plpgsql as $$
+language plpgsql set search_path = public as $$
 declare ord text[] := array['new', 'seen', 'approved', 'done'];
 begin
   if array_position(ord, new.status) < array_position(ord, old.status) then
@@ -153,7 +155,7 @@ create policy task_completions_delete on public.task_completions for delete to a
 
 create policy task_step_checks_select on public.task_step_checks for select to authenticated using (public.is_member(household_id));
 create policy task_step_checks_write on public.task_step_checks for all to authenticated
-  using (public.is_helper(household_id)) with check (public.is_helper(household_id) and checked_by = auth.uid());
+  using (public.is_helper(household_id) and checked_by = auth.uid()) with check (public.is_helper(household_id) and checked_by = auth.uid());
 
 -- comments: family and helper write as themselves; viewers read only; authors delete their own.
 create policy task_comments_select on public.task_comments for select to authenticated using (public.is_member(household_id));

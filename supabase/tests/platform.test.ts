@@ -80,6 +80,19 @@ describe('platform: translation_feedback + notification_prefs (RLS)', () => {
     });
   });
 
+  describe('translation_feedback resolution integrity', () => {
+    it('employers cannot rewrite the report or resolve it in someone else\'s name', async () => {
+      await expect(t.as(owner, `update translation_feedback set original_text = 'rewritten' where original_text = 'Nenek tidur'`)).rejects.toThrow(/permission denied/);
+      await expect(t.as(owner, `update translation_feedback set author_id = $1 where original_text = 'Nenek tidur'`, [owner])).rejects.toThrow(/permission denied/);
+      await expect(t.as(owner,
+        `update translation_feedback set status = 'resolved', resolved_by = $1, resolved_at = now() where original_text = 'Nenek tidur'`, [coEmployer]))
+        .rejects.toThrow(/row-level security/);
+      expect(await t.as(owner,
+        `update translation_feedback set status = 'resolved', resolved_by = $1, resolved_at = now() where original_text = 'Nenek tidur' returning status`, [owner]))
+        .toEqual([{ status: 'resolved' }]);
+    });
+  });
+
   describe('notification_prefs', () => {
     it('lets each member write and read only her own prefs', async () => {
       await t.as(helper, `insert into notification_prefs (household_id, user_id, reminder_lead_min) values ($1, $2, 15)`, [hh, helper]);

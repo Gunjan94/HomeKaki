@@ -2,23 +2,26 @@
 -- health readings, appointments, daily wellbeing checks.
 -- Employers (owner/coEmployer) configure; owner/coEmployer/family/helper log; viewer reads.
 -- Child rows carry household_id and a composite FK to the profile so a row can never
--- point at another household's elder.
+-- point at another household's elder. Photos are Supabase Storage paths under the household's own folder.
 
 create or replace function public.can_log_care(hh uuid) returns boolean
-language sql stable as $$
+language sql stable set search_path = public as $$
   select public.has_role(hh, array['owner','coEmployer','family','helper']::public.member_role[])
 $$;
 grant execute on function public.can_log_care(uuid) to authenticated;
 
+-- Lets an elder be linked to a member of the same household only (composite FK below).
+alter table public.household_members add constraint household_members_household_id_id_key unique (household_id, id);
+
 create table public.elderly_profiles (
   id uuid primary key default gen_random_uuid(),
   household_id uuid not null references public.households (id) on delete cascade,
-  member_id uuid references public.household_members (id) on delete set null,
+  member_id uuid,
   name text not null check (char_length(name) between 1 and 60),
   birth_year smallint check (birth_year between 1900 and 2100),
-  conditions text[] not null default '{}',
-  allergies text[] not null default '{}',
-  diet text[] not null default '{}',
+  conditions text[] not null default '{}' check (cardinality(conditions) <= 20),
+  allergies text[] not null default '{}' check (cardinality(allergies) <= 20),
+  diet text[] not null default '{}' check (cardinality(diet) <= 20),
   mobility_notes text check (char_length(mobility_notes) <= 500),
   doctor_name text check (char_length(doctor_name) <= 80),
   clinic text check (char_length(clinic) <= 120),
@@ -26,11 +29,13 @@ create table public.elderly_profiles (
   emergency_contact_phone text check (char_length(emergency_contact_phone) <= 30),
   thresholds jsonb not null default '{}'::jsonb check (jsonb_typeof(thresholds) = 'object'),
   care_enabled boolean not null default true,
-  photo_url text,
+  photo_url text check (photo_url is null or (char_length(photo_url) <= 2000
+    and starts_with(photo_url, household_id::text || '/') and position('..' in photo_url) = 0)),
   created_by uuid not null default auth.uid() references auth.users (id),
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now(),
-  unique (household_id, id)
+  unique (household_id, id),
+  foreign key (household_id, member_id) references public.household_members (household_id, id) on delete set null (member_id)
 );
 
 create table public.medications (
@@ -45,7 +50,8 @@ create table public.medications (
   units_per_dose integer not null default 1 check (units_per_dose > 0),
   low_at integer not null default 5 check (low_at >= 0),
   restock_requested_at timestamptz,
-  photo_url text,
+  photo_url text check (photo_url is null or (char_length(photo_url) <= 2000
+    and starts_with(photo_url, household_id::text || '/') and position('..' in photo_url) = 0)),
   active boolean not null default true,
   created_at timestamptz not null default now(),
   unique (household_id, id),
@@ -88,6 +94,15 @@ create table public.health_readings (
   note text check (char_length(note) <= 300),
   measured_at timestamptz not null default now(),
   logged_by uuid not null default auth.uid() references auth.users (id),
+  -- plausible ranges (bp mmHg, glucose mmol/L, weight kg, temperature °C, spo2 %, pulse bpm); value2 is diastolic bp
+  check (coalesce(case kind
+    when 'bp' then value between 50 and 260 and value2 between 30 and 160
+    when 'glucose' then value between 1 and 35 and value2 is null
+    when 'weight' then value between 20 and 250 and value2 is null
+    when 'temperature' then value between 30 and 45 and value2 is null
+    when 'spo2' then value between 50 and 100 and value2 is null
+    when 'pulse' then value between 20 and 250 and value2 is null
+  end, false)),
   foreign key (household_id, elderly_id) references public.elderly_profiles (household_id, id) on delete cascade
 );
 
@@ -98,7 +113,7 @@ create table public.care_appointments (
   title text not null check (char_length(title) between 1 and 120),
   place text check (char_length(place) <= 200),
   starts_at timestamptz not null,
-  checklist jsonb not null default '[]'::jsonb check (jsonb_typeof(checklist) = 'array'),
+  checklist jsonb not null default '[]'::jsonb check (jsonb_typeof(checklist) = 'array' and jsonb_array_length(checklist) <= 30),
   attended_at timestamptz,
   created_by uuid not null default auth.uid() references auth.users (id),
   created_at timestamptz not null default now(),
@@ -135,7 +150,7 @@ returns public.medication_doses language plpgsql security definer set search_pat
 declare med public.medications; d public.medication_doses;
 begin
   select * into med from public.medications where id = p_medication for update;
-  if not found or not public.can_log_care(med.household_id) then raise exception 'not allowed'; end if;
+  if not found or not med.active or not public.can_log_care(med.household_id) then raise exception 'not allowed'; end if;
   insert into public.medication_doses (household_id, medication_id, scheduled_for, given_by, note)
     values (med.household_id, med.id, p_scheduled_for, auth.uid(), p_note) returning * into d;
   update public.medications set stock = greatest(stock - units_per_dose, 0) where id = med.id;
@@ -183,7 +198,8 @@ alter table public.care_appointments enable row level security;
 alter table public.wellbeing_checks enable row level security;
 
 grant select, insert, update, delete on public.elderly_profiles, public.medications, public.care_appointments to authenticated;
-grant select, insert, delete on public.medication_doses to authenticated;
+-- No insert grant: doses are logged only through record_dose_given, which also decrements stock.
+grant select, delete on public.medication_doses to authenticated;
 grant select, insert, update, delete on public.meal_fluid_logs, public.health_readings, public.wellbeing_checks to authenticated;
 
 -- Config tables: everyone in the household reads, only employers write.
@@ -208,8 +224,6 @@ create policy care_appointments_delete on public.care_appointments for delete to
 
 -- Log tables: loggers insert as themselves; they may fix/undo their own entries; employers may remove any.
 create policy medication_doses_select on public.medication_doses for select to authenticated using (public.is_member(household_id));
-create policy medication_doses_insert on public.medication_doses for insert to authenticated
-  with check (public.can_log_care(household_id) and given_by = auth.uid());
 create policy medication_doses_delete on public.medication_doses for delete to authenticated
   using (public.can_log_care(household_id) and (given_by = auth.uid() or public.is_employer(household_id)));
 
@@ -235,6 +249,6 @@ create policy wellbeing_checks_select on public.wellbeing_checks for select to a
 create policy wellbeing_checks_insert on public.wellbeing_checks for insert to authenticated
   with check (public.can_log_care(household_id) and logged_by = auth.uid());
 create policy wellbeing_checks_update on public.wellbeing_checks for update to authenticated
-  using (public.can_log_care(household_id)) with check (public.can_log_care(household_id) and logged_by = auth.uid());
+  using (public.can_log_care(household_id) and (logged_by = auth.uid() or public.is_employer(household_id))) with check (public.can_log_care(household_id) and logged_by = auth.uid());
 create policy wellbeing_checks_delete on public.wellbeing_checks for delete to authenticated
   using (public.is_employer(household_id));

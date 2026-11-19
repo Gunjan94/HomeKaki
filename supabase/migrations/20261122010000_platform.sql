@@ -22,7 +22,9 @@ create index translation_feedback_household_idx on public.translation_feedback (
 create index translation_feedback_author_idx on public.translation_feedback (author_id);
 
 alter table public.translation_feedback enable row level security;
-grant select, insert, update, delete on public.translation_feedback to authenticated;
+grant select, insert, delete on public.translation_feedback to authenticated;
+-- Resolving touches only the resolution columns; the report itself stays as the author wrote it.
+grant update (status, resolved_by, resolved_at) on public.translation_feedback to authenticated;
 
 -- Any member may report, only as herself, and only as a new open report.
 create policy translation_feedback_insert on public.translation_feedback for insert to authenticated
@@ -36,7 +38,11 @@ create policy translation_feedback_select on public.translation_feedback for sel
 -- Only employers resolve (update) or delete reports.
 create policy translation_feedback_update on public.translation_feedback for update to authenticated
   using (public.is_employer(household_id))
-  with check (public.is_employer(household_id));
+  with check (
+    public.is_employer(household_id)
+    and ((status = 'resolved' and resolved_by = auth.uid())
+         or (status = 'open' and resolved_by is null and resolved_at is null))
+  );
 create policy translation_feedback_delete on public.translation_feedback for delete to authenticated
   using (public.is_employer(household_id));
 
