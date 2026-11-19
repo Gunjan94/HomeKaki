@@ -1,1 +1,57 @@
-{}
+{
+  "title": "Tetapan",
+  "demoNote": "Mod demo: data anda kekal pada telefon ini.",
+  "language": {
+    "title": "Bahasa aplikasi",
+    "hint": "Hanya mengubah aplikasi untuk anda. Setiap orang pilih sendiri."
+  },
+  "largeText": {
+    "title": "Teks besar",
+    "hint": "Teks lebih besar di mana-mana untuk lebih mudah dibaca.",
+    "toggle": "Guna teks besar",
+    "preview": "Beginilah rupa teks nanti."
+  },
+  "notifications": {
+    "title": "Pemberitahuan",
+    "placeholder": "Pemberitahuan telefon akan tiba dalam kemas kini kemudian. Pilihan anda disimpan sekarang.",
+    "taskReminders": "Peringatan tugas",
+    "familyAlerts": "Amaran keluarga",
+    "festivalTips": "Petua perayaan",
+    "respectQuietHours": "Hormati waktu senyap"
+  },
+  "privacy": {
+    "title": "Privasi & data saya",
+    "intro": "Di bawah PDPA Singapura, anda boleh mendapatkan salinan data anda atau memadam akaun anda pada bila-bila masa.",
+    "export": "Eksport data saya",
+    "exportHint": "Fail dengan semua yang disimpan tentang anda. Nota peribadi orang lain tidak pernah disertakan.",
+    "share": "Kongsi fail",
+    "copy": "Salin ke papan keratan",
+    "copied": "Disalin",
+    "ready": "Eksport anda sudah siap ({{size}} KB)",
+    "delete": "Padam akaun saya",
+    "deleteHint": "Membuang akaun dan nota peribadi anda.",
+    "deleteWarn": "Ini membuang akaun dan nota peribadi anda daripada telefon ini. Tidak boleh dibatalkan.",
+    "deleteOwnerWarn": "Anda ialah pemilik: ini memadam seluruh isi rumah dan data semua orang daripada telefon ini.",
+    "continue": "Saya faham, teruskan",
+    "deleteFinal": "Ya, padam selama-lamanya",
+    "cancel": "Kekalkan akaun saya"
+  },
+  "notes": {
+    "title": "Nota peribadi saya",
+    "privacy": "🔒 Hanya anda boleh lihat nota ini. Majikan dan keluarga tidak boleh.",
+    "placeholder": "Tulis nota…",
+    "new": "Nota baharu",
+    "save": "Simpan nota",
+    "edit": "Ubah",
+    "delete": "Padam",
+    "cancel": "Batal",
+    "empty": "Belum ada nota",
+    "notAllowed": "Nota peribadi untuk pembantu.",
+    "noteRequired": "Sila tulis sesuatu",
+    "noteTooLong": "Nota ini terlalu panjang"
+  },
+  "account": {
+    "title": "Akaun",
+    "signIn": "Log masuk / tukar akaun"
+  }
+}

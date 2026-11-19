@@ -1,1 +1,155 @@
-{}
+{
+  "title": "Araw ng pahinga at leave",
+  "status": {
+    "work": "Araw ng trabaho",
+    "restFull": "Araw ng pahinga",
+    "restHalfAm": "Kalahating pahinga (umaga)",
+    "restHalfPm": "Kalahating pahinga (hapon)",
+    "leave": "Naka-leave"
+  },
+  "todayStatus": "Ngayon: {{status}}",
+  "weekdays": {
+    "0": "Linggo",
+    "1": "Lunes",
+    "2": "Martes",
+    "3": "Miyerkules",
+    "4": "Huwebes",
+    "5": "Biyernes",
+    "6": "Sabado"
+  },
+  "months": {
+    "1": "Ene",
+    "2": "Peb",
+    "3": "Mar",
+    "4": "Abr",
+    "5": "May",
+    "6": "Hun",
+    "7": "Hul",
+    "8": "Ago",
+    "9": "Set",
+    "10": "Okt",
+    "11": "Nob",
+    "12": "Dis"
+  },
+  "dateFormat": "{{weekday}}, {{day}} {{month}}",
+  "range": "{{from}} – {{to}}",
+  "days_one": "{{count}} araw",
+  "days_other": "{{count}} araw",
+  "home": {
+    "thisMonth": "Ngayong buwan",
+    "noRestDays": "Wala pang araw ng pahinga ngayong buwan.",
+    "upcomingLeave": "Paparating na leave",
+    "noLeave": "Walang planong leave.",
+    "pending": "Naghihintay ng desisyon",
+    "openSettings": "Lingguhang araw ng pahinga",
+    "openPropose": "Magmungkahi ng pagbabago ng araw ng pahinga",
+    "openProposals": "Mga mungkahi sa araw ng pahinga",
+    "openLeave": "Mga talaan ng leave"
+  },
+  "later": {
+    "title": "Darating sa susunod na bersyon",
+    "body": "Ang rest-day meter at pagsubaybay sa kompensasyon ng araw ng pahinga ng MOM ay darating sa susunod na bersyon."
+  },
+  "disclaimer": "Tinutulungan ka ng HomeKaki na magtala nang simple. Hindi ito legal na payo — tingnan ang Ministry of Manpower (MOM) para sa patakaran sa araw ng pahinga at leave.",
+  "settings": {
+    "title": "Lingguhang araw ng pahinga",
+    "current": "Napagkasunduang araw ng pahinga",
+    "none": "Hindi pa naitakda",
+    "full": "Isang buong araw",
+    "halfDays": "Dalawang kalahating araw",
+    "chooseDay": "Anong araw?",
+    "firstHalf": "Unang kalahating araw",
+    "secondHalf": "Pangalawang kalahating araw",
+    "am": "Umaga",
+    "pm": "Hapon",
+    "save": "I-save ang araw ng pahinga",
+    "saved": "Na-save",
+    "sameDay": "Pumili ng dalawang magkaibang araw para sa kalahating araw.",
+    "readOnly": "Ang employer lang ang puwedeng magbago ng napagkasunduang araw ng pahinga. Maaari kang magmungkahi ng palitan.",
+    "fullSummary": "Buong araw tuwing {{day}}",
+    "halfSummary": "Kalahating araw ng {{a}} at kalahating araw ng {{b}}",
+    "halfLabel": "{{day}} {{part}}"
+  },
+  "propose": {
+    "title": "Magmungkahi ng pagbabago",
+    "listTitle": "Mga mungkahi sa araw ng pahinga",
+    "modeSwap": "Ipalit ang araw ng pahinga ko",
+    "modePlan": "Humiling ng dagdag na araw ng pahinga",
+    "fromDay": "Aling araw ng pahinga?",
+    "toDay": "Ilipat sa",
+    "planDay": "Anong araw?",
+    "note": "Tala (opsyonal)",
+    "submit": "Ipadala sa employer",
+    "sent": "Naipadala. Sasagot ang employer mo.",
+    "noOptions": "Walang available na araw sa susunod na mga linggo.",
+    "swapSummary": "{{from}} → {{to}}",
+    "planSummary": "Dagdag na araw ng pahinga: {{date}}",
+    "none": "Wala pang mungkahi.",
+    "readOnly": "Ang helper lang ang puwedeng magmungkahi ng pagbabago. Dito ito inaaprubahan ng mga employer.",
+    "errors": {
+      "invalid": "Pakipili muli ang mga araw.",
+      "pastDate": "Lumipas na ang araw na iyon.",
+      "notRestDay": "Hindi araw ng pahinga ang araw na iyon.",
+      "alreadyRestDay": "Araw ng pahinga na ang araw na iyon.",
+      "duplicate": "May nakabinbing mungkahi na para sa araw na iyon.",
+      "onLeave": "Nasa leave ang araw na iyon.",
+      "forbidden": "Hindi mo ito magagawa."
+    }
+  },
+  "decision": {
+    "approve": "Aprubahan",
+    "decline": "Tanggihan",
+    "cancel": "bawiin",
+    "status": {
+      "pending": "Naghihintay",
+      "approved": "Inaprubahan",
+      "declined": "Tinanggihan",
+      "cancelled": "Binawi"
+    }
+  },
+  "leave": {
+    "title": "Leave",
+    "types": {
+      "annual": "taunang",
+      "home": "home",
+      "medical": "medikal",
+      "unpaid": "walang bayad"
+    },
+    "typeLabels": {
+      "annual": "Taunang leave",
+      "home": "Home leave",
+      "medical": "Medical leave",
+      "unpaid": "Leave na walang bayad"
+    },
+    "add": "Itala ang leave",
+    "type": "Uri ng leave",
+    "from": "Unang araw (YYYY-MM-DD)",
+    "to": "Huling araw (YYYY-MM-DD)",
+    "note": "Tala (opsyonal)",
+    "photo": "Maglakip ng litrato ng dokumento",
+    "photoAttached": "Nakalakip ang litrato ng dokumento",
+    "removePhoto": "Alisin ang litrato",
+    "submit": "I-save ang leave",
+    "saved": "Na-save.",
+    "upcoming": "Paparating at kasalukuyan",
+    "past": "Nakaraan at sarado na",
+    "none": "Walang talaan ng leave.",
+    "summary": "Naaprubahang leave ngayong taon",
+    "readOnly": "Maaari mong tingnan ang mga talaan ng leave.",
+    "errors": {
+      "invalid": "Pakilagay ang petsa bilang YYYY-MM-DD.",
+      "endBeforeStart": "Mas maaga ang huling araw kaysa sa unang araw.",
+      "tooLong": "Hanggang 90 araw lang ang leave sa isang talaan.",
+      "overlap": "Nagsasapawan ang mga petsang ito sa ibang leave.",
+      "forbidden": "Hindi mo ito magagawa."
+    }
+  },
+  "alerts": {
+    "proposed": "Nagmungkahi si {{name}} ng pagbabago ng araw ng pahinga",
+    "proposalApproved": "Inaprubahan ang pagbabago ng araw ng pahinga",
+    "proposalDeclined": "Tinanggihan ang pagbabago ng araw ng pahinga",
+    "leaveAdded": "Nagdagdag si {{name}} ng {{type}} na leave",
+    "leaveApproved": "Inaprubahan ang leave",
+    "leaveDeclined": "Tinanggihan ang leave"
+  }
+}

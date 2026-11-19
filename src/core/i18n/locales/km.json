@@ -1,1 +1,16 @@
-{}
+{
+  "appName": "HomeKaki",
+  "tabs": {"today": "ថ្ងៃនេះ", "shopping": "ទិញឥវ៉ាន់", "care": "ថែទាំ", "more": "ផ្សេងៗ"},
+  "actions": {"save": "រក្សាទុក", "cancel": "បោះបង់", "add": "បន្ថែម", "edit": "កែ", "delete": "លុប", "done": "រួចរាល់", "back": "ត្រឡប់ក្រោយ", "confirm": "បញ្ជាក់", "close": "បិទ", "next": "បន្ទាប់"},
+  "speak": "អានឱ្យស្តាប់",
+  "showOriginal": "បង្ហាញដើម",
+  "showTranslation": "បង្ហាញការបកប្រែ",
+  "translatedFrom": "បកប្រែពី {{language}}",
+  "demo": {"banner": "របៀបសាកល្បង — ទិន្នន័យគំរូ", "viewAs": "មើលជា", "reset": "កំណត់ទិន្នន័យសាកល្បងឡើងវិញ"},
+  "roles": {"owner": "ម្ចាស់", "coEmployer": "ម្ចាស់ការរួម", "family": "គ្រួសារ", "helper": "អ្នកជួយ", "viewer": "អ្នកមើល"},
+  "empty": "មិនទាន់មានអ្វីនៅទីនេះទេ",
+  "today": "ថ្ងៃនេះ",
+  "tomorrow": "ថ្ងៃស្អែក",
+  "alerts": {"title": "ការជូនដំណឹង", "ack": "យល់ហើយ"},
+  "help": "ជំនួយ និងបន្ទាន់"
+}

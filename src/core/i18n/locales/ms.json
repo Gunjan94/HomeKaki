@@ -1,1 +1,45 @@
-{}
+{
+  "appName": "HomeKaki",
+  "tabs": {
+    "today": "Hari Ini",
+    "shopping": "Membeli-belah",
+    "care": "Penjagaan",
+    "more": "Lagi"
+  },
+  "actions": {
+    "save": "Simpan",
+    "cancel": "Batal",
+    "add": "Tambah",
+    "edit": "Ubah",
+    "delete": "Padam",
+    "done": "Siap",
+    "back": "Kembali",
+    "confirm": "Sahkan",
+    "close": "Tutup",
+    "next": "Seterusnya"
+  },
+  "speak": "Baca dengan kuat",
+  "showOriginal": "Tunjuk asal",
+  "showTranslation": "Tunjuk terjemahan",
+  "translatedFrom": "Diterjemah daripada {{language}}",
+  "demo": {
+    "banner": "Mod demo — data contoh",
+    "viewAs": "Lihat sebagai",
+    "reset": "Tetap semula data demo"
+  },
+  "roles": {
+    "owner": "Pemilik",
+    "coEmployer": "Majikan bersama",
+    "family": "Keluarga",
+    "helper": "Pembantu",
+    "viewer": "Penonton"
+  },
+  "empty": "Belum ada apa-apa",
+  "today": "Hari ini",
+  "tomorrow": "Esok",
+  "alerts": {
+    "title": "Amaran",
+    "ack": "Faham"
+  },
+  "help": "Bantuan & kecemasan"
+}

@@ -1,1 +1,66 @@
-{}
+{
+  "notifications": {
+    "title": "Mga notification",
+    "quietHours": "Tahimik na oras {{start}}–{{end}}: walang tunog o ping.",
+    "permission": {
+      "granted": "Pinapayagan ang mga notification sa teleponong ito.",
+      "denied": "Hindi pa pinapayagan ang mga notification sa teleponong ito.",
+      "allow": "Payagan ang mga notification"
+    },
+    "enabled": "Mga notification sa teleponong ito",
+    "dailyDigest": "Buod ng Ngayon tuwing umaga",
+    "digestTime": "Oras ng buod",
+    "taskReminders": "Paalala bago ang gawaing may oras",
+    "reminderLead": "Paalalahanan ako bago",
+    "minutes": "{{count}} min",
+    "familyAlerts": "Mga alerto ng pamilya",
+    "familyAlertsHint": "Ang magkakasunod na alerto ay darating bilang isang notification.",
+    "upcoming": "Nakatakda ngayon",
+    "noneUpcoming": "Wala nang nakatakda ngayon.",
+    "restDay": "Araw ng pahinga — walang paalala ngayon. Mag-enjoy sa day off!",
+    "digest": {
+      "title": "Ngayon: {{count}} gagawin",
+      "bodyMore": "{{items}} at {{more}} pa"
+    },
+    "reminder": {
+      "body": "Magsisimula sa loob ng {{count}} min"
+    },
+    "alerts": {
+      "bundleTitle": "{{count}} bagong alerto ng pamilya"
+    }
+  },
+  "feedback": {
+    "flag": "Hindi malinaw ang salin?",
+    "flagHint": "Sabihin sa pamilya na mahirap intindihin ang saling ito",
+    "formTitle": "Hindi malinaw ang salin",
+    "original": "Orihinal · {{language}}",
+    "shown": "Nakita mo · {{language}}",
+    "suggestion": "Mas magandang salita (opsyonal)",
+    "suggestionPlaceholder": "Ano ang dapat na sabihin?",
+    "send": "Ipadala",
+    "cancel": "Kanselahin",
+    "thanks": "Salamat! Susuriin ito ng pamilya.",
+    "reviewTitle": "Feedback sa salin",
+    "reviewSubtitle": "Mga hindi malinaw na salin na iniulat sa inyong sambahayan",
+    "mineTitle": "Mga ulat ko sa salin",
+    "empty": "Wala pang ulat sa salin.",
+    "statusOpen": "Bukas",
+    "statusResolved": "Naayos na",
+    "from": "Mula kay {{name}}",
+    "resolve": "Markahang naayos na",
+    "errors": {
+      "required": "Walang teksto.",
+      "tooLong": "Masyadong mahaba ito.",
+      "invalid": "May mali. Pakisubukang muli.",
+      "sameLanguage": "Nasa wika mo na ang tekstong ito.",
+      "duplicate": "Naiulat mo na ang tekstong ito."
+    }
+  },
+  "sync": {
+    "offline": "Offline",
+    "pending": "{{count}} naghihintay i-sync",
+    "failed": "{{count}} ang hindi na-sync",
+    "retry": "Subukang muli",
+    "a11y": "Katayuan ng sync"
+  }
+}

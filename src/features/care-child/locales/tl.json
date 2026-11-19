@@ -1,1 +1,210 @@
-{}
+{
+  "title": "Mga bata",
+  "list": {
+    "add": "Magdagdag ng bata",
+    "empty": "Wala pang idinagdag na bata",
+    "open": "Buksan si {{name}}",
+    "all": "Lahat ng bata"
+  },
+  "age": "{{years}} taon {{months}} buwan",
+  "fields": {
+    "name": "Pangalan",
+    "dateOfBirth": "Petsa ng kapanganakan (YYYY-MM-DD)",
+    "school": "Paaralan",
+    "className": "Klase",
+    "allergies": "Mga allergy (pagitan ng kuwit)",
+    "diet": "Diyeta",
+    "avatarEmoji": "Emoji",
+    "emergencyContacts": "Mga contact sa emergency",
+    "pickupAllowList": "Maaaring sumundo",
+    "relationship": "Relasyon",
+    "phone": "Telepono",
+    "label": "Pangalan (opsyonal)",
+    "time": "Oras (HH:mm)",
+    "place": "Lugar (opsyonal)",
+    "daysOfWeek": "Mga araw",
+    "minutes": "Minuto",
+    "text": "Paglalarawan",
+    "dueDateKey": "Takdang petsa (YYYY-MM-DD, opsyonal)",
+    "dateKey": "Petsa (YYYY-MM-DD)",
+    "remindDaysBefore": "Ipaalala ilang araw bago",
+    "ml": "ml",
+    "celsius": "Temperatura °C"
+  },
+  "errors": {
+    "check": "Pakisuri: {{fields}}",
+    "forbidden": "Wala kang pahintulot na gawin ito",
+    "notAuthorized": "Si {{name}} ay wala sa listahan ng sumusundo",
+    "napInProgress": "May kasalukuyang idlip na",
+    "disabled": "Naka-off ang mga daily note",
+    "notFound": "Hindi nahanap"
+  },
+  "profile": {
+    "title": "Profile",
+    "edit": "I-edit ang profile",
+    "new": "Bagong bata",
+    "noAllergies": "Walang kilalang allergy",
+    "allergyBadge": "Allergy: {{allergens}}",
+    "pickupHint": "Ang mga taong ito lang ang puwedeng sumundo sa bata. Tingnan ang ID kung hindi sigurado.",
+    "addContact": "Magdagdag ng contact",
+    "addPickup": "Magdagdag ng tao",
+    "remove": "Alisin",
+    "removeChild": "Alisin ang bata",
+    "saved": "Na-save"
+  },
+  "checkin": {
+    "title": "Sundo at hatid",
+    "pickedUp": "Sinundo",
+    "droppedOff": "Hinatid",
+    "last": "Huli: {{kind}} nang {{time}}",
+    "none": "Wala pang check-in ngayon",
+    "collectedBy": "Iba ang sumundo? (pangalan o telepono)",
+    "sent": "Naabisuhan ang mga magulang"
+  },
+  "alerts": {
+    "pickedUp": "Sinundo si {{name}} nang {{time}}",
+    "droppedOff": "Hinatid si {{name}} nang {{time}}",
+    "fever": "Si {{name}} ay may temperatura na {{temp}}°C",
+    "needsParent": "{{name}}: kailangan ang magulang",
+    "dailyNote": "Daily note tungkol kay {{name}}"
+  },
+  "timetable": {
+    "title": "Iskedyul",
+    "open": "Iskedyul",
+    "add": "Idagdag sa iskedyul",
+    "empty": "Wala pang nasa iskedyul",
+    "createTasks": "Gumawa ng pang-araw-araw na gawain",
+    "tasksCreated_one": "{{count}} pang-araw-araw na gawain ang nagawa",
+    "tasksCreated_other": "{{count}} pang-araw-araw na gawain ang nagawa",
+    "taskLinked": "Nagawa na ang pang-araw-araw na gawain",
+    "kinds": {
+      "schoolBus": "School bus",
+      "dropOff": "Hatid",
+      "pickUp": "Sundo",
+      "tuition": "Tuition",
+      "cca": "CCA",
+      "enrichment": "Enrichment",
+      "pe": "Klase sa PE"
+    },
+    "days": {
+      "0": "Lin",
+      "1": "Lun",
+      "2": "Mar",
+      "3": "Miy",
+      "4": "Huw",
+      "5": "Biy",
+      "6": "Sab"
+    },
+    "remove": "Alisin si {{name}}"
+  },
+  "today": {
+    "pickedUp": "Sunduin si {{name}}",
+    "droppedOff": "Ihatid si {{name}}",
+    "lunchbox": "Ihanda ang lunchbox ni {{name}}",
+    "routine": {
+      "bath": "{{name}}: oras ng paligo",
+      "homework": "{{name}}: oras ng homework",
+      "screenTime": "{{name}}: oras ng screen",
+      "bedtime": "{{name}}: oras ng tulog"
+    },
+    "schedule": "Iskedyul ngayon",
+    "nothing": "Walang nakatakda ngayon"
+  },
+  "routines": {
+    "title": "Mga routine",
+    "add": "Magdagdag ng routine",
+    "empty": "Wala pang routine",
+    "minutes_one": "{{count}} min",
+    "minutes_other": "{{count}} min",
+    "kinds": {
+      "bath": "Paligo",
+      "homework": "Homework",
+      "screenTime": "Limitasyon sa screen time",
+      "bedtime": "Oras ng tulog"
+    }
+  },
+  "meals": {
+    "title": "Pagkain at lunchbox",
+    "add": "Magdagdag ng pagkain",
+    "empty": "Walang nakaplanong pagkain",
+    "warning": "Allergy: {{allergens}}",
+    "slots": {
+      "breakfast": "Almusal",
+      "lunchbox": "Lunchbox",
+      "snack": "Meryenda",
+      "dinner": "Hapunan"
+    }
+  },
+  "schoolItems": {
+    "title": "Checklist sa school",
+    "add": "Magdagdag ng gamit",
+    "empty": "Walang dadalhin",
+    "uniform": {
+      "pe": "👟 PE attire ngayon",
+      "school": "👕 School uniform ngayon",
+      "none": "Walang pasok ngayon"
+    },
+    "kinds": {
+      "libraryBook": "Aklat sa library",
+      "form": "Form na pipirmahan",
+      "item": "Gamit"
+    },
+    "due": "Hanggang {{date}}",
+    "needsParent": "Kailangan ang magulang",
+    "askParent": "Tanungin ang magulang",
+    "requested": "Natanong na ang magulang",
+    "markDone": "Tapos na"
+  },
+  "appointments": {
+    "title": "Doktor at bakuna",
+    "add": "Magdagdag ng appointment",
+    "empty": "Walang paparating na appointment",
+    "today": "Ngayon",
+    "inDays_one": "Bukas",
+    "inDays_other": "Sa {{count}} araw",
+    "markDone": "Markahang tapos na",
+    "kinds": {
+      "doctor": "Doktor",
+      "vaccination": "Bakuna",
+      "dental": "Dentista"
+    }
+  },
+  "notes": {
+    "title": "Daily note para sa magulang",
+    "placeholder": "hal. Maganda ang kain, tapos na ang homework",
+    "send": "Ipadala ang note",
+    "sent": "Naipadala ang note",
+    "off": "Naka-off ang daily notes para kay {{name}}",
+    "toggleOn": "Daily notes: naka-on",
+    "toggleOff": "Daily notes: naka-off",
+    "addPhoto": "Magdagdag ng litrato",
+    "removePhoto": "Alisin ang litrato",
+    "photo": "Litrato",
+    "recent": "Mga huling note"
+  },
+  "baby": {
+    "title": "Talaan ng sanggol",
+    "open": "Talaan ng sanggol",
+    "feed": "Pagpapadede",
+    "feedMl": "🍼 {{ml}} ml",
+    "diaper": "Diaper",
+    "wet": "💧 Basa",
+    "dirty": "💩 Madumi",
+    "both": "Basa + madumi",
+    "nap": "Idlip",
+    "napStart": "😴 Simula ng idlip",
+    "napEnd": "⏰ Tapos ng idlip",
+    "napping": "Natutulog mula {{time}}",
+    "temperature": "Temperatura",
+    "logTemp": "I-log ang temperatura",
+    "totals": "Kabuuan ngayon",
+    "totalFeeds": "{{count}} pagpapadede · {{ml}} ml",
+    "totalDiapers": "{{wet}} basa · {{dirty}} madumi",
+    "totalNaps": "{{count}} idlip · {{minutes}} min",
+    "totalTemp": "Pinakamataas {{temp}}°C",
+    "fever": "Lagnat — naabisuhan na ang mga magulang",
+    "recent": "Kamakailan",
+    "logged": "Na-log",
+    "chooseChild": "Pumili ng bata"
+  }
+}

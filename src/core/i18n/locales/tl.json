@@ -1,1 +1,45 @@
-{}
+{
+  "appName": "HomeKaki",
+  "tabs": {
+    "today": "Ngayon",
+    "shopping": "Pamimili",
+    "care": "Alaga",
+    "more": "Iba pa"
+  },
+  "actions": {
+    "save": "I-save",
+    "cancel": "Kanselahin",
+    "add": "Idagdag",
+    "edit": "I-edit",
+    "delete": "Burahin",
+    "done": "Tapos na",
+    "back": "Bumalik",
+    "confirm": "Kumpirmahin",
+    "close": "Isara",
+    "next": "Susunod"
+  },
+  "speak": "Basahin nang malakas",
+  "showOriginal": "Ipakita ang orihinal",
+  "showTranslation": "Ipakita ang salin",
+  "translatedFrom": "Isinalin mula sa {{language}}",
+  "demo": {
+    "banner": "Demo mode — sample na data",
+    "viewAs": "Tingnan bilang",
+    "reset": "I-reset ang demo data"
+  },
+  "roles": {
+    "owner": "May-ari",
+    "coEmployer": "Kasamang employer",
+    "family": "Pamilya",
+    "helper": "Helper",
+    "viewer": "Taga-tingin"
+  },
+  "empty": "Wala pa rito",
+  "today": "Ngayon",
+  "tomorrow": "Bukas",
+  "alerts": {
+    "title": "Mga alerto",
+    "ack": "Nakuha ko"
+  },
+  "help": "Tulong at emergency"
+}

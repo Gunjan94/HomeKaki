@@ -1,1 +1,220 @@
-{}
+{
+  "more": {
+    "title": "Iba pa",
+    "you": "Ikaw: {{name}} · {{role}}",
+    "household": "Sambahayan at mga miyembro",
+    "householdSub": "Profile, mga miyembro, imbitasyon",
+    "invite": "Mag-imbita ng tao",
+    "inviteSub": "Link, QR code o WhatsApp",
+    "tour": "Tour ng app",
+    "tourSub": "Mga larawan at audio sa wika mo",
+    "rest": "Araw ng pahinga at leave",
+    "culture": "Mga pista at kaugalian",
+    "help": "Tulong at emergency",
+    "settings": "Settings",
+    "settingsSub": "Wika, malaking text, privacy",
+    "notes": "Mga pribadong tala ko",
+    "notesSub": "Ikaw lang ang makakakita",
+    "signIn": "Mag-sign in / palitan ang account",
+    "newHousehold": "Gumawa ng bagong sambahayan",
+    "tasks": "Mga gawain at iskedyul",
+    "tasksSub": "Lahat ng gawain, linggo, template",
+    "requests": "Mga hiling ng helper",
+    "money": "Petty cash",
+    "pantry": "Stock sa kusina",
+    "notifications": "Mga notification",
+    "feedback": "Feedback sa salin"
+  },
+  "homeType": {
+    "hdb": "HDB flat",
+    "condo": "Condo",
+    "landed": "Landed house"
+  },
+  "culture": {
+    "chinese": "Chinese",
+    "malayMuslim": "Malay / Muslim",
+    "indianHindu": "Indian / Hindu",
+    "christian": "Kristiyano"
+  },
+  "care": {
+    "elderly": "Matanda",
+    "children": "Mga bata",
+    "pets": "Mga alagang hayop",
+    "none": "Walang aalagaan"
+  },
+  "day": {
+    "0": "Linggo",
+    "1": "Lunes",
+    "2": "Martes",
+    "3": "Miyerkules",
+    "4": "Huwebes",
+    "5": "Biyernes",
+    "6": "Sabado"
+  },
+  "dayShort": {
+    "0": "Lin",
+    "1": "Lun",
+    "2": "Mar",
+    "3": "Miy",
+    "4": "Huw",
+    "5": "Biy",
+    "6": "Sab"
+  },
+  "repeat": {
+    "daily": "Araw-araw",
+    "weekdays": "Lunes hanggang Biyernes"
+  },
+  "profile": {
+    "title": "Sambahayan",
+    "name": "Pangalan ng sambahayan",
+    "homeType": "Uri ng bahay",
+    "cultures": "Kultura at relihiyon",
+    "culturesHint": "Piliin lahat ng angkop",
+    "care": "Sino ang inaalagaan sa bahay?",
+    "restDay": "Lingguhang araw ng pahinga ng helper",
+    "noRestDay": "Hindi pa naitakda",
+    "address": "Address (opsyonal)",
+    "edit": "I-edit ang profile",
+    "saved": "Na-save",
+    "members": "Mga miyembro",
+    "pendingInvites": "Mga nakabinbing imbitasyon",
+    "revoke": "Kanselahin ang imbitasyon",
+    "expires": "Mag-e-expire sa {{date}}"
+  },
+  "errors": {
+    "nameRequired": "Pakilagay ang pangalan",
+    "nameTooLong": "Masyadong mahaba ang pangalan",
+    "phoneInvalid": "Pakilagay ang tamang numero ng telepono",
+    "oneOwner": "Isang may-ari lang bawat sambahayan",
+    "codeInvalid": "Hindi tama o expired na ang code",
+    "otpInvalid": "Maling code — subukang muli",
+    "phoneUnknown": "Walang miyembro ng sambahayan na may ganitong numero",
+    "generic": "Pakisuri ito"
+  },
+  "wizard": {
+    "title": "Gawin ang sambahayan ninyo",
+    "step": "Hakbang {{n}} sa {{total}}",
+    "basics": "Tungkol sa bahay ninyo",
+    "yourName": "Pangalan mo",
+    "yourLanguage": "Wika mo",
+    "careStep": "Kultura at pag-aalaga",
+    "membersStep": "Sino ang nakatira dito?",
+    "memberName": "Pangalan",
+    "memberRole": "Papel",
+    "addMember": "Magdagdag ng tao",
+    "remove": "Alisin",
+    "noMembers": "Puwede ka ring mag-imbita ng tao mamaya.",
+    "scheduleStep": "Panimulang lingguhang iskedyul",
+    "scheduleHint": "I-untick ang hindi kailangan. Maaari mong i-edit ang mga gawain anumang oras.",
+    "selected": "{{count}} gawain ang napili",
+    "finish": "Gawin ang sambahayan",
+    "back": "Bumalik",
+    "next": "Susunod"
+  },
+  "starter": {
+    "petFeed": "Pakainin ang alaga",
+    "childSchoolPrep": "Ihanda ang school bag at uniform",
+    "garden": "Diligan ang hardin",
+    "elderlyMeds": "Gamot sa umaga ng lolo/lola",
+    "sweepMop": "Walisin at i-mop ang sahig",
+    "laundry": "Labada at plantsa",
+    "bathrooms": "Linisin ang banyo",
+    "corridor": "Punasan ang gate at shoe rack sa pasilyo",
+    "porch": "Hugasan ang porch at kotse",
+    "childSnack": "Meryenda pagkatapos ng school",
+    "elderlyWalk": "Lakad sa hapon kasama ang lolo/lola",
+    "cookDinner": "Magluto ng hapunan",
+    "petWalk": "Ilakad ang aso",
+    "dishes": "Maghugas ng plato at punasan ang kusina",
+    "rubbish": "Ilabas ang basura"
+  },
+  "invite": {
+    "title": "Mag-imbita ng tao",
+    "role": "Papel niya",
+    "name": "Pangalan niya",
+    "create": "Gumawa ng imbitasyon",
+    "code": "Code ng imbitasyon",
+    "link": "Link ng imbitasyon",
+    "qrLabel": "QR code para sa link ng imbitasyon",
+    "scan": "I-scan gamit ang camera ng telepono, o i-type ang code sa HomeKaki.",
+    "share": "Ibahagi",
+    "whatsapp": "Ipadala sa WhatsApp",
+    "copy": "Kopyahin ang code",
+    "copied": "Nakopya na",
+    "message": "Sumali sa sambahayan namin na \"{{household}}\" sa HomeKaki",
+    "valid": "Valid sa loob ng 7 araw",
+    "newInvite": "Gumawa ng isa pang imbitasyon",
+    "notAllowed": "Ang may-ari o kasamang employer lang ang puwedeng mag-imbita.",
+    "roleHint": {
+      "coEmployer": "Kasama mong namamahala ng gawain, pera at araw ng pahinga",
+      "family": "Nagdadagdag ng gawain at pamimili, tumitingin sa pag-aalaga",
+      "helper": "Nakikita ang araw niya, tinatapos ang mga gawain, humihingi ng tulong",
+      "viewer": "Nakikita ang lahat sa malaking text, hindi makakapagbago"
+    }
+  },
+  "tour": {
+    "title": "Welcome tour",
+    "progress": "{{n}} sa {{total}}",
+    "next": "Susunod",
+    "back": "Bumalik",
+    "finish": "Simulan ang HomeKaki",
+    "welcome": {
+      "title": "Maligayang pagdating sa HomeKaki",
+      "body": "Tinutulungan ng app na ito kayo ng pamilya na magplano ng bahay nang sama-sama. Lahat ay nasa wika mo."
+    },
+    "today": {
+      "title": "Ang araw mo sa isang listahan",
+      "body": "Buksan ang Ngayon para makita ang mga gawain mo. Pindutin ang malaking berdeng tsek kapag tapos na ang gawain."
+    },
+    "help": {
+      "title": "Hindi kaya? Kailangan ng tulong?",
+      "body": "Kung hindi posible, pindutin ang \"Can't do\" o \"Need help\". Makikita agad ito ng pamilya."
+    },
+    "shopping": {
+      "title": "Listahan ng pamimili",
+      "body": "Idagdag ang mga paubos na. I-tsek ang mga ito sa palengke."
+    },
+    "language": {
+      "title": "Wika mo, binabasa nang malakas",
+      "body": "Isinasalin para sa iyo ang mga mensahe ng pamilya. Pindutin ang 🔊 para marinig ang anumang teksto."
+    },
+    "rest": {
+      "title": "Ang araw ng pahinga mo",
+      "body": "Makikita sa app ang araw ng pahinga at leave mo. Puwede kang humiling na magpalit ng araw ng pahinga."
+    },
+    "notes": {
+      "title": "Ang mga pribadong tala mo",
+      "body": "Magtago ng sarili mong mga tala. Walang sinuman sa pamilya ang makakakita — ikaw lang."
+    }
+  },
+  "signIn": {
+    "title": "Mag-sign in",
+    "demoNote": "Demo mode: wala pang totoong account. Ang mga button na ito ay magsa-sign in sa sample na sambahayan sa teleponong ito.",
+    "family": "Para sa mga pamilya",
+    "apple": "Magpatuloy gamit ang Apple",
+    "google": "Magpatuloy gamit ang Google",
+    "email": "Magpatuloy gamit ang email",
+    "helper": "Para sa mga helper",
+    "phone": "Numero ng telepono",
+    "sendCode": "Ipadala ang code",
+    "codeSent": "Demo code: {{code}}",
+    "otp": "6-digit na code",
+    "verify": "I-verify at mag-sign in",
+    "join": "Sumali gamit ang imbitasyon",
+    "joinHint": "I-type ang code mula sa QR code o mensahe sa WhatsApp.",
+    "inviteCode": "Code ng imbitasyon",
+    "joinButton": "Sumali sa sambahayan"
+  },
+  "member": {
+    "title": "Miyembro",
+    "role": "Papel",
+    "language": "Wika",
+    "phone": "Telepono",
+    "you": "Ikaw ito",
+    "remove": "Alisin sa sambahayan",
+    "removeConfirm": "Pindutin ulit para alisin",
+    "exportLeave": "I-export ang kasaysayan ng leave niya",
+    "exportLeaveHint": "Ibahagi sa kanya ang mga talaan ng araw ng pahinga at leave kapag aalis na siya.",
+    "notFound": "Wala na ang miyembrong ito sa sambahayan."
+  }
+}

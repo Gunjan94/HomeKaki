@@ -1,1 +1,270 @@
-{}
+{
+  "title": "Pag-aalaga sa matanda",
+  "disclaimer": "Nagtatala at nagpapaalala ang HomeKaki. Hindi ito nagbibigay ng payong medikal — laging sundin ang bilin ng doktor, at tumawag sa 995 sa emergency.",
+  "section": {
+    "all": "Tingnan lahat"
+  },
+  "list": {
+    "add": "Magdagdag ng tao",
+    "empty": "Wala pang idinagdag. Idagdag ang inaalagaan para makapagsimula."
+  },
+  "detail": {
+    "today": "Ngayon",
+    "dosesGiven": "{{given}} sa {{total}} dose ang naibigay ngayon"
+  },
+  "profile": {
+    "title": "Care profile",
+    "edit": "I-edit ang care profile",
+    "name": "Pangalan",
+    "avatar": "Larawan (emoji)",
+    "conditions": "Mga kondisyong pangkalusugan",
+    "allergies": "Mga allergy",
+    "diet": "Diyeta",
+    "dietNote": "Detalye ng diyeta",
+    "mobilityAids": "Gamit sa paglalakad",
+    "doctorName": "Doktor",
+    "doctorPhone": "Telepono ng doktor",
+    "clinicName": "Klinika",
+    "clinicPhone": "Telepono ng klinika",
+    "listHint": "Paghiwalayin ng kuwit",
+    "call": "Tawagan"
+  },
+  "diets": {
+    "soft": "Malambot na pagkain",
+    "lowSalt": "Kaunting asin",
+    "diabetic": "Diabetic (kaunting asukal)",
+    "other": "Iba pa"
+  },
+  "dietRules": {
+    "soft": "Malambot na pagkain: iwasan ang matigas, malutong o prito",
+    "lowSalt": "Kaunting asin: iwasan ang maalat na pagkain at sarsa",
+    "diabetic": "Diabetic: iwasan ang asukal, matamis na inumin at panghimagas"
+  },
+  "food": {
+    "before": "Bago kumain",
+    "after": "Pagkatapos kumain",
+    "any": "Kahit may laman o wala ang tiyan"
+  },
+  "medicines": {
+    "title": "Mga gamot",
+    "empty": "Wala pang gamot.",
+    "add": "Magdagdag ng gamot",
+    "name": "Pangalan ng gamot",
+    "dose": "Dose",
+    "doseHint": "hal. 1 tableta",
+    "times": "Oras sa maghapon",
+    "customTime": "Ibang oras",
+    "photo": "Litrato ng gamot",
+    "stockLabel": "Ilan ang natitira (tableta)",
+    "lowAt": "Sabihan ako kapag ganito na lang ang natitira",
+    "give": "Ibigay ang {{time}}",
+    "status": {
+      "given": "Naibigay na",
+      "upcoming": "Mamaya",
+      "due": "Oras na",
+      "missed": "Nalampasan"
+    },
+    "missedCount_one": "{{count}} nalampasan",
+    "missedCount_other": "{{count}} nalampasan",
+    "stock_one": "{{count}} na lang",
+    "stock_other": "{{count}} na lang",
+    "days_one": "mga {{count}} araw",
+    "days_other": "mga {{count}} araw",
+    "low": "Paubos na",
+    "onShoppingList": "Nasa listahan ng pamimili",
+    "reportLow": "Paubos na",
+    "refillCount": "Bagong bilang",
+    "refilled": "Napunan na",
+    "stop": "Itigil ang gamot na ito"
+  },
+  "meals": {
+    "title": "Pagkain at inumin",
+    "subtitle": "Itala ang kinain at ininom",
+    "meal": "Pagkain",
+    "fluid": "Inumin",
+    "what": "Ano ito?",
+    "amount": "Dami (ml)",
+    "log": "I-log",
+    "none": "Wala pang naitala ngayon.",
+    "warningTitle": "Maaaring hindi ito bagay sa diyeta"
+  },
+  "tags": {
+    "sugary": "Matamis / asukal",
+    "salty": "Maalat",
+    "hard": "Matigas / malutong",
+    "fried": "Prito"
+  },
+  "readings": {
+    "title": "Mga sukat pangkalusugan",
+    "subtitle": "Blood pressure, asukal, temperatura, timbang",
+    "kinds": {
+      "bp": "Blood pressure",
+      "sugar": "Asukal sa dugo",
+      "temperature": "Temperatura",
+      "weight": "Timbang"
+    },
+    "systolic": "Itaas na numero (systolic)",
+    "diastolic": "Ibabang numero (diastolic)",
+    "save": "I-save ang sukat",
+    "result": {
+      "ok": "Nasa saklaw ng pamilya.",
+      "low": "Mas mababa sa saklaw ng pamilya — nasabihan na ang pamilya.",
+      "high": "Mas mataas sa saklaw ng pamilya — nasabihan na ang pamilya."
+    },
+    "status": {
+      "ok": "Nasa saklaw",
+      "low": "Mababa",
+      "high": "Mataas"
+    },
+    "trend": "Takbo",
+    "none": "Wala pang sukat.",
+    "chartLabel_one": "Chart ng {{kind}}, {{count}} sukat",
+    "chartLabel_other": "Chart ng {{kind}}, {{count}} sukat",
+    "limits": "Limitasyon ng alerto",
+    "limitsHint": "Itinakda ng pamilya kasama ang doktor. Kapag lampas sa limitasyon, aalertuhan ang pamilya.",
+    "limitKeys": {
+      "bpSys": "Itaas na numero",
+      "bpDia": "Ibabang numero",
+      "sugar": "Asukal sa dugo",
+      "temperature": "Temperatura",
+      "weight": "Timbang"
+    },
+    "min": "Pinakamababa",
+    "max": "Pinakamataas",
+    "saveLimits": "I-save ang limitasyon",
+    "limitsSaved": "Na-save ang limitasyon"
+  },
+  "appointments": {
+    "title": "Mga appointment",
+    "none": "Walang paparating na appointment.",
+    "add": "Magdagdag ng appointment",
+    "places": {
+      "polyclinic": "Polyclinic",
+      "hospital": "Ospital",
+      "gp": "GP clinic"
+    },
+    "clinic": "Pangalan ng klinika o ospital",
+    "date": "Petsa (YYYY-MM-DD)",
+    "time": "Oras (HH:mm)",
+    "transport": "Sasakyan",
+    "transportHint": "hal. taxi mula sa void deck, dalhin ang wheelchair",
+    "extra": "Iba pang dadalhin",
+    "bring": "Dalhin",
+    "items": {
+      "nric": "NRIC",
+      "apptCard": "Appointment card / sulat",
+      "medList": "Listahan ng gamot"
+    },
+    "attended": "Tapos na — nakapunta"
+  },
+  "routines": {
+    "title": "Mga routine sa pag-aalaga",
+    "subtitle": "Paliligo, banyo, paglalakad, ehersisyo",
+    "none": "Wala pang routine.",
+    "add": "Magdagdag ng routine",
+    "templates": "Pumili ng template",
+    "kinds": {
+      "bathing": "Tulong sa paliligo",
+      "toileting": "Tulong sa banyo",
+      "walk": "Lakad / ehersisyo",
+      "physio": "Physio exercises"
+    },
+    "steps": {
+      "bathing": {
+        "mat": "Ilagay ang non-slip na banig",
+        "water": "Siguraduhing maligamgam ang tubig, hindi mainit",
+        "seat": "Gamitin ang upuan sa shower, manatili sa tabi",
+        "dry": "Patuyuin nang mabuti, lalo na sa pagitan ng mga daliri sa paa"
+      },
+      "toileting": {
+        "walk": "Maglakad nang sabay, dahan-dahan",
+        "rail": "Humawak sa grab rail",
+        "wash": "Tulungang maghugas ng kamay"
+      },
+      "walk": {
+        "shoes": "Isuot ang maayos na sapatos",
+        "aid": "Dalhin ang gamit sa paglalakad",
+        "slow": "Dahan-dahan lang, magpahinga kapag pagod",
+        "water": "Magdala ng tubig"
+      },
+      "physio": {
+        "photo": "Sundin ang litratong gabay",
+        "reps": "Gawin ang bilang na itinakda ng physio",
+        "stop": "Huminto kung may sakit"
+      }
+    },
+    "note": "Mga tala",
+    "photo": "Litratong gabay",
+    "anytime": "Anumang oras",
+    "inTasks": "Nasa pang-araw-araw na gawain",
+    "markDone": "Tapos na ngayon",
+    "doneToday": "Tapos na ngayon",
+    "taskTitle": "{{routine}} para kay {{name}}"
+  },
+  "wellbeing": {
+    "title": "Kumusta ngayon?",
+    "mood": "Mood",
+    "sleep": "Tulog",
+    "appetite": "Gana sa pagkain",
+    "levels": {
+      "1": "Hindi maganda",
+      "2": "Okay lang",
+      "3": "Maganda"
+    },
+    "incident": "May nangyari ba?",
+    "incidents": {
+      "fall": "Nahulog / natumba",
+      "dizziness": "Nahilo",
+      "other": "Iba pa"
+    },
+    "note": "Ano ang nangyari",
+    "report": "Sabihan ang pamilya",
+    "reported": "Nasabihan na ang pamilya"
+  },
+  "help": {
+    "button": "Kailangan ng tulong ngayon",
+    "hint": "Aalertuhan ang buong pamilya",
+    "sent": "Naalertuhan ang pamilya.",
+    "ambulanceHint": "Kung emergency (hirap huminga, masakit ang dibdib, hindi magising, malubhang pagkahulog), tumawag na agad ng ambulansya.",
+    "call995": "Tumawag sa ambulansya 995"
+  },
+  "photo": {
+    "choose": "Pumili ng litrato",
+    "take": "Kumuha ng litrato",
+    "remove": "Alisin",
+    "preview": "Litrato"
+  },
+  "alerts": {
+    "missedDose": "{{name}}: {{medicine}} nang {{time}} ay hindi namarkahang naibigay",
+    "needsHelp": "Si {{name}} ay kailangan ng tulong ngayon ({{who}})",
+    "reading": {
+      "low": "{{name}}: mas mababa sa limitasyon ang {{kind}}",
+      "high": "{{name}}: mas mataas sa limitasyon ang {{kind}}"
+    },
+    "incident": {
+      "fall": "Nahulog si {{name}}",
+      "dizziness": "Nahilo si {{name}}",
+      "other": "May nangyari kay {{name}}"
+    }
+  },
+  "errors": {
+    "denied": "Wala kang pahintulot na gawin ito.",
+    "notFound": "Hindi nahanap.",
+    "invalid": "Pakisuri ito.",
+    "name": "Pakilagay ang pangalan.",
+    "phone": "Pakilagay ang tamang numero ng telepono.",
+    "range": "Hindi dapat mas mataas ang pinakamababa kaysa sa pinakamataas.",
+    "dose": "Pakilagay ang dose.",
+    "times": "Pumili ng kahit isang oras.",
+    "time": "Dapat ganito ang oras: 08:00.",
+    "stock": "Pakilagay ang buong numero.",
+    "amount": "Pakilagay kung gaano karami (ml).",
+    "text": "Pakilarawan ito.",
+    "reading": "Mukhang mali ang numero. Pakisuri.",
+    "clinic": "Pakilagay ang pangalan ng klinika.",
+    "date": "Pakilagay ang tamang petsa at oras.",
+    "wellbeing": "Pindutin muna ang isang mukha.",
+    "tooLong": "Masyadong mahaba.",
+    "alreadyRequested": "Nasa listahan ng pamimili na."
+  }
+}

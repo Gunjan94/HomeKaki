@@ -1,1 +1,410 @@
-{}
+{
+  "title": "Perayaan & adat",
+  "intro": {
+    "title": "Setiap isi rumah berbeza",
+    "body": "Pek ini ialah cadangan berdasarkan adat yang biasa di Singapura. Tiada yang wajib — hidupkan atau matikan pek dan item, ubah perkataan dan masa, dan campurkan pek mengikut cara keluarga anda menyambut perayaan."
+  },
+  "readOnly": "Hanya pemilik atau majikan bersama boleh mengubah tetapan ini. Tanya mereka jika ada yang perlu diubah.",
+  "packsHeader": "Pek budaya",
+  "upcomingHeader": "Perayaan akan datang",
+  "noUpcoming": "Tiada perayaan akan datang untuk pek yang dihidupkan.",
+  "noPacks": "Belum ada pek dihidupkan.",
+  "status": {
+    "on": "Hidup",
+    "off": "Mati",
+    "edited": "Diubah",
+    "added": "Ditambah",
+    "approximate": "Anggaran"
+  },
+  "packs": {
+    "chinese": {
+      "name": "Cina",
+      "description": "Tahun Baru Cina, Qing Ming, Pertengahan Musim Luruh dan lain-lain, serta hari 1 dan 15 kalendar lunar dan penjagaan altar."
+    },
+    "malayMuslim": {
+      "name": "Melayu / Islam",
+      "description": "Ramadan, Hari Raya Puasa dan Haji, dapur halal dan penjagaan bilik solat."
+    },
+    "indianHindu": {
+      "name": "India / Hindu",
+      "description": "Deepavali, Pongal, Thaipusam, Navratri, hari vegetarian dan penjagaan bilik sembahyang."
+    },
+    "christian": {
+      "name": "Kristian",
+      "description": "Persiapan Jumaat Agung, Easter dan Krismas."
+    }
+  },
+  "pack": {
+    "notFound": "Pek ini tidak wujud.",
+    "isOn": "Dihidupkan untuk isi rumah anda",
+    "isOff": "Dimatikan untuk isi rumah anda",
+    "turnOn": "Hidupkan pek",
+    "turnOff": "Matikan pek",
+    "festivalItems": "Peringatan perayaan",
+    "standingItems": "Tugas tetap",
+    "rules": "Panduan rumah"
+  },
+  "kinds": {
+    "task": "Tugas",
+    "shopping": "Membeli-belah",
+    "info": "Peringatan",
+    "rule": "Panduan"
+  },
+  "timing": {
+    "onTheDay": "Pada hari itu",
+    "dayBefore": "1 hari sebelum",
+    "daysBefore": "{{days}} hari sebelum",
+    "during": "Setiap hari semasa",
+    "weekly": "Setiap minggu"
+  },
+  "item": {
+    "edit": "Ubah",
+    "switchOn": "Hidupkan",
+    "switchOff": "Matikan",
+    "addTask": "Tambah ke tugas",
+    "added": "Ditambah ke tugas",
+    "notAdded": "Tugas ini tidak dapat ditambah. Cuba lagi nanti.",
+    "titleLabel": "Perkataan",
+    "titleHint": "Biarkan kosong untuk guna perkataan pek",
+    "daysBeforeLabel": "Hari sebelum perayaan",
+    "save": "Simpan",
+    "cancel": "Batal",
+    "reset": "Guna asal pek",
+    "errors": {
+      "tooLong": "Kurang daripada 80 huruf.",
+      "range": "Masukkan nombor bulat dari 0 hingga 60."
+    }
+  },
+  "festival": {
+    "notFound": "Perayaan tidak dijumpai.",
+    "whatHappens": "Apa yang berlaku",
+    "prep": "Senarai persiapan",
+    "approximate": "Tarikh ini anggaran (bergantung pada melihat bulan atau almanak). Sila sahkan menjelang hari itu.",
+    "until": "hingga {{date}}",
+    "packOff": "Pek ini dimatikan untuk isi rumah anda, jadi tiada cadangan akan diberi.",
+    "noItems": "Tiada item persiapan untuk perayaan ini.",
+    "over": "Perayaan ini sudah berlalu.",
+    "accept": "Tambah persiapan ke tugas & membeli-belah",
+    "acceptDone": "{{tasks}} tugas dan {{shopping}} barang membeli-belah ditambah.",
+    "acceptNothing": "Semua yang dihidupkan di sini sudah ditambah.",
+    "acceptFailed": "Ada item tidak dapat ditambah. Cuba lagi nanti.",
+    "due": "{{date}}"
+  },
+  "today": {
+    "isToday": "Hari ini {{name}}",
+    "upcoming": "Akan datang: {{name}} {{when}}",
+    "prepFor": "Persiapan untuk {{name}} · {{when}}",
+    "inDays": "dalam {{days}} hari",
+    "tomorrow": "esok",
+    "dayOf": "hari ini"
+  },
+  "festivals": {
+    "cnyEve": {
+      "name": "Malam Tahun Baru Cina",
+      "about": "Keluarga berkumpul untuk makan malam reunion. Rumah biasanya dibersihkan sepenuhnya sebelum hari ini."
+    },
+    "cnyDay1": {
+      "name": "Tahun Baru Cina · Hari 1",
+      "about": "Keluarga melawat saudara-mara, bertukar limau mandarin dan memberi ang pao. Ramai tidak menyapu supaya tuah tidak tersapu."
+    },
+    "cnyDay2": {
+      "name": "Tahun Baru Cina · Hari 2",
+      "about": "Lebih banyak lawatan — anak perempuan yang berkahwin sering melawat ibu bapa. Ramai keluarga masih tidak menyapu."
+    },
+    "chapGohMei": {
+      "name": "Chap Goh Mei",
+      "about": "Hari ke-15 dan terakhir musim Tahun Baru, disambut dengan makan malam keluarga dan tanglung."
+    },
+    "qingMing": {
+      "name": "Qing Ming",
+      "about": "Perayaan membersihkan kubur. Keluarga melawat kubur atau kolumbarium nenek moyang dengan makanan dan persembahan."
+    },
+    "duanwu": {
+      "name": "Perayaan Dumpling (Duanwu)",
+      "about": "Hari ke-5 bulan lunar ke-5. Keluarga membuat atau membeli dumpling beras (bak chang)."
+    },
+    "hungryGhost": {
+      "name": "Bulan Hantu Lapar",
+      "about": "Bulan lunar ke-7, apabila roh dipercayai berkeliaran. Akan ada persembahan di tepi jalan dan pertunjukan getai; sesetengah keluarga mengelak acara besar."
+    },
+    "midAutumn": {
+      "name": "Perayaan Pertengahan Musim Luruh",
+      "about": "Kek bulan, tanglung dan melihat bulan pada hari ke-15 bulan lunar ke-8."
+    },
+    "dongzhi": {
+      "name": "Solstis Musim Sejuk (Dongzhi)",
+      "about": "Keluarga berkumpul makan tang yuan (bebola pulut), lambang kebersamaan."
+    },
+    "lunarFirst": {
+      "name": "Hari pertama lunar",
+      "about": "Hari pertama bulan lunar. Sesetengah keluarga makan vegetarian dan bersembahyang di altar rumah."
+    },
+    "lunarFifteenth": {
+      "name": "Hari ke-15 lunar",
+      "about": "Hari bulan purnama dalam bulan lunar. Sesetengah keluarga makan vegetarian dan bersembahyang di altar rumah."
+    },
+    "ramadan": {
+      "name": "Ramadan",
+      "about": "Bulan berpuasa. Orang Islam berpuasa dari subuh hingga matahari terbenam, makan sahur sebelum subuh dan berbuka (iftar) ketika matahari terbenam."
+    },
+    "hariRayaPuasa": {
+      "name": "Hari Raya Puasa",
+      "about": "Meraikan berakhirnya Ramadan. Keluarga bermaaf-maafan, memakai pakaian baharu dan menyambut tetamu di rumah terbuka."
+    },
+    "hariRayaHaji": {
+      "name": "Hari Raya Haji",
+      "about": "Hari Raya Korban, dengan solat di masjid, korban dan makan bersama keluarga."
+    },
+    "deepavali": {
+      "name": "Deepavali",
+      "about": "Pesta Cahaya. Rumah dibersihkan dan dihias dengan kolam dan pelita minyak, dan manisan dikongsi dengan tetamu."
+    },
+    "pongal": {
+      "name": "Pongal",
+      "about": "Perayaan menuai orang Tamil. Nasi pongal manis dimasak hingga melimpah — tanda kemewahan."
+    },
+    "thaipusam": {
+      "name": "Thaipusam",
+      "about": "Para penganut menunaikan nazar dalam perarakan antara kuil. Ramai berpuasa dan makan vegetarian terlebih dahulu."
+    },
+    "navratri": {
+      "name": "Navratri",
+      "about": "Sembilan malam memuliakan dewi, dengan sembahyang petang dan selalunya makanan vegetarian."
+    },
+    "goodFriday": {
+      "name": "Jumaat Agung",
+      "about": "Mengenang penyaliban Yesus. Ramai ke gereja; sesetengah berpuasa atau mengelak daging."
+    },
+    "easter": {
+      "name": "Ahad Easter",
+      "about": "Meraikan kebangkitan Yesus, dengan kebaktian gereja dan makan bersama keluarga."
+    },
+    "christmas": {
+      "name": "Krismas",
+      "about": "Meraikan kelahiran Yesus, dengan gereja, hiasan, hadiah dan makan malam keluarga."
+    }
+  },
+  "items": {
+    "cn-spring-clean": {
+      "title": "Bersihkan rumah sepenuhnya sebelum Malam Tahun Baru",
+      "steps": {
+        "1": "Kemas dan buang barang lama",
+        "2": "Lap tingkap, kipas dan jeriji",
+        "3": "Cuci langsir dan cadar",
+        "4": "Bersihkan habuk altar perlahan-lahan — tanya sebelum mengalih apa-apa"
+      }
+    },
+    "cn-goodies": {
+      "title": "Kuih Tahun Baru Cina (tart nanas, kuih kapit, bak kwa)"
+    },
+    "cn-mandarins": {
+      "title": "Limau mandarin",
+      "quantity": "2 kotak"
+    },
+    "cn-ang-pao": {
+      "title": "Sediakan sampul ang pao dengan wang kertas baharu"
+    },
+    "cn-reunion-shopping": {
+      "title": "Barang dapur untuk makan malam reunion"
+    },
+    "cn-reunion-dinner": {
+      "title": "Masak makan malam reunion",
+      "steps": {
+        "1": "Sahkan menu dan bilangan tetamu",
+        "2": "Mulakan sup yang lama dimasak lebih awal",
+        "3": "Susun meja sebelum keluarga tiba"
+      }
+    },
+    "cn-brooms-away": {
+      "title": "Simpan penyapu dan penyodok sebelum tengah malam"
+    },
+    "cn-no-sweep": {
+      "title": "Jangan menyapu atau buang sampah hari ini"
+    },
+    "cn-visitors": {
+      "title": "Sambut tetamu Tahun Baru",
+      "steps": {
+        "1": "Isi semula dulang snek dan minuman",
+        "2": "Sediakan semangkuk limau mandarin",
+        "3": "Cuci cawan bila tetamu pulang — jangan menyapu"
+      }
+    },
+    "cn-chap-goh-mei": {
+      "title": "Makan malam keluarga Chap Goh Mei"
+    },
+    "cn-qing-ming": {
+      "title": "Sediakan makanan dan persembahan untuk lawatan Qing Ming"
+    },
+    "cn-ghost-etiquette": {
+      "title": "Bulan Hantu Lapar: hormati persembahan di tepi jalan",
+      "steps": {
+        "1": "Jangan pijak, alih atau ambil persembahan di tepi jalan",
+        "2": "Tanya sebelum menyidai baju di luar waktu malam",
+        "3": "Biarkan kerusi barisan depan di pertunjukan getai kosong"
+      }
+    },
+    "cn-dumpling-ingredients": {
+      "title": "Bahan dumpling beras (beras pulut, daun buluh)"
+    },
+    "cn-dumplings": {
+      "title": "Bantu membungkus dumpling beras (bak chang)"
+    },
+    "cn-mooncakes": {
+      "title": "Kek bulan"
+    },
+    "cn-lanterns": {
+      "title": "Sediakan tanglung, teh dan kek bulan untuk melihat bulan"
+    },
+    "cn-tangyuan-ingredients": {
+      "title": "Tepung pulut dan gula batu untuk tang yuan"
+    },
+    "cn-tangyuan": {
+      "title": "Buat tang yuan untuk Dongzhi"
+    },
+    "cn-vegetarian": {
+      "title": "Sesetengah ahli keluarga makan vegetarian hari ini — semak sebelum masak daging"
+    },
+    "cn-altar": {
+      "title": "Penjagaan altar: colok, buah segar dan bunga",
+      "steps": {
+        "1": "Lap meja altar perlahan-lahan",
+        "2": "Tukar buah dan bunga",
+        "3": "Kosongkan abu colok hanya bila sudah sejuk",
+        "4": "Jangan alih patung atau papan nenek moyang tanpa bertanya"
+      }
+    },
+    "cn-incense-safety": {
+      "title": "Jangan tinggalkan colok atau kertas sembahyang yang sedang terbakar tanpa pengawasan"
+    },
+    "mm-fasting": {
+      "title": "Ramadan: ahli keluarga mungkin berpuasa dari subuh hingga maghrib"
+    },
+    "mm-sahur": {
+      "title": "Sediakan sahur sebelum subuh"
+    },
+    "mm-iftar": {
+      "title": "Sediakan juadah berbuka ketika maghrib (kira-kira 7 malam)"
+    },
+    "mm-dates": {
+      "title": "Kurma untuk berbuka",
+      "quantity": "1 kotak"
+    },
+    "mm-raya-clean": {
+      "title": "Bersihkan dan hias rumah untuk Hari Raya",
+      "steps": {
+        "1": "Cuci langsir dan sarung kusyen",
+        "2": "Bersihkan ruang tamu untuk tetamu",
+        "3": "Pasang hiasan dan lampu pelita"
+      }
+    },
+    "mm-raya-kuih": {
+      "title": "Kuih raya dan ketupat"
+    },
+    "mm-open-house": {
+      "title": "Rumah terbuka Hari Raya",
+      "steps": {
+        "1": "Sediakan makanan, minuman dan kuih",
+        "2": "Guna peralatan hidangan halal sahaja",
+        "3": "Sediakan sampul hijau (duit raya) jika keluarga mahu"
+      }
+    },
+    "mm-raya-haji": {
+      "title": "Sediakan hidangan keluarga Hari Raya Haji"
+    },
+    "mm-halal-kitchen": {
+      "title": "Peraturan dapur halal",
+      "steps": {
+        "1": "Asingkan periuk, perkakas dan papan pemotong untuk makanan halal",
+        "2": "Jangan sekali-kali guna untuk babi atau alkohol",
+        "3": "Cuci barang halal secara berasingan",
+        "4": "Semak bungkusan untuk logo halal"
+      }
+    },
+    "mm-prayer-room": {
+      "title": "Penjagaan bilik solat",
+      "steps": {
+        "1": "Sedut habuk dan kemaskan bilik solat",
+        "2": "Lipat sejadah dengan kemas; jangan pijak dengan kasut",
+        "3": "Simpan Al-Quran di rak yang tinggi dan bersih"
+      }
+    },
+    "ih-pongal-ingredients": {
+      "title": "Bahan pongal (beras, gula kabung, susu, tebu)"
+    },
+    "ih-pongal": {
+      "title": "Masak pongal manis dan biarkan melimpah"
+    },
+    "ih-thaipusam": {
+      "title": "Thaipusam: keluarga mungkin berpuasa atau ke perarakan — rancang hidangan vegetarian yang mudah"
+    },
+    "ih-navratri-prep": {
+      "title": "Bersihkan tempat sembahyang dan susun bunga untuk Navratri"
+    },
+    "ih-navratri": {
+      "title": "Navratri: makanan vegetarian; keluarga mungkin bersembahyang setiap petang"
+    },
+    "ih-deepavali-clean": {
+      "title": "Bersihkan rumah sepenuhnya sebelum Deepavali",
+      "steps": {
+        "1": "Bersihkan setiap bilik, termasuk sudut dan kipas",
+        "2": "Cuci langsir dan pelapik lantai",
+        "3": "Bersihkan bilik sembahyang dan pelita tembaga"
+      }
+    },
+    "ih-oil-lamps": {
+      "title": "Pelita minyak (diya) dan minyak pelita",
+      "quantity": "12 pelita"
+    },
+    "ih-sweets": {
+      "title": "Manisan Deepavali dan murukku untuk tetamu"
+    },
+    "ih-kolam": {
+      "title": "Lukis kolam di pintu masuk",
+      "steps": {
+        "1": "Sapu dan keringkan lantai pintu masuk",
+        "2": "Lukis garis kasar dengan tepung beras atau kapur",
+        "3": "Isi dengan serbuk berwarna"
+      }
+    },
+    "ih-lamps-lit": {
+      "title": "Nyalakan pelita minyak waktu senja"
+    },
+    "ih-vegetarian-days": {
+      "title": "Hari vegetarian: tanya keluarga hari mana tidak masak daging"
+    },
+    "ih-no-beef": {
+      "title": "Tiada daging lembu di dapur — semak label pada pati dan makanan sedia"
+    },
+    "ih-prayer-room": {
+      "title": "Penjagaan bilik sembahyang",
+      "steps": {
+        "1": "Lap altar dan bersihkan pemegang pelita",
+        "2": "Tukar bunga",
+        "3": "Tanya sebelum menyentuh gambar dewa-dewi"
+      }
+    },
+    "ch-good-friday": {
+      "title": "Jumaat Agung: keluarga mungkin ke gereja; sesetengah mengelak daging hari ini"
+    },
+    "ch-easter-eggs": {
+      "title": "Telur Easter dan manisan"
+    },
+    "ch-easter-lunch": {
+      "title": "Sediakan makan tengah hari Easter"
+    },
+    "ch-tree": {
+      "title": "Pasang pokok Krismas dan hiasan"
+    },
+    "ch-dinner-shopping": {
+      "title": "Barang dapur untuk makan malam Krismas"
+    },
+    "ch-christmas-eve": {
+      "title": "Sediakan makan malam Malam Krismas",
+      "steps": {
+        "1": "Sahkan menu dan bilangan tetamu",
+        "2": "Perap daging pada malam sebelumnya",
+        "3": "Susun meja sebelum tetamu tiba"
+      }
+    }
+  }
+}
