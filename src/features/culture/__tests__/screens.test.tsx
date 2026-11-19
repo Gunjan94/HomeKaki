@@ -194,12 +194,14 @@ describe('generated text language', () => {
     expect(creator.mock.calls[0][0]).toMatchObject({ title: '冬至煮汤圆', lang: 'zh-Hans' });
   });
 
-  it('falls back to English for languages without culture translations yet', async () => {
+  it('writes generated tasks in the reader\'s language when the culture pack is translated (Tamil)', async () => {
     const creator = jest.fn((_d: TaskDraft) => 'task_1');
     registerTaskCreator(creator);
     initI18n('ta');
     await renderScreen(<FestivalScreen occurrenceId="dongzhi-2026-12-22" />);
     await fireEvent.press(screen.getByTestId('festival-accept'));
-    expect(creator.mock.calls[0][0]).toMatchObject({ title: 'Make tang yuan for Dongzhi', lang: 'en' });
+    const draft = creator.mock.calls[0][0];
+    expect(draft.lang).toBe('ta');
+    expect(draft.title).not.toBe('Make tang yuan for Dongzhi');
   });
 });
