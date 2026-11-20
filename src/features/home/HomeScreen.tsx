@@ -8,7 +8,7 @@ import { JourneyTarget } from '@/core/journey/JourneyTarget';
 import { useCurrentMember, useSession } from '@/core/session/session-store';
 import { colors, spacing } from '@/core/theme/tokens';
 import { useAllTodayItems } from '@/core/today/registry';
-import { AppText, Avatar, Card, EmptyState, Icon, NeedsYouCard, ProgressRing, Screen, SectionHeader } from '@/core/ui';
+import { AppText, Avatar, Card, EmptyState, Icon, ListGroup, ListRow, NeedsYouCard, ProgressRing, Screen, SectionHeader } from '@/core/ui';
 import { dayPart, longDate, shortName } from './greeting';
 
 const MAX_NEEDS = 3;
@@ -74,6 +74,9 @@ export function HomeScreen() {
 
       <View style={styles.section}>
         <SectionHeader title={t('ui.careToday')} icon="heart" actionLabel={t('ui.open')} onAction={() => router.push('/care' as never)} />
+        <ListGroup>
+          <ListRow icon="heart" tone="plum" title={t('tabs.care')} onPress={() => router.push('/care' as never)} testID="home-care" />
+        </ListGroup>
       </View>
     </Screen>
   );
