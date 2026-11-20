@@ -181,7 +181,7 @@
     },
     "language": {
       "title": "Wika mo, binabasa nang malakas",
-      "body": "Isinasalin para sa iyo ang mga mensahe ng pamilya. Pindutin ang 🔊 para marinig ang anumang teksto."
+      "body": "Isinasalin para sa iyo ang mga mensahe ng pamilya. Pindutin ang speaker button para marinig ang anumang teksto."
     },
     "rest": {
       "title": "Ang araw ng pahinga mo",
@@ -222,5 +222,45 @@
     "exportLeaveHint": "Ibahagi sa kanya ang mga talaan ng araw ng pahinga at leave kapag aalis na siya.",
     "notFound": "Wala na ang miyembrong ito sa sambahayan.",
     "exportFailed": "Hindi ma-export. Pakisubukang muli."
+  },
+  "home": {
+    "cantCount": "{{count}} hindi magagawa",
+    "seeAll": "Tingnan lahat",
+    "more": "{{count}} pa",
+    "caughtUp": "Tapos na ang lahat",
+    "caughtUpBody": "Sasabihan ka namin kapag may kailangan sa iyo.",
+    "careAlert_one": "{{count}} ang kailangang tingnan",
+    "careAlert_other": "{{count}} ang kailangang tingnan",
+    "careDone": "Tapos na lahat ngayong araw",
+    "careIdle": "Walang nakaiskedyul",
+    "careNextAt": "{{time}} · {{title}}"
+  },
+  "hub": {
+    "noHousehold": "Wala pang household",
+    "noHouseholdBody": "Gumawa ng isa para maimbitahan ang iyong helper at pamilya.",
+    "people": "Mga tao",
+    "peopleCount": "{{members}} + {{invited}} inimbitahan",
+    "invite": "Mag-imbita",
+    "you": "Ikaw",
+    "inviteSub": "{{role}} · mag-e-expire sa {{date}}",
+    "pending": "Naghihintay",
+    "restReview": "{{day}} · {{count}} na susuriin",
+    "restSub": "Day off: {{day}}",
+    "moneyPending": "{{balance}} · {{count}} na aaprubahan",
+    "moneySub": "{{balance}} sa wallet",
+    "requestsSub": "Mga tanong at hiling ng iyong helper",
+    "pantrySub": "Mga paubos na sa bahay",
+    "cultureSub": "Mga pista, pagkain at kaugalian",
+    "settingsSub": "Wika, malaking teksto, abiso",
+    "privacy": "Privacy",
+    "privacySub": "Ano ang nakikita ng bawat isa",
+    "helpSub": "999 · 995 · MOM · embahada"
+  },
+  "me": {
+    "nextRest": "Susunod na day off",
+    "noRest": "Wala pang nakatakdang day off",
+    "waiting": "Naghihintay ng sagot",
+    "help": "Mga numero ng tulong",
+    "privacySub": "Walang pagsubaybay sa lokasyon. Walang lihim na pagmamanman."
   }
 }

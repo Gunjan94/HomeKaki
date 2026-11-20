@@ -181,7 +181,7 @@
     },
     "language": {
       "title": "Your language, read aloud",
-      "body": "Messages from the family are translated for you. Tap 🔊 to hear any text read aloud."
+      "body": "Messages from the family are translated for you. Tap the speaker button to hear any text read aloud."
     },
     "rest": {
       "title": "Your rest day",
@@ -222,5 +222,45 @@
     "exportLeaveHint": "Share her rest-day and leave records with her when she leaves.",
     "notFound": "This member is no longer in the household.",
     "exportFailed": "Could not export. Please try again."
+  },
+  "home": {
+    "cantCount": "{{count}} can't do",
+    "seeAll": "See all",
+    "more": "{{count}} more",
+    "caughtUp": "You're all caught up",
+    "caughtUpBody": "We'll let you know when something needs you.",
+    "careAlert_one": "{{count}} needs attention",
+    "careAlert_other": "{{count}} need attention",
+    "careDone": "All done today",
+    "careIdle": "Nothing scheduled",
+    "careNextAt": "{{time}} · {{title}}"
+  },
+  "hub": {
+    "noHousehold": "No household yet",
+    "noHouseholdBody": "Create one to invite your helper and family.",
+    "people": "People",
+    "peopleCount": "{{members}} + {{invited}} invited",
+    "invite": "Invite",
+    "you": "You",
+    "inviteSub": "{{role}} · expires {{date}}",
+    "pending": "Pending",
+    "restReview": "{{day}} · {{count}} to review",
+    "restSub": "Rest day: {{day}}",
+    "moneyPending": "{{balance}} · {{count}} to approve",
+    "moneySub": "{{balance}} in wallet",
+    "requestsSub": "Questions and requests from your helper",
+    "pantrySub": "What's running low at home",
+    "cultureSub": "Festivals, food and customs",
+    "settingsSub": "Language, large text, notifications",
+    "privacy": "Privacy",
+    "privacySub": "What each person can see",
+    "helpSub": "999 · 995 · MOM · embassy"
+  },
+  "me": {
+    "nextRest": "Next rest day",
+    "noRest": "No rest day set yet",
+    "waiting": "Waiting for reply",
+    "help": "Help numbers",
+    "privacySub": "No location tracking. No hidden monitoring."
   }
 }

@@ -181,7 +181,7 @@
     },
     "language": {
       "title": "Bahasa anda, dibaca dengan kuat",
-      "body": "Mesej daripada keluarga diterjemah untuk anda. Tekan 🔊 untuk dengar mana-mana teks dibaca."
+      "body": "Mesej daripada keluarga diterjemah untuk anda. Tekan butang pembesar suara untuk dengar mana-mana teks dibaca."
     },
     "rest": {
       "title": "Hari rehat anda",
@@ -222,5 +222,45 @@
     "exportLeaveHint": "Kongsi rekod hari rehat dan cutinya dengannya apabila dia berhenti.",
     "notFound": "Ahli ini tiada lagi dalam isi rumah.",
     "exportFailed": "Tidak dapat dieksport. Sila cuba lagi."
+  },
+  "home": {
+    "cantCount": "{{count}} tidak dapat dibuat",
+    "seeAll": "Lihat semua",
+    "more": "{{count}} lagi",
+    "caughtUp": "Semuanya sudah selesai",
+    "caughtUpBody": "Kami akan maklumkan apabila ada perkara yang perlukan anda.",
+    "careAlert_one": "{{count}} perlukan perhatian",
+    "careAlert_other": "{{count}} perlukan perhatian",
+    "careDone": "Semua selesai hari ini",
+    "careIdle": "Tiada jadual",
+    "careNextAt": "{{time}} · {{title}}"
+  },
+  "hub": {
+    "noHousehold": "Belum ada isi rumah",
+    "noHouseholdBody": "Cipta satu untuk menjemput pembantu dan keluarga anda.",
+    "people": "Ahli",
+    "peopleCount": "{{members}} + {{invited}} dijemput",
+    "invite": "Jemput",
+    "you": "Anda",
+    "inviteSub": "{{role}} · tamat {{date}}",
+    "pending": "Menunggu",
+    "restReview": "{{day}} · {{count}} untuk disemak",
+    "restSub": "Hari rehat: {{day}}",
+    "moneyPending": "{{balance}} · {{count}} untuk diluluskan",
+    "moneySub": "{{balance}} dalam dompet",
+    "requestsSub": "Soalan dan permintaan daripada pembantu anda",
+    "pantrySub": "Barang di rumah yang hampir habis",
+    "cultureSub": "Perayaan, makanan dan adat",
+    "settingsSub": "Bahasa, teks besar, pemberitahuan",
+    "privacy": "Privasi",
+    "privacySub": "Apa yang boleh dilihat oleh setiap orang",
+    "helpSub": "999 · 995 · MOM · kedutaan"
+  },
+  "me": {
+    "nextRest": "Hari rehat seterusnya",
+    "noRest": "Hari rehat belum ditetapkan",
+    "waiting": "Menunggu jawapan",
+    "help": "Nombor bantuan",
+    "privacySub": "Tiada penjejakan lokasi. Tiada pemantauan tersembunyi."
   }
 }

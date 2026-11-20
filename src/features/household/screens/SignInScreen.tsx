@@ -1,11 +1,12 @@
 import { router, useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
+import { StyleSheet, View } from 'react-native';
 
 import { i18n, useT } from '@/core/i18n';
 import { isLanguageCode } from '@/core/i18n/languages';
 import { useSession } from '@/core/session/session-store';
-import { colors } from '@/core/theme/tokens';
-import { AppText, Button, Card, Screen, SectionHeader, TextField } from '@/core/ui';
+import { colors, semantic, spacing } from '@/core/theme/tokens';
+import { AppText, Button, Card, Icon, Screen, SectionHeader, TextField } from '@/core/ui';
 import { NavTitle } from '../components/NavTitle';
 import { isWellFormedCode } from '../domain/invite';
 import { DEMO_OTP, memberByPhone, useHouseholdStore, type SignInMethod } from '../store';
@@ -69,38 +70,48 @@ export function SignInScreen() {
   const errorFor = (field: 'phone' | 'otp' | 'code') => (error?.field === field ? error.message : undefined);
 
   return (
-    <Screen title={t('signIn.title')} testID="sign-in-screen">
+    <Screen back title={t('signIn.title')} testID="sign-in-screen">
       <NavTitle title={t('signIn.title')} />
-      <Card tone="warning">
-        <AppText variant="caption" testID="sign-in-demo-note">{t('signIn.demoNote')}</AppText>
+      <Card tone="warning" style={styles.note}>
+        <Icon name="info" size={20} color={semantic.warning.text} />
+        <AppText variant="subhead" color={semantic.warning.text} style={styles.flex} testID="sign-in-demo-note">{t('signIn.demoNote')}</AppText>
       </Card>
 
-      <SectionHeader title={t('signIn.family')} />
-      <Button testID="sign-in-apple" icon="🍎" label={t('signIn.apple')} onPress={() => familySignIn('apple')} />
-      <Button testID="sign-in-google" kind="secondary" icon="🌐" label={t('signIn.google')} onPress={() => familySignIn('google')} />
-      <Button testID="sign-in-email" kind="secondary" icon="✉️" label={t('signIn.email')} onPress={() => familySignIn('email')} />
+      <View style={styles.group}>
+        <SectionHeader title={t('signIn.family')} />
+        <Button testID="sign-in-apple" block size="lg" icon="user" label={t('signIn.apple')} onPress={() => familySignIn('apple')} />
+        <Button testID="sign-in-google" block kind="secondary" icon="globe" label={t('signIn.google')} onPress={() => familySignIn('google')} />
+        <Button testID="sign-in-email" block kind="secondary" icon="send" label={t('signIn.email')} onPress={() => familySignIn('email')} />
+      </View>
 
       <SectionHeader title={t('signIn.helper')} />
-      <Card>
+      <Card style={styles.card}>
         <TextField testID="sign-in-phone" label={t('signIn.phone')} value={phone} onChangeText={setPhone} keyboardType="phone-pad"
           placeholder="+65 8111 2222" error={errorFor('phone')} />
         {otpSent ? (
           <>
             <AppText testID="sign-in-otp-hint" color={colors.info}>{t('signIn.codeSent', { code: DEMO_OTP })}</AppText>
             <TextField testID="sign-in-otp" label={t('signIn.otp')} value={otp} onChangeText={setOtp} keyboardType="number-pad" error={errorFor('otp')} />
-            <Button testID="sign-in-verify" label={t('signIn.verify')} onPress={verifyOtp} />
+            <Button testID="sign-in-verify" block size="lg" icon="check" label={t('signIn.verify')} onPress={verifyOtp} />
           </>
         ) : (
-          <Button testID="sign-in-send-otp" label={t('signIn.sendCode')} icon="📱" onPress={sendOtp} />
+          <Button testID="sign-in-send-otp" block size="lg" kind="secondary" label={t('signIn.sendCode')} icon="phone" onPress={sendOtp} />
         )}
       </Card>
 
       <SectionHeader title={t('signIn.join')} />
-      <Card>
-        <AppText variant="caption" muted>{t('signIn.joinHint')}</AppText>
+      <Card style={styles.card}>
+        <AppText variant="subhead" muted>{t('signIn.joinHint')}</AppText>
         <TextField testID="sign-in-code" label={t('signIn.inviteCode')} value={code} onChangeText={setCode} placeholder="ABCD-2345" error={errorFor('code')} />
-        <Button testID="sign-in-join" icon="🔳" label={t('signIn.joinButton')} onPress={join} />
+        <Button testID="sign-in-join" block size="lg" kind="secondary" icon="link" label={t('signIn.joinButton')} onPress={join} />
       </Card>
     </Screen>
   );
 }
+
+const styles = StyleSheet.create({
+  note: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },
+  group: { gap: spacing.sm },
+  card: { gap: spacing.md },
+  flex: { flex: 1 },
+});

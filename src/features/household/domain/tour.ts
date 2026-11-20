@@ -1,17 +1,21 @@
-/** A6 — helper onboarding tour. Text comes from i18n (`household:tour.<key>.*`); pictures are emoji. */
+import type { Tone } from '@/core/theme/tokens';
+import type { IconName } from '@/core/ui/icons';
+
+/** A6 — helper onboarding tour. Text comes from i18n (`household:tour.<key>.*`). */
 export interface TourStep {
   readonly key: string;
-  readonly picture: string;
+  readonly icon: IconName;
+  readonly tone: Tone;
 }
 
 export const HELPER_TOUR: readonly TourStep[] = [
-  { key: 'welcome', picture: '👋🏠' },
-  { key: 'today', picture: '📋✅' },
-  { key: 'help', picture: '✋🙋' },
-  { key: 'shopping', picture: '🛒🥬' },
-  { key: 'language', picture: '🌏🔊' },
-  { key: 'rest', picture: '🌙😴' },
-  { key: 'notes', picture: '📝🔒' },
+  { key: 'welcome', icon: 'home', tone: 'coral' },
+  { key: 'today', icon: 'check-circle', tone: 'teal' },
+  { key: 'help', icon: 'ask', tone: 'plum' },
+  { key: 'shopping', icon: 'cart', tone: 'amber' },
+  { key: 'language', icon: 'speak', tone: 'sky' },
+  { key: 'rest', icon: 'rest', tone: 'success' },
+  { key: 'notes', icon: 'lock', tone: 'sand' },
 ];
 
 export function nextStep(index: number, total = HELPER_TOUR.length): number | null {

@@ -14,7 +14,8 @@ import type { Role } from '@/core/session/types';
 import { CareScreen } from '@/features/care-hub/CareScreen';
 import { HomeScreen } from '@/features/home/HomeScreen';
 import { ViewerScreen } from '@/features/home/ViewerScreen';
-import { MoreScreen } from '@/features/household/screens/MoreScreen';
+import { HouseholdScreen } from '@/features/household/screens/HouseholdScreen';
+import { MeScreen } from '@/features/household/screens/MeScreen';
 import { ShoppingScreen } from '@/features/shopping/screens/ShoppingScreen';
 import { RequestsScreen } from '@/features/tasks/screens/RequestsScreen';
 import { TasksScreen } from '@/features/tasks/screens/TasksScreen';
@@ -59,11 +60,11 @@ const TAB_SCREENS: Record<TabName, readonly [() => React.JSX.Element | null, str
   index: [TodayScreen, 'today-screen'],
   shopping: [ShoppingScreen, null],
   ask: [RequestsScreen, null],
-  me: [MoreScreen, 'more-screen'],
+  me: [MeScreen, 'me-screen'],
   home: [HomeScreen, 'home-screen'],
   plan: [TasksScreen, null],
   care: [CareScreen, 'care-screen'],
-  household: [MoreScreen, 'more-screen'],
+  household: [HouseholdScreen, 'household-screen'],
   viewer: [ViewerScreen, 'viewer-screen'],
 };
 

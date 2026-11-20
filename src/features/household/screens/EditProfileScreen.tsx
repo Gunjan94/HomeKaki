@@ -19,9 +19,9 @@ export function EditProfileScreen() {
 
   if (!household || !draft || !can(role, 'household.manage')) {
     return (
-      <Screen title={t('profile.edit')}>
+      <Screen back title={t('profile.edit')}>
         <NavTitle title={t('profile.edit')} />
-        <EmptyState icon="🔒" message={t('profile.notAllowed')} />
+        <EmptyState icon="lock" tone="sand" message={t('profile.notAllowed')} />
       </Screen>
     );
   }
@@ -37,7 +37,7 @@ export function EditProfileScreen() {
   };
 
   return (
-    <Screen title={t('profile.edit')} footer={<Button testID="profile-save" label={t('actions.save')} onPress={save} />}>
+    <Screen back title={t('profile.edit')} footer={<Button testID="profile-save" block size="lg" icon="check" label={t('actions.save')} onPress={save} />}>
       <NavTitle title={t('profile.edit')} />
       <ProfileForm value={draft} onChange={setDraft} errors={errors} />
     </Screen>

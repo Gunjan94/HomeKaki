@@ -181,7 +181,7 @@
     },
     "language": {
       "title": "Bahasa Anda, bisa dibacakan",
-      "body": "Pesan dari keluarga diterjemahkan untuk Anda. Ketuk 🔊 untuk mendengar teks dibacakan."
+      "body": "Pesan dari keluarga diterjemahkan untuk Anda. Ketuk tombol speaker untuk mendengar teks dibacakan."
     },
     "rest": {
       "title": "Hari libur Anda",
@@ -222,5 +222,45 @@
     "exportLeaveHint": "Bagikan catatan hari libur dan cutinya saat ia berhenti bekerja.",
     "notFound": "Anggota ini sudah tidak ada di rumah tangga.",
     "exportFailed": "Gagal mengekspor. Silakan coba lagi."
+  },
+  "home": {
+    "cantCount": "{{count}} tidak bisa dikerjakan",
+    "seeAll": "Lihat semua",
+    "more": "{{count}} lagi",
+    "caughtUp": "Semua sudah beres",
+    "caughtUpBody": "Kami akan memberi tahu jika ada yang perlu Anda tangani.",
+    "careAlert_one": "{{count}} perlu perhatian",
+    "careAlert_other": "{{count}} perlu perhatian",
+    "careDone": "Semua selesai hari ini",
+    "careIdle": "Tidak ada jadwal",
+    "careNextAt": "{{time}} · {{title}}"
+  },
+  "hub": {
+    "noHousehold": "Belum ada rumah tangga",
+    "noHouseholdBody": "Buat satu untuk mengundang helper dan keluarga Anda.",
+    "people": "Anggota",
+    "peopleCount": "{{members}} + {{invited}} diundang",
+    "invite": "Undang",
+    "you": "Anda",
+    "inviteSub": "{{role}} · berakhir {{date}}",
+    "pending": "Menunggu",
+    "restReview": "{{day}} · {{count}} perlu ditinjau",
+    "restSub": "Hari libur: {{day}}",
+    "moneyPending": "{{balance}} · {{count}} perlu disetujui",
+    "moneySub": "{{balance}} di dompet",
+    "requestsSub": "Pertanyaan dan permintaan dari helper Anda",
+    "pantrySub": "Barang di rumah yang hampir habis",
+    "cultureSub": "Hari raya, makanan, dan adat",
+    "settingsSub": "Bahasa, teks besar, notifikasi",
+    "privacy": "Privasi",
+    "privacySub": "Apa yang bisa dilihat setiap orang",
+    "helpSub": "999 · 995 · MOM · kedutaan"
+  },
+  "me": {
+    "nextRest": "Hari libur berikutnya",
+    "noRest": "Belum ada hari libur",
+    "waiting": "Menunggu balasan",
+    "help": "Nomor bantuan",
+    "privacySub": "Tidak ada pelacakan lokasi. Tidak ada pengawasan tersembunyi."
   }
 }

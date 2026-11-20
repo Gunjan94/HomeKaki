@@ -1,17 +1,18 @@
 import { useState } from 'react';
-import { View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 
 import { useT } from '@/core/i18n';
 import { can } from '@/core/session/permissions';
 import { useCurrentMember, useCurrentRole, useSession } from '@/core/session/session-store';
 import { spacing } from '@/core/theme/tokens';
-import { AppText, Button, Card, Chip, EmptyState, Row, Screen, TextField } from '@/core/ui';
+import { AppText, Button, Card, Chip, EmptyState, Row, Screen, TextField, type IconName } from '@/core/ui';
 import { NavTitle } from '../components/NavTitle';
 import { QrCodeView } from '../components/QrCodeView';
-import { DEFAULT_AVATAR } from '../domain/profile';
 import { formatCode, inviteDraftSchema, inviteLink, inviteMessage, INVITE_ROLES, type Invite, type InviteRole } from '../domain/invite';
 import { copyText, shareOnWhatsApp, shareText } from '../share';
 import { useHouseholdStore } from '../store';
+
+const ROLE_ICON: Record<InviteRole, IconName> = { coEmployer: 'user', family: 'users', helper: 'heart', viewer: 'smile' };
 
 /** A4 — invite by code, link, QR or WhatsApp with a role picker. */
 export function InviteScreen() {
@@ -28,9 +29,9 @@ export function InviteScreen() {
 
   if (!can(role, 'members.invite') || !me || !household) {
     return (
-      <Screen title={t('invite.title')}>
+      <Screen back title={t('invite.title')}>
         <NavTitle title={t('invite.title')} />
-        <EmptyState icon="🔒" message={t('invite.notAllowed')} />
+        <EmptyState icon="lock" tone="sand" message={t('invite.notAllowed')} />
       </Screen>
     );
   }
@@ -50,44 +51,46 @@ export function InviteScreen() {
     const message = inviteMessage(invite, t('invite.message', { household: household.name }), t('invite.code'));
     const link = inviteLink(invite.code);
     return (
-      <Screen title={t('invite.title')} subtitle={`${invite.displayName} · ${t(`roles.${invite.role}`)}`} testID="invite-result">
+      <Screen back title={t('invite.title')} subtitle={`${invite.displayName} · ${t(`common:roles.${invite.role}`)}`} testID="invite-result">
         <NavTitle title={t('invite.title')} />
-        <Card style={{ alignItems: 'center' }}>
+        <Card style={styles.qr}>
           <QrCodeView value={link} label={t('invite.qrLabel')} />
-          <AppText variant="caption" muted style={{ textAlign: 'center' }}>{t('invite.scan')}</AppText>
+          <AppText variant="subhead" muted style={styles.center}>{t('invite.scan')}</AppText>
           <AppText variant="caption" muted>{t('invite.code')}</AppText>
-          <AppText variant="display" testID="invite-code" selectable accessibilityLabel={invite.code.split('').join(' ')}>
+          <AppText variant="display" tabular testID="invite-code" selectable accessibilityLabel={invite.code.split('').join(' ')}>
             {formatCode(invite.code)}
           </AppText>
           <AppText variant="caption" muted selectable>{link}</AppText>
           <AppText variant="caption" muted>{t('invite.valid')}</AppText>
         </Card>
-        <View style={{ gap: spacing.sm }}>
-          <Button testID="invite-whatsapp" kind="success" icon="💬" label={t('invite.whatsapp')} onPress={() => void shareOnWhatsApp(message)} />
-          <Button testID="invite-share" icon="📤" label={t('invite.share')} onPress={() => void shareText(message, t('invite.title'))} />
+        <View style={styles.actions}>
+          <Button testID="invite-whatsapp" block size="lg" icon="send" label={t('invite.whatsapp')} onPress={() => void shareOnWhatsApp(message)} />
+          <Button testID="invite-share" block kind="secondary" icon="link" label={t('invite.share')} onPress={() => void shareText(message, t('invite.title'))} />
           <Button
             testID="invite-copy"
             kind="secondary"
-            icon="📋"
+            block
+            icon={copied ? 'check' : 'list'}
             label={copied ? t('invite.copied') : t('invite.copy')}
             onPress={() => {
               void copyText(formatCode(invite.code));
               setCopied(true);
             }}
           />
-          <Button kind="ghost" label={t('invite.newInvite')} onPress={() => setInvite(null)} />
+          <Button kind="ghost" block icon="plus" label={t('invite.newInvite')} onPress={() => setInvite(null)} />
         </View>
       </Screen>
     );
   }
 
   return (
-    <Screen title={t('invite.title')} testID="invite-screen" footer={<Button testID="invite-create" label={t('invite.create')} onPress={create} />}>
+    <Screen back title={t('invite.title')} testID="invite-screen"
+      footer={<Button testID="invite-create" block size="lg" icon="send" label={t('invite.create')} onPress={create} />}>
       <NavTitle title={t('invite.title')} />
-      <AppText variant="caption" muted>{t('invite.role')}</AppText>
+      <AppText variant="subhead" weight="semibold" muted>{t('invite.role')}</AppText>
       <Row wrap>
         {INVITE_ROLES.map((r) => (
-          <Chip key={r} testID={`invite-role-${r}`} icon={DEFAULT_AVATAR[r]} label={t(`roles.${r}`)} selected={inviteRole === r} onPress={() => setInviteRole(r)} />
+          <Chip key={r} testID={`invite-role-${r}`} icon={ROLE_ICON[r]} label={t(`common:roles.${r}`)} selected={inviteRole === r} onPress={() => setInviteRole(r)} />
         ))}
       </Row>
       <AppText muted>{t(`invite.roleHint.${inviteRole}`)}</AppText>
@@ -95,3 +98,9 @@ export function InviteScreen() {
     </Screen>
   );
 }
+
+const styles = StyleSheet.create({
+  qr: { alignItems: 'center', gap: spacing.sm },
+  center: { textAlign: 'center' },
+  actions: { gap: spacing.sm },
+});

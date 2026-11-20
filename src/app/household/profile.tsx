@@ -1,1 +1,1 @@
-export { HouseholdScreen as default } from '@/features/household/screens/HouseholdScreen';
+export { HomeProfileScreen as default } from '@/features/household/screens/HomeProfileScreen';
