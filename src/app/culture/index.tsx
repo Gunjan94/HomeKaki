@@ -7,7 +7,7 @@ export default function CultureRoute() {
   const { t } = useT('culture');
   return (
     <>
-      <Stack.Screen options={{ title: t('title') }} />
+      <Stack.Screen options={{ title: t('title'), headerShown: false }} />
       <CultureHomeScreen />
     </>
   );

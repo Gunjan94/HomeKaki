@@ -1,8 +1,10 @@
 import { Stack } from 'expo-router';
 import { useState } from 'react';
+import { StyleSheet, View } from 'react-native';
 
 import { can } from '@/core/session/permissions';
-import { AppText, Button, Card, Chip, Row, Screen, SectionHeader } from '@/core/ui';
+import { colors, ramp, spacing } from '@/core/theme/tokens';
+import { AppText, Button, Card, Chip, IconTile, Screen, SectionHeader, SegmentedControl } from '@/core/ui';
 import type { HalfDay, HalfPart, RestPattern } from '../domain/types';
 import { parsePattern } from '../domain/validation';
 import { RestNotes } from '../components/RestNotes';
@@ -16,26 +18,25 @@ type Mode = RestPattern['kind'];
 function DayChips({ value, onChange, testID }: { value: number; onChange: (d: number) => void; testID: string }) {
   const { t } = useRestFormat();
   return (
-    <Row wrap>
+    <View style={styles.chips}>
       {DAYS.map((d) => (
         <Chip key={d} testID={`${testID}-${d}`} label={t(`weekdays.${d}`)} selected={value === d} onPress={() => onChange(d)} />
       ))}
-    </Row>
+    </View>
   );
 }
 
 function HalfPicker({ label, value, onChange, testID }: { label: string; value: HalfDay; onChange: (h: HalfDay) => void; testID: string }) {
   const { t } = useRestFormat();
   return (
-    <Card>
-      <AppText bold>{label}</AppText>
+    <Card style={styles.half}>
+      <AppText variant="headline">{label}</AppText>
       <DayChips testID={testID} value={value.dayOfWeek} onChange={(dayOfWeek) => onChange({ ...value, dayOfWeek })} />
-      <Row>
-        {(['am', 'pm'] as const satisfies readonly HalfPart[]).map((part) => (
-          <Chip key={part} testID={`${testID}-${part}`} label={t(`settings.${part}`)} selected={value.part === part}
-            onPress={() => onChange({ ...value, part })} />
-        ))}
-      </Row>
+      <SegmentedControl
+        value={value.part}
+        onChange={(part: HalfPart) => onChange({ ...value, part })}
+        options={(['am', 'pm'] as const).map((part) => ({ value: part, label: t(`settings.${part}`), testID: `${testID}-${part}` }))}
+      />
     </Card>
   );
 }
@@ -62,19 +63,34 @@ export function RestSettingsScreen() {
   };
 
   return (
-    <Screen title={f.t('settings.title')} testID="rest-settings">
-      <Stack.Screen options={{ title: f.t('settings.title') }} />
-      <Card>
-        <AppText variant="caption" muted>{f.t('settings.current')}</AppText>
-        <AppText variant="bodyLarge" bold testID="rest-current-pattern">{f.pattern(pattern)}</AppText>
+    <Screen
+      title={f.t('settings.title')}
+      back
+      testID="rest-settings"
+      footer={editable ? (
+        <Button testID="rest-save" size="lg" block label={saved ? f.t('settings.saved') : f.t('settings.save')} icon={saved ? 'check' : undefined}
+          disabled={!valid} onPress={() => setSaved(setPattern(draft, actor))} />
+      ) : undefined}
+    >
+      <Stack.Screen options={{ title: f.t('settings.title'), headerShown: false }} />
+      <Card style={styles.current}>
+        <IconTile name="rest" tone="success" />
+        <View style={styles.flex}>
+          <AppText variant="caption" muted>{f.t('settings.current')}</AppText>
+          <AppText variant="headline" testID="rest-current-pattern">{f.pattern(pattern)}</AppText>
+        </View>
       </Card>
 
       {editable ? (
         <>
-          <Row>
-            <Chip testID="mode-full" label={f.t('settings.full')} selected={mode === 'full'} onPress={() => edit(setMode)('full')} />
-            <Chip testID="mode-half" label={f.t('settings.halfDays')} selected={mode === 'halfDays'} onPress={() => edit(setMode)('halfDays')} />
-          </Row>
+          <SegmentedControl
+            value={mode}
+            onChange={edit(setMode)}
+            options={[
+              { value: 'full', label: f.t('settings.full'), testID: 'mode-full' },
+              { value: 'halfDays', label: f.t('settings.halfDays'), testID: 'mode-half' },
+            ]}
+          />
           {mode === 'full' ? (
             <>
               <SectionHeader title={f.t('settings.chooseDay')} />
@@ -84,17 +100,24 @@ export function RestSettingsScreen() {
             <>
               <HalfPicker testID="half-a" label={f.t('settings.firstHalf')} value={halves[0]} onChange={edit((h: HalfDay) => setHalves([h, halves[1]]))} />
               <HalfPicker testID="half-b" label={f.t('settings.secondHalf')} value={halves[1]} onChange={edit((h: HalfDay) => setHalves([halves[0], h]))} />
-              {!valid ? <AppText variant="caption" testID="rest-same-day">{f.t('settings.sameDay')}</AppText> : null}
+              {!valid ? (
+                <AppText variant="subhead" color={colors.danger} testID="rest-same-day">{f.t('settings.sameDay')}</AppText>
+              ) : null}
             </>
           )}
-          <Button testID="rest-save" label={saved ? f.t('settings.saved') : f.t('settings.save')} icon={saved ? '✓' : undefined}
-            disabled={!valid} onPress={() => setSaved(setPattern(draft, actor))} />
         </>
       ) : (
-        <AppText muted testID="rest-settings-readonly">{f.t('settings.readOnly')}</AppText>
+        <AppText variant="subhead" muted testID="rest-settings-readonly">{f.t('settings.readOnly')}</AppText>
       )}
 
       <RestNotes />
     </Screen>
   );
 }
+
+const styles = StyleSheet.create({
+  chips: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm },
+  half: { gap: spacing.md },
+  current: { flexDirection: 'row', alignItems: 'center', gap: spacing.md, borderWidth: 1, borderColor: ramp.sand[200] },
+  flex: { flex: 1 },
+});

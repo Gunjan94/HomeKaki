@@ -44,7 +44,12 @@
     "openSettings": "साप्ताहिक आराम का दिन",
     "openPropose": "आराम का दिन बदलने का सुझाव दें",
     "openProposals": "आराम के दिन के सुझाव",
-    "openLeave": "छुट्टी के रिकॉर्ड"
+    "openLeave": "छुट्टी के रिकॉर्ड",
+    "nextRest": "अगला आराम का दिन",
+    "today": "आज",
+    "swappedFrom": "{{date}} से बदला गया",
+    "toReview_one": "{{count}} समीक्षा के लिए",
+    "toReview_other": "{{count}} समीक्षा के लिए"
   },
   "later": {
     "title": "अगले वर्शन में आएगा",
@@ -95,7 +100,9 @@
       "onLeave": "वह दिन छुट्टी के दौरान है।",
       "forbidden": "आप यह नहीं कर सकते।",
       "notPending": "इस अनुरोध पर पहले ही फ़ैसला हो चुका है या इसे वापस ले लिया गया है।"
-    }
+    },
+    "pick": "दिन चुनें",
+    "historyTitle": "सभी अनुरोध"
   },
   "decision": {
     "approve": "मंज़ूर करें",
@@ -154,5 +161,10 @@
     "leaveDeclined": "छुट्टी मना की गई",
     "leaveRecorded": "{{name}} ने आपके लिए {{type}} छुट्टी दर्ज की",
     "leaveCancelled": "{{name}} ने {{type}} छुट्टी रद्द की"
+  },
+  "inbox": {
+    "swap": "आराम के दिन की अदला-बदली: {{from}} → {{to}}",
+    "extra": "अतिरिक्त आराम का दिन: {{date}}",
+    "leave": "{{type}}: {{range}} · {{days}}"
   }
 }

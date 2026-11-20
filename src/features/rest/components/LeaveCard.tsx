@@ -1,23 +1,19 @@
 import { Image } from 'expo-image';
-import { StyleSheet } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 
-import { useT } from '@/core/i18n';
 import { can } from '@/core/session/permissions';
 import { memberName, useSession } from '@/core/session/session-store';
-import { radius } from '@/core/theme/tokens';
-import { AppText, Card, Row, TranslatedText } from '@/core/ui';
+import { radius, spacing } from '@/core/theme/tokens';
+import { AppText, Card, IconTile, TranslatedText } from '@/core/ui';
 import { daysInclusive } from '../domain/dates';
 import type { LeaveRecord } from '../domain/types';
 import { useActor } from '../hooks';
 import { useRest } from '../store';
 import { DecisionButtons } from './DecisionButtons';
 import { DecisionPill } from './DecisionPill';
-import { useRestFormat } from './use-rest-format';
-
-const ICON = { annual: '🏖️', home: '✈️', medical: '🩺', unpaid: '📅' } as const;
+import { LEAVE_LOOK, useRestFormat } from './use-rest-format';
 
 export function LeaveCard({ record: l }: { record: LeaveRecord }) {
-  const { t } = useT('rest');
   const f = useRestFormat();
   const actor = useActor();
   const members = useSession((s) => s.members);
@@ -25,19 +21,22 @@ export function LeaveCard({ record: l }: { record: LeaveRecord }) {
   const cancel = useRest((s) => s.cancelLeave);
   const pending = l.status === 'pending';
   const employer = can(actor.role, 'rest.approve');
-  const range = l.from === l.to ? f.date(l.from) : t('range', { from: f.date(l.from), to: f.date(l.to) });
+  const look = LEAVE_LOOK[l.type];
   return (
-    <Card testID={`leave-${l.id}`} tone={pending ? 'warning' : 'default'}>
-      <Row>
-        <AppText variant="bodyLarge" bold style={{ flex: 1 }}>{`${ICON[l.type]} ${t(`leave.typeLabels.${l.type}`)}`}</AppText>
+    <Card testID={`leave-${l.id}`} style={styles.card}>
+      <View style={styles.top}>
+        <IconTile name={look.icon} tone={look.tone} />
+        <View style={styles.text}>
+          <AppText variant="headline">{f.t(`leave.typeLabels.${l.type}`)}</AppText>
+          <AppText variant="subhead" muted tabular>{`${f.range(l.from, l.to)} · ${f.t('days', { count: daysInclusive(l.from, l.to) })}`}</AppText>
+          <AppText variant="caption" muted>{memberName(members, l.createdBy)}</AppText>
+          {l.note ? <TranslatedText text={l.note.text} lang={l.note.lang} variant="callout" style={styles.note} /> : null}
+          {l.photoUri ? (
+            <Image source={{ uri: l.photoUri }} style={styles.photo} contentFit="cover" accessibilityLabel={f.t('leave.photoAttached')} />
+          ) : null}
+        </View>
         <DecisionPill status={l.status} />
-      </Row>
-      <AppText>{`${range} · ${t('days', { count: daysInclusive(l.from, l.to) })}`}</AppText>
-      <AppText variant="caption" muted>{memberName(members, l.createdBy)}</AppText>
-      {l.note ? <TranslatedText text={l.note.text} lang={l.note.lang} variant="body" /> : null}
-      {l.photoUri ? (
-        <Image source={{ uri: l.photoUri }} style={styles.photo} contentFit="cover" accessibilityLabel={t('leave.photoAttached')} />
-      ) : null}
+      </View>
       <DecisionButtons
         testID={`leave-${l.id}`}
         canDecide={pending && employer}
@@ -49,4 +48,10 @@ export function LeaveCard({ record: l }: { record: LeaveRecord }) {
   );
 }
 
-const styles = StyleSheet.create({ photo: { width: 120, height: 90, borderRadius: radius.md } });
+const styles = StyleSheet.create({
+  card: { gap: spacing.md, padding: 14 },
+  top: { flexDirection: 'row', alignItems: 'flex-start', gap: spacing.md },
+  text: { flex: 1, minWidth: 0, gap: 2 },
+  note: { marginTop: spacing.xs },
+  photo: { width: 120, height: 90, borderRadius: radius.sm, marginTop: spacing.sm },
+});

@@ -137,6 +137,7 @@ describe('FestivalScreen', () => {
     await renderScreen(<FestivalScreen occurrenceId="dongzhi-2026-12-22" />);
     expect(screen.getByText(/Families gather to eat tang yuan/)).toBeTruthy();
     await fireEvent.press(screen.getByTestId('festival-accept'));
+    await fireEvent.press(screen.getByTestId('festival-accept-confirm'));
     expect(creator).toHaveBeenCalledWith(expect.objectContaining({ repeat: { kind: 'once', dateKey: '2026-12-22' }, source: 'culture' }));
     expect(adder).toHaveBeenCalledWith(expect.objectContaining({ category: 'dryGoods', source: 'culture' }));
     expect(screen.getByTestId('festival-accept-result')).toHaveTextContent('Added 1 task(s) and 1 shopping item(s).');
@@ -148,6 +149,7 @@ describe('FestivalScreen', () => {
     registerShoppingAdder(() => null);
     await renderScreen(<FestivalScreen occurrenceId="dongzhi-2026-12-22" />);
     await fireEvent.press(screen.getByTestId('festival-accept'));
+    await fireEvent.press(screen.getByTestId('festival-accept-confirm'));
     expect(screen.getByTestId('festival-accept-result')).toHaveTextContent("Some items couldn't be added. Try again later.");
   });
 
@@ -199,6 +201,7 @@ describe('generated text language', () => {
     initI18n('zh-Hans');
     await renderScreen(<FestivalScreen occurrenceId="dongzhi-2026-12-22" />);
     await fireEvent.press(screen.getByTestId('festival-accept'));
+    await fireEvent.press(screen.getByTestId('festival-accept-confirm'));
     expect(creator.mock.calls[0][0]).toMatchObject({ title: '冬至煮汤圆', lang: 'zh-Hans' });
   });
 
@@ -208,6 +211,7 @@ describe('generated text language', () => {
     initI18n('ta');
     await renderScreen(<FestivalScreen occurrenceId="dongzhi-2026-12-22" />);
     await fireEvent.press(screen.getByTestId('festival-accept'));
+    await fireEvent.press(screen.getByTestId('festival-accept-confirm'));
     const draft = creator.mock.calls[0][0];
     expect(draft.lang).toBe('ta');
     expect(draft.title).not.toBe('Make tang yuan for Dongzhi');

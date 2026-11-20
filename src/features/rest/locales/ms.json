@@ -44,7 +44,11 @@
     "openSettings": "Hari rehat mingguan",
     "openPropose": "Cadangkan tukar hari rehat",
     "openProposals": "Cadangan hari rehat",
-    "openLeave": "Rekod cuti"
+    "openLeave": "Rekod cuti",
+    "nextRest": "Hari rehat seterusnya",
+    "today": "Hari ini",
+    "swappedFrom": "Ditukar dari {{date}}",
+    "toReview_other": "{{count}} untuk disemak"
   },
   "later": {
     "title": "Akan datang dalam versi kemudian",
@@ -95,7 +99,9 @@
       "onLeave": "Hari itu semasa cuti.",
       "forbidden": "Anda tidak boleh melakukan ini.",
       "notPending": "Permintaan ini sudah diputuskan atau ditarik balik."
-    }
+    },
+    "pick": "Pilih hari",
+    "historyTitle": "Semua permintaan"
   },
   "decision": {
     "approve": "Luluskan",
@@ -154,5 +160,10 @@
     "leaveDeclined": "Cuti ditolak",
     "leaveRecorded": "{{name}} merekodkan cuti {{type}} untuk anda",
     "leaveCancelled": "{{name}} membatalkan cuti {{type}}"
+  },
+  "inbox": {
+    "swap": "Tukar hari rehat: {{from}} → {{to}}",
+    "extra": "Hari rehat tambahan: {{date}}",
+    "leave": "{{type}}: {{range}} · {{days}}"
   }
 }

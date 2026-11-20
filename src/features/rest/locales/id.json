@@ -8,8 +8,29 @@
     "leave": "Sedang cuti"
   },
   "todayStatus": "Hari ini: {{status}}",
-  "weekdays": { "0": "Minggu", "1": "Senin", "2": "Selasa", "3": "Rabu", "4": "Kamis", "5": "Jumat", "6": "Sabtu" },
-  "months": { "1": "Jan", "2": "Feb", "3": "Mar", "4": "Apr", "5": "Mei", "6": "Jun", "7": "Jul", "8": "Agu", "9": "Sep", "10": "Okt", "11": "Nov", "12": "Des" },
+  "weekdays": {
+    "0": "Minggu",
+    "1": "Senin",
+    "2": "Selasa",
+    "3": "Rabu",
+    "4": "Kamis",
+    "5": "Jumat",
+    "6": "Sabtu"
+  },
+  "months": {
+    "1": "Jan",
+    "2": "Feb",
+    "3": "Mar",
+    "4": "Apr",
+    "5": "Mei",
+    "6": "Jun",
+    "7": "Jul",
+    "8": "Agu",
+    "9": "Sep",
+    "10": "Okt",
+    "11": "Nov",
+    "12": "Des"
+  },
   "dateFormat": "{{weekday}}, {{day}} {{month}}",
   "range": "{{from}} – {{to}}",
   "days_other": "{{count}} hari",
@@ -22,7 +43,11 @@
     "openSettings": "Hari libur mingguan",
     "openPropose": "Usulkan perubahan hari libur",
     "openProposals": "Usulan hari libur",
-    "openLeave": "Catatan cuti"
+    "openLeave": "Catatan cuti",
+    "nextRest": "Hari libur berikutnya",
+    "today": "Hari ini",
+    "swappedFrom": "Tukar dari {{date}}",
+    "toReview_other": "{{count}} perlu ditinjau"
   },
   "later": {
     "title": "Hadir di versi berikutnya",
@@ -73,18 +98,35 @@
       "onLeave": "Hari itu sedang cuti.",
       "forbidden": "Kamu tidak bisa melakukan ini.",
       "notPending": "Permintaan ini sudah diputuskan atau ditarik."
-    }
+    },
+    "pick": "Pilih hari",
+    "historyTitle": "Semua permintaan"
   },
   "decision": {
     "approve": "Setujui",
     "decline": "Tolak",
     "cancel": "Tarik kembali",
-    "status": { "pending": "Menunggu", "approved": "Disetujui", "declined": "Ditolak", "cancelled": "Ditarik" }
+    "status": {
+      "pending": "Menunggu",
+      "approved": "Disetujui",
+      "declined": "Ditolak",
+      "cancelled": "Ditarik"
+    }
   },
   "leave": {
     "title": "Cuti",
-    "types": { "annual": "tahunan", "home": "pulang kampung", "medical": "sakit", "unpaid": "tanpa gaji" },
-    "typeLabels": { "annual": "Cuti tahunan", "home": "Cuti pulang kampung", "medical": "Cuti sakit", "unpaid": "Cuti tanpa gaji" },
+    "types": {
+      "annual": "tahunan",
+      "home": "pulang kampung",
+      "medical": "sakit",
+      "unpaid": "tanpa gaji"
+    },
+    "typeLabels": {
+      "annual": "Cuti tahunan",
+      "home": "Cuti pulang kampung",
+      "medical": "Cuti sakit",
+      "unpaid": "Cuti tanpa gaji"
+    },
     "add": "Catat cuti",
     "type": "Jenis cuti",
     "from": "Hari pertama (YYYY-MM-DD)",
@@ -117,5 +159,10 @@
     "leaveDeclined": "Cuti ditolak",
     "leaveRecorded": "{{name}} mencatat cuti {{type}} untukmu",
     "leaveCancelled": "{{name}} membatalkan cuti {{type}}"
+  },
+  "inbox": {
+    "swap": "Tukar hari libur: {{from}} → {{to}}",
+    "extra": "Hari libur tambahan: {{date}}",
+    "leave": "{{type}}: {{range}} · {{days}}"
   }
 }

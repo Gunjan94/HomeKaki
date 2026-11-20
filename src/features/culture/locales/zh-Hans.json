@@ -88,7 +88,15 @@
     "acceptDone": "已添加{{tasks}}个任务和{{shopping}}个购物项目。",
     "acceptNothing": "这里已开启的事项都已经添加过了。",
     "acceptFailed": "部分事项无法添加，请稍后再试。",
-    "due": "{{date}}"
+    "due": "{{date}}",
+    "sheetHint": "关掉不需要的项目",
+    "addCount_one": "添加 {{count}} 项",
+    "addCount_other": "添加 {{count}} 项",
+    "counts": "任务：{{tasks}} · 购物：{{shopping}}",
+    "added": "已加入计划",
+    "add": "添加准备事项",
+    "header": "节日",
+    "all": "所有节日和习俗包"
   },
   "today": {
     "isToday": "今天是{{name}}",

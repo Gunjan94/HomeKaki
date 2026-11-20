@@ -2,18 +2,19 @@ import { router } from 'expo-router';
 import { StyleSheet, View } from 'react-native';
 
 import { todayKey } from '@/core/data/clock';
-import { spacing } from '@/core/theme/tokens';
-import { AppText, Card, EmptyState, ListRow, Pill, Screen, SectionHeader } from '@/core/ui';
+import { colors, radius, ramp, spacing } from '@/core/theme/tokens';
+import { AppText, Card, EmptyState, Icon, ListGroup, ListRow, Screen, SectionHeader, StatusPill } from '@/core/ui';
 
+import { FestivalHero } from '../components/FestivalsSection';
+import { festivalLook, PACK_LOOK } from '../components/look';
 import { PackToggle } from '../components/PackToggle';
-
-import { FESTIVAL_ICON } from '../data/festivals';
-import { PACK_ICON } from '../data/packs';
 import { upcomingFestivals } from '../domain/calendar';
 import { PACK_IDS } from '../domain/types';
 import { formatDay } from '../format';
 import { useActor, useCanConfigure, useCultureT, useEnabledPacks, useHouseholdCultures } from '../hooks';
 import { useCultureStore } from '../store';
+
+const isLunarDay = (id: string) => id === 'lunarFirst' || id === 'lunarFifteenth';
 
 export function CultureHomeScreen() {
   const { t } = useCultureT();
@@ -23,28 +24,35 @@ export function CultureHomeScreen() {
   const actor = useActor();
   const setPackEnabled = useCultureStore((s) => s.setPackEnabled);
   const upcoming = upcomingFestivals(todayKey(), packs);
+  const hero = upcoming.find((f) => !isLunarDay(f.festivalId));
 
   return (
-    <Screen testID="culture-home">
-      <Card tone="muted">
-        <AppText variant="title">{t('intro.title')}</AppText>
-        <AppText>{t('intro.body')}</AppText>
-        {!canConfigure ? <AppText variant="caption" muted>{t('readOnly')}</AppText> : null}
-      </Card>
+    <Screen title={t('title')} back testID="culture-home">
+      <View style={styles.notice}>
+        <Icon name="info" size={20} color={colors.textMuted} />
+        <View style={styles.flex}>
+          <AppText variant="subhead" weight="semibold">{t('intro.title')}</AppText>
+          <AppText variant="caption" muted>{t('intro.body')}</AppText>
+          {!canConfigure ? <AppText variant="caption" muted style={styles.gapTop}>{t('readOnly')}</AppText> : null}
+        </View>
+      </View>
 
-      <SectionHeader title={t('packsHeader')} />
-      <Card>
-        {PACK_IDS.map((pack) => {
+      {hero ? <FestivalHero occurrence={hero} /> : null}
+
+      <SectionHeader title={t('packsHeader')} icon="sparkle" count={packs.length} />
+      <Card padded={false}>
+        {PACK_IDS.map((pack, i) => {
           const on = packs.includes(pack);
           const name = t(`packs.${pack}.name`);
           const state = on ? t('status.on') : t('status.off');
           // The toggle sits beside the pressable row, not inside it, so screen readers reach it on its own.
           return (
-            <View key={pack} style={styles.packRow}>
-              <View style={styles.packLink}>
+            <View key={pack} style={[styles.packRow, i > 0 && styles.sep]}>
+              <View style={styles.flex}>
                 <ListRow
                   testID={`pack-${pack}`}
-                  icon={PACK_ICON[pack]}
+                  icon={PACK_LOOK[pack].icon}
+                  tone={PACK_LOOK[pack].tone}
                   title={name}
                   subtitle={t(`packs.${pack}.description`)}
                   onPress={() => router.push(`/culture/${pack}` as never)}
@@ -55,7 +63,7 @@ export function CultureHomeScreen() {
                   onToggle={(next) => setPackEnabled(pack, next, cultures, actor)} />
               ) : (
                 <View accessible accessibilityLabel={`${name}: ${state}`}>
-                  <Pill label={state} tone={on ? 'success' : 'neutral'} />
+                  <StatusPill label={state} tone={on ? 'success' : 'neutral'} />
                 </View>
               )}
             </View>
@@ -63,33 +71,44 @@ export function CultureHomeScreen() {
         })}
       </Card>
 
-      <SectionHeader title={t('upcomingHeader')} />
+      <SectionHeader title={t('upcomingHeader')} icon="calendar" count={upcoming.length || undefined} />
       {packs.length === 0 ? (
-        <EmptyState icon="🏮" message={t('noPacks')} />
+        <EmptyState icon="sparkle" tone="coral" message={t('noPacks')} />
       ) : upcoming.length === 0 ? (
-        <EmptyState icon="📅" message={t('noUpcoming')} />
+        <EmptyState icon="calendar" message={t('noUpcoming')} />
       ) : (
-        <Card>
-          {upcoming.map((f) => (
-            <ListRow
-              key={f.id}
-              testID={`festival-${f.id}`}
-              icon={FESTIVAL_ICON[f.festivalId]}
-              title={t(`festivals.${f.festivalId}.name`)}
-              subtitle={f.endDate
-                ? `${formatDay(f.date, t, true)} – ${formatDay(f.endDate, t)}`
-                : formatDay(f.date, t, true)}
-              right={f.confidence === 'approximate' ? <Pill label={t('status.approximate')} tone="warning" /> : undefined}
-              onPress={() => router.push(`/culture/festival/${f.id}` as never)}
-            />
-          ))}
-        </Card>
+        <ListGroup>
+          {upcoming.map((f) => {
+            const look = festivalLook(f);
+            return (
+              <ListRow
+                key={f.id}
+                testID={`festival-${f.id}`}
+                icon={look.icon}
+                tone={look.tone}
+                title={t(`festivals.${f.festivalId}.name`)}
+                subtitle={f.endDate
+                  ? `${formatDay(f.date, t, true)} – ${formatDay(f.endDate, t)}`
+                  : formatDay(f.date, t, true)}
+                right={f.confidence === 'approximate' ? <StatusPill label={t('status.approximate')} tone="warning" /> : undefined}
+                chevron
+                onPress={() => router.push(`/culture/festival/${f.id}` as never)}
+              />
+            );
+          })}
+        </ListGroup>
       )}
     </Screen>
   );
 }
 
 const styles = StyleSheet.create({
-  packRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
-  packLink: { flex: 1 },
+  notice: {
+    flexDirection: 'row', gap: spacing.md, padding: 14, borderRadius: radius.md,
+    backgroundColor: ramp.sand[50], borderWidth: 1, borderColor: colors.border,
+  },
+  flex: { flex: 1, minWidth: 0 },
+  gapTop: { marginTop: spacing.xs },
+  packRow: { flexDirection: 'row', alignItems: 'center', paddingRight: spacing.sm },
+  sep: { borderTopWidth: StyleSheet.hairlineWidth * 2, borderTopColor: colors.border },
 });

@@ -8,7 +8,7 @@ export default function CulturePackRoute() {
   const { packId } = useLocalSearchParams<{ packId: string }>();
   return (
     <>
-      <Stack.Screen options={{ title: t('title') }} />
+      <Stack.Screen options={{ title: t('title'), headerShown: false }} />
       <PackScreen packId={String(packId ?? '')} />
     </>
   );

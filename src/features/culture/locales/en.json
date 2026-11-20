@@ -88,7 +88,15 @@
     "acceptDone": "Added {{tasks}} task(s) and {{shopping}} shopping item(s).",
     "acceptNothing": "Everything switched on here has already been added.",
     "acceptFailed": "Some items couldn't be added. Try again later.",
-    "due": "{{date}}"
+    "due": "{{date}}",
+    "sheetHint": "switch off what you don't need",
+    "addCount_one": "Add {{count}} item",
+    "addCount_other": "Add {{count}} items",
+    "counts": "Tasks: {{tasks}} · Shopping: {{shopping}}",
+    "added": "Added to Plan",
+    "add": "Add prep",
+    "header": "Festivals",
+    "all": "All festivals & packs"
   },
   "today": {
     "isToday": "Today is {{name}}",
