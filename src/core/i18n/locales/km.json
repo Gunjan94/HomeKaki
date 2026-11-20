@@ -66,7 +66,13 @@
     "callFamily": "ហៅទូរសព្ទទៅគ្រួសារ",
     "myMedicine": "ថ្នាំរបស់ខ្ញុំថ្ងៃនេះ",
     "nothingNow": "ឥឡូវគ្មានការងារទេ",
-    "sos": "SOS"
+    "sos": "SOS",
+    "helperDay": "ថ្ងៃនេះរបស់ {{name}}",
+    "lateCount": "យឺត {{count}}",
+    "needHelpNow": "ខ្ញុំត្រូវការជំនួយឥឡូវនេះ",
+    "alertEveryone": "ជូនដំណឹងដល់គ្រួសារទាំងអស់ភ្លាមៗ",
+    "careToday": "ការថែទាំថ្ងៃនេះ",
+    "open": "បើក"
   },
   "journey": {
     "pickerTitle": "សាកល្បងរឿងមួយ",

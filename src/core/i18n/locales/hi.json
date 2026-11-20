@@ -66,7 +66,13 @@
     "callFamily": "परिवार को कॉल करें",
     "myMedicine": "आज की मेरी दवा",
     "nothingNow": "अभी कुछ करना नहीं है",
-    "sos": "SOS"
+    "sos": "SOS",
+    "helperDay": "{{name}} का आज का दिन",
+    "lateCount": "{{count}} देर से",
+    "needHelpNow": "मुझे अभी मदद चाहिए",
+    "alertEveryone": "परिवार के सभी लोगों को तुरंत बताता है",
+    "careToday": "आज की देखभाल",
+    "open": "खोलें"
   },
   "journey": {
     "pickerTitle": "एक कहानी आज़माएँ",

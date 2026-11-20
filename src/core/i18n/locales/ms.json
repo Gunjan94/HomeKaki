@@ -66,7 +66,13 @@
     "callFamily": "Telefon keluarga",
     "myMedicine": "Ubat saya hari ini",
     "nothingNow": "Tiada tugasan sekarang",
-    "sos": "SOS"
+    "sos": "SOS",
+    "helperDay": "Hari {{name}}",
+    "lateCount": "{{count}} lewat",
+    "needHelpNow": "Saya perlukan bantuan sekarang",
+    "alertEveryone": "Terus memberitahu semua ahli keluarga",
+    "careToday": "Penjagaan hari ini",
+    "open": "Buka"
   },
   "journey": {
     "pickerTitle": "Cuba satu cerita",

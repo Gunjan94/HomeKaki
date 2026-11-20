@@ -66,7 +66,13 @@
     "callFamily": "Call family",
     "myMedicine": "My medicine today",
     "nothingNow": "Nothing to do right now",
-    "sos": "SOS"
+    "sos": "SOS",
+    "helperDay": "{{name}}'s day",
+    "lateCount": "{{count}} late",
+    "needHelpNow": "I need help now",
+    "alertEveryone": "Tells everyone in the family right away",
+    "careToday": "Care today",
+    "open": "Open"
   },
   "journey": {
     "pickerTitle": "Try a story",

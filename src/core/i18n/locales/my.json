@@ -66,7 +66,13 @@
     "callFamily": "မိသားစုကို ဖုန်းခေါ်ရန်",
     "myMedicine": "ယနေ့ ကျွန်ုပ်၏ဆေး",
     "nothingNow": "ယခု လုပ်စရာမရှိပါ",
-    "sos": "SOS"
+    "sos": "SOS",
+    "helperDay": "{{name}} ၏ ယနေ့",
+    "lateCount": "{{count}} ခု နောက်ကျ",
+    "needHelpNow": "ယခု အကူအညီလိုသည်",
+    "alertEveryone": "မိသားစုအားလုံးကို ချက်ချင်းအသိပေးသည်",
+    "careToday": "ယနေ့ ပြုစုစောင့်ရှောက်မှု",
+    "open": "ဖွင့်ရန်"
   },
   "journey": {
     "pickerTitle": "ဇာတ်လမ်းတစ်ပုဒ် စမ်းကြည့်ပါ",

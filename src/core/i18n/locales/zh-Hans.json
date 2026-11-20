@@ -66,7 +66,13 @@
     "callFamily": "打电话给家人",
     "myMedicine": "今天的药",
     "nothingNow": "现在没有要做的事",
-    "sos": "SOS"
+    "sos": "SOS",
+    "helperDay": "{{name}} 的今天",
+    "lateCount": "{{count}} 项逾期",
+    "needHelpNow": "现在需要帮忙",
+    "alertEveryone": "立即通知所有家人",
+    "careToday": "今日照护",
+    "open": "打开"
   },
   "journey": {
     "pickerTitle": "体验故事",

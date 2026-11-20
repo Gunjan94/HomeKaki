@@ -1,5 +1,5 @@
 /**
- * Integration smoke test: every tab renders for every demo role with ALL features registered
+ * Integration smoke test: every role's tabs render with ALL features registered
  * (catches cross-feature crashes that per-feature tests cannot see).
  */
 import { render, screen } from '@testing-library/react-native';
@@ -9,9 +9,15 @@ import { resetAllStores } from '@/core/data/persisted-store';
 import { DEMO_IDS } from '@/core/demo/household-seed';
 import { initI18n } from '@/core/i18n';
 import { useSession } from '@/core/session/session-store';
+import { showsTabBar, tabsFor, type TabName } from '@/core/navigation/role-tabs';
+import type { Role } from '@/core/session/types';
 import { CareScreen } from '@/features/care-hub/CareScreen';
+import { HomeScreen } from '@/features/home/HomeScreen';
+import { ViewerScreen } from '@/features/home/ViewerScreen';
 import { MoreScreen } from '@/features/household/screens/MoreScreen';
 import { ShoppingScreen } from '@/features/shopping/screens/ShoppingScreen';
+import { RequestsScreen } from '@/features/tasks/screens/RequestsScreen';
+import { TasksScreen } from '@/features/tasks/screens/TasksScreen';
 import { TodayScreen } from '@/features/tasks/screens/TodayScreen';
 
 jest.mock('expo-router', () => ({
@@ -40,13 +46,26 @@ jest.mock('expo-image-picker', () => ({
   MediaTypeOptions: { Images: 'Images' },
 }));
 
-const ROLES = [DEMO_IDS.owner, DEMO_IDS.coEmployer, DEMO_IDS.family, DEMO_IDS.viewer, DEMO_IDS.helper] as const;
-const TABS = [
-  ['today', TodayScreen, 'today-screen'],
-  ['shopping', ShoppingScreen, null],
-  ['care', CareScreen, 'care-screen'],
-  ['more', MoreScreen, 'more-screen'],
-] as const;
+const ROLES = [
+  [DEMO_IDS.owner, 'owner'],
+  [DEMO_IDS.coEmployer, 'coEmployer'],
+  [DEMO_IDS.family, 'family'],
+  [DEMO_IDS.viewer, 'viewer'],
+  [DEMO_IDS.helper, 'helper'],
+] as const satisfies readonly (readonly [string, Role])[];
+
+/** The screen each tab file in src/app/(tabs) shows, and a testID it must render. */
+const TAB_SCREENS: Record<TabName, readonly [() => React.JSX.Element | null, string | null]> = {
+  index: [TodayScreen, 'today-screen'],
+  shopping: [ShoppingScreen, null],
+  ask: [RequestsScreen, null],
+  me: [MoreScreen, 'more-screen'],
+  home: [HomeScreen, 'home-screen'],
+  plan: [TasksScreen, null],
+  care: [CareScreen, 'care-screen'],
+  household: [MoreScreen, 'more-screen'],
+  viewer: [ViewerScreen, 'viewer-screen'],
+};
 
 beforeAll(() => {
   initI18n('en');
@@ -54,12 +73,20 @@ beforeAll(() => {
 });
 beforeEach(() => resetAllStores());
 
-describe.each(ROLES)('as %s', (memberId) => {
+describe.each(ROLES)('as %s (%s)', (memberId, role) => {
   beforeEach(() => useSession.getState().switchMember(memberId));
-  it.each(TABS)('renders the %s tab', async (_name, Tab, testID) => {
+
+  it('has no More tab', () => {
+    expect(tabsFor(role) as readonly string[]).not.toContain('more');
+    expect(showsTabBar(role)).toBe(role !== 'viewer');
+  });
+
+  it.each(tabsFor(role).map((name) => [name] as const))('renders the %s tab', async (name) => {
+    const [Tab, testID] = TAB_SCREENS[name];
     await render(<Tab />);
     if (testID) expect(screen.getByTestId(testID)).toBeTruthy();
-    expect(screen.getAllByTestId('help-button').length).toBeGreaterThan(0);
+    const help = role === 'viewer' ? 'viewer-help' : 'help-button';
+    expect(screen.getAllByTestId(help).length).toBeGreaterThan(0);
   });
 });
 

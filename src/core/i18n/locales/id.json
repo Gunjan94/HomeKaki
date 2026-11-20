@@ -66,7 +66,13 @@
     "callFamily": "Telepon keluarga",
     "myMedicine": "Obat saya hari ini",
     "nothingNow": "Tidak ada tugas saat ini",
-    "sos": "SOS"
+    "sos": "SOS",
+    "helperDay": "Hari {{name}}",
+    "lateCount": "{{count}} terlambat",
+    "needHelpNow": "Saya butuh bantuan sekarang",
+    "alertEveryone": "Langsung memberi tahu semua anggota keluarga",
+    "careToday": "Perawatan hari ini",
+    "open": "Buka"
   },
   "journey": {
     "pickerTitle": "Coba sebuah cerita",
