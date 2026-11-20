@@ -3,7 +3,8 @@
   "demoNote": "Mode demo: data Anda tetap di ponsel ini.",
   "language": {
     "title": "Bahasa aplikasi",
-    "hint": "Hanya mengubah aplikasi untuk Anda. Setiap orang memilih sendiri."
+    "hint": "Hanya mengubah aplikasi untuk Anda. Setiap orang memilih sendiri.",
+    "selected": "dipilih"
   },
   "largeText": {
     "title": "Teks besar",
@@ -33,7 +34,7 @@
   },
   "notes": {
     "title": "Catatan pribadi saya",
-    "privacy": "🔒 Hanya Anda yang bisa melihat catatan ini. Majikan dan keluarga tidak bisa.",
+    "privacy": "Hanya Anda yang bisa melihat catatan ini. Majikan dan keluarga tidak bisa.",
     "placeholder": "Tulis catatan…",
     "new": "Catatan baru",
     "save": "Simpan catatan",

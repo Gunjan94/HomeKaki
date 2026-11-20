@@ -1,8 +1,9 @@
 import { Pressable, StyleSheet, View } from 'react-native';
 
 import { useT } from '@/core/i18n';
-import { colors, minTouch, radius, spacing } from '@/core/theme/tokens';
-import { AppText, Pill } from '@/core/ui';
+import { colors, helperMinTouch, ramp, spacing } from '@/core/theme/tokens';
+import { AppText, Icon, IconTile, type IconName } from '@/core/ui';
+import type { Tone } from '@/core/theme/tokens';
 import { formatPhone } from '../domain/phone';
 import { dial } from './dial';
 
@@ -10,12 +11,14 @@ export interface DialRowProps {
   name: string;
   phone: string;
   description?: string;
-  icon?: string;
+  icon?: IconName;
+  tone?: Tone;
   badge?: string;
   testID?: string;
 }
 
-export function DialRow({ name, phone, description, icon, badge, testID }: DialRowProps) {
+/** One phone line: tap anywhere on the row to call. */
+export function DialRow({ name, phone, description, icon, tone = 'teal', badge, testID }: DialRowProps) {
   const { t } = useT('help');
   const number = formatPhone(phone);
   return (
@@ -26,21 +29,26 @@ export function DialRow({ name, phone, description, icon, badge, testID }: DialR
       onPress={() => void dial(phone, (n) => t('dialFailed', { number: n }))}
       style={({ pressed }) => [styles.row, pressed && styles.pressed]}
     >
-      {icon ? <AppText style={styles.icon}>{icon}</AppText> : null}
+      {icon ? <IconTile name={icon} tone={tone} /> : null}
       <View style={styles.text}>
-        <AppText variant="bodyLarge" bold>{name}</AppText>
-        {description ? <AppText muted>{description}</AppText> : null}
-        <AppText variant="title" color={colors.primaryDark}>{number}</AppText>
-        {badge ? <Pill label={badge} tone="info" /> : null}
+        <AppText variant="headline">{name}</AppText>
+        {description ? <AppText variant="subhead" muted>{description}</AppText> : null}
+        <AppText variant="subhead" muted tabular>
+          <AppText variant="subhead" weight="semibold" tabular color={ramp.sand[900]}>{number}</AppText>
+          {badge ? ` · ${badge}` : ''}
+        </AppText>
       </View>
       <View style={styles.callBtn}>
-        <AppText variant="title">📞</AppText>
+        <Icon name="phone" size={22} color={colors.onPrimary} />
       </View>
     </Pressable>
   );
 }
 
-export function EmergencyButton({ label, phone, testID }: { label: string; phone: string; testID?: string }) {
+/** Big 999 / 995 card: number, name and what it is for. */
+export function EmergencyButton({ label, phone, description, icon, testID }: {
+  label: string; phone: string; description?: string; icon: IconName; testID?: string;
+}) {
   const { t } = useT('help');
   return (
     <Pressable
@@ -50,27 +58,31 @@ export function EmergencyButton({ label, phone, testID }: { label: string; phone
       onPress={() => void dial(phone, (n) => t('dialFailed', { number: n }))}
       style={({ pressed }) => [styles.sos, pressed && styles.pressed]}
     >
-      <AppText variant="display" color={colors.onPrimary}>{phone}</AppText>
-      <AppText variant="bodyLarge" bold color={colors.onPrimary} style={styles.center}>{label}</AppText>
+      <View style={styles.sosTop}>
+        <Icon name={icon} size={26} color={colors.onPrimary} />
+        <AppText variant="display" tabular color={colors.onPrimary}>{phone}</AppText>
+      </View>
+      <AppText variant="headline" color={colors.onPrimary}>{label}</AppText>
+      {description ? <AppText variant="subhead" color={colors.onPrimary} style={styles.sosDesc}>{description}</AppText> : null}
     </Pressable>
   );
 }
 
 const styles = StyleSheet.create({
   row: {
-    flexDirection: 'row', alignItems: 'center', gap: spacing.md, minHeight: minTouch * 1.5,
-    paddingVertical: spacing.md, borderBottomWidth: StyleSheet.hairlineWidth, borderBottomColor: colors.border,
+    flexDirection: 'row', alignItems: 'center', gap: spacing.md, minHeight: helperMinTouch + 16,
+    paddingVertical: spacing.md, paddingHorizontal: spacing.lg,
   },
   pressed: { opacity: 0.7 },
-  icon: { fontSize: 28, width: 40, textAlign: 'center' },
   text: { flex: 1, gap: 2 },
   callBtn: {
-    width: minTouch + 8, height: minTouch + 8, borderRadius: radius.pill, backgroundColor: '#EAF6EC',
+    width: helperMinTouch, height: helperMinTouch, borderRadius: helperMinTouch / 2, backgroundColor: ramp.teal[600],
     alignItems: 'center', justifyContent: 'center',
   },
   sos: {
-    flex: 1, minHeight: 120, borderRadius: radius.lg, backgroundColor: colors.danger,
-    alignItems: 'center', justifyContent: 'center', padding: spacing.md, gap: spacing.xs,
+    flex: 1, minHeight: 148, borderRadius: 20, backgroundColor: colors.danger,
+    justifyContent: 'space-between', padding: spacing.lg, gap: spacing.xs,
   },
-  center: { textAlign: 'center' },
+  sosTop: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
+  sosDesc: { opacity: 0.9 },
 });

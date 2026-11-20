@@ -3,7 +3,8 @@
   "demoNote": "Mod demo: data anda kekal pada telefon ini.",
   "language": {
     "title": "Bahasa aplikasi",
-    "hint": "Hanya mengubah aplikasi untuk anda. Setiap orang pilih sendiri."
+    "hint": "Hanya mengubah aplikasi untuk anda. Setiap orang pilih sendiri.",
+    "selected": "dipilih"
   },
   "largeText": {
     "title": "Teks besar",
@@ -33,7 +34,7 @@
   },
   "notes": {
     "title": "Nota peribadi saya",
-    "privacy": "🔒 Hanya anda boleh lihat nota ini. Majikan dan keluarga tidak boleh.",
+    "privacy": "Hanya anda boleh lihat nota ini. Majikan dan keluarga tidak boleh.",
     "placeholder": "Tulis nota…",
     "new": "Nota baharu",
     "save": "Simpan nota",

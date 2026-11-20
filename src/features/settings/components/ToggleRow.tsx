@@ -1,14 +1,15 @@
 import { Switch } from 'react-native';
 
 import { colors } from '@/core/theme/tokens';
-import { ListRow } from '@/core/ui';
+import { ListRow, type IconName, type ListRowProps } from '@/core/ui';
 
-export function ToggleRow({ icon, title, subtitle, value, onChange, testID }: {
-  icon?: string; title: string; subtitle?: string; value: boolean; onChange: (v: boolean) => void; testID?: string;
+export function ToggleRow({ icon, tone, title, subtitle, value, onChange, testID }: {
+  icon?: IconName; tone?: ListRowProps['tone']; title: string; subtitle?: string; value: boolean; onChange: (v: boolean) => void; testID?: string;
 }) {
   return (
     <ListRow
       icon={icon}
+      tone={tone}
       title={title}
       subtitle={subtitle}
       right={

@@ -1,10 +1,12 @@
 import { useState } from 'react';
+import { StyleSheet, View } from 'react-native';
 
 import { useT } from '@/core/i18n';
 import { isLanguageCode } from '@/core/i18n/languages';
 import { can } from '@/core/session/permissions';
 import { useCurrentMember, useCurrentRole } from '@/core/session/session-store';
-import { AppText, Button, Card, EmptyState, Row, Screen, SpeakButton, TextField } from '@/core/ui';
+import { semantic, spacing } from '@/core/theme/tokens';
+import { AppText, Button, Card, EmptyState, Icon, Row, Screen, SpeakButton, TextField } from '@/core/ui';
 import { NavTitle } from '@/features/household/components/NavTitle';
 import { noteTextSchema, notesVisibleTo } from '../domain/notes';
 import { useSettingsStore } from '../store';
@@ -24,9 +26,9 @@ export function NotesScreen() {
 
   if (!me || !can(role, 'privateNotes.own')) {
     return (
-      <Screen title={t('notes.title')} testID="notes-screen">
+      <Screen back title={t('notes.title')} testID="notes-screen">
         <NavTitle title={t('notes.title')} />
-        <EmptyState icon="🔒" message={t('notes.notAllowed')} />
+        <EmptyState icon="lock" tone="sand" message={t('notes.notAllowed')} />
       </Screen>
     );
   }
@@ -57,34 +59,42 @@ export function NotesScreen() {
   };
 
   return (
-    <Screen title={t('notes.title')} testID="notes-screen">
+    <Screen back title={t('notes.title')} testID="notes-screen">
       <NavTitle title={t('notes.title')} />
-      <Card tone="success">
-        <AppText variant="caption">{t('notes.privacy')}</AppText>
+      <Card tone="success" style={styles.privacy}>
+        <Icon name="lock" size={20} color={semantic.success.text} />
+        <AppText variant="subhead" color={semantic.success.text} style={styles.flex}>{t('notes.privacy')}</AppText>
       </Card>
-      <Card>
+      <Card style={styles.form}>
         <TextField testID="note-input" label={editing ? t('notes.edit') : t('notes.new')} value={text} onChangeText={setText}
           placeholder={t('notes.placeholder')} multiline error={error} />
-        <Button testID="note-save" label={t('notes.save')} onPress={save} />
+        <Button testID="note-save" block size="lg" icon="check" label={t('notes.save')} onPress={save} />
         {editing ? (
-          <Button kind="ghost" label={t('notes.cancel')} onPress={() => { setEditing(null); setText(''); }} />
+          <Button kind="ghost" block label={t('notes.cancel')} onPress={() => { setEditing(null); setText(''); }} />
         ) : null}
       </Card>
-      {notes.length === 0 ? <EmptyState icon="📝" message={t('notes.empty')} /> : null}
+      {notes.length === 0 ? <EmptyState icon="note" tone="amber" message={t('notes.empty')} /> : null}
       {notes.map((n) => (
-        <Card key={n.id} testID={`note-${n.id}`}>
+        <Card key={n.id} testID={`note-${n.id}`} style={styles.form}>
           <Row>
-            <AppText variant="bodyLarge" style={{ flex: 1 }}>{n.text}</AppText>
+            <AppText variant="bodyLarge" style={styles.flex}>{n.text}</AppText>
             <SpeakButton text={n.text} language={isLanguageCode(n.lang) ? n.lang : me.language} />
           </Row>
-          <AppText variant="caption" muted>{n.updatedAt.slice(0, 10)}</AppText>
-          <Row>
-            <Button compact kind="secondary" label={t('notes.edit')} testID={`note-edit-${n.id}`}
+          <View style={styles.meta}>
+            <AppText variant="caption" muted tabular style={styles.flex}>{n.updatedAt.slice(0, 10)}</AppText>
+            <Button size="sm" kind="secondary" icon="pencil" label={t('notes.edit')} testID={`note-edit-${n.id}`}
               onPress={() => { setEditing(n.id); setText(n.text); }} />
-            <Button compact kind="ghost" label={t('notes.delete')} testID={`note-delete-${n.id}`} onPress={() => remove(n.id)} />
-          </Row>
+            <Button size="sm" kind="dangerSoft" icon="trash" label={t('notes.delete')} testID={`note-delete-${n.id}`} onPress={() => remove(n.id)} />
+          </View>
         </Card>
       ))}
     </Screen>
   );
 }
+
+const styles = StyleSheet.create({
+  privacy: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },
+  form: { gap: spacing.md },
+  meta: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
+  flex: { flex: 1 },
+});

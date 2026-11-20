@@ -10,10 +10,11 @@ import { initI18n } from '@/core/i18n';
 import type { InboxItem } from '@/core/inbox/types';
 import { useSession } from '@/core/session/session-store';
 import { HomeScreen } from '@/features/home/HomeScreen';
+import { InboxScreen } from '@/features/home/InboxScreen';
 import { ViewerScreen } from '@/features/home/ViewerScreen';
 import { dayPart, longDate, shortName } from '@/features/home/greeting';
 
-jest.mock('expo-router', () => ({ router: { push: jest.fn(), back: jest.fn(), replace: jest.fn() } }));
+jest.mock('expo-router', () => ({ router: { push: jest.fn(), back: jest.fn(), replace: jest.fn() }, Stack: { Screen: () => null } }));
 
 jest.mock('expo-notifications', () => ({
   getPermissionsAsync: jest.fn(async () => ({ status: 'granted' })),
@@ -77,6 +78,29 @@ describe('HomeScreen', () => {
     expect(screen.getByText('Item c')).toBeTruthy();
     expect(screen.queryByText('Item d')).toBeNull();
     expect(screen.getByText('4')).toBeTruthy();
+    await fireEvent.press(screen.getByTestId('home-needs-more'));
+    expect(router.push).toHaveBeenCalledWith('/household/inbox');
+  });
+
+  it('opens notifications and shows a status card per person in care', async () => {
+    useSession.getState().switchMember(DEMO_IDS.owner);
+    await render(<HomeScreen />);
+    await fireEvent.press(screen.getByTestId('home-notifications'));
+    expect(router.push).toHaveBeenCalledWith('/content/notifications');
+    expect(screen.queryAllByTestId(/^home-care-/).length).toBeGreaterThan(0);
+  });
+});
+
+describe('InboxScreen', () => {
+  it('lists every item, or says all caught up', async () => {
+    const r = await render(<InboxScreen />);
+    expect(screen.getByTestId('inbox-empty')).toBeTruthy();
+    await r.unmount();
+    mockInbox.items = ['a', 'b', 'c', 'd'].map((id) => ({
+      id, source: 'tasks', kind: 'request', urgency: 'normal', title: `Item ${id}`, createdAt: '2026-11-20T08:00:00Z', actions: [],
+    }));
+    await render(<InboxScreen />);
+    expect(screen.getByText('Item d')).toBeTruthy();
   });
 });
 

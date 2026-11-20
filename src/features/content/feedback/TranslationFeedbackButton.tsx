@@ -5,7 +5,7 @@ import { useT } from '@/core/i18n';
 import { isLanguageCode, LANGUAGES } from '@/core/i18n/languages';
 import { useCurrentMember } from '@/core/session/session-store';
 import { colors, minTouch, spacing } from '@/core/theme/tokens';
-import { AppText, Button, Card, TextField } from '@/core/ui';
+import { AppText, Button, Card, Icon, TextField } from '@/core/ui';
 import type { FeedbackError } from '../domain/feedback';
 import { useTranslationFeedback } from './store';
 
@@ -60,7 +60,10 @@ export function TranslationFeedbackButton({ text, lang, shownText, context, test
         style={styles.link}
         testID={testID}
       >
-        <AppText variant="caption" color={colors.info}>🚩 {t('feedback.flag')}</AppText>
+        <View style={styles.linkRow}>
+          <Icon name="flag" size={14} color={colors.info} />
+          <AppText variant="caption" color={colors.info}>{t('feedback.flag')}</AppText>
+        </View>
       </Pressable>
       <Modal visible={open} animationType="slide" presentationStyle="pageSheet" onRequestClose={close}>
         <ScrollView contentContainerStyle={styles.sheet} keyboardShouldPersistTaps="handled">
@@ -84,8 +87,8 @@ export function TranslationFeedbackButton({ text, lang, shownText, context, test
             error={error ? t(`feedback.errors.${error}`) : undefined}
             testID={`${testID}-suggestion`}
           />
-          <Button label={t('feedback.send')} icon="📨" onPress={send} testID={`${testID}-send`} />
-          <Button label={t('feedback.cancel')} kind="ghost" onPress={close} testID={`${testID}-cancel`} />
+          <Button label={t('feedback.send')} block size="lg" icon="send" onPress={send} testID={`${testID}-send`} />
+          <Button label={t('feedback.cancel')} block kind="ghost" onPress={close} testID={`${testID}-cancel`} />
         </ScrollView>
       </Modal>
     </View>
@@ -94,5 +97,6 @@ export function TranslationFeedbackButton({ text, lang, shownText, context, test
 
 const styles = StyleSheet.create({
   link: { minHeight: minTouch, justifyContent: 'center', alignSelf: 'flex-start' },
+  linkRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.xs },
   sheet: { padding: spacing.lg, gap: spacing.lg, paddingTop: spacing.xl },
 });

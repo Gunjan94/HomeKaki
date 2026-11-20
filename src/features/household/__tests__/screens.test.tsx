@@ -8,11 +8,13 @@ import { resetAllStores } from '@/core/data/persisted-store';
 import { DEMO_IDS } from '@/core/demo/household-seed';
 import { i18n, initI18n } from '@/core/i18n';
 import { selectCurrentMember, useSession } from '@/core/session/session-store';
+import { useRest } from '@/features/rest/store';
 import * as settingsServices from '@/features/settings/services';
+import { HomeProfileScreen } from '../screens/HomeProfileScreen';
 import { HouseholdScreen } from '../screens/HouseholdScreen';
 import { InviteScreen } from '../screens/InviteScreen';
 import { MemberScreen } from '../screens/MemberScreen';
-import { MoreScreen } from '../screens/MoreScreen';
+import { MeScreen } from '../screens/MeScreen';
 import { OnboardingScreen } from '../screens/OnboardingScreen';
 import { SignInScreen } from '../screens/SignInScreen';
 import { TourScreen } from '../screens/TourScreen';
@@ -31,7 +33,7 @@ const as = (id: string) => act(() => useSession.getState().switchMember(id));
 // First render pays react-native's lazy module init (slow under --coverage); keep it out of test timeouts.
 beforeAll(async () => {
   initI18n('en');
-  await (await render(<MoreScreen />)).unmount();
+  await (await render(<HouseholdScreen />)).unmount();
 }, 30_000);
 beforeEach(() => {
   setClock(() => new Date('2026-11-19T02:00:00.000Z'));
@@ -41,59 +43,102 @@ beforeEach(() => {
 });
 afterAll(() => resetClock());
 
-describe('MoreScreen', () => {
-  it('shows owner links incl. invite, and hides helper-only ones', async () => {
-    await render(<MoreScreen />);
+describe('HouseholdScreen (family hub)', () => {
+  it('shows the home, people, pending invites and owner links', async () => {
+    await render(<HouseholdScreen />);
     expect(screen.getByText('Tan Family')).toBeTruthy();
-    for (const id of ['household', 'invite', 'rest', 'culture', 'help', 'settings', 'sign-in', 'new-household']) {
+    expect(screen.getByTestId(`member-${DEMO_IDS.helper}`)).toBeTruthy();
+    expect(screen.getByText(/^Helper · /)).toBeTruthy();
+    for (const id of ['rest', 'money', 'requests', 'pantry', 'culture', 'settings', 'privacy', 'help']) {
       expect(screen.getByTestId(`more-${id}`)).toBeTruthy();
     }
-    expect(screen.queryByTestId('more-notes')).toBeNull();
     await fireEvent.press(screen.getByTestId('more-rest'));
     expect(router.push).toHaveBeenCalledWith('/rest');
+    await fireEvent.press(screen.getByTestId('household-home'));
+    expect(router.push).toHaveBeenCalledWith('/household/profile');
+    await fireEvent.press(screen.getByTestId('household-invite'));
+    expect(router.push).toHaveBeenCalledWith('/household/invite');
+    await fireEvent.press(screen.getByTestId('household-settings-button'));
+    expect(router.push).toHaveBeenCalledWith('/settings');
   });
 
-  it('gives the helper her tour and private notes but no invite', async () => {
-    await as(DEMO_IDS.helper);
-    await render(<MoreScreen />);
-    expect(screen.getByTestId('more-tour')).toBeTruthy();
-    expect(screen.getByTestId('more-notes')).toBeTruthy();
-    expect(screen.queryByTestId('more-invite')).toBeNull();
-    expect(screen.queryByTestId('more-new-household')).toBeNull();
+  it('opens a pending invite in a sheet and revokes it', async () => {
+    await render(<HouseholdScreen />);
+    await fireEvent.press(screen.getByTestId(`invite-${DEMO_INVITE_CODE}`));
+    expect(screen.getByTestId('invite-sheet')).toBeTruthy();
+    await fireEvent.press(screen.getByTestId('invite-revoke'));
+    expect(screen.queryByTestId(`invite-${DEMO_INVITE_CODE}`)).toBeNull();
   });
 
-  it('hides "new household" from everyone but the owner', async () => {
-    for (const id of [DEMO_IDS.coEmployer, DEMO_IDS.family, DEMO_IDS.viewer]) {
-      await as(id);
-      const r = await render(<MoreScreen />);
-      expect(screen.queryByTestId('more-new-household')).toBeNull();
-      await r.unmount();
-    }
+  it('hides invites from the viewer', async () => {
+    await as(DEMO_IDS.viewer);
+    await render(<HouseholdScreen />);
+    expect(screen.queryByTestId('household-invite')).toBeNull();
+    expect(screen.queryByTestId(`invite-${DEMO_INVITE_CODE}`)).toBeNull();
   });
 
-  it('offers "new household" when there is no household yet', async () => {
+  it('offers to create a household when there is none', async () => {
     await act(() => useSession.setState({ household: null, members: [], currentMemberId: null }));
-    await render(<MoreScreen />);
-    expect(screen.getByTestId('more-new-household')).toBeTruthy();
+    await render(<HouseholdScreen />);
+    expect(screen.getByTestId('household-empty')).toBeTruthy();
+    await fireEvent.press(screen.getByText('Create a new household'));
+    expect(router.push).toHaveBeenCalledWith('/household/onboarding');
   });
 });
 
-describe('HouseholdScreen', () => {
-  it('lists profile, members and pending invites for the owner', async () => {
-    await render(<HouseholdScreen />);
-    expect(screen.getByTestId('household-care').props.children).toContain('Elderly');
-    expect(screen.getByTestId(`member-${DEMO_IDS.helper}`)).toBeTruthy();
-    expect(screen.getByTestId(`invite-${DEMO_INVITE_CODE}`)).toBeTruthy();
-    await fireEvent.press(screen.getByText('Cancel invite'));
-    expect(screen.queryByTestId(`invite-${DEMO_INVITE_CODE}`)).toBeNull();
+describe('MeScreen (helper)', () => {
+  it('shows her profile, next rest day and private links', async () => {
+    await as(DEMO_IDS.helper);
+    await render(<MeScreen />);
+    expect(screen.getByTestId('me-profile')).toBeTruthy();
+    expect(screen.getByTestId('me-next-rest')).toBeTruthy();
+    for (const id of ['rest', 'notes', 'help', 'privacy', 'tour', 'settings']) {
+      expect(screen.getByTestId(`more-${id}`)).toBeTruthy();
+    }
+    await fireEvent.press(screen.getByTestId('more-notes'));
+    expect(router.push).toHaveBeenCalledWith('/settings/notes');
+    await fireEvent.press(screen.getByTestId('me-language'));
+    expect(router.push).toHaveBeenCalledWith('/settings/language');
   });
 
-  it('hides edit and invites from the viewer', async () => {
+  it('lists a pending swap and upcoming leave under the next rest day', async () => {
+    await as(DEMO_IDS.helper);
+    await act(() => useRest.setState({
+      proposals: [{ id: 'sw1', date: '2026-11-22', swapTo: '2026-11-25', status: 'pending', proposedBy: DEMO_IDS.helper, createdAt: '2026-11-19T00:00:00Z' }],
+      leave: [{ id: 'lv1', type: 'home', from: '2026-12-14', to: '2026-12-27', status: 'approved', createdBy: DEMO_IDS.helper, createdAt: '2026-11-01T00:00:00Z' }],
+    }));
+    await render(<MeScreen />);
+    expect(screen.getByTestId('me-swap-sw1')).toBeTruthy();
+    expect(screen.getByText(/14 days/)).toBeTruthy();
+    await fireEvent.press(screen.getByTestId('me-leave'));
+    expect(router.push).toHaveBeenCalledWith('/rest/leave');
+  });
+
+  it('keeps private notes and the tour for the helper only', async () => {
+    await render(<MeScreen />);
+    expect(screen.queryByTestId('more-notes')).toBeNull();
+    expect(screen.queryByTestId('more-tour')).toBeNull();
+  });
+});
+
+describe('HomeProfileScreen', () => {
+  it('shows the profile and lets the owner edit it', async () => {
+    await render(<HomeProfileScreen />);
+    expect(screen.getByTestId('household-care').props.accessibilityLabel).toContain('Elderly');
+    await fireEvent.press(screen.getByTestId('household-edit'));
+    expect(router.push).toHaveBeenCalledWith('/household/edit');
+  });
+
+  it('hides edit from the viewer', async () => {
     await as(DEMO_IDS.viewer);
-    await render(<HouseholdScreen />);
+    await render(<HomeProfileScreen />);
     expect(screen.queryByTestId('household-edit')).toBeNull();
-    expect(screen.queryByTestId('household-invite')).toBeNull();
-    expect(screen.queryByTestId(`invite-${DEMO_INVITE_CODE}`)).toBeNull();
+  });
+
+  it('shows an empty state without a household', async () => {
+    await act(() => useSession.setState({ household: null, members: [], currentMemberId: null }));
+    await render(<HomeProfileScreen />);
+    expect(screen.getByTestId('household-empty')).toBeTruthy();
   });
 });
 

@@ -1,14 +1,14 @@
 import { router } from 'expo-router';
 import { useMemo, useState } from 'react';
-import { View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 
 import { useT } from '@/core/i18n';
 import { LANGUAGES, type LanguageCode } from '@/core/i18n/languages';
 import { can } from '@/core/session/permissions';
 import { useCurrentMember, useCurrentRole, useSession } from '@/core/session/session-store';
 import type { Role } from '@/core/session/types';
-import { colors, spacing } from '@/core/theme/tokens';
-import { AppText, Button, Card, Chip, EmptyState, ListRow, Row, Screen, TextField } from '@/core/ui';
+import { colors, radius, ramp, spacing } from '@/core/theme/tokens';
+import { AppText, Button, Card, Chip, EmptyState, Icon, ListGroup, ListRow, Row, Screen, TextField, type IconName } from '@/core/ui';
 import { NavTitle } from '../components/NavTitle';
 import { ProfileForm } from '../components/ProfileForm';
 import { repeatLabel } from '../domain/format';
@@ -18,6 +18,7 @@ import { useHouseholdStore } from '../store';
 
 const STEPS = ['basics', 'careStep', 'membersStep', 'scheduleStep'] as const;
 const MEMBER_ROLES: readonly Exclude<Role, 'owner'>[] = ['coEmployer', 'family', 'helper', 'viewer'];
+const ROLE_ICON: Record<Exclude<Role, 'owner'>, IconName> = { coEmployer: 'user', family: 'users', helper: 'heart', viewer: 'smile' };
 
 interface MemberRow {
   readonly key: number;
@@ -100,9 +101,9 @@ export function OnboardingScreen() {
 
   if (!can(role, 'household.create') && existing) {
     return (
-      <Screen title={t('wizard.title')} testID="onboarding-screen">
+      <Screen back title={t('wizard.title')} testID="onboarding-screen">
         <NavTitle title={t('wizard.title')} />
-        <EmptyState icon="🔒" message={t('wizard.notAllowed')} />
+        <EmptyState icon="lock" tone="sand" message={t('wizard.notAllowed')} />
       </Screen>
     );
   }
@@ -110,14 +111,16 @@ export function OnboardingScreen() {
   const isLast = step === STEPS.length - 1;
   return (
     <Screen
-      title={t('wizard.title')}
-      subtitle={`${t('wizard.step', { n: step + 1, total: STEPS.length })} · ${t(`wizard.${STEPS[step]}`)}`}
+      back
+      eyebrow={t('wizard.step', { n: step + 1, total: STEPS.length })}
+      title={t(`wizard.${STEPS[step]}`)}
+      subtitle={t('wizard.title')}
       testID="onboarding-screen"
       footer={
         <Row>
           {step > 0 ? (
             <View style={{ flex: 1 }}>
-              <Button testID="wizard-back" kind="secondary" label={t('wizard.back')} onPress={() => {
+              <Button testID="wizard-back" kind="secondary" size="lg" block icon="chev-l" label={t('wizard.back')} onPress={() => {
                 setConfirmReplace(false);
                 setStep(step - 1);
               }} />
@@ -125,23 +128,26 @@ export function OnboardingScreen() {
           ) : null}
           <View style={{ flex: 2 }}>
             {isLast && confirmReplace ? (
-              <Button testID="wizard-replace-confirm" kind="danger" label={t('wizard.replaceConfirm')} icon="⚠️" onPress={finish} />
+              <Button testID="wizard-replace-confirm" kind="danger" size="lg" block label={t('wizard.replaceConfirm')} icon="alert" onPress={finish} />
             ) : isLast ? (
-              <Button testID="wizard-finish" label={t('wizard.finish')} icon="🏠" onPress={finish} />
+              <Button testID="wizard-finish" size="lg" block label={t('wizard.finish')} icon="home" onPress={finish} />
             ) : (
-              <Button testID="wizard-next" label={t('wizard.next')} onPress={next} />
+              <Button testID="wizard-next" size="lg" block label={t('wizard.next')} icon="arrow-r" onPress={next} />
             )}
           </View>
         </Row>
       }
     >
       <NavTitle title={t('wizard.title')} />
+      <View style={styles.progress} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
+        {STEPS.map((k, i) => <View key={k} style={[styles.bar, i <= step && styles.barOn]} />)}
+      </View>
       {step === 0 ? (
         <>
           <ProfileForm value={profile} onChange={setProfile} errors={errors.name ? { name: errors.name } : {}} sections={['basics']} />
           <TextField testID="owner-name" label={t('wizard.yourName')} value={ownerName} onChangeText={setOwnerName} error={err('ownerName')} />
-          <View style={{ gap: spacing.xs }}>
-            <AppText variant="caption" muted>{t('wizard.yourLanguage')}</AppText>
+          <View style={styles.field}>
+            <AppText variant="subhead" weight="semibold" color={ramp.sand[700]}>{t('wizard.yourLanguage')}</AppText>
             <Row wrap>
               {LANGUAGES.map((l) => (
                 <Chip key={l.code} testID={`lang-${l.code}`} label={l.nativeName} selected={language === l.code} onPress={() => setLanguage(l.code)} />
@@ -157,13 +163,13 @@ export function OnboardingScreen() {
         <>
           {members.length === 0 ? <AppText muted>{t('wizard.noMembers')}</AppText> : null}
           {members.map((m, i) => (
-            <Card key={m.key}>
+            <Card key={m.key} style={styles.field}>
               <TextField testID={`member-name-${i}`} label={t('wizard.memberName')} value={m.displayName}
                 onChangeText={(displayName) => updateMember(m.key, { displayName })} error={err(`member.${i}`)} />
               <AppText variant="caption" muted>{t('wizard.memberRole')}</AppText>
               <Row wrap>
                 {MEMBER_ROLES.map((r) => (
-                  <Chip key={r} testID={`member-role-${i}-${r}`} icon={DEFAULT_AVATAR[r]} label={t(`roles.${r}`)} selected={m.role === r}
+                  <Chip key={r} testID={`member-role-${i}-${r}`} icon={ROLE_ICON[r]} label={t(`common:roles.${r}`)} selected={m.role === r}
                     onPress={() => updateMember(m.key, { role: r })} />
                 ))}
               </Row>
@@ -174,10 +180,10 @@ export function OnboardingScreen() {
                     onPress={() => updateMember(m.key, { language: l.code })} />
                 ))}
               </Row>
-              <Button compact kind="ghost" label={t('wizard.remove')} onPress={() => setMembers(members.filter((x) => x.key !== m.key))} />
+              <Button size="sm" kind="dangerSoft" icon="trash" label={t('wizard.remove')} onPress={() => setMembers(members.filter((x) => x.key !== m.key))} />
             </Card>
           ))}
-          <Button testID="add-member" kind="secondary" icon="➕" label={t('wizard.addMember')}
+          <Button testID="add-member" kind="secondary" block icon="plus" label={t('wizard.addMember')}
             onPress={() => setMembers([...members, { key: (members.at(-1)?.key ?? 0) + 1, displayName: '', role: 'helper', language }])} />
         </>
       ) : null}
@@ -186,7 +192,7 @@ export function OnboardingScreen() {
         <>
           <AppText muted>{t('wizard.scheduleHint')}</AppText>
           <AppText variant="caption" testID="starter-count">{t('wizard.selected', { count: selected.length })}</AppText>
-          <Card>
+          <ListGroup>
             {drafts.map((d) => {
               const id = d.templateId ?? d.title;
               const on = !excluded.includes(id);
@@ -200,12 +206,13 @@ export function OnboardingScreen() {
                     daily: t('repeat.daily'), weekdays: t('repeat.weekdays'), dayShort: (n) => t(`dayShort.${n}`),
                     date: (k) => k, monthly: (n) => String(n),
                   })].filter(Boolean).join(' · ')}
-                  right={<AppText variant="title" color={on ? colors.success : colors.textMuted}>{on ? '☑' : '☐'}</AppText>}
+                  accessibilityLabel={d.title}
+                  right={<Icon name={on ? 'check-circle' : 'x-circle'} size={24} color={on ? colors.success : colors.textMuted} />}
                   onPress={() => setExcluded(on ? [...excluded, id] : excluded.filter((x) => x !== id))}
                 />
               );
             })}
-          </Card>
+          </ListGroup>
           {confirmReplace && existing ? (
             <Card tone="danger" testID="wizard-replace-warning">
               <AppText bold accessibilityRole="alert">{t('wizard.replaceWarn', { name: existing.name })}</AppText>
@@ -217,3 +224,10 @@ export function OnboardingScreen() {
     </Screen>
   );
 }
+
+const styles = StyleSheet.create({
+  progress: { flexDirection: 'row', gap: 6 },
+  bar: { flex: 1, height: 5, borderRadius: radius.xs, backgroundColor: ramp.sand[200] },
+  barOn: { backgroundColor: ramp.teal[600] },
+  field: { gap: spacing.sm },
+});

@@ -1,12 +1,13 @@
 import { router, useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
+import { StyleSheet } from 'react-native';
 
 import { useT } from '@/core/i18n';
 import { LANGUAGES } from '@/core/i18n/languages';
 import { can } from '@/core/session/permissions';
 import { useCurrentMember, useCurrentRole, useSession } from '@/core/session/session-store';
-import { colors } from '@/core/theme/tokens';
-import { AppText, Button, Card, EmptyState, ListRow, Screen } from '@/core/ui';
+import { colors, spacing } from '@/core/theme/tokens';
+import { AppText, Avatar, Button, Card, EmptyState, ListGroup, ListRow, Screen } from '@/core/ui';
 import { exportLeaveHistory } from '@/features/settings/services';
 import { NavTitle } from '../components/NavTitle';
 import { shareText } from '../share';
@@ -24,9 +25,9 @@ export function MemberScreen() {
 
   if (!member) {
     return (
-      <Screen title={t('member.title')}>
+      <Screen back title={t('member.title')}>
         <NavTitle title={t('member.title')} />
-        <EmptyState icon="👤" message={t('member.notFound')} />
+        <EmptyState icon="user" tone="sand" message={t('member.notFound')} />
       </Screen>
     );
   }
@@ -51,24 +52,27 @@ export function MemberScreen() {
   };
 
   return (
-    <Screen title={`${member.avatarEmoji} ${member.displayName}`} subtitle={isMe ? t('member.you') : undefined} testID="member-screen">
+    <Screen back title={member.displayName} subtitle={isMe ? t('member.you') : undefined} titleRight={<Avatar name={member.displayName} role={member.role} size={56} />}
+      testID="member-screen">
       <NavTitle title={t('member.title')} />
-      <Card>
-        <ListRow icon="🏷️" title={t('member.role')} subtitle={t(`roles.${member.role}`)} />
-        <ListRow icon="🌏" title={t('member.language')} subtitle={language} />
-        {member.phone ? <ListRow icon="📞" title={t('member.phone')} subtitle={member.phone} /> : null}
-      </Card>
+      <ListGroup>
+        <ListRow icon="user" tone="coral" title={t('member.role')} value={t(`common:roles.${member.role}`)} />
+        <ListRow icon="globe" tone="teal" title={t('member.language')} value={language} />
+        {member.phone ? <ListRow icon="phone" tone="sky" title={t('member.phone')} value={member.phone} /> : null}
+      </ListGroup>
       {canExportLeave ? (
-        <Card>
-          <AppText muted>{t('member.exportLeaveHint')}</AppText>
-          <Button testID="member-export-leave" icon="📤" label={t('member.exportLeave')} loading={exporting} onPress={() => void exportLeave()} />
+        <Card style={styles.card}>
+          <AppText variant="subhead" muted>{t('member.exportLeaveHint')}</AppText>
+          <Button testID="member-export-leave" block icon="send" label={t('member.exportLeave')} loading={exporting} onPress={() => void exportLeave()} />
           {exportFailed ? <AppText color={colors.danger} accessibilityRole="alert">{t('member.exportFailed')}</AppText> : null}
         </Card>
       ) : null}
       {canRemove ? (
         <Button
           testID="member-remove"
-          kind="danger"
+          kind={confirming ? 'danger' : 'dangerSoft'}
+          block
+          icon="trash"
           label={confirming ? t('member.removeConfirm') : t('member.remove')}
           onPress={() => {
             if (!confirming) {
@@ -83,3 +87,5 @@ export function MemberScreen() {
     </Screen>
   );
 }
+
+const styles = StyleSheet.create({ card: { gap: spacing.md } });

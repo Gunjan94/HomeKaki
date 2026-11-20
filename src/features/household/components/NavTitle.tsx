@@ -1,6 +1,6 @@
 import { Stack } from 'expo-router';
 
-/** The big on-screen title comes from <Screen>; the native header only keeps the back button. */
+/** Screens draw their own back link and large title (<Screen back>), so the native header is hidden. */
 export function NavTitle({ title }: { title: string }) {
-  return <Stack.Screen options={{ title, headerTitle: '' }} />;
+  return <Stack.Screen options={{ title, headerShown: false }} />;
 }

@@ -181,7 +181,7 @@
     },
     "language": {
       "title": "你的语言，还能朗读",
-      "body": "家人的留言会翻译给你。点 🔊 就能听到朗读。"
+      "body": "家人的留言会翻译给你。点喇叭按钮 就能听到朗读。"
     },
     "rest": {
       "title": "你的休息日",
@@ -222,5 +222,45 @@
     "exportLeaveHint": "她离开时，把休息日和请假记录分享给她。",
     "notFound": "该成员已不在这个家庭中。",
     "exportFailed": "无法导出，请重试。"
+  },
+  "home": {
+    "cantCount": "{{count}} 项无法完成",
+    "seeAll": "查看全部",
+    "more": "还有 {{count}} 项",
+    "caughtUp": "全部处理完了",
+    "caughtUpBody": "有需要你处理的事情时，我们会通知你。",
+    "careAlert_one": "{{count}} 项需要关注",
+    "careAlert_other": "{{count}} 项需要关注",
+    "careDone": "今天都完成了",
+    "careIdle": "没有安排",
+    "careNextAt": "{{time}} · {{title}}"
+  },
+  "hub": {
+    "noHousehold": "还没有家庭",
+    "noHouseholdBody": "创建一个家庭，邀请你的帮佣和家人。",
+    "people": "成员",
+    "peopleCount": "{{members}} 人 + {{invited}} 人已邀请",
+    "invite": "邀请",
+    "you": "你",
+    "inviteSub": "{{role}} · {{date}} 到期",
+    "pending": "待接受",
+    "restReview": "{{day}} · {{count}} 项待审核",
+    "restSub": "休息日：{{day}}",
+    "moneyPending": "{{balance}} · {{count}} 笔待批准",
+    "moneySub": "钱包余额 {{balance}}",
+    "requestsSub": "帮佣的问题和请求",
+    "pantrySub": "家里快用完的东西",
+    "cultureSub": "节日、饮食和习俗",
+    "settingsSub": "语言、大字体、通知",
+    "privacy": "隐私",
+    "privacySub": "每个人能看到什么",
+    "helpSub": "999 · 995 · MOM · 大使馆"
+  },
+  "me": {
+    "nextRest": "下一个休息日",
+    "noRest": "还没有设定休息日",
+    "waiting": "等待回复",
+    "help": "求助电话",
+    "privacySub": "不追踪位置。没有隐藏监控。"
   }
 }
