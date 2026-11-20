@@ -1,6 +1,7 @@
+import { useState } from 'react';
 import { StyleSheet, TextInput, View, type KeyboardTypeOptions } from 'react-native';
 
-import { colors, fontSize, minTouch, radius, spacing } from '@/core/theme/tokens';
+import { colors, fontSize, ramp } from '@/core/theme/tokens';
 import { AppText } from './AppText';
 import { useTextScale } from './use-text-scale';
 
@@ -17,19 +18,25 @@ export interface TextFieldProps {
 
 export function TextField({ label, value, onChangeText, placeholder, multiline, keyboardType, error, testID }: TextFieldProps) {
   const scale = useTextScale();
+  const [focused, setFocused] = useState(false);
   return (
     <View style={styles.wrap}>
-      <AppText variant="caption" muted>{label}</AppText>
+      <AppText variant="subhead" weight="semibold" color={ramp.sand[800]}>{label}</AppText>
       <TextInput
         testID={testID}
         accessibilityLabel={label}
         value={value}
         onChangeText={onChangeText}
         placeholder={placeholder}
-        placeholderTextColor={colors.textMuted}
+        placeholderTextColor={colors.textTertiary}
         multiline={multiline}
         keyboardType={keyboardType}
-        style={[styles.input, { fontSize: fontSize.bodyLarge * scale }, multiline && styles.multi, !!error && styles.err]}
+        onFocus={() => setFocused(true)}
+        onBlur={() => setFocused(false)}
+        style={[
+          styles.input, { fontSize: fontSize.body * scale },
+          multiline && styles.multi, focused && styles.focus, !!error && styles.err,
+        ]}
       />
       {error ? <AppText variant="caption" color={colors.danger}>{error}</AppText> : null}
     </View>
@@ -37,11 +44,12 @@ export function TextField({ label, value, onChangeText, placeholder, multiline, 
 }
 
 const styles = StyleSheet.create({
-  wrap: { gap: spacing.xs },
+  wrap: { gap: 6 },
   input: {
-    minHeight: minTouch, borderRadius: radius.md, borderWidth: 1, borderColor: colors.border,
-    backgroundColor: colors.surface, paddingHorizontal: spacing.md, color: colors.text,
+    minHeight: 52, borderRadius: 14, borderWidth: 1.5, borderColor: ramp.sand[200],
+    backgroundColor: ramp.sand[50], paddingHorizontal: 14, color: colors.text,
   },
-  multi: { minHeight: 96, paddingTop: spacing.sm, textAlignVertical: 'top' },
-  err: { borderColor: colors.danger },
+  multi: { minHeight: 84, paddingTop: 14, paddingBottom: 14, textAlignVertical: 'top' },
+  focus: { backgroundColor: colors.surface, borderWidth: 2, borderColor: ramp.teal[500] },
+  err: { backgroundColor: colors.surface, borderWidth: 2, borderColor: colors.danger },
 });

@@ -1,1 +1,1 @@
-export { DemoScreen as default } from '@/core/demo/DemoScreen';
+export { JourneyPicker as default } from '@/core/journey/JourneyPicker';

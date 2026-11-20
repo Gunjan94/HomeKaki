@@ -4,7 +4,13 @@
     "today": "今天",
     "shopping": "购物",
     "care": "照护",
-    "more": "更多"
+    "more": "更多",
+    "home": "首页",
+    "plan": "计划",
+    "household": "家庭",
+    "ask": "请求",
+    "me": "我",
+    "viewer": "今天"
   },
   "actions": {
     "save": "保存",
@@ -25,7 +31,8 @@
   "demo": {
     "banner": "演示模式 — 示例数据",
     "viewAs": "切换身份",
-    "reset": "重置演示数据"
+    "reset": "重置演示数据",
+    "pickStory": "故事"
   },
   "roles": {
     "owner": "户主",
@@ -41,5 +48,46 @@
     "title": "提醒",
     "ack": "知道了"
   },
-  "help": "求助与紧急"
+  "help": "求助与紧急",
+  "ui": {
+    "now": "现在",
+    "late": "已逾时",
+    "next": "接下来",
+    "moreOptions": "更多选项",
+    "seeOriginal": "查看原文",
+    "undo": "撤销",
+    "needsYou": "需要你处理",
+    "allClear": "一切就绪",
+    "allClearBody": "目前没有需要你处理的事。",
+    "progress": "已完成 {{done}}/{{total}}",
+    "goodMorning": "早上好，{{name}}",
+    "goodAfternoon": "下午好，{{name}}",
+    "goodEvening": "晚上好，{{name}}",
+    "callFamily": "打电话给家人",
+    "myMedicine": "今天的药",
+    "nothingNow": "现在没有要做的事",
+    "sos": "SOS",
+    "helperDay": "{{name}} 的今天",
+    "lateCount": "{{count}} 项逾期",
+    "needHelpNow": "现在需要帮忙",
+    "alertEveryone": "立即通知所有家人",
+    "careToday": "今日照护",
+    "open": "打开"
+  },
+  "journey": {
+    "pickerTitle": "体验故事",
+    "pickerSubtitle": "以家中每个人的视角体验 HomeKaki。",
+    "minutes": "{{count}} 分钟",
+    "start": "开始",
+    "stepOf": "第 {{current}} 步，共 {{total}} 步",
+    "exit": "退出",
+    "finish": "完成",
+    "lookAround": "或者以某人的身份查看…",
+    "sitiMorning": {
+      "title": "Siti 的第一个早晨",
+      "s1": "Siti 开始了她的一天。“今天”页面用她自己的语言列出每项任务。",
+      "s2": "Mei Ling 无需发消息，就能看到需要她处理的事和今天的进度。",
+      "s3": "Ah Ma 只看到重要的内容：她的药，以及打电话给家人或求助的大按钮。"
+    }
+  }
 }

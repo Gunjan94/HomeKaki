@@ -4,7 +4,13 @@
     "today": "Ngayon",
     "shopping": "Pamimili",
     "care": "Alaga",
-    "more": "Iba pa"
+    "more": "Iba pa",
+    "home": "Home",
+    "plan": "Plano",
+    "household": "Sambahayan",
+    "ask": "Humiling",
+    "me": "Ako",
+    "viewer": "Ngayon"
   },
   "actions": {
     "save": "I-save",
@@ -25,7 +31,8 @@
   "demo": {
     "banner": "Demo mode — sample na data",
     "viewAs": "Tingnan bilang",
-    "reset": "I-reset ang demo data"
+    "reset": "I-reset ang demo data",
+    "pickStory": "Mga kuwento"
   },
   "roles": {
     "owner": "May-ari",
@@ -41,5 +48,46 @@
     "title": "Mga alerto",
     "ack": "Nakuha ko"
   },
-  "help": "Tulong at emergency"
+  "help": "Tulong at emergency",
+  "ui": {
+    "now": "Ngayon",
+    "late": "Huli na",
+    "next": "Susunod",
+    "moreOptions": "Iba pang opsyon",
+    "seeOriginal": "Tingnan ang orihinal",
+    "undo": "I-undo",
+    "needsYou": "Kailangan ka",
+    "allClear": "Ayos na lahat",
+    "allClearBody": "Walang kailangang asikasuhin mo ngayon.",
+    "progress": "{{done}} sa {{total}} tapos na",
+    "goodMorning": "Magandang umaga, {{name}}",
+    "goodAfternoon": "Magandang hapon, {{name}}",
+    "goodEvening": "Magandang gabi, {{name}}",
+    "callFamily": "Tawagan ang pamilya",
+    "myMedicine": "Gamot ko ngayon",
+    "nothingNow": "Walang gagawin ngayon",
+    "sos": "SOS",
+    "helperDay": "Araw ni {{name}}",
+    "lateCount": "{{count}} ang huli",
+    "needHelpNow": "Kailangan ko ng tulong ngayon",
+    "alertEveryone": "Agad na sinasabihan ang buong pamilya",
+    "careToday": "Pag-aalaga ngayon",
+    "open": "Buksan"
+  },
+  "journey": {
+    "pickerTitle": "Subukan ang isang kuwento",
+    "pickerSubtitle": "Tingnan ang HomeKaki mula sa pananaw ng bawat isa sa bahay.",
+    "minutes": "{{count}} min",
+    "start": "Simulan",
+    "stepOf": "Hakbang {{current}} sa {{total}}",
+    "exit": "Lumabas",
+    "finish": "Tapusin",
+    "lookAround": "O tumingin bilang…",
+    "sitiMorning": {
+      "title": "Unang umaga ni Siti",
+      "s1": "Sinisimulan ni Siti ang kanyang araw. Ipinapakita ng Ngayon ang bawat gawain sa sarili niyang wika.",
+      "s2": "Nakikita ni Mei Ling kung ano ang kailangan niya at ang takbo ng araw — nang hindi nagpapadala ng mensahe.",
+      "s3": "Ang mahalaga lang ang nakikita ni Ah Ma: ang gamot niya, at malalaking button para tawagan ang pamilya o humingi ng tulong."
+    }
+  }
 }

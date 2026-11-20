@@ -4,7 +4,13 @@
     "today": "Hari ini",
     "shopping": "Belanja",
     "care": "Perawatan",
-    "more": "Lainnya"
+    "more": "Lainnya",
+    "home": "Beranda",
+    "plan": "Rencana",
+    "household": "Rumah",
+    "ask": "Minta",
+    "me": "Saya",
+    "viewer": "Hari ini"
   },
   "actions": {
     "save": "Simpan",
@@ -25,7 +31,8 @@
   "demo": {
     "banner": "Mode demo — data contoh",
     "viewAs": "Lihat sebagai",
-    "reset": "Atur ulang data demo"
+    "reset": "Atur ulang data demo",
+    "pickStory": "Cerita"
   },
   "roles": {
     "owner": "Pemilik",
@@ -41,5 +48,46 @@
     "title": "Peringatan",
     "ack": "Mengerti"
   },
-  "help": "Bantuan & darurat"
+  "help": "Bantuan & darurat",
+  "ui": {
+    "now": "Sekarang",
+    "late": "Terlambat",
+    "next": "Berikutnya",
+    "moreOptions": "Opsi lain",
+    "seeOriginal": "Lihat asli",
+    "undo": "Urungkan",
+    "needsYou": "Perlu Anda",
+    "allClear": "Semua beres",
+    "allClearBody": "Tidak ada yang perlu Anda tangani saat ini.",
+    "progress": "{{done}} dari {{total}} selesai",
+    "goodMorning": "Selamat pagi, {{name}}",
+    "goodAfternoon": "Selamat siang, {{name}}",
+    "goodEvening": "Selamat malam, {{name}}",
+    "callFamily": "Telepon keluarga",
+    "myMedicine": "Obat saya hari ini",
+    "nothingNow": "Tidak ada tugas saat ini",
+    "sos": "SOS",
+    "helperDay": "Hari {{name}}",
+    "lateCount": "{{count}} terlambat",
+    "needHelpNow": "Saya butuh bantuan sekarang",
+    "alertEveryone": "Langsung memberi tahu semua anggota keluarga",
+    "careToday": "Perawatan hari ini",
+    "open": "Buka"
+  },
+  "journey": {
+    "pickerTitle": "Coba sebuah cerita",
+    "pickerSubtitle": "Jelajahi HomeKaki dari sudut pandang setiap orang di rumah.",
+    "minutes": "{{count}} mnt",
+    "start": "Mulai",
+    "stepOf": "Langkah {{current}} dari {{total}}",
+    "exit": "Keluar",
+    "finish": "Selesai",
+    "lookAround": "Atau lihat sebagai…",
+    "sitiMorning": {
+      "title": "Pagi pertama Siti",
+      "s1": "Siti memulai harinya. Halaman Hari ini menampilkan setiap tugas dalam bahasanya sendiri.",
+      "s2": "Mei Ling melihat apa yang perlu ia tangani dan kemajuan hari ini — tanpa mengirim pesan.",
+      "s3": "Ah Ma hanya melihat yang penting: obatnya, dan tombol besar untuk menelepon keluarga atau minta bantuan."
+    }
+  }
 }
