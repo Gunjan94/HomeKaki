@@ -10,7 +10,7 @@
   "editItem": "चीज़ बदलें",
   "allShops": "सभी दुकानें",
   "clearChecked": "खरीदी चीज़ें हटाएँ",
-  "emptyList": "सूची खाली है। घर को जो चाहिए वह जोड़ें।",
+  "emptyList": "घर की ज़रूरत की चीज़ें जोड़ें — या कम हो रहे राशन को चिह्नित करें।",
   "markBought": "{{name}} को खरीदा हुआ चुनें",
   "markNotBought": "{{name}} को न खरीदा हुआ चुनें",
   "bought": "खरीद लिया",
@@ -83,7 +83,9 @@
     "brandTooLong": "नोट बहुत लंबा है",
     "invalid": "कृपया विवरण जाँचें",
     "noPermission": "आप खरीदारी सूची नहीं बदल सकते",
-    "deleteTitle": "{{name}} को सूची से हटाएँ?"
+    "deleteTitle": "{{name}} को सूची से हटाएँ?",
+    "moreDetails": "और विवरण",
+    "lessDetails": "कम विवरण"
   },
   "photo": {
     "take": "फ़ोटो लें",
@@ -104,7 +106,11 @@
     "sendAnswer": "जवाब भेजें",
     "quickSkip": "इस बार छोड़ दें",
     "quickAny": "कोई भी ब्रांड चलेगा",
-    "quickSimilar": "मिलती-जुलती चीज़ ले लें"
+    "quickSimilar": "मिलती-जुलती चीज़ ले लें",
+    "title": "{{name}} नहीं मिला?",
+    "subtitle": "परिवार से पूछें कि इसकी जगह क्या लें",
+    "sent": "परिवार को भेज दिया",
+    "quickReplies": "झटपट जवाब"
   },
   "store": {
     "title": "दुकान मोड",
@@ -112,7 +118,8 @@
     "remaining": "{{count}} बाकी",
     "allDone": "सब हो गया! सब कुछ खरीद लिया।",
     "finishTrip": "खरीदारी पूरी करें और खर्च दर्ज करें",
-    "noAccess": "दुकान मोड उनके लिए है जो खरीदारी कर रहे हैं।"
+    "noAccess": "दुकान मोड उनके लिए है जो खरीदारी कर रहे हैं।",
+    "otherShops": "दूसरी दुकानें"
   },
   "pantry": {
     "title": "राशन",
@@ -183,6 +190,29 @@
       "completed": "हो गया",
       "declined": "मना किया"
     },
-    "requestFailed": "अनुरोध भेजा नहीं जा सका"
+    "requestFailed": "अनुरोध भेजा नहीं जा सका",
+    "inWallet": "{{name}} के बटुए में",
+    "heroPending": "{{count}} बाकी · {{month}}",
+    "toApprove": "मंज़ूरी के लिए",
+    "linkedTrip": "इस खरीदारी से जुड़ा",
+    "savedPending": "सहेजा गया · मंज़ूरी का इंतज़ार",
+    "requestSent": "अनुरोध भेज दिया",
+    "toppedUpToast": "{{amount}} जोड़े गए",
+    "approvedToast": "मंज़ूर · {{amount}}"
+  },
+  "listCount": "सूची · {{count}}",
+  "start": {
+    "title": "खरीदारी शुरू करें",
+    "sub": "{{count}} चीज़ें · {{shops}} दुकानें"
+  },
+  "filterShop": "दुकान के अनुसार छाँटें",
+  "emptyTitle": "आपकी सूची खाली है",
+  "itemsCount": "{{count}} चीज़ें",
+  "inbox": {
+    "answer": "जवाब दें",
+    "review": "देखें",
+    "spendsTitle": "मंज़ूरी के लिए खर्च: {{count}} · {{amount}}",
+    "spendsBody": "{{name}} से",
+    "topUpTitle": "पैसे जोड़ने का अनुरोध · {{amount}}"
   }
 }

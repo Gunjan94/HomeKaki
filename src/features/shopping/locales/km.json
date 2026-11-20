@@ -10,7 +10,7 @@
   "editItem": "កែរបស់",
   "allShops": "ហាងទាំងអស់",
   "clearChecked": "សម្អាតរបស់ដែលបានទិញ",
-  "emptyList": "បញ្ជីទទេ។ សូមបន្ថែមអ្វីដែលគ្រួសារត្រូវការ។",
+  "emptyList": "បន្ថែមអ្វីដែលផ្ទះត្រូវការ — ឬសម្គាល់ស្តុកដែលជិតអស់។",
   "markBought": "ចុចថាបានទិញ {{name}}",
   "markNotBought": "ចុចថាមិនទាន់ទិញ {{name}}",
   "bought": "បានទិញ",
@@ -83,7 +83,9 @@
     "brandTooLong": "កំណត់ចំណាំវែងពេក",
     "invalid": "សូមពិនិត្យព័ត៌មានលម្អិត",
     "noPermission": "អ្នកមិនអាចកែបញ្ជីទិញឥវ៉ាន់បានទេ",
-    "deleteTitle": "ដក {{name}} ចេញពីបញ្ជី?"
+    "deleteTitle": "ដក {{name}} ចេញពីបញ្ជី?",
+    "moreDetails": "ព័ត៌មានលម្អិតបន្ថែម",
+    "lessDetails": "បង្រួមព័ត៌មានលម្អិត"
   },
   "photo": {
     "take": "ថតរូប",
@@ -104,7 +106,11 @@
     "sendAnswer": "ផ្ញើចម្លើយ",
     "quickSkip": "លើកនេះរំលងចុះ",
     "quickAny": "ម៉ាកណាក៏បាន",
-    "quickSimilar": "ទិញអ្វីដែលស្រដៀងគ្នា"
+    "quickSimilar": "ទិញអ្វីដែលស្រដៀងគ្នា",
+    "title": "គ្មាន {{name}} ទេ?",
+    "subtitle": "សួរគ្រួសារថាត្រូវទិញអ្វីជំនួស",
+    "sent": "បានផ្ញើទៅគ្រួសារ",
+    "quickReplies": "ការឆ្លើយតបរហ័ស"
   },
   "store": {
     "title": "របៀបក្នុងហាង",
@@ -112,7 +118,8 @@
     "remaining": "នៅសល់ {{count}}",
     "allDone": "រួចរាល់ហើយ! បានទិញអ្វីៗទាំងអស់។",
     "finishTrip": "បញ្ចប់ការទិញ និងកត់ការចំណាយ",
-    "noAccess": "របៀបក្នុងហាងសម្រាប់អ្នកដែលកំពុងទិញឥវ៉ាន់។"
+    "noAccess": "របៀបក្នុងហាងសម្រាប់អ្នកដែលកំពុងទិញឥវ៉ាន់។",
+    "otherShops": "ហាងផ្សេងទៀត"
   },
   "pantry": {
     "title": "ស្តុកផ្ទះបាយ",
@@ -183,6 +190,29 @@
       "completed": "រួចរាល់",
       "declined": "បានបដិសេធ"
     },
-    "requestFailed": "មិនអាចផ្ញើសំណើបានទេ"
+    "requestFailed": "មិនអាចផ្ញើសំណើបានទេ",
+    "inWallet": "នៅក្នុងកាបូបរបស់ {{name}}",
+    "heroPending": "{{count}} កំពុងរង់ចាំ · {{month}}",
+    "toApprove": "ត្រូវអនុម័ត",
+    "linkedTrip": "បានភ្ជាប់ទៅការទិញនេះ",
+    "savedPending": "បានរក្សាទុក · កំពុងរង់ចាំការអនុម័ត",
+    "requestSent": "បានផ្ញើសំណើ",
+    "toppedUpToast": "បានបញ្ចូល {{amount}}",
+    "approvedToast": "បានអនុម័ត · {{amount}}"
+  },
+  "listCount": "បញ្ជី · {{count}}",
+  "start": {
+    "title": "ចាប់ផ្តើមទិញឥវ៉ាន់",
+    "sub": "{{count}} មុខ · {{shops}} ហាង"
+  },
+  "filterShop": "ច្រោះតាមហាង",
+  "emptyTitle": "បញ្ជីរបស់អ្នកទទេ",
+  "itemsCount": "{{count}} មុខ",
+  "inbox": {
+    "answer": "ឆ្លើយ",
+    "review": "មើល",
+    "spendsTitle": "ការចំណាយត្រូវអនុម័ត៖ {{count}} · {{amount}}",
+    "spendsBody": "ពី {{name}}",
+    "topUpTitle": "សំណើបញ្ចូលប្រាក់ · {{amount}}"
   }
 }

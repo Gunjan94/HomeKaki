@@ -10,7 +10,7 @@
   "editItem": "I-edit ang bilihin",
   "allShops": "Lahat ng tindahan",
   "clearChecked": "Alisin ang mga nabili na",
-  "emptyList": "Walang laman ang listahan. Idagdag ang kailangan ng sambahayan.",
+  "emptyList": "Idagdag ang kailangan ng bahay — o markahan ang paubos na sa pantry.",
   "markBought": "Markahang nabili ang {{name}}",
   "markNotBought": "Markahang hindi nabili ang {{name}}",
   "bought": "Nabili na",
@@ -83,7 +83,9 @@
     "brandTooLong": "Masyadong mahaba ang tala",
     "invalid": "Pakisuri ang mga detalye",
     "noPermission": "Hindi mo mababago ang listahan ng pamimili",
-    "deleteTitle": "Alisin ang {{name}} sa listahan?"
+    "deleteTitle": "Alisin ang {{name}} sa listahan?",
+    "moreDetails": "Iba pang detalye",
+    "lessDetails": "Mas kaunting detalye"
   },
   "photo": {
     "take": "Kumuha ng litrato",
@@ -104,7 +106,11 @@
     "sendAnswer": "Ipadala ang sagot",
     "quickSkip": "Huwag na muna ngayon",
     "quickAny": "Kahit anong brand",
-    "quickSimilar": "Bumili ng katulad"
+    "quickSimilar": "Bumili ng katulad",
+    "title": "Walang {{name}}?",
+    "subtitle": "Itanong sa pamilya kung ano ang ipapalit",
+    "sent": "Naipadala sa pamilya",
+    "quickReplies": "Mabilisang sagot"
   },
   "store": {
     "title": "Mode sa tindahan",
@@ -112,7 +118,8 @@
     "remaining": "{{count}} na lang",
     "allDone": "Tapos na! Nabili na ang lahat.",
     "finishTrip": "Tapusin ang pamimili at itala ang gastos",
-    "noAccess": "Ang mode sa tindahan ay para sa namimili."
+    "noAccess": "Ang mode sa tindahan ay para sa namimili.",
+    "otherShops": "Ibang tindahan"
   },
   "pantry": {
     "title": "Pantry",
@@ -183,6 +190,29 @@
       "completed": "Tapos na",
       "declined": "Tinanggihan"
     },
-    "requestFailed": "Hindi maipadala ang kahilingan"
+    "requestFailed": "Hindi maipadala ang kahilingan",
+    "inWallet": "Nasa pitaka ni {{name}}",
+    "heroPending": "{{count}} naghihintay · {{month}}",
+    "toApprove": "Aaprubahan",
+    "linkedTrip": "Naka-link sa pamimiling ito",
+    "savedPending": "Na-save · naghihintay ng apruba",
+    "requestSent": "Naipadala ang hiling",
+    "toppedUpToast": "Nadagdagan ng {{amount}}",
+    "approvedToast": "Naaprubahan · {{amount}}"
+  },
+  "listCount": "Listahan · {{count}}",
+  "start": {
+    "title": "Magsimulang mamili",
+    "sub": "{{count}} item · {{shops}} tindahan"
+  },
+  "filterShop": "I-filter ayon sa tindahan",
+  "emptyTitle": "Walang laman ang listahan",
+  "itemsCount": "{{count}} item",
+  "inbox": {
+    "answer": "Sagutin",
+    "review": "Tingnan",
+    "spendsTitle": "Gastos na aaprubahan: {{count}} · {{amount}}",
+    "spendsBody": "Mula kay {{name}}",
+    "topUpTitle": "Hiling na dagdag na pera · {{amount}}"
   }
 }
