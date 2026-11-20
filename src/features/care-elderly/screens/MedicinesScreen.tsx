@@ -1,124 +1,138 @@
 import { Stack, useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
-import { View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 
 import { now, todayKey } from '@/core/data/clock';
 import { useT } from '@/core/i18n';
 import { can } from '@/core/session/permissions';
 import { useCurrentRole } from '@/core/session/session-store';
 import { colors, spacing } from '@/core/theme/tokens';
-import { AppText, Button, Card, Chip, EmptyState, Pill, Row, Screen, SectionHeader, TextField, TranslatedText } from '@/core/ui';
+import { AppText, Button, Chip, EmptyState, ListGroup, ListRow, Screen, SectionHeader, Sheet, TextField } from '@/core/ui';
 import { Disclaimer } from '../components/Disclaimer';
+import { DoseList } from '../components/DoseList';
+import { MedicineStockCard } from '../components/MedicineStockCard';
 import { Photo, PhotoField } from '../components/PhotoField';
-import { daysOfSupply, doseStatus, isRunningLow, scheduledDoses, type DoseStatus } from '../domain/doses';
+import { todaysDoses } from '../domain/summary';
 import { FOOD_TIMINGS, type FoodTiming, type Medication } from '../domain/types';
 import { parseNumber } from '../format';
 import { useProfile, useWritingLang } from '../hooks';
 import { useCareElderly } from '../store';
 
 const PRESET_TIMES = ['07:00', '08:00', '12:00', '13:00', '18:00', '20:00', '21:00'];
-const STATUS_TONE: Record<DoseStatus, 'success' | 'neutral' | 'warning' | 'danger'> = {
-  given: 'success', upcoming: 'neutral', due: 'warning', missed: 'danger',
-};
 
-/** ME2 + ME9 — schedule, mark Given per dose, stock and pharmacy restock. */
+/** ME2 + ME9 — today's doses, stock per medicine, refill and stop in a sheet. */
 export function MedicinesScreen({ elderlyId }: { elderlyId: string }) {
   const { t } = useT('careElderly');
   const role = useCurrentRole();
   const profile = useProfile(elderlyId);
   const allMeds = useCareElderly((s) => s.medications);
+  const doseRecords = useCareElderly((s) => s.doses);
+  const [openId, setOpenId] = useState<string>();
+  const [adding, setAdding] = useState(false);
   const meds = allMeds.filter((m) => m.elderlyId === elderlyId && m.active);
+  const doses = todaysDoses(meds, doseRecords, elderlyId, todayKey(), now());
+  const opened = meds.find((m) => m.id === openId);
+  const canConfigure = can(role, 'care.configure');
+
   return (
-    <Screen title={t('medicines.title')} subtitle={profile?.name} testID="ce-medicines">
+    <Screen
+      title={t('medicines.title')}
+      subtitle={profile?.name}
+      back
+      testID="ce-medicines"
+      footer={canConfigure ? (
+        <Button block size="lg" icon="plus" label={t('medicines.add')} onPress={() => setAdding(true)} testID="ce-add-med-open" />
+      ) : undefined}
+    >
       <Stack.Screen options={{ title: t('medicines.title') }} />
-      {meds.length === 0 ? <EmptyState icon="💊" message={t('medicines.empty')} /> : null}
-      {meds.map((m) => <MedicineCard key={m.id} med={m} />)}
-      {can(role, 'care.configure') ? <AddMedicineForm elderlyId={elderlyId} /> : null}
+      {meds.length === 0 ? <EmptyState icon="pill" tone="plum" message={t('medicines.empty')} testID="ce-med-empty" /> : null}
+
+      {doses.total > 0 ? (
+        <View style={styles.section}>
+          <SectionHeader title={t('ui.todaysMedicines')} count={t('ui.givenOf', { given: doses.given, total: doses.total })} />
+          <DoseList rows={doses.rows} testID="ce-med-doses" />
+        </View>
+      ) : null}
+
+      {meds.length > 0 ? (
+        <View style={styles.section}>
+          <SectionHeader title={t('medicines.title')} count={t('ui.activeCount', { count: meds.length })} />
+          {meds.map((m) => (
+            <View key={m.id} testID={`ce-med-${m.id}`}>
+              <MedicineStockCard med={m} onPress={() => setOpenId(m.id)} />
+            </View>
+          ))}
+        </View>
+      ) : null}
       <Disclaimer />
+
+      {opened ? <MedicineSheet med={opened} onClose={() => setOpenId(undefined)} /> : null}
+      {canConfigure ? <AddMedicineSheet elderlyId={elderlyId} visible={adding} onClose={() => setAdding(false)} /> : null}
     </Screen>
   );
 }
 
-function MedicineCard({ med }: { med: Medication }) {
+function MedicineSheet({ med, onClose }: { med: Medication; onClose: () => void }) {
   const { t } = useT('careElderly');
   const role = useCurrentRole();
-  const doses = useCareElderly((s) => s.doses);
-  const markGiven = useCareElderly((s) => s.markGiven);
   const reportLow = useCareElderly((s) => s.reportLow);
   const refill = useCareElderly((s) => s.refill);
   const stopMedication = useCareElderly((s) => s.stopMedication);
   const [refillCount, setRefillCount] = useState('');
   const canLog = can(role, 'care.log');
-  const at = now();
-  const today = scheduledDoses([med], todayKey());
-  const low = isRunningLow(med);
-  const days = daysOfSupply(med);
+  const save = () => {
+    const n = parseNumber(refillCount);
+    if (n !== undefined && refill(med.id, n).ok) {
+      setRefillCount('');
+      onClose();
+    }
+  };
 
   return (
-    <Card testID={`ce-med-${med.id}`} tone={low ? 'warning' : 'default'}>
-      <Row>
-        <Photo uri={med.photoUri} label={t('medicines.photo')} />
-        <View style={{ flex: 1, gap: 2 }}>
-          <TranslatedText text={med.name} lang={med.lang} bold />
-          <AppText muted>{med.dose} · {t(`food.${med.food}`)}</AppText>
-        </View>
-      </Row>
-      <Row wrap>
-        {today.map((d) => {
-          const status = doseStatus(d, doses, at);
-          if (status === 'given' || !canLog) {
-            return <Pill key={d.key} tone={STATUS_TONE[status]} label={`${d.time} · ${t(`medicines.status.${status}`)}`} />;
-          }
-          return (
-            <Button
-              key={d.key}
-              compact
-              kind={status === 'missed' ? 'danger' : status === 'due' ? 'success' : 'secondary'}
-              icon="✓"
-              label={t('medicines.give', { time: d.time })}
-              testID={`ce-give-${med.id}-${d.time}`}
-              onPress={() => markGiven(med.id, d.dateKey, d.time)}
-            />
-          );
-        })}
-      </Row>
-      {med.stock !== undefined ? (
-        <Row wrap>
-          <AppText variant="caption" muted testID={`ce-stock-${med.id}`}>
-            {t('medicines.stock', { count: med.stock })}{days !== undefined ? ` · ${t('medicines.days', { count: days })}` : ''}
-          </AppText>
-          {low ? <Pill tone="warning" label={t('medicines.low')} /> : null}
-          {med.restockRequestedAt ? <Pill tone="info" label={t('medicines.onShoppingList')} /> : null}
-        </Row>
-      ) : null}
+    <Sheet
+      visible
+      onClose={onClose}
+      title={med.name}
+      subtitle={`${med.dose} · ${med.times.join(' & ')} · ${t(`food.${med.food}`)}`}
+      icon="pill"
+      tone="plum"
+      testID={`ce-med-sheet-${med.id}`}
+      footer={canLog ? (
+        <Button block size="lg" label={t('medicines.refilled')} onPress={save} testID={`ce-refill-${med.id}`} />
+      ) : undefined}
+    >
+      <Photo uri={med.photoUri} label={t('medicines.photo')} />
       {canLog ? (
-        <Row wrap>
-          {!med.restockRequestedAt ? (
-            <Button compact kind="secondary" icon="🛒" label={t('medicines.reportLow')} onPress={() => reportLow(med.id)} testID={`ce-low-${med.id}`} />
-          ) : null}
-          <View style={{ minWidth: 120 }}>
-            <TextField label={t('medicines.refillCount')} value={refillCount} onChangeText={setRefillCount} keyboardType="number-pad" testID={`ce-refill-count-${med.id}`} />
-          </View>
-          <Button
-            compact
-            kind="ghost"
-            label={t('medicines.refilled')}
-            testID={`ce-refill-${med.id}`}
+        <TextField
+          label={t('medicines.refillCount')}
+          value={refillCount}
+          onChangeText={setRefillCount}
+          keyboardType="number-pad"
+          testID={`ce-refill-count-${med.id}`}
+        />
+      ) : null}
+      <ListGroup>
+        {canLog && !med.restockRequestedAt ? (
+          <ListRow icon="cart" tone="teal" title={t('ui.addToList')} onPress={() => reportLow(med.id)} testID={`ce-sheet-low-${med.id}`} />
+        ) : null}
+        {can(role, 'care.configure') ? (
+          <ListRow
+            icon="x-circle"
+            tone="danger"
+            title={t('medicines.stop')}
             onPress={() => {
-              const n = parseNumber(refillCount);
-              if (n !== undefined && refill(med.id, n).ok) setRefillCount('');
+              stopMedication(med.id);
+              onClose();
             }}
+            testID={`ce-stop-${med.id}`}
           />
-        </Row>
-      ) : null}
-      {can(role, 'care.configure') ? (
-        <Button compact kind="ghost" label={t('medicines.stop')} onPress={() => stopMedication(med.id)} testID={`ce-stop-${med.id}`} />
-      ) : null}
-    </Card>
+        ) : null}
+      </ListGroup>
+    </Sheet>
   );
 }
 
-function AddMedicineForm({ elderlyId }: { elderlyId: string }) {
+function AddMedicineSheet({ elderlyId, visible, onClose }: { elderlyId: string; visible: boolean; onClose: () => void }) {
   const { t } = useT('careElderly');
   const lang = useWritingLang();
   const addMedication = useCareElderly((s) => s.addMedication);
@@ -141,37 +155,43 @@ function AddMedicineForm({ elderlyId }: { elderlyId: string }) {
     if (!res.ok) return setError(res.error);
     setName('');
     setDose('');
+    setTimes(['08:00']);
     setCustom('');
     setStock('');
     setLowAt('');
     setPhotoUri(undefined);
     setError(undefined);
+    onClose();
   };
 
   return (
-    <Card testID="ce-add-med">
-      <SectionHeader title={t('medicines.add')} />
+    <Sheet
+      visible={visible}
+      onClose={onClose}
+      title={t('medicines.add')}
+      icon="pill"
+      tone="plum"
+      testID="ce-add-med"
+      footer={<Button block size="lg" label={t('medicines.add')} onPress={submit} testID="ce-med-save" />}
+    >
       <TextField label={t('medicines.name')} value={name} onChangeText={setName} testID="ce-med-name" />
       <TextField label={t('medicines.dose')} placeholder={t('medicines.doseHint')} value={dose} onChangeText={setDose} testID="ce-med-dose" />
       <AppText variant="caption" muted>{t('medicines.times')}</AppText>
-      <Row wrap>
+      <View style={styles.chips}>
         {PRESET_TIMES.map((time) => (
           <Chip key={time} label={time} selected={times.includes(time)} onPress={() => toggle(time)} testID={`ce-time-${time}`} />
         ))}
-      </Row>
+      </View>
       <TextField label={t('medicines.customTime')} placeholder="HH:mm" value={custom} onChangeText={setCustom} />
-      <Row wrap>
+      <View style={styles.chips}>
         {FOOD_TIMINGS.map((f) => <Chip key={f} label={t(`food.${f}`)} selected={food === f} onPress={() => setFood(f)} testID={`ce-food-${f}`} />)}
-      </Row>
+      </View>
       <TextField label={t('medicines.stockLabel')} value={stock} onChangeText={setStock} keyboardType="number-pad" testID="ce-med-stock" />
       <TextField label={t('medicines.lowAt')} value={lowAt} onChangeText={setLowAt} keyboardType="number-pad" testID="ce-med-lowat" />
       <AppText variant="caption" muted>{t('medicines.photo')}</AppText>
-      <PhotoField uri={photoUri} onChange={setPhotoUri} />
+      <PhotoField uri={photoUri} onChange={setPhotoUri} testID="ce-med-photo" />
       {error ? <AppText color={colors.danger} testID="ce-med-error">{t(error)}</AppText> : null}
-      <View style={{ marginTop: spacing.sm }}>
-        <Button icon="➕" label={t('medicines.add')} onPress={submit} testID="ce-med-save" />
-      </View>
-    </Card>
+    </Sheet>
   );
 }
 
@@ -179,3 +199,8 @@ export function MedicinesRoute() {
   const { id } = useLocalSearchParams<{ id: string }>();
   return <MedicinesScreen elderlyId={id} />;
 }
+
+const styles = StyleSheet.create({
+  section: { gap: spacing.sm },
+  chips: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm },
+});

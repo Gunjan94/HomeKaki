@@ -5,8 +5,9 @@ import { toDateKey, todayKey } from '@/core/data/clock';
 import { useT } from '@/core/i18n';
 import { can } from '@/core/session/permissions';
 import { useCurrentRole } from '@/core/session/session-store';
-import { colors } from '@/core/theme/tokens';
-import { AppText, Button, Card, Chip, EmptyState, ListRow, Pill, Row, Screen, SectionHeader, TextField } from '@/core/ui';
+import { colors, spacing } from '@/core/theme/tokens';
+import { StyleSheet, View } from 'react-native';
+import { AppText, Button, Card, Chip, EmptyState, ListGroup, ListRow, Screen, SectionHeader, SegmentedControl, StatusPill, TextField } from '@/core/ui';
 import { fluidTotalMl } from '../domain/diet';
 import { MEAL_TAGS, type Diet, type MealTag } from '../domain/types';
 import { formatTime, parseNumber } from '../format';
@@ -28,7 +29,7 @@ export function MealsScreen({ elderlyId }: { elderlyId: string }) {
   const [error, setError] = useState<string>();
   const [warnings, setWarnings] = useState<readonly Diet[]>([]);
 
-  if (!profile) return <Screen><EmptyState icon="🔍" message={t('errors.notFound')} /></Screen>;
+  if (!profile) return <Screen back><EmptyState icon="search" message={t('errors.notFound')} /></Screen>;
   const today = todayKey();
   const todays = meals.filter((m) => m.elderlyId === elderlyId && toDateKey(new Date(m.at)) === today);
   const toggleTag = (tag: MealTag) => setTags(tags.includes(tag) ? tags.filter((x) => x !== tag) : [...tags, tag]);
@@ -43,54 +44,69 @@ export function MealsScreen({ elderlyId }: { elderlyId: string }) {
   };
 
   return (
-    <Screen title={t('meals.title')} subtitle={profile.name} testID="ce-meals">
+    <Screen title={t('meals.title')} subtitle={profile.name} back testID="ce-meals">
       <Stack.Screen options={{ title: t('meals.title') }} />
       {profile.diets.length > 0 ? (
         <Card tone="muted">
           <AppText variant="caption" muted>{t('profile.diet')}</AppText>
-          <Row wrap>{profile.diets.map((d) => <Pill key={d} tone="info" label={t(`diets.${d}`)} />)}</Row>
-          {profile.diets.map((d) => (d === 'other' ? null : <AppText key={d} variant="caption">• {t(`dietRules.${d}`)}</AppText>))}
+          <View style={styles.chips}>{profile.diets.map((d) => <StatusPill key={d} tone="amber" icon="utensils" label={t(`diets.${d}`)} />)}</View>
+          {profile.diets.map((d) => (d === 'other' ? null : <AppText key={d} variant="subhead" muted>{t(`dietRules.${d}`)}</AppText>))}
         </Card>
       ) : null}
       {can(role, 'care.log') ? (
         <Card testID="ce-log-meal">
-          <Row>
-            <Chip label={`🍲 ${t('meals.meal')}`} selected={kind === 'meal'} onPress={() => setKind('meal')} testID="ce-kind-meal" />
-            <Chip label={`💧 ${t('meals.fluid')}`} selected={kind === 'fluid'} onPress={() => setKind('fluid')} testID="ce-kind-fluid" />
-          </Row>
+          <SegmentedControl
+            options={[
+              { value: 'meal', label: t('meals.meal'), testID: 'ce-kind-meal' },
+              { value: 'fluid', label: t('meals.fluid'), testID: 'ce-kind-fluid' },
+            ]}
+            value={kind}
+            onChange={(v) => setKind(v as 'meal' | 'fluid')}
+          />
           <TextField label={t('meals.what')} value={text} onChangeText={setText} testID="ce-meal-text" />
           {kind === 'fluid' ? (
             <TextField label={t('meals.amount')} value={amount} onChangeText={setAmount} keyboardType="number-pad" testID="ce-meal-amount" />
           ) : (
-            <Row wrap>
+            <View style={styles.chips}>
               {MEAL_TAGS.map((tag) => (
                 <Chip key={tag} label={t(`tags.${tag}`)} selected={tags.includes(tag)} onPress={() => toggleTag(tag)} testID={`ce-tag-${tag}`} />
               ))}
-            </Row>
+            </View>
           )}
           {error ? <AppText color={colors.danger}>{t(error)}</AppText> : null}
-          <Button icon="✓" label={t('meals.log')} onPress={submit} testID="ce-meal-save" />
+          <Button block size="lg" icon="check" label={t('meals.log')} onPress={submit} testID="ce-meal-save" />
         </Card>
       ) : null}
       {warnings.length > 0 ? (
         <Card tone="warning" testID="ce-diet-warning">
-          <AppText bold>⚠️ {t('meals.warningTitle')}</AppText>
-          {warnings.map((w) => <AppText key={w}>• {t(`dietRules.${w}`)}</AppText>)}
+          <AppText weight="semibold">{t('meals.warningTitle')}</AppText>
+          {warnings.map((w) => <AppText key={w}>{t(`dietRules.${w}`)}</AppText>)}
         </Card>
       ) : null}
-      <Card>
-        <SectionHeader title={t('detail.today')} right={<Pill tone="info" label={`💧 ${fluidTotalMl(meals, elderlyId, today)} ml`} />} />
-        {todays.length === 0 ? <AppText muted>{t('meals.none')}</AppText> : null}
-        {todays.map((m) => (
-          <ListRow
-            key={m.id}
-            icon={m.kind === 'fluid' ? '💧' : '🍲'}
-            title={m.amountMl ? `${m.text} · ${m.amountMl} ml` : m.text}
-            subtitle={formatTime(m.at, i18n.language)}
-            right={m.warnings.length > 0 ? <Pill tone="warning" label={`⚠️ ${m.warnings.map((w) => t(`diets.${w}`)).join(', ')}`} /> : undefined}
-          />
-        ))}
-      </Card>
+      <View style={styles.section}>
+        <SectionHeader
+          title={t('detail.today')}
+          right={<StatusPill tone="info" icon="drop" label={`${fluidTotalMl(meals, elderlyId, today)} ml`} />}
+        />
+        {todays.length === 0 ? (
+          <EmptyState icon="utensils" tone="amber" message={t('meals.none')} testID="ce-meals-empty" />
+        ) : (
+          <ListGroup>
+            {todays.map((m) => (
+              <ListRow
+                key={m.id}
+                icon={m.kind === 'fluid' ? 'drop' : 'utensils'}
+                tone={m.kind === 'fluid' ? 'sky' : 'amber'}
+                title={m.amountMl ? `${m.text} · ${m.amountMl} ml` : m.text}
+                subtitle={formatTime(m.at, i18n.language)}
+                right={m.warnings.length > 0 ? (
+                  <StatusPill tone="warning" icon="alert" label={m.warnings.map((w) => t(`diets.${w}`)).join(', ')} />
+                ) : undefined}
+              />
+            ))}
+          </ListGroup>
+        )}
+      </View>
     </Screen>
   );
 }
@@ -99,3 +115,8 @@ export function MealsRoute() {
   const { id } = useLocalSearchParams<{ id: string }>();
   return <MealsScreen elderlyId={id} />;
 }
+
+const styles = StyleSheet.create({
+  section: { gap: spacing.sm },
+  chips: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm },
+});

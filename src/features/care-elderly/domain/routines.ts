@@ -1,18 +1,21 @@
+import type { IconName } from '@/core/ui/icons/paths';
 import type { TaskDraft } from '@/core/contracts/tasks';
 import type { CareRoutine, RoutineDone, RoutineKind } from './types';
 
 export interface RoutineTemplate {
-  readonly icon: string;
+  readonly icon: IconName;
+  /** The tasks contract stores an emoji, so routines handed to tasks carry one. */
+  readonly taskEmoji: string;
   readonly defaultTime: string;
   /** i18n keys under careElderly:routines.steps.<kind>.* */
   readonly stepKeys: readonly string[];
 }
 
 export const ROUTINE_TEMPLATES: Readonly<Record<RoutineKind, RoutineTemplate>> = {
-  bathing: { icon: '🛁', defaultTime: '10:00', stepKeys: ['mat', 'water', 'seat', 'dry'] },
-  toileting: { icon: '🚻', defaultTime: '07:00', stepKeys: ['walk', 'rail', 'wash'] },
-  walk: { icon: '🚶', defaultTime: '17:00', stepKeys: ['shoes', 'aid', 'slow', 'water'] },
-  physio: { icon: '🧘', defaultTime: '15:00', stepKeys: ['photo', 'reps', 'stop'] },
+  bathing: { icon: 'bath', taskEmoji: '🛁', defaultTime: '10:00', stepKeys: ['mat', 'water', 'seat', 'dry'] },
+  toileting: { icon: 'user', taskEmoji: '🚻', defaultTime: '07:00', stepKeys: ['walk', 'rail', 'wash'] },
+  walk: { icon: 'walk', taskEmoji: '🚶', defaultTime: '17:00', stepKeys: ['shoes', 'aid', 'slow', 'water'] },
+  physio: { icon: 'heart', taskEmoji: '🧘', defaultTime: '15:00', stepKeys: ['photo', 'reps', 'stop'] },
 };
 
 export function routineToTaskDraft(
@@ -22,7 +25,7 @@ export function routineToTaskDraft(
   return {
     title: text.title,
     lang: text.lang,
-    icon: ROUTINE_TEMPLATES[routine.kind].icon,
+    icon: ROUTINE_TEMPLATES[routine.kind].taskEmoji,
     repeat: { kind: 'daily' },
     time: routine.time,
     steps: routine.note ? [...text.steps, routine.note] : [...text.steps],

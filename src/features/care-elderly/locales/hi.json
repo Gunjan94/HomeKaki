@@ -236,7 +236,7 @@
   },
   "alerts": {
     "missedDose": "{{name}}: {{time}} की {{medicine}} दी हुई नहीं चुनी गई",
-    "needsHelp": "{{name}} को अभी मदद चाहिए ({{who}})",
+    "needsHelp": "{{name}} को अभी मदद चाहिए ({{who}})", "needsHelpSelf": "{{name}} को अभी मदद चाहिए", "remind": "याद दिलाना: {{name}} को {{medicine}} दें ({{time}})",
     "reading": {
       "low": "{{name}}: {{kind}} सीमा से कम है",
       "high": "{{name}}: {{kind}} सीमा से ज़्यादा है"
@@ -266,5 +266,9 @@
     "wellbeing": "पहले एक चेहरा चुनें।",
     "tooLong": "यह बहुत लंबा है।",
     "alreadyRequested": "पहले से खरीदारी सूची में है।"
-  }
+  },
+  "ui": {"allergy": "{{name}} से एलर्जी", "medsOf": "दवाई {{total}} में से {{given}}", "bpChip": "बीपी {{value}}", "updated": "{{time}} अपडेट हुआ", "doses": "खुराक", "onTrack": "समय पर", "wellbeing": "सेहत", "notChecked": "अभी जाँचा नहीं", "comingUp": "आगे", "nothingLater": "आज और कुछ नहीं", "doctor": "डॉक्टर", "callName": "{{name}} को कॉल करें", "incidentHint": "गिरना, चक्कर या कुछ और", "give": "दें", "givenAt": "{{time}} दी गई", "givenToast": "{{medicine}} दी गई के रूप में दर्ज", "missedTitle": "{{time}} की {{medicine}} छूट गई", "missedBody": "अभी तक दी गई के रूप में दर्ज नहीं है। हेल्पर से पूछें।", "remind": "{{name}} को याद दिलाएँ", "reminded": "{{name}} को याद दिला दिया", "todaysMedicines": "आज की दवाइयाँ", "givenOf": "{{total}} में से {{given}} दी गईं", "activeCount_one": "{{count}} चालू", "activeCount_other": "{{count}} चालू", "manage": "प्रबंधित करें", "visitsRoutines": "मुलाक़ातें और दिनचर्या", "routineCount_one": "{{count}} दिनचर्या", "routineCount_other": "{{count}} दिनचर्याएँ", "lowSoon": "जल्द ख़त्म होगी · {{days}}", "addToList": "ख़रीदारी सूची में जोड़ें", "logReading": "रीडिंग दर्ज करें", "mealsToday_one": "आज {{count}} भोजन", "mealsToday_other": "आज {{count}} भोजन", "drinksToday": "पेय: {{ml}} ml", "more": "और", "segments": {"overview": "सारांश", "schedule": "समय-सारणी", "log": "लॉग", "profile": "प्रोफ़ाइल"}},
+  "hub": {"add": "देखभाल के लिए किसी को जोड़ें", "emptyTitle": "अभी देखभाल के लिए कोई नहीं", "empty": "अपने घर के लिए बुज़ुर्ग, बच्चे या पालतू की देखभाल चालू करें ताकि वे यहाँ दिखें।", "turnOn": "देखभाल चालू करें", "kinds": {"elderly": "बुज़ुर्ग", "children": "बच्चा", "pets": "पालतू"}},
+  "viewer": {"given": "ले ली", "notYet": "अभी नहीं ली", "later": "बाद में", "helpSent": "परिवार को बता दिया"},
+  "inbox": {"gotIt": "ठीक है"}
 }

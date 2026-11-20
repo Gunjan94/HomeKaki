@@ -1,7 +1,7 @@
 import type { Appointment, CareRoutine, WellbeingCheck } from '../domain/types';
 import { appointmentsOn, buildChecklist, checklistProgress, localIso, toggleItem, upcomingAppointments } from '../domain/appointments';
 import { ROUTINE_TEMPLATES, isRoutineDone, routineToTaskDraft } from '../domain/routines';
-import { FACES, incidentSeverity, upsertCheck } from '../domain/wellbeing';
+import { FACE_TONES, incidentSeverity, upsertCheck } from '../domain/wellbeing';
 
 const appt = (over: Partial<Appointment> = {}): Appointment => ({
   id: 'a1', elderlyId: 'el1', place: 'polyclinic', clinicName: 'Tampines Polyclinic', lang: 'en',
@@ -47,7 +47,7 @@ describe('routines (ME4)', () => {
   });
   it('turns a routine into a daily care task draft', () => {
     expect(routineToTaskDraft(routine, { title: 'Walk', lang: 'en', steps: ['Shoes'], createdBy: 'm_meiling' })).toEqual({
-      title: 'Walk', lang: 'en', icon: ROUTINE_TEMPLATES.walk.icon, repeat: { kind: 'daily' }, time: '17:00',
+      title: 'Walk', lang: 'en', icon: ROUTINE_TEMPLATES.walk.taskEmoji, repeat: { kind: 'daily' }, time: '17:00',
       steps: ['Shoes', 'Use stick'], templateId: 'careElderly.walk', createdBy: 'm_meiling', source: 'careElderly',
     });
     const noNote = routineToTaskDraft({ ...routine, note: undefined, time: undefined }, { title: 'Walk', lang: 'en', steps: [], createdBy: 'm' });
@@ -78,7 +78,7 @@ describe('wellbeing (ME7)', () => {
     expect(upsertCheck(next, check({ id: 'w3', dateKey: '2026-11-20' }))).toHaveLength(2);
   });
   it('has a face for each level', () => {
-    expect(Object.keys(FACES)).toEqual(['1', '2', '3']);
+    expect(Object.keys(FACE_TONES)).toEqual(['1', '2', '3']);
   });
 });
 

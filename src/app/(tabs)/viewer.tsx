@@ -1,1 +1,1 @@
-export { ViewerScreen as default } from '@/features/home/ViewerScreen';
+export { ViewerScreen as default } from '@/features/care-elderly/screens/ViewerScreen';

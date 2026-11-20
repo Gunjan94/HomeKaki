@@ -3,35 +3,35 @@ import { useState } from 'react';
 import { View } from 'react-native';
 
 import { useT } from '@/core/i18n';
+import { JourneyTarget } from '@/core/journey/JourneyTarget';
 import { can } from '@/core/session/permissions';
 import { useCurrentRole } from '@/core/session/session-store';
 import { colors, spacing } from '@/core/theme/tokens';
-import { AppText, Button, Card, Chip, EmptyState, ListRow, Pill, Row, Screen, SectionHeader, TextField } from '@/core/ui';
+import { AppText, Button, Card, Chip, EmptyState, ListGroup, ListRow, Row, Screen, SectionHeader, StatusPill, TextField, type PillTone } from '@/core/ui';
 import { Disclaimer } from '../components/Disclaimer';
 import { TrendChart } from '../components/TrendChart';
-import { UNITS, checkReading, formatReading, primaryRange, seriesFor, type RangeStatus } from '../domain/readings';
+import { READING_ICONS, UNITS, checkReading, formatReading, primaryRange, seriesFor, type RangeStatus } from '../domain/readings';
 import { READING_KINDS, type ElderlyProfile, type Range, type ReadingKind, type Thresholds } from '../domain/types';
 import { formatDay, parseNumber } from '../format';
 import { useProfile } from '../hooks';
 import { useCareElderly } from '../store';
 
-const ICONS: Record<ReadingKind, string> = { bp: '❤️', sugar: '🩸', temperature: '🌡️', weight: '⚖️' };
-const TONE: Record<RangeStatus, 'success' | 'warning' | 'danger'> = { ok: 'success', low: 'warning', high: 'danger' };
+const TONE: Record<RangeStatus, PillTone> = { ok: 'success', low: 'warning', high: 'danger' };
 
 /** ME5 — log readings, trend chart, family-set limits that alert when crossed. */
-export function ReadingsScreen({ elderlyId }: { elderlyId: string }) {
+export function ReadingsScreen({ elderlyId, initialKind }: { elderlyId: string; initialKind?: ReadingKind }) {
   const { t, i18n } = useT('careElderly');
   const role = useCurrentRole();
   const profile = useProfile(elderlyId);
   const readings = useCareElderly((s) => s.readings);
   const addReading = useCareElderly((s) => s.addReading);
-  const [kind, setKind] = useState<ReadingKind>('bp');
+  const [kind, setKind] = useState<ReadingKind>(initialKind ?? 'bp');
   const [value, setValue] = useState('');
   const [value2, setValue2] = useState('');
   const [error, setError] = useState<string>();
   const [result, setResult] = useState<RangeStatus>();
 
-  if (!profile) return <Screen><EmptyState icon="🔍" message={t('errors.notFound')} /></Screen>;
+  if (!profile) return <Screen back><EmptyState icon="search" message={t('errors.notFound')} /></Screen>;
   const series = seriesFor(readings, elderlyId, kind);
   const latest = [...series].reverse().slice(0, 5);
   const submit = () => {
@@ -46,11 +46,11 @@ export function ReadingsScreen({ elderlyId }: { elderlyId: string }) {
   };
 
   return (
-    <Screen title={t('readings.title')} subtitle={profile.name} testID="ce-readings">
+    <Screen title={t('readings.title')} subtitle={profile.name} back testID="ce-readings">
       <Stack.Screen options={{ title: t('readings.title') }} />
       <Row wrap>
         {READING_KINDS.map((k) => (
-          <Chip key={k} icon={ICONS[k]} label={t(`readings.kinds.${k}`)} selected={kind === k}
+          <Chip key={k} icon={READING_ICONS[k]} label={t(`readings.kinds.${k}`)} selected={kind === k}
             onPress={() => { setKind(k); setResult(undefined); }} testID={`ce-rk-${k}`} />
         ))}
       </Row>
@@ -68,11 +68,15 @@ export function ReadingsScreen({ elderlyId }: { elderlyId: string }) {
             ) : null}
           </Row>
           {error ? <AppText color={colors.danger} testID="ce-reading-error">{t(error)}</AppText> : null}
-          <Button icon="✓" label={t('readings.save')} onPress={submit} testID="ce-reading-save" />
+          <JourneyTarget id="elderly.reading.add">
+            <Button block size="lg" icon="check" label={t('readings.save')} onPress={submit} testID="ce-reading-save" />
+          </JourneyTarget>
           {result ? (
-            <AppText testID="ce-reading-result" color={result === 'ok' ? colors.success : colors.danger} bold>
-              {t(`readings.result.${result}`)}
-            </AppText>
+            <Card tone={result === 'ok' ? 'success' : 'danger'} padded>
+              <AppText testID="ce-reading-result" weight="semibold" color={result === 'ok' ? colors.success : colors.danger}>
+                {t(`readings.result.${result}`)}
+              </AppText>
+            </Card>
           ) : null}
         </Card>
       ) : null}
@@ -88,14 +92,18 @@ export function ReadingsScreen({ elderlyId }: { elderlyId: string }) {
             band={primaryRange(kind, profile.thresholds)}
           />
         )}
-        {latest.map((r) => {
-          const status = checkReading(r, profile.thresholds);
-          return (
-            <ListRow key={r.id} icon={ICONS[r.kind]} title={formatReading(r)} subtitle={formatDay(r.at, i18n.language)}
-              right={<Pill tone={TONE[status]} label={t(`readings.status.${status}`)} />} />
-          );
-        })}
       </Card>
+      {latest.length ? (
+        <ListGroup>
+          {latest.map((r) => {
+            const status = checkReading(r, profile.thresholds);
+            return (
+              <ListRow key={r.id} icon={READING_ICONS[r.kind]} tone="plum" title={formatReading(r)} subtitle={formatDay(r.at, i18n.language)}
+                right={<StatusPill tone={TONE[status]} label={t(`readings.status.${status}`)} />} />
+            );
+          })}
+        </ListGroup>
+      ) : null}
       <ThresholdsCard profile={profile} kind={kind} editable={can(role, 'care.configure')} />
       <Disclaimer />
     </Screen>
@@ -144,12 +152,13 @@ function ThresholdsCard({ profile, kind, editable }: { profile: ElderlyProfile; 
       ))}
       {error ? <AppText color={colors.danger}>{t(error)}</AppText> : null}
       {editable ? <Button kind="secondary" label={t('readings.saveLimits')} onPress={save} testID="ce-th-save" /> : null}
-      {saved ? <AppText color={colors.success}>✓ {t('readings.limitsSaved')}</AppText> : null}
+      {saved ? <StatusPill tone="success" icon="check" label={t('readings.limitsSaved')} /> : null}
     </Card>
   );
 }
 
 export function ReadingsRoute() {
-  const { id } = useLocalSearchParams<{ id: string }>();
-  return <ReadingsScreen elderlyId={id} />;
+  const { id, kind } = useLocalSearchParams<{ id: string; kind?: string }>();
+  const initialKind = READING_KINDS.find((k) => k === kind);
+  return <ReadingsScreen elderlyId={id} initialKind={initialKind} />;
 }

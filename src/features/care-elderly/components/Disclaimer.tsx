@@ -1,11 +1,19 @@
+import { StyleSheet, View } from 'react-native';
+
 import { useT } from '@/core/i18n';
-import { AppText, Card } from '@/core/ui';
+import { colors, spacing } from '@/core/theme/tokens';
+import { AppText, Icon } from '@/core/ui';
 
 export function Disclaimer() {
   const { t } = useT('careElderly');
   return (
-    <Card tone="muted" testID="ce-disclaimer">
-      <AppText variant="caption" muted>ℹ️ {t('disclaimer')}</AppText>
-    </Card>
+    <View style={styles.row} testID="ce-disclaimer">
+      <Icon name="info" size={16} color={colors.textTertiary} />
+      <AppText variant="caption" muted style={{ flex: 1 }}>{t('disclaimer')}</AppText>
+    </View>
   );
 }
+
+const styles = StyleSheet.create({
+  row: { flexDirection: 'row', gap: spacing.sm, paddingHorizontal: spacing.xs, alignItems: 'flex-start' },
+});

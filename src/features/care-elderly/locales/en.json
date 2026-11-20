@@ -150,7 +150,7 @@
   "photo": { "choose": "Choose photo", "take": "Take photo", "remove": "Remove", "preview": "Photo" },
   "alerts": {
     "missedDose": "{{name}}: {{medicine}} at {{time}} not marked as given",
-    "needsHelp": "{{name}} needs help now ({{who}})",
+    "needsHelp": "{{name}} needs help now ({{who}})", "needsHelpSelf": "{{name}} needs help now", "remind": "Reminder: give {{name}} {{medicine}} ({{time}})",
     "reading": { "low": "{{name}}: {{kind}} is below the limit", "high": "{{name}}: {{kind}} is above the limit" },
     "incident": { "fall": "{{name}} had a fall", "dizziness": "{{name}} felt dizzy", "other": "Something happened to {{name}}" }
   },
@@ -173,5 +173,9 @@
     "wellbeing": "Tap a face first.",
     "tooLong": "That's too long.",
     "alreadyRequested": "Already on the shopping list."
-  }
+  },
+  "ui": {"allergy": "{{name}} allergy", "medsOf": "Meds {{given}} of {{total}}", "bpChip": "BP {{value}}", "updated": "updated {{time}}", "doses": "doses", "onTrack": "On track", "wellbeing": "Wellbeing", "notChecked": "Not checked yet", "comingUp": "Coming up", "nothingLater": "Nothing else today", "doctor": "Doctor", "callName": "Call {{name}}", "incidentHint": "Fall, dizziness or anything else", "give": "Give", "givenAt": "Given {{time}}", "givenToast": "{{medicine}} marked as given", "missedTitle": "{{medicine}} at {{time}} was missed", "missedBody": "It is not marked as given yet. Check with the helper.", "remind": "Remind {{name}}", "reminded": "{{name}} has been reminded", "todaysMedicines": "Today's medicines", "givenOf": "{{given}} of {{total}} given", "activeCount_one": "{{count}} active", "activeCount_other": "{{count}} active", "manage": "Manage", "visitsRoutines": "Visits & routines", "routineCount_one": "{{count}} routine", "routineCount_other": "{{count}} routines", "lowSoon": "Low soon · {{days}}", "addToList": "Add to shopping list", "logReading": "Log a reading", "mealsToday_one": "{{count}} meal today", "mealsToday_other": "{{count}} meals today", "drinksToday": "Drinks: {{ml}} ml", "more": "More", "segments": {"overview": "Overview", "schedule": "Schedule", "log": "Log", "profile": "Profile"}},
+  "hub": {"add": "Add someone to care for", "emptyTitle": "No one to care for yet", "empty": "Turn on elderly, child or pet care for your household to see them here.", "turnOn": "Turn on care", "kinds": {"elderly": "An older person", "children": "A child", "pets": "A pet"}},
+  "viewer": {"given": "Taken", "notYet": "Not yet taken", "later": "Later", "helpSent": "Family has been told"},
+  "inbox": {"gotIt": "Got it"}
 }
