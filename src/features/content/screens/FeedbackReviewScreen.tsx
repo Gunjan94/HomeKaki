@@ -1,9 +1,11 @@
 import { Stack } from 'expo-router';
+import { StyleSheet } from 'react-native';
 
 import { useT } from '@/core/i18n';
 import { LANGUAGES } from '@/core/i18n/languages';
 import { memberName, useCurrentMember, useSession } from '@/core/session/session-store';
-import { AppText, Button, Card, EmptyState, Pill, Row, Screen } from '@/core/ui';
+import { spacing } from '@/core/theme/tokens';
+import { AppText, Button, Card, EmptyState, Row, Screen, StatusPill } from '@/core/ui';
 import { canReviewFeedback, sortForReview, visibleFeedback, type TranslationFeedback } from '../domain/feedback';
 import { useTranslationFeedback } from '../feedback/store';
 
@@ -24,9 +26,9 @@ export function FeedbackReviewScreen() {
   const title = reviewer ? t('feedback.reviewTitle') : t('feedback.mineTitle');
 
   return (
-    <Screen title={title} subtitle={reviewer ? t('feedback.reviewSubtitle') : undefined} testID="feedback-screen">
-      <Stack.Screen options={{ title }} />
-      {list.length === 0 ? <EmptyState icon="💬" message={t('feedback.empty')} /> : null}
+    <Screen back title={title} subtitle={reviewer ? t('feedback.reviewSubtitle') : undefined} testID="feedback-screen">
+      <Stack.Screen options={{ title, headerShown: false }} />
+      {list.length === 0 ? <EmptyState icon="translate" tone="plum" message={t('feedback.empty')} /> : null}
       {list.map((f) => (
         <FeedbackCard key={f.id} f={f} reporter={memberName(members, f.reporterId)} onResolve={reviewer && f.status === 'open' ? () => resolve(f.id, me.id) : undefined} />
       ))}
@@ -38,10 +40,10 @@ function FeedbackCard({ f, reporter, onResolve }: { f: TranslationFeedback; repo
   const { t, i18n } = useT('content');
   const open = f.status === 'open';
   return (
-    <Card tone={open ? 'default' : 'muted'} testID={`feedback-${f.id}`}>
+    <Card tone={open ? 'default' : 'muted'} testID={`feedback-${f.id}`} style={styles.card}>
       <Row>
-        <Pill label={open ? t('feedback.statusOpen') : t('feedback.statusResolved')} tone={open ? 'warning' : 'success'} />
-        <AppText variant="caption" muted>{`${t('feedback.from', { name: reporter })} · ${shortDate(f.createdAt, i18n.language)}`}</AppText>
+        <StatusPill label={open ? t('feedback.statusOpen') : t('feedback.statusResolved')} tone={open ? 'warning' : 'success'} icon={open ? 'flag' : 'check'} />
+        <AppText variant="caption" muted style={styles.flex}>{`${t('feedback.from', { name: reporter })} · ${shortDate(f.createdAt, i18n.language)}`}</AppText>
       </Row>
       <AppText variant="caption" muted>{t('feedback.original', { language: languageName(f.sourceLang) })}</AppText>
       <AppText variant="bodyLarge">{f.originalText}</AppText>
@@ -57,7 +59,9 @@ function FeedbackCard({ f, reporter, onResolve }: { f: TranslationFeedback; repo
           <AppText bold>{f.suggestion}</AppText>
         </>
       ) : null}
-      {onResolve ? <Button label={t('feedback.resolve')} kind="success" icon="✓" onPress={onResolve} testID={`resolve-${f.id}`} /> : null}
+      {onResolve ? <Button label={t('feedback.resolve')} kind="secondary" block icon="check" onPress={onResolve} testID={`resolve-${f.id}`} /> : null}
     </Card>
   );
 }
+
+const styles = StyleSheet.create({ card: { gap: spacing.sm }, flex: { flex: 1 } });

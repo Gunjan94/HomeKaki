@@ -3,7 +3,8 @@
   "demoNote": "Demo mode: your data stays on this phone.",
   "language": {
     "title": "App language",
-    "hint": "Only changes the app for you. Everyone picks their own."
+    "hint": "Only changes the app for you. Everyone picks their own.",
+    "selected": "selected"
   },
   "largeText": {
     "title": "Large text",
@@ -33,7 +34,7 @@
   },
   "notes": {
     "title": "My private notes",
-    "privacy": "🔒 Only you can see these notes. Your employer and the family cannot.",
+    "privacy": "Only you can see these notes. Your employer and the family cannot.",
     "placeholder": "Write a note…",
     "new": "New note",
     "save": "Save note",

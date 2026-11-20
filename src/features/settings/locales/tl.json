@@ -3,7 +3,8 @@
   "demoNote": "Demo mode: nananatili sa teleponong ito ang data mo.",
   "language": {
     "title": "Wika ng app",
-    "hint": "Ikaw lang ang apektado. Bawat isa ay pipili ng sarili."
+    "hint": "Ikaw lang ang apektado. Bawat isa ay pipili ng sarili.",
+    "selected": "napili"
   },
   "largeText": {
     "title": "Malaking text",
@@ -33,7 +34,7 @@
   },
   "notes": {
     "title": "Mga pribadong tala ko",
-    "privacy": "🔒 Ikaw lang ang makakakita ng mga talang ito. Hindi ang employer at pamilya.",
+    "privacy": "Ikaw lang ang makakakita ng mga talang ito. Hindi ang employer at pamilya.",
     "placeholder": "Magsulat ng tala…",
     "new": "Bagong tala",
     "save": "I-save ang tala",

@@ -166,7 +166,7 @@ describe('SyncStatusIndicator', () => {
     useOutbox.getState().enqueue({ kind: 'tasks.complete', payload: { id: 't1' } });
     useOutbox.getState().enqueue({ kind: 'tasks.complete', payload: { id: 't2' } });
     const s = await render(<SyncStatusIndicator />);
-    expect(s.getByText('📴 Offline · 2 waiting to sync')).toBeTruthy();
+    expect(s.getByText('Offline · 2 waiting to sync')).toBeTruthy();
     expect(s.queryByTestId('sync-retry')).toBeNull();
   });
 

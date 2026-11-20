@@ -6,8 +6,8 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { useT } from '@/core/i18n';
 import { useCurrentMember, useCurrentRole, useSession } from '@/core/session/session-store';
-import { colors, minTouch, spacing } from '@/core/theme/tokens';
-import { AppText, Button, Card, EmptyState, Row, Screen, SectionHeader, TextField } from '@/core/ui';
+import { colors, minTouch, ramp, spacing } from '@/core/theme/tokens';
+import { AppText, Button, Card, EmptyState, Icon, IconTile, ListGroup, Screen, SectionHeader, TextField } from '@/core/ui';
 import { FlaggableTranslatedText } from '@/features/content';
 import { DialRow } from '../components/DialRow';
 import { canManageEmergencyContacts } from '../domain/contacts';
@@ -40,46 +40,49 @@ export function EmergencyCardScreen() {
   };
 
   return (
-    <Screen hideHelp title={t('card.title')} testID="emergency-card-screen">
-      <Stack.Screen options={{ title: t('card.title') }} />
-      <Card>
-        <AppText variant="caption" muted>{t('card.address')}</AppText>
+    <Screen back hideHelp title={t('card.title')} testID="emergency-card-screen">
+      <Stack.Screen options={{ title: t('card.title'), headerShown: false }} />
+      <Card style={styles.card}>
+        <View style={styles.addressHead}>
+          <IconTile name="pin" tone="coral" />
+          <AppText variant="subhead" weight="semibold" color={ramp.sand[700]}>{t('card.address')}</AppText>
+        </View>
         {card.address ? (
           <AppText variant="title" selectable testID="card-address">{card.address}</AppText>
         ) : (
           <AppText muted>{t('card.noAddress')}</AppText>
         )}
-        <Row gap={spacing.sm} wrap>
-          {card.address ? (
-            <Button testID="btn-driver" icon="🚕" label={t('card.showDriver')} onPress={() => setDriverMode(true)} />
-          ) : null}
-          <Button testID="btn-copy" kind="secondary" icon={copied ? '✅' : '📋'}
-            label={copied ? t('card.copied') : t('card.copy')} onPress={() => void copy()} />
-        </Row>
+        {card.address ? (
+          <Button testID="btn-driver" block size="lg" icon="pin" label={t('card.showDriver')} onPress={() => setDriverMode(true)} />
+        ) : null}
+        <Button testID="btn-copy" block kind="secondary" icon={copied ? 'check' : 'list'}
+          label={copied ? t('card.copied') : t('card.copy')} onPress={() => void copy()} />
       </Card>
 
       <SectionHeader title={t('card.contacts')} />
       {card.contacts.length === 0 ? (
-        <EmptyState icon="📇" message={t('card.noContacts')} />
+        <EmptyState icon="phone" tone="teal" message={t('card.noContacts')} />
       ) : (
-        <Card>
+        <ListGroup>
           {card.contacts.map((c) => {
             const custom = c.role ? undefined : extra.find((e) => e.id === c.id);
             return (
             <View key={c.id}>
-              <DialRow testID={`contact-${c.id}`} name={c.name} phone={c.phone}
+              <DialRow testID={`contact-${c.id}`} icon={c.role ? 'user' : 'phone'} tone={c.role ? 'sand' : 'teal'} name={c.name} phone={c.phone}
                 description={c.role ? t(`common:roles.${c.role}`) : undefined} />
               {custom?.note ? (
-                <FlaggableTranslatedText testID={`contact-note-${c.id}`} text={custom.note} lang={custom.lang} context="help" muted />
+                <View style={styles.inset}>
+                  <FlaggableTranslatedText testID={`contact-note-${c.id}`} text={custom.note} lang={custom.lang} context="help" muted />
+                </View>
               ) : null}
               {canEdit && !c.role ? (
-                <Button compact kind="ghost" testID={`remove-${c.id}`} label={t('card.remove', { name: c.name })}
+                <Button size="sm" kind="ghost" icon="trash" style={styles.inset} testID={`remove-${c.id}`} label={t('card.remove', { name: c.name })}
                   onPress={() => removeContact(role, c.id)} />
               ) : null}
             </View>
             );
           })}
-        </Card>
+        </ListGroup>
       )}
 
       {canEdit && household ? <AddContactForm householdId={household.id} /> : (
@@ -91,7 +94,10 @@ export function EmergencyCardScreen() {
           <AppText variant="title" muted>{t('card.driverHeading')}</AppText>
           <AppText style={styles.driverAddress} selectable maxFontSizeMultiplier={1.5}>{card.address}</AppText>
           {firstPhone ? (
-            <AppText style={styles.driverPhone}>📞 {formatPhone(firstPhone.phone)}</AppText>
+            <View style={styles.driverPhoneRow}>
+              <Icon name="phone" size={30} color={colors.primaryDark} />
+              <AppText style={styles.driverPhone}>{formatPhone(firstPhone.phone)}</AppText>
+            </View>
           ) : null}
           <Pressable testID="btn-driver-close" accessibilityRole="button" accessibilityLabel={t('card.close')}
             onPress={() => setDriverMode(false)} style={styles.close}>
@@ -126,18 +132,22 @@ function AddContactForm({ householdId }: { householdId: string }) {
   };
 
   return (
-    <Card testID="add-contact">
-      <AppText variant="bodyLarge" bold>{t('card.addTitle')}</AppText>
+    <Card testID="add-contact" style={styles.card}>
+      <AppText variant="headline">{t('card.addTitle')}</AppText>
       <TextField testID="input-label" label={t('card.label')} value={label} onChangeText={setLabel} />
       <TextField testID="input-phone" label={t('card.phone')} value={phone} onChangeText={setPhone} keyboardType="phone-pad" />
       <TextField testID="input-note" label={t('card.note')} value={note} onChangeText={setNote} />
       {error ? <AppText color={colors.danger} testID="add-error">{error}</AppText> : null}
-      <Button testID="btn-add" icon="➕" label={t('card.add')} onPress={submit} />
+      <Button testID="btn-add" kind="secondary" block icon="plus" label={t('card.add')} onPress={submit} />
     </Card>
   );
 }
 
 const styles = StyleSheet.create({
+  card: { gap: spacing.md },
+  addressHead: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
+  inset: { marginHorizontal: spacing.lg, marginBottom: spacing.sm },
+  driverPhoneRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
   driver: { flex: 1, backgroundColor: colors.surface, padding: spacing.xl, gap: spacing.xl, justifyContent: 'center' },
   driverAddress: { fontSize: 40, lineHeight: 52, fontWeight: '800', color: colors.text },
   driverPhone: { fontSize: 30, lineHeight: 40, fontWeight: '700', color: colors.primaryDark },
