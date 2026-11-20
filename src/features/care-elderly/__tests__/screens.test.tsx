@@ -35,7 +35,11 @@ jest.mock('expo-image-picker', () => ({
 }));
 jest.mock('react-native-safe-area-context', () => {
   const { View } = jest.requireActual('react-native');
-  return { SafeAreaView: View, SafeAreaProvider: View, useSafeAreaInsets: () => ({ top: 0, bottom: 0, left: 0, right: 0 }) };
+  const { createContext } = jest.requireActual('react');
+  return {
+    SafeAreaView: View, SafeAreaProvider: View, SafeAreaInsetsContext: createContext(null),
+    useSafeAreaInsets: () => ({ top: 0, bottom: 0, left: 0, right: 0 }),
+  };
 });
 
 const EL = DEMO_ELDERLY_ID;
@@ -114,38 +118,46 @@ describe('ElderlyDetailScreen', () => {
     const open = jest.spyOn(Linking, 'openURL').mockResolvedValue(undefined);
     await as('helper');
     await render(<ElderlyDetailScreen elderlyId={EL} />);
-    expect(screen.getByText('⚠️ Penicillin')).toBeTruthy();
-    expect(screen.queryByTestId('ce-edit-profile')).toBeNull();
+    expect(screen.getByText('Penicillin allergy')).toBeTruthy();
+    expect(screen.getByTestId('ce-overview')).toBeTruthy();
     await fireEvent.press(screen.getByTestId('ce-needs-help'));
     expect(alerts()[0]).toMatchObject({ severity: 'urgent', title: 'Ah Ma needs help now (Siti)' });
     await fireEvent.press(screen.getByTestId('ce-call-995'));
     expect(open).toHaveBeenCalledWith('tel:995');
     await fireEvent.press(screen.getByTestId('ce-call-clinic'));
     expect(open).toHaveBeenCalledWith('tel:+6566436969');
+    await fireEvent.press(screen.getByTestId('ce-seg-log'));
     await fireEvent.press(screen.getByTestId('ce-go-readings'));
     expect(mockPush).toHaveBeenCalledWith(`/care-elderly/${EL}/readings`);
+    await fireEvent.press(screen.getByTestId('ce-seg-profile'));
+    expect(screen.queryByTestId('ce-edit-profile')).toBeNull();
     open.mockRestore();
   });
 
   it('records one-tap faces and reports an incident to the family', async () => {
     await as('helper');
-    await render(<ElderlyDetailScreen elderlyId={EL} />);
+    await render(<ElderlyDetailScreen elderlyId={EL} initialSegment="log" />);
     await fireEvent.press(screen.getByTestId('ce-face-mood-3'));
     expect(useCareElderly.getState().wellbeing.find((w) => w.dateKey === '2026-11-19')?.mood).toBe(3);
+    await fireEvent.press(screen.getByTestId('ce-incident-open'));
     await fireEvent.press(screen.getByTestId('ce-incident-dizziness'));
     await fireEvent.changeText(screen.getByTestId('ce-incident-note'), 'After standing up');
     await fireEvent.press(screen.getByTestId('ce-incident-report'));
     expect(alerts()[0]).toMatchObject({ severity: 'warning', title: 'Ah Ma felt dizzy', body: 'After standing up' });
-    expect(screen.getByText('✓ Family has been told')).toBeTruthy();
+    expect(screen.getByText('Family has been told')).toBeTruthy();
   });
 
   it('is read-only for the viewer', async () => {
     await as('viewer');
     await render(<ElderlyDetailScreen elderlyId={EL} />);
     expect(screen.queryByTestId('ce-needs-help')).toBeNull();
-    expect(screen.queryByTestId('ce-incident-report')).toBeNull();
-    await fireEvent.press(screen.getByTestId('ce-face-mood-1'));
-    expect(useCareElderly.getState().wellbeing.some((w) => w.dateKey === '2026-11-19')).toBe(false);
+    await fireEvent.press(screen.getByTestId('ce-seg-log'));
+    expect(screen.queryByTestId('ce-face-mood-1')).toBeNull();
+    expect(screen.queryByTestId('ce-incident-open')).toBeNull();
+    expect(screen.queryByTestId('ce-go-readings')).toBeNull();
+    await fireEvent.press(screen.getByTestId('ce-seg-schedule'));
+    expect(screen.queryByTestId('ce-give-med_amlodipine-08:00')).toBeNull();
+    expect(screen.queryByTestId('ce-remind')).toBeNull();
   });
 
   it('shows not found for an unknown person', async () => {
@@ -161,9 +173,11 @@ describe('MedicinesScreen', () => {
     expect(screen.queryByTestId('ce-add-med')).toBeNull();
     await fireEvent.press(screen.getByTestId('ce-give-med_amlodipine-08:00'));
     expect(screen.queryByTestId('ce-give-med_amlodipine-08:00')).toBeNull();
-    expect(within(screen.getByTestId('ce-med-med_amlodipine')).getByText('08:00 · Given')).toBeTruthy();
+    expect(within(screen.getByTestId('ce-dose-med_amlodipine-08:00')).getByText('Given 14:00')).toBeTruthy();
     expect(screen.getByTestId('ce-stock-med_amlodipine')).toHaveTextContent(/7 left/);
     expect(screen.getByText('On shopping list')).toBeTruthy();
+    await fireEvent.press(screen.getByTestId('ce-stockcard-med_amlodipine'));
+    expect(screen.queryByTestId('ce-stop-med_amlodipine')).toBeNull();
     await fireEvent.changeText(screen.getByTestId('ce-refill-count-med_amlodipine'), '30');
     await fireEvent.press(screen.getByTestId('ce-refill-med_amlodipine'));
     expect(useCareElderly.getState().medications.find((m) => m.id === 'med_amlodipine')?.stock).toBe(30);
@@ -173,11 +187,13 @@ describe('MedicinesScreen', () => {
     await as('viewer');
     await render(<MedicinesScreen elderlyId={EL} />);
     expect(screen.queryByTestId('ce-give-med_amlodipine-08:00')).toBeNull();
-    expect(screen.getByText('08:00 · Missed')).toBeTruthy();
+    expect(within(screen.getByTestId('ce-dose-med_amlodipine-08:00')).getByText('Missed')).toBeTruthy();
+    expect(screen.queryByTestId('ce-add-med-open')).toBeNull();
   });
 
   it('lets an employer add a medicine with a photo', async () => {
     await render(<MedicinesScreen elderlyId={EL} />);
+    await fireEvent.press(screen.getByTestId('ce-add-med-open'));
     await fireEvent.press(screen.getByTestId('ce-med-save'));
     expect(screen.getByTestId('ce-med-error')).toHaveTextContent('Please enter a name.');
     await fireEvent.changeText(screen.getByTestId('ce-med-name'), 'Vitamin D');
@@ -185,11 +201,12 @@ describe('MedicinesScreen', () => {
     await fireEvent.press(screen.getByTestId('ce-time-12:00'));
     await fireEvent.press(screen.getByTestId('ce-food-before'));
     await fireEvent.changeText(screen.getByTestId('ce-med-stock'), '30');
-    await fireEvent.press(screen.getByText('🖼️'));
+    await fireEvent.press(screen.getByTestId('ce-med-photo'));
     await act(async () => {});
     await fireEvent.press(screen.getByTestId('ce-med-save'));
     const med = useCareElderly.getState().medications.find((m) => m.name === 'Vitamin D');
     expect(med).toMatchObject({ times: ['08:00', '12:00'], food: 'before', stock: 30, photoUri: 'file:///pill.jpg' });
+    await fireEvent.press(screen.getByTestId(`ce-stockcard-${med?.id}`));
     await fireEvent.press(screen.getByTestId(`ce-stop-${med?.id}`));
     expect(useCareElderly.getState().medications.find((m) => m.id === med?.id)?.active).toBe(false);
   });
@@ -208,7 +225,7 @@ describe('MealsScreen', () => {
     expect(screen.getByText('Please enter how much (ml).')).toBeTruthy();
     await fireEvent.changeText(screen.getByTestId('ce-meal-amount'), '200');
     await fireEvent.press(screen.getByTestId('ce-meal-save'));
-    expect(screen.getByText('💧 450 ml')).toBeTruthy();
+    expect(screen.getByText('450 ml')).toBeTruthy();
   });
 });
 
@@ -234,7 +251,7 @@ describe('ReadingsScreen', () => {
     await fireEvent.changeText(screen.getByTestId('ce-th-temperature-max'), '37.8');
     await fireEvent.press(screen.getByTestId('ce-th-save'));
     expect(useCareElderly.getState().profiles[0].thresholds.temperature).toEqual({ min: 35.5, max: 37.8 });
-    expect(screen.getByText('✓ Limits saved')).toBeTruthy();
+    expect(screen.getByText('Limits saved')).toBeTruthy();
   });
 });
 
@@ -244,6 +261,7 @@ describe('AppointmentsScreen', () => {
     await fireEvent.press(screen.getByTestId('ce-bring-appt_seed_1-bring-nric'));
     expect(useCareElderly.getState().appointments[0].checklist[0].done).toBe(true);
     expect(screen.getByText('1/4')).toBeTruthy();
+    await fireEvent.press(screen.getByTestId('ce-add-appt-open'));
     await fireEvent.changeText(screen.getByTestId('ce-appt-clinic'), 'Changi General Hospital');
     await fireEvent.changeText(screen.getByTestId('ce-appt-date'), '2026-13-01');
     await fireEvent.press(screen.getByTestId('ce-appt-save'));
@@ -257,7 +275,7 @@ describe('AppointmentsScreen', () => {
   it('lets the helper tick but not add', async () => {
     await as('helper');
     await render(<AppointmentsScreen elderlyId={EL} />);
-    expect(screen.queryByTestId('ce-add-appt')).toBeNull();
+    expect(screen.queryByTestId('ce-add-appt-open')).toBeNull();
     await fireEvent.press(screen.getByTestId('ce-attended-appt_seed_1'));
     expect(screen.getByText('No upcoming appointments.')).toBeTruthy();
   });
@@ -266,6 +284,7 @@ describe('AppointmentsScreen', () => {
 describe('RoutinesScreen', () => {
   it('adds a routine from a template and the helper marks it done', async () => {
     await render(<RoutinesScreen elderlyId={EL} />);
+    await fireEvent.press(screen.getByTestId('ce-add-routine-open'));
     await fireEvent.press(screen.getByTestId('ce-rkind-physio'));
     await fireEvent.changeText(screen.getByTestId('ce-routine-note'), 'Knee bends');
     await fireEvent.press(screen.getByTestId('ce-routine-save'));

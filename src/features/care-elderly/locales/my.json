@@ -236,7 +236,7 @@
   },
   "alerts": {
     "missedDose": "{{name}}: {{medicine}} ({{time}}) ပေးပြီးကြောင်း မမှတ်ရသေးပါ",
-    "needsHelp": "{{name}} အခု အကူအညီလိုသည် ({{who}})",
+    "needsHelp": "{{name}} အခု အကူအညီလိုသည် ({{who}})", "needsHelpSelf": "{{name}} အခု အကူအညီလိုသည်", "remind": "သတိပေးချက်: {{name}} ကို {{medicine}} ပေးပါ ({{time}})",
     "reading": {
       "low": "{{name}}: {{kind}} က ကန့်သတ်ချက်ထက် နိမ့်နေသည်",
       "high": "{{name}}: {{kind}} က ကန့်သတ်ချက်ထက် မြင့်နေသည်"
@@ -266,5 +266,9 @@
     "wellbeing": "မျက်နှာတစ်ခုကို အရင်နှိပ်ပါ။",
     "tooLong": "ရှည်လွန်းသည်။",
     "alreadyRequested": "ဈေးဝယ်စာရင်းတွင် ရှိပြီးသား။"
-  }
+  },
+  "ui": {"allergy": "{{name}} ဓာတ်မတည့်", "medsOf": "ဆေး {{total}} ခုတွင် {{given}}", "bpChip": "သွေးပေါင် {{value}}", "updated": "{{time}} တွင် အပ်ဒိတ်", "doses": "ကြိမ်", "onTrack": "ပုံမှန်", "wellbeing": "ကျန်းမာရေးအခြေအနေ", "notChecked": "မစစ်ရသေး", "comingUp": "လာမည့်အရာ", "nothingLater": "ယနေ့ အခြားမရှိတော့", "doctor": "ဆရာဝန်", "callName": "{{name}} ကို ဖုန်းခေါ်ရန်", "incidentHint": "လဲကျခြင်း၊ မူးဝေခြင်း သို့မဟုတ် အခြား", "give": "ပေးမည်", "givenAt": "{{time}} တွင် ပေးပြီး", "givenToast": "{{medicine}} ပေးပြီးဟု မှတ်ပြီး", "missedTitle": "{{time}} ၏ {{medicine}} လွတ်သွားသည်", "missedBody": "ပေးပြီးဟု မမှတ်ရသေးပါ။ အိမ်အကူကို မေးပါ။", "remind": "{{name}} ကို သတိပေးရန်", "reminded": "{{name}} ကို သတိပေးပြီး", "todaysMedicines": "ယနေ့ဆေးများ", "givenOf": "{{total}} ခုတွင် {{given}} ပေးပြီး", "activeCount_one": "{{count}} ခု အသုံးပြုဆဲ", "activeCount_other": "{{count}} ခု အသုံးပြုဆဲ", "manage": "စီမံရန်", "visitsRoutines": "ဆေးခန်းပြခြင်းနှင့် နေ့စဉ်ပြုစုမှု", "routineCount_one": "နေ့စဉ်ပြုစုမှု {{count}} ခု", "routineCount_other": "နေ့စဉ်ပြုစုမှု {{count}} ခု", "lowSoon": "မကြာမီကုန်မည် · {{days}}", "addToList": "ဈေးဝယ်စာရင်းထဲ ထည့်ရန်", "logReading": "တိုင်းတာချက် မှတ်ရန်", "mealsToday_one": "ယနေ့ {{count}} နပ်", "mealsToday_other": "ယနေ့ {{count}} နပ်", "drinksToday": "သောက်ရည်: {{ml}} ml", "more": "နောက်ထပ်", "segments": {"overview": "ခြုံငုံ", "schedule": "အချိန်ဇယား", "log": "မှတ်တမ်း", "profile": "ကိုယ်ရေး"}},
+  "hub": {"add": "ပြုစုမည့်သူ ထည့်ရန်", "emptyTitle": "ပြုစုရမည့်သူ မရှိသေးပါ", "empty": "သင့်အိမ်အတွက် သက်ကြီး၊ ကလေး သို့မဟုတ် အိမ်မွေးတိရစ္ဆာန် ပြုစုမှုကို ဖွင့်ပါက ဤနေရာတွင် ပြပါမည်။", "turnOn": "ပြုစုမှု ဖွင့်ရန်", "kinds": {"elderly": "သက်ကြီးရွယ်အို", "children": "ကလေး", "pets": "အိမ်မွေးတိရစ္ဆာန်"}},
+  "viewer": {"given": "သောက်ပြီး", "notYet": "မသောက်ရသေး", "later": "နောက်မှ", "helpSent": "မိသားစုကို အသိပေးပြီး"},
+  "inbox": {"gotIt": "သိပြီ"}
 }

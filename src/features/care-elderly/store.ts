@@ -1,4 +1,4 @@
-import { notifyFamily } from '@/core/alerts/store';
+import { notifyFamily, notifyHelper } from '@/core/alerts/store';
 import { createTask, removeTask } from '@/core/contracts/tasks';
 import { addToShopping } from '@/core/contracts/shopping';
 import { now, todayKey } from '@/core/data/clock';
@@ -36,6 +36,7 @@ export interface CareElderlyActions {
   reportLow: (medicationId: string) => Result<true>;
   refill: (medicationId: string, stock: number) => Result<true>;
   checkMissedDoses: () => number;
+  remindDose: (medicationId: string, time: string) => Result;
   logMeal: (elderlyId: string, input: MealInput) => Result<readonly Diet[]>;
   addReading: (elderlyId: string, input: ReadingInput) => Result<RangeStatus>;
   addAppointment: (elderlyId: string, input: AppointmentInput) => Result;
@@ -200,6 +201,18 @@ export const useCareElderly = createPersistedStore<CareElderlyData, CareElderlyA
       set({ alertedDoseKeys: [...s.alertedDoseKeys, ...missed.map((d) => d.key)].slice(-500) });
       return missed.length;
     },
+    remindDose: (medicationId, time) => {
+      const who = me();
+      if (!who || denied('care.configure')) return fail('errors.denied');
+      const med = get().medications.find((m) => m.id === medicationId);
+      if (!med) return fail('errors.notFound');
+      const id = notifyHelper({
+        source: 'careElderly', severity: 'warning', icon: '💊', titleLang: i18n.language, fromMemberId: who.id,
+        title: tr('alerts.remind', { name: profileName(med.elderlyId), medicine: med.name, time }),
+        href: `/care-elderly/${med.elderlyId}/medicines`,
+      });
+      return ok(id);
+    },
     logMeal: (elderlyId, input) => {
       const who = me();
       if (!who || denied('care.log')) return fail('errors.denied');
@@ -317,11 +330,14 @@ export const useCareElderly = createPersistedStore<CareElderlyData, CareElderlyA
       return ok(saved?.id ?? check.id);
     },
     needsHelpNow: (elderlyId) => {
-      if (!me() || denied('care.emergency')) return fail('errors.denied');
-      if (!hasProfile(elderlyId)) return fail('errors.notFound');
+      const who = me();
+      const profile = get().profiles.find((p) => p.id === elderlyId);
+      const self = !!who && profile?.memberId === who.id;
+      if (!who || (denied('care.emergency') && !self)) return fail('errors.denied');
+      if (!profile) return fail('errors.notFound');
       const id = alert({
         severity: 'urgent', icon: '🚨',
-        title: tr('alerts.needsHelp', { name: profileName(elderlyId), who: me()?.displayName ?? '' }),
+        title: self ? tr('alerts.needsHelpSelf', { name: profile.name }) : tr('alerts.needsHelp', { name: profile.name, who: who.displayName }),
         href: `/care-elderly/${elderlyId}`,
       });
       return ok(id);

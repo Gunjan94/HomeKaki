@@ -1,3 +1,4 @@
+import type { IconName } from '@/core/ui/icons/paths';
 import type { HealthReading, Range, ReadingKind, Thresholds } from './types';
 
 /** Starting limits a family can change. Not medical advice — the family should agree them with the doctor. */
@@ -11,6 +12,10 @@ export const DEFAULT_THRESHOLDS: Thresholds = {
 
 export const UNITS: Readonly<Record<ReadingKind, string>> = {
   bp: 'mmHg', sugar: 'mmol/L', temperature: '°C', weight: 'kg',
+};
+
+export const READING_ICONS: Readonly<Record<ReadingKind, IconName>> = {
+  bp: 'pulse', sugar: 'drop', temperature: 'sun', weight: 'scale',
 };
 
 export type RangeStatus = 'ok' | 'low' | 'high';

@@ -31,7 +31,7 @@ export function buildTodayItems(s: TodaySlice, ctx: { t: Translate; canLog: bool
     return {
       id: `careElderly:dose:${d.key}`,
       source: 'careElderly',
-      icon: '💊',
+      icon: 'pill',
       title: med?.name ?? '',
       titleLang: med?.lang,
       subtitle: [nameOf(d.elderlyId), med?.dose, med ? t(`food.${med.food}`) : undefined, status === 'missed' ? t('medicines.status.missed') : undefined]
@@ -65,7 +65,7 @@ export function buildTodayItems(s: TodaySlice, ctx: { t: Translate; canLog: bool
   const appointments: TodayItem[] = appointmentsOn(s.appointments.filter((a) => known.has(a.elderlyId)), dateKey).map((a) => ({
     id: `careElderly:appt:${a.id}`,
     source: 'careElderly',
-    icon: '🏥',
+    icon: 'medical',
     title: a.clinicName,
     titleLang: a.lang,
     subtitle: `${nameOf(a.elderlyId)} · ${t(`appointments.places.${a.place}`)}`,

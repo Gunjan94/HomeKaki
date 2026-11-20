@@ -21,9 +21,9 @@ export function PhotoField({ uri, onChange, testID }: { uri?: string; onChange: 
     <View style={styles.wrap}>
       {uri ? <Image source={{ uri }} style={styles.preview} accessibilityLabel={t('photo.preview')} /> : null}
       <View style={styles.row}>
-        <Button compact kind="secondary" icon="🖼️" label={t('photo.choose')} onPress={() => void pick()} testID={testID} />
-        <Button compact kind="secondary" icon="📷" label={t('photo.take')} onPress={() => void take()} />
-        {uri ? <Button compact kind="ghost" label={t('photo.remove')} onPress={() => onChange(undefined)} /> : null}
+        <Button size="sm" kind="secondary" icon="image" label={t('photo.choose')} onPress={() => void pick()} testID={testID ?? 'ce-photo-choose'} />
+        <Button size="sm" kind="secondary" icon="camera" label={t('photo.take')} onPress={() => void take()} />
+        {uri ? <Button size="sm" kind="ghost" icon="trash" label={t('photo.remove')} onPress={() => onChange(undefined)} /> : null}
       </View>
     </View>
   );

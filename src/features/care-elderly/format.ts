@@ -1,3 +1,5 @@
+import { ttsTag, type LanguageCode } from '@/core/i18n/languages';
+
 export function formatDateTime(iso: string, lang: string): string {
   return new Date(iso).toLocaleString(lang, { weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
 }
@@ -22,4 +24,24 @@ export function parseNumber(raw: string): number | undefined {
 export function toTime(iso: string): string {
   const d = new Date(iso);
   return `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
+}
+
+export function greetingKey(d: Date): 'goodMorning' | 'goodAfternoon' | 'goodEvening' {
+  const h = d.getHours();
+  if (h < 12) return 'goodMorning';
+  return h < 18 ? 'goodAfternoon' : 'goodEvening';
+}
+
+/** "Mei Ling (Mum)" → "Mei Ling". */
+export function shortName(displayName: string | undefined): string {
+  return (displayName ?? '').replace(/\s*\(.*?\)\s*/g, ' ').trim();
+}
+
+export function longDate(d: Date, language: LanguageCode): string {
+  const opts: Intl.DateTimeFormatOptions = { weekday: 'long', day: 'numeric', month: 'long' };
+  try {
+    return new Intl.DateTimeFormat(ttsTag(language), opts).format(d);
+  } catch {
+    return new Intl.DateTimeFormat('en-SG', opts).format(d);
+  }
 }

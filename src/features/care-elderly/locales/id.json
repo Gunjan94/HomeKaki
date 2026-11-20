@@ -146,7 +146,7 @@
   "photo": { "choose": "Pilih foto", "take": "Ambil foto", "remove": "Hapus", "preview": "Foto" },
   "alerts": {
     "missedDose": "{{name}}: {{medicine}} jam {{time}} belum ditandai sudah diberi",
-    "needsHelp": "{{name}} butuh bantuan sekarang ({{who}})",
+    "needsHelp": "{{name}} butuh bantuan sekarang ({{who}})", "needsHelpSelf": "{{name}} butuh bantuan sekarang", "remind": "Pengingat: beri {{name}} {{medicine}} ({{time}})",
     "reading": { "low": "{{name}}: {{kind}} di bawah batas", "high": "{{name}}: {{kind}} di atas batas" },
     "incident": { "fall": "{{name}} jatuh", "dizziness": "{{name}} merasa pusing", "other": "Terjadi sesuatu pada {{name}}" }
   },
@@ -169,5 +169,9 @@
     "wellbeing": "Ketuk salah satu wajah dulu.",
     "tooLong": "Terlalu panjang.",
     "alreadyRequested": "Sudah ada di daftar belanja."
-  }
+  },
+  "ui": {"allergy": "Alergi {{name}}", "medsOf": "Obat {{given}} dari {{total}}", "bpChip": "Tensi {{value}}", "updated": "diperbarui {{time}}", "doses": "dosis", "onTrack": "Sesuai jadwal", "wellbeing": "Kondisi", "notChecked": "Belum dicek", "comingUp": "Berikutnya", "nothingLater": "Tidak ada lagi hari ini", "doctor": "Dokter", "callName": "Telepon {{name}}", "incidentHint": "Jatuh, pusing, atau hal lain", "give": "Beri", "givenAt": "Diberikan {{time}}", "givenToast": "{{medicine}} ditandai sudah diberikan", "missedTitle": "{{medicine}} jam {{time}} terlewat", "missedBody": "Belum ditandai sudah diberikan. Tanyakan ke helper.", "remind": "Ingatkan {{name}}", "reminded": "{{name}} sudah diingatkan", "todaysMedicines": "Obat hari ini", "givenOf": "{{given}} dari {{total}} diberikan", "activeCount_other": "{{count}} aktif", "manage": "Kelola", "visitsRoutines": "Kunjungan & rutinitas", "routineCount_other": "{{count}} rutinitas", "lowSoon": "Segera habis · {{days}}", "addToList": "Tambah ke daftar belanja", "logReading": "Catat hasil ukur", "mealsToday_other": "{{count}} kali makan hari ini", "drinksToday": "Minum: {{ml}} ml", "more": "Lainnya", "segments": {"overview": "Ringkasan", "schedule": "Jadwal", "log": "Catatan", "profile": "Profil"}},
+  "hub": {"add": "Tambah orang yang dirawat", "emptyTitle": "Belum ada yang dirawat", "empty": "Aktifkan perawatan lansia, anak, atau hewan peliharaan untuk rumah tangga Anda agar tampil di sini.", "turnOn": "Aktifkan perawatan", "kinds": {"elderly": "Lansia", "children": "Anak", "pets": "Hewan peliharaan"}},
+  "viewer": {"given": "Sudah diminum", "notYet": "Belum diminum", "later": "Nanti", "helpSent": "Keluarga sudah diberi tahu"},
+  "inbox": {"gotIt": "Mengerti"}
 }

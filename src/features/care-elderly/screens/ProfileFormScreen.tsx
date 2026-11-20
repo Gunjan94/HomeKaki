@@ -1,11 +1,12 @@
 import { router, Stack, useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
+import { StyleSheet, View } from 'react-native';
 
 import { useT } from '@/core/i18n';
 import { can } from '@/core/session/permissions';
 import { useCurrentRole } from '@/core/session/session-store';
-import { colors } from '@/core/theme/tokens';
-import { AppText, Button, Chip, EmptyState, Row, Screen, TextField } from '@/core/ui';
+import { colors, spacing } from '@/core/theme/tokens';
+import { AppText, Button, Card, Chip, EmptyState, Screen, SectionHeader, TextField } from '@/core/ui';
 import { parseList } from '../domain/schemas';
 import { DIETS, type Diet, type ElderlyProfile } from '../domain/types';
 import { useProfile, useWritingLang } from '../hooks';
@@ -19,9 +20,9 @@ export function ProfileFormScreen({ elderlyId }: { elderlyId?: string }) {
   const title = existing ? t('profile.edit') : t('list.add');
   if (!can(role, 'care.configure')) {
     return (
-      <Screen title={title}>
+      <Screen title={title} back>
         <Stack.Screen options={{ title }} />
-        <EmptyState icon="🔒" message={t('errors.denied')} />
+        <EmptyState icon="lock" message={t('errors.denied')} />
       </Screen>
     );
   }
@@ -33,7 +34,6 @@ function ProfileForm({ existing, title }: { existing?: ElderlyProfile; title: st
   const lang = useWritingLang();
   const saveProfile = useCareElderly((s) => s.saveProfile);
   const [name, setName] = useState(existing?.name ?? '');
-  const [avatar, setAvatar] = useState(existing?.avatarEmoji ?? '👵');
   const [conditions, setConditions] = useState(existing?.conditions.join(', ') ?? '');
   const [allergies, setAllergies] = useState(existing?.allergies.join(', ') ?? '');
   const [diets, setDiets] = useState<readonly Diet[]>(existing?.diets ?? []);
@@ -49,7 +49,7 @@ function ProfileForm({ existing, title }: { existing?: ElderlyProfile; title: st
   const submit = () => {
     const res = saveProfile(
       {
-        name, lang: existing?.lang ?? lang, avatarEmoji: avatar || '👵', memberId: existing?.memberId,
+        name, lang: existing?.lang ?? lang, avatarEmoji: existing?.avatarEmoji ?? '👵', memberId: existing?.memberId,
         conditions: parseList(conditions), allergies: parseList(allergies), diets: [...diets], dietNote, mobilityAids: parseList(aids),
         contacts: { doctorName, doctorPhone, clinicName, clinicPhone },
       },
@@ -60,26 +60,34 @@ function ProfileForm({ existing, title }: { existing?: ElderlyProfile; title: st
   };
 
   return (
-    <Screen title={title} testID="ce-profile-form">
+    <Screen
+      title={title}
+      back
+      testID="ce-profile-form"
+      footer={<Button block size="lg" label={t('common:actions.save')} onPress={submit} testID="ce-save-profile" />}
+    >
       <Stack.Screen options={{ title }} />
-      <TextField label={t('profile.name')} value={name} onChangeText={setName} testID="ce-name" />
-      <TextField label={t('profile.avatar')} value={avatar} onChangeText={setAvatar} />
-      <TextField label={t('profile.conditions')} placeholder={t('profile.listHint')} value={conditions} onChangeText={setConditions} multiline testID="ce-conditions" />
-      <TextField label={t('profile.allergies')} placeholder={t('profile.listHint')} value={allergies} onChangeText={setAllergies} testID="ce-allergies" />
-      <AppText variant="caption" muted>{t('profile.diet')}</AppText>
-      <Row wrap>
-        {DIETS.map((d) => (
-          <Chip key={d} label={t(`diets.${d}`)} selected={diets.includes(d)} onPress={() => toggleDiet(d)} testID={`ce-diet-${d}`} />
-        ))}
-      </Row>
-      {diets.includes('other') ? <TextField label={t('profile.dietNote')} value={dietNote} onChangeText={setDietNote} /> : null}
-      <TextField label={t('profile.mobilityAids')} placeholder={t('profile.listHint')} value={aids} onChangeText={setAids} />
-      <TextField label={t('profile.doctorName')} value={doctorName} onChangeText={setDoctorName} />
-      <TextField label={t('profile.doctorPhone')} value={doctorPhone} onChangeText={setDoctorPhone} keyboardType="phone-pad" />
-      <TextField label={t('profile.clinicName')} value={clinicName} onChangeText={setClinicName} />
-      <TextField label={t('profile.clinicPhone')} value={clinicPhone} onChangeText={setClinicPhone} keyboardType="phone-pad" testID="ce-clinic-phone" />
+      <Card>
+        <TextField label={t('profile.name')} value={name} onChangeText={setName} testID="ce-name" />
+        <TextField label={t('profile.conditions')} placeholder={t('profile.listHint')} value={conditions} onChangeText={setConditions} multiline testID="ce-conditions" />
+        <TextField label={t('profile.allergies')} placeholder={t('profile.listHint')} value={allergies} onChangeText={setAllergies} testID="ce-allergies" />
+        <AppText variant="caption" muted>{t('profile.diet')}</AppText>
+        <View style={styles.chips}>
+          {DIETS.map((d) => (
+            <Chip key={d} label={t(`diets.${d}`)} selected={diets.includes(d)} onPress={() => toggleDiet(d)} testID={`ce-diet-${d}`} />
+          ))}
+        </View>
+        {diets.includes('other') ? <TextField label={t('profile.dietNote')} value={dietNote} onChangeText={setDietNote} /> : null}
+        <TextField label={t('profile.mobilityAids')} placeholder={t('profile.listHint')} value={aids} onChangeText={setAids} />
+      </Card>
+      <SectionHeader title={t('ui.doctor')} />
+      <Card>
+        <TextField label={t('profile.doctorName')} value={doctorName} onChangeText={setDoctorName} />
+        <TextField label={t('profile.doctorPhone')} value={doctorPhone} onChangeText={setDoctorPhone} keyboardType="phone-pad" />
+        <TextField label={t('profile.clinicName')} value={clinicName} onChangeText={setClinicName} />
+        <TextField label={t('profile.clinicPhone')} value={clinicPhone} onChangeText={setClinicPhone} keyboardType="phone-pad" testID="ce-clinic-phone" />
+      </Card>
       {error ? <AppText color={colors.danger} testID="ce-error">{t(error)}</AppText> : null}
-      <Button label={t('common:actions.save')} onPress={submit} testID="ce-save-profile" />
     </Screen>
   );
 }
@@ -92,3 +100,7 @@ export function EditProfileRoute() {
   const { id } = useLocalSearchParams<{ id: string }>();
   return <ProfileFormScreen elderlyId={id} />;
 }
+
+const styles = StyleSheet.create({
+  chips: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm },
+});

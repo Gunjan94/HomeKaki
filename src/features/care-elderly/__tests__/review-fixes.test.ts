@@ -96,10 +96,14 @@ describe('#5 undo restores exactly what was taken', () => {
 });
 
 describe('#9 needs help now is gated by care.emergency', () => {
-  it('refuses the viewer and allows helper / family', () => {
+  it('refuses a viewer for someone else, lets the person ask for herself, and allows helper / family', () => {
+    const other = s().saveProfile({ name: 'Ah Gong', lang: 'en' });
+    const otherId = other.ok ? other.value : '';
     as('viewer');
-    expect(s().needsHelpNow(EL)).toEqual({ ok: false, error: 'errors.denied' });
+    expect(s().needsHelpNow(otherId)).toEqual({ ok: false, error: 'errors.denied' });
     expect(alerts()).toHaveLength(0);
+    expect(s().needsHelpNow(EL).ok).toBe(true);
+    expect(alerts()[0]).toMatchObject({ severity: 'urgent', title: 'Ah Ma needs help now' });
     as('family');
     expect(s().needsHelpNow(EL).ok).toBe(true);
     as('helper');

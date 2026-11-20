@@ -236,7 +236,7 @@
   },
   "alerts": {
     "missedDose": "{{name}}: {{medicine}} pada {{time}} belum ditanda sudah diberi",
-    "needsHelp": "{{name}} perlu bantuan sekarang ({{who}})",
+    "needsHelp": "{{name}} perlu bantuan sekarang ({{who}})", "needsHelpSelf": "{{name}} perlukan bantuan sekarang", "remind": "Peringatan: beri {{name}} {{medicine}} ({{time}})",
     "reading": {
       "low": "{{name}}: {{kind}} di bawah had",
       "high": "{{name}}: {{kind}} di atas had"
@@ -266,5 +266,9 @@
     "wellbeing": "Tekan satu muka dahulu.",
     "tooLong": "Terlalu panjang.",
     "alreadyRequested": "Sudah ada dalam senarai membeli-belah."
-  }
+  },
+  "ui": {"allergy": "Alahan {{name}}", "medsOf": "Ubat {{given}} daripada {{total}}", "bpChip": "BP {{value}}", "updated": "dikemas kini {{time}}", "doses": "dos", "onTrack": "Mengikut jadual", "wellbeing": "Kesejahteraan", "notChecked": "Belum diperiksa", "comingUp": "Akan datang", "nothingLater": "Tiada lagi hari ini", "doctor": "Doktor", "callName": "Telefon {{name}}", "incidentHint": "Jatuh, pening atau perkara lain", "give": "Beri", "givenAt": "Diberi {{time}}", "givenToast": "{{medicine}} ditanda sudah diberi", "missedTitle": "{{medicine}} pada {{time}} terlepas", "missedBody": "Belum ditanda sudah diberi. Semak dengan pembantu.", "remind": "Ingatkan {{name}}", "reminded": "{{name}} telah diingatkan", "todaysMedicines": "Ubat hari ini", "givenOf": "{{given}} daripada {{total}} diberi", "activeCount_one": "{{count}} aktif", "activeCount_other": "{{count}} aktif", "manage": "Urus", "visitsRoutines": "Lawatan & rutin", "routineCount_one": "{{count}} rutin", "routineCount_other": "{{count}} rutin", "lowSoon": "Hampir habis · {{days}}", "addToList": "Tambah ke senarai beli-belah", "logReading": "Catat bacaan", "mealsToday_one": "{{count}} hidangan hari ini", "mealsToday_other": "{{count}} hidangan hari ini", "drinksToday": "Minuman: {{ml}} ml", "more": "Lagi", "segments": {"overview": "Ringkasan", "schedule": "Jadual", "log": "Log", "profile": "Profil"}},
+  "hub": {"add": "Tambah orang untuk dijaga", "emptyTitle": "Belum ada sesiapa untuk dijaga", "empty": "Hidupkan penjagaan warga emas, kanak-kanak atau haiwan peliharaan untuk isi rumah anda supaya mereka dipaparkan di sini.", "turnOn": "Hidupkan penjagaan", "kinds": {"elderly": "Warga emas", "children": "Kanak-kanak", "pets": "Haiwan peliharaan"}},
+  "viewer": {"given": "Sudah makan", "notYet": "Belum makan", "later": "Nanti", "helpSent": "Keluarga telah dimaklumkan"},
+  "inbox": {"gotIt": "Faham"}
 }

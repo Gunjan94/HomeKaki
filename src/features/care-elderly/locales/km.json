@@ -150,7 +150,7 @@
   "photo": { "choose": "ជ្រើសរើសរូបថត", "take": "ថតរូប", "remove": "ដកចេញ", "preview": "រូបថត" },
   "alerts": {
     "missedDose": "{{name}}៖ ថ្នាំ {{medicine}} ម៉ោង {{time}} មិនទាន់បានចុចថាបានឱ្យ",
-    "needsHelp": "{{name}} ត្រូវការជំនួយឥឡូវនេះ ({{who}})",
+    "needsHelp": "{{name}} ត្រូវការជំនួយឥឡូវនេះ ({{who}})", "needsHelpSelf": "{{name}} ត្រូវការជំនួយឥឡូវនេះ", "remind": "រំលឹក៖ ឱ្យ {{name}} នូវ {{medicine}} ({{time}})",
     "reading": { "low": "{{name}}៖ {{kind}} ទាបជាងកម្រិត", "high": "{{name}}៖ {{kind}} ខ្ពស់ជាងកម្រិត" },
     "incident": { "fall": "{{name}} ដួល", "dizziness": "{{name}} វិលមុខ", "other": "មានរឿងកើតឡើងចំពោះ {{name}}" }
   },
@@ -173,5 +173,9 @@
     "wellbeing": "សូមចុចលើមុខមួយជាមុន។",
     "tooLong": "វែងពេក។",
     "alreadyRequested": "មានក្នុងបញ្ជីទិញរួចហើយ។"
-  }
+  },
+  "ui": {"allergy": "អាឡែកហ្ស៊ី {{name}}", "medsOf": "ថ្នាំ {{given}} ក្នុង {{total}}", "bpChip": "សម្ពាធឈាម {{value}}", "updated": "បានធ្វើបច្ចុប្បន្នភាព {{time}}", "doses": "ដង", "onTrack": "តាមកាលវិភាគ", "wellbeing": "សុខុមាលភាព", "notChecked": "មិនទាន់ពិនិត្យ", "comingUp": "បន្ទាប់", "nothingLater": "គ្មានអ្វីទៀតទេថ្ងៃនេះ", "doctor": "វេជ្ជបណ្ឌិត", "callName": "ហៅ {{name}}", "incidentHint": "ដួល វិលមុខ ឬរឿងផ្សេងទៀត", "give": "ឱ្យ", "givenAt": "បានឱ្យ {{time}}", "givenToast": "បានសម្គាល់ {{medicine}} ថាបានឱ្យ", "missedTitle": "{{medicine}} ម៉ោង {{time}} បានខកខាន", "missedBody": "មិនទាន់សម្គាល់ថាបានឱ្យនៅឡើយ។ សូមសួរអ្នកជំនួយការ។", "remind": "រំលឹក {{name}}", "reminded": "បានរំលឹក {{name}} ហើយ", "todaysMedicines": "ថ្នាំថ្ងៃនេះ", "givenOf": "បានឱ្យ {{given}} ក្នុង {{total}}", "activeCount_one": "{{count}} កំពុងប្រើ", "activeCount_other": "{{count}} កំពុងប្រើ", "manage": "គ្រប់គ្រង", "visitsRoutines": "ការណាត់ជួប និងទម្លាប់", "routineCount_one": "ទម្លាប់ {{count}}", "routineCount_other": "ទម្លាប់ {{count}}", "lowSoon": "ជិតអស់ · {{days}}", "addToList": "បន្ថែមទៅបញ្ជីទិញឥវ៉ាន់", "logReading": "កត់ត្រាការវាស់", "mealsToday_one": "អាហារ {{count}} ពេលថ្ងៃនេះ", "mealsToday_other": "អាហារ {{count}} ពេលថ្ងៃនេះ", "drinksToday": "ភេសជ្ជៈ: {{ml}} ml", "more": "ច្រើនទៀត", "segments": {"overview": "ទិដ្ឋភាពទូទៅ", "schedule": "កាលវិភាគ", "log": "កំណត់ត្រា", "profile": "ប្រវត្តិរូប"}},
+  "hub": {"add": "បន្ថែមអ្នកដែលត្រូវថែទាំ", "emptyTitle": "មិនទាន់មានអ្នកត្រូវថែទាំ", "empty": "បើកការថែទាំមនុស្សចាស់ កុមារ ឬសត្វចិញ្ចឹមសម្រាប់គ្រួសាររបស់អ្នក ដើម្បីបង្ហាញនៅទីនេះ។", "turnOn": "បើកការថែទាំ", "kinds": {"elderly": "មនុស្សចាស់", "children": "កុមារ", "pets": "សត្វចិញ្ចឹម"}},
+  "viewer": {"given": "បានលេបហើយ", "notYet": "មិនទាន់លេប", "later": "ពេលក្រោយ", "helpSent": "បានប្រាប់គ្រួសារហើយ"},
+  "inbox": {"gotIt": "យល់ហើយ"}
 }

@@ -236,7 +236,7 @@
   },
   "alerts": {
     "missedDose": "{{name}}: {{time}} ට {{medicine}} දුන් බවට සලකුණු කර නැත",
-    "needsHelp": "{{name}} ට දැන්ම උදව් අවශ්‍යයි ({{who}})",
+    "needsHelp": "{{name}} ට දැන්ම උදව් අවශ්‍යයි ({{who}})", "needsHelpSelf": "{{name}} ට දැන්ම උදව් අවශ්‍යයි", "remind": "මතක් කිරීම: {{name}} ට {{medicine}} දෙන්න ({{time}})",
     "reading": {
       "low": "{{name}}: {{kind}} සීමාවට වඩා අඩුයි",
       "high": "{{name}}: {{kind}} සීමාවට වඩා වැඩියි"
@@ -266,5 +266,9 @@
     "wellbeing": "මුලින් මුහුණක් තට්ටු කරන්න.",
     "tooLong": "එය ඉතා දිගයි.",
     "alreadyRequested": "දැනටමත් සාප්පු ලැයිස්තුවේ ඇත."
-  }
+  },
+  "ui": {"allergy": "{{name}} ආසාත්මිකතාව", "medsOf": "ඖෂධ {{total}} න් {{given}}", "bpChip": "රුධිර පීඩනය {{value}}", "updated": "{{time}} යාවත්කාලීන විය", "doses": "වාර", "onTrack": "නියමිත ලෙස", "wellbeing": "යහපැවැත්ම", "notChecked": "තවම පරීක්ෂා කර නැත", "comingUp": "ඉදිරියට", "nothingLater": "අද වෙනත් කිසිවක් නැත", "doctor": "වෛද්‍යවරයා", "callName": "{{name}} අමතන්න", "incidentHint": "වැටීම, කරකැවිල්ල හෝ වෙනත් දෙයක්", "give": "දෙන්න", "givenAt": "{{time}} දුන්නා", "givenToast": "{{medicine}} දුන් බව සලකුණු කළා", "missedTitle": "{{time}} ට {{medicine}} මඟ හැරුණා", "missedBody": "තවම දුන් බව සලකුණු කර නැත. සහායිකාගෙන් විමසන්න.", "remind": "{{name}} ට මතක් කරන්න", "reminded": "{{name}} ට මතක් කළා", "todaysMedicines": "අද ඖෂධ", "givenOf": "{{total}} න් {{given}} දුන්නා", "activeCount_one": "{{count}} භාවිතයේ", "activeCount_other": "{{count}} භාවිතයේ", "manage": "කළමනාකරණය", "visitsRoutines": "හමුවීම් සහ දින චර්යා", "routineCount_one": "දින චර්යා {{count}}", "routineCount_other": "දින චර්යා {{count}}", "lowSoon": "ඉක්මනින් අවසන් වේ · {{days}}", "addToList": "සාප්පු ලැයිස්තුවට එක් කරන්න", "logReading": "මිනුමක් සටහන් කරන්න", "mealsToday_one": "අද ආහාර වේල් {{count}}", "mealsToday_other": "අද ආහාර වේල් {{count}}", "drinksToday": "බීම: {{ml}} ml", "more": "තවත්", "segments": {"overview": "දළ විශ්ලේෂණය", "schedule": "කාලසටහන", "log": "සටහන", "profile": "පැතිකඩ"}},
+  "hub": {"add": "රැකබලා ගත යුත්තෙකු එක් කරන්න", "emptyTitle": "රැකබලා ගන්නා කෙනෙකු තවම නැත", "empty": "ඔබේ නිවසට වැඩිහිටි, ළමා හෝ සුරතල් සතුන් රැකවරණය සක්‍රිය කළ විට ඔවුන් මෙහි පෙන්වයි.", "turnOn": "රැකවරණය සක්‍රිය කරන්න", "kinds": {"elderly": "වැඩිහිටියෙක්", "children": "ළමයෙක්", "pets": "සුරතල් සතෙක්"}},
+  "viewer": {"given": "බීවා", "notYet": "තවම බීවේ නැත", "later": "පසුව", "helpSent": "පවුලට දැනුම් දුන්නා"},
+  "inbox": {"gotIt": "හරි"}
 }

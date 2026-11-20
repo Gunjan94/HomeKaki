@@ -146,7 +146,7 @@
   "photo": { "choose": "选择照片", "take": "拍照", "remove": "删除", "preview": "照片" },
   "alerts": {
     "missedDose": "{{name}}：{{time}} 的 {{medicine}} 未标记为已服",
-    "needsHelp": "{{name}} 现在需要帮忙（{{who}}）",
+    "needsHelp": "{{name}} 现在需要帮忙（{{who}}）", "needsHelpSelf": "{{name}}现在需要帮忙", "remind": "提醒：给{{name}}服{{medicine}}（{{time}}）",
     "reading": { "low": "{{name}}：{{kind}}低于提醒范围", "high": "{{name}}：{{kind}}高于提醒范围" },
     "incident": { "fall": "{{name}} 跌倒了", "dizziness": "{{name}} 感到头晕", "other": "{{name}} 发生了状况" }
   },
@@ -169,5 +169,9 @@
     "wellbeing": "请先点选一个表情。",
     "tooLong": "内容太长了。",
     "alreadyRequested": "已在购物清单上。"
-  }
+  },
+  "ui": {"allergy": "对{{name}}过敏", "medsOf": "药 {{given}}/{{total}}", "bpChip": "血压 {{value}}", "updated": "{{time}} 更新", "doses": "次", "onTrack": "正常", "wellbeing": "身心状况", "notChecked": "还没记录", "comingUp": "接下来", "nothingLater": "今天没有其他安排", "doctor": "医生", "callName": "打电话给{{name}}", "incidentHint": "跌倒、头晕或其他情况", "give": "喂药", "givenAt": "{{time}} 已服", "givenToast": "{{medicine}} 已标记为已服", "missedTitle": "{{time}} 的{{medicine}}漏服了", "missedBody": "还没有标记为已服，请和帮佣确认。", "remind": "提醒{{name}}", "reminded": "已提醒{{name}}", "todaysMedicines": "今天的药", "givenOf": "已服 {{given}}/{{total}}", "activeCount_other": "{{count}} 种在用", "manage": "管理", "visitsRoutines": "就诊和日常护理", "routineCount_other": "{{count}} 项日常护理", "lowSoon": "快用完了 · {{days}}", "addToList": "加入购物清单", "logReading": "记录读数", "mealsToday_other": "今天 {{count}} 餐", "drinksToday": "饮水：{{ml}} 毫升", "more": "更多", "segments": {"overview": "概览", "schedule": "日程", "log": "记录", "profile": "资料"}},
+  "hub": {"add": "添加要照顾的人", "emptyTitle": "还没有要照顾的人", "empty": "为您的家庭开启长者、儿童或宠物照护后，会显示在这里。", "turnOn": "开启照护", "kinds": {"elderly": "长者", "children": "孩子", "pets": "宠物"}},
+  "viewer": {"given": "已服", "notYet": "还没吃", "later": "晚些再吃", "helpSent": "已通知家人"},
+  "inbox": {"gotIt": "知道了"}
 }

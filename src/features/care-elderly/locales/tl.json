@@ -236,7 +236,7 @@
   },
   "alerts": {
     "missedDose": "{{name}}: {{medicine}} nang {{time}} ay hindi namarkahang naibigay",
-    "needsHelp": "Si {{name}} ay kailangan ng tulong ngayon ({{who}})",
+    "needsHelp": "Si {{name}} ay kailangan ng tulong ngayon ({{who}})", "needsHelpSelf": "Kailangan ni {{name}} ng tulong ngayon", "remind": "Paalala: ibigay kay {{name}} ang {{medicine}} ({{time}})",
     "reading": {
       "low": "{{name}}: mas mababa sa limitasyon ang {{kind}}",
       "high": "{{name}}: mas mataas sa limitasyon ang {{kind}}"
@@ -266,5 +266,9 @@
     "wellbeing": "Pindutin muna ang isang mukha.",
     "tooLong": "Masyadong mahaba.",
     "alreadyRequested": "Nasa listahan ng pamimili na."
-  }
+  },
+  "ui": {"allergy": "Allergy sa {{name}}", "medsOf": "Gamot {{given}} sa {{total}}", "bpChip": "BP {{value}}", "updated": "na-update {{time}}", "doses": "dosis", "onTrack": "Nasa oras", "wellbeing": "Kalagayan", "notChecked": "Hindi pa natitingnan", "comingUp": "Susunod", "nothingLater": "Wala nang iba ngayong araw", "doctor": "Doktor", "callName": "Tawagan si {{name}}", "incidentHint": "Pagkahulog, pagkahilo o iba pa", "give": "Ibigay", "givenAt": "Naibigay {{time}}", "givenToast": "Namarkahang naibigay ang {{medicine}}", "missedTitle": "Hindi naibigay ang {{medicine}} nang {{time}}", "missedBody": "Hindi pa ito namarkahang naibigay. Tanungin ang helper.", "remind": "Paalalahanan si {{name}}", "reminded": "Napaalalahanan na si {{name}}", "todaysMedicines": "Mga gamot ngayon", "givenOf": "{{given}} sa {{total}} ang naibigay", "activeCount_one": "{{count}} aktibo", "activeCount_other": "{{count}} aktibo", "manage": "Pamahalaan", "visitsRoutines": "Mga pagbisita at gawain", "routineCount_one": "{{count}} gawain", "routineCount_other": "{{count}} gawain", "lowSoon": "Malapit nang maubos · {{days}}", "addToList": "Idagdag sa listahan ng bibilhin", "logReading": "Magtala ng sukat", "mealsToday_one": "{{count}} kain ngayon", "mealsToday_other": "{{count}} kain ngayon", "drinksToday": "Inumin: {{ml}} ml", "more": "Iba pa", "segments": {"overview": "Buod", "schedule": "Iskedyul", "log": "Tala", "profile": "Profile"}},
+  "hub": {"add": "Magdagdag ng aalagaan", "emptyTitle": "Wala pang inaalagaan", "empty": "I-on ang pag-aalaga sa nakatatanda, bata o alaga para sa inyong sambahayan para lumabas sila rito.", "turnOn": "I-on ang pag-aalaga", "kinds": {"elderly": "Nakatatanda", "children": "Bata", "pets": "Alagang hayop"}},
+  "viewer": {"given": "Nainom na", "notYet": "Hindi pa naiinom", "later": "Mamaya", "helpSent": "Nasabihan na ang pamilya"},
+  "inbox": {"gotIt": "Sige"}
 }
