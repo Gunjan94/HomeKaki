@@ -59,10 +59,12 @@
     "photo": "Litratong gabay",
     "proofRequired": "Humingi ng litrato kapag tapos na",
     "urgent": "Madalian (lalabas kahit araw ng pahinga)",
-    "removeStep": "Alisin ang hakbang {{n}}"
+    "removeStep": "Alisin ang hakbang {{n}}",
+    "pickSub": "Pumili mula sa aklatan o sumulat ng sarili."
   },
   "templatesPicker": {
-    "search": "Hanapin sa library ng gawain"
+    "search": "Hanapin sa library ng gawain",
+    "none": "Walang gawaing tugma sa hinanap"
   },
   "categories": {
     "cleaning": "Paglilinis",
@@ -89,7 +91,8 @@
     "proofNeeded": "Kailangan ng litrato",
     "responseBy": "{{status}} — {{name}}",
     "deleteTitle": "Burahin ang gawaing ito?",
-    "deleteBody": "Mabubura rin ang kasaysayan, mga komento at mga sagot nito."
+    "deleteBody": "Mabubura rin ang kasaysayan, mga komento at mga sagot nito.",
+    "manage": "Pamahalaan ang gawain"
   },
   "respond": {
     "done": "Tapos na",
@@ -101,7 +104,20 @@
     "needHelpPrompt": "Anong tulong ang kailangan mo? (opsyonal)",
     "needItemPrompt": "Anong gamit ang kailangan?",
     "proof": "Litrato bilang patunay",
-    "undo": "Bawiin ang sagot ko"
+    "undo": "Bawiin ang sagot ko",
+    "reasons": {
+      "noTime": "Walang oras",
+      "itemOut": "Naubos ang gamit",
+      "unwell": "Masama ang pakiramdam",
+      "other": "Iba pa"
+    },
+    "note": "Tala (hindi kailangan)",
+    "familyTold": "Sasabihan ang pamilya. Ayos lang iyon.",
+    "openDetails": "Buksan ang detalye",
+    "sent": "Naipadala sa pamilya",
+    "addedToList": "Naidagdag sa listahan ng bibilhin",
+    "photoHint": "Kumuha ng litrato pagkatapos",
+    "minutes": "{{count}} min"
   },
   "comments": {
     "title": "Mga mensahe",
@@ -157,7 +173,9 @@
       "task": "Nagawa na ang gawain",
       "shopping": "Nasa listahan ng pamimili",
       "topUp": "Hiniling ang dagdag pera"
-    }
+    },
+    "familySub": "Mga hiling ng inyong helper",
+    "newCount": "{{count}} bago"
   },
   "alerts": {
     "cantDo": "Hindi kaya",
@@ -451,5 +469,31 @@
     "springClean_windows": "Labhan ang mga bintana at kurtina",
     "springClean_fans": "Linisin ang mga fan at ilaw",
     "springClean_floors": "Kuskusin ang lahat ng sahig"
+  },
+  "today": {
+    "parts": {
+      "morning": "Umaga",
+      "afternoon": "Hapon",
+      "evening": "Gabi",
+      "anytime": "Kahit kailan"
+    },
+    "left": "{{count}} pa",
+    "doneCount": "{{count}} tapos na",
+    "hideDone": "Itago ang tapos na",
+    "doneToast": "Galing! Tapos na",
+    "allDoneTitle": "Tapos na lahat ngayong araw",
+    "allDoneBody": "Magaling. Magpahinga ka.",
+    "emptyTitle": "Walang nakaplano ngayon",
+    "emptyBody": "Lalabas dito ang mga bagong gawain mula sa pamilya."
+  },
+  "ask": {
+    "subtitle": "Humingi ng kailangan mo sa pamilya. Makikita nila agad.",
+    "swapRest": "Palitan ang day off"
+  },
+  "plan": {
+    "library": "Aklatan",
+    "festivals": "Mga pista",
+    "festivalsTitle": "Mga pista at pang-season na pakete",
+    "festivalsBody": "Paglilinis, pagluluto at pamimili para sa pista, handang idagdag"
   }
 }

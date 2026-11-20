@@ -1,1 +1,5 @@
-export { TasksScreen as default } from '@/features/tasks/screens/TasksScreen';
+import { TasksScreen } from '@/features/tasks/screens/TasksScreen';
+
+export default function TasksRoute() {
+  return <TasksScreen back />;
+}

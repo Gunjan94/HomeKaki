@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from '@testing-library/react-native';
+import { act, fireEvent, render, screen } from '@testing-library/react-native';
 import * as ImagePicker from 'expo-image-picker';
 import { router, useLocalSearchParams } from 'expo-router';
 import { Alert, type AlertButton } from 'react-native';
@@ -9,7 +9,9 @@ import { resetClock, setClock } from '@/core/data/clock';
 import { resetAllStores } from '@/core/data/persisted-store';
 import { DEMO_IDS } from '@/core/demo/household-seed';
 import { initI18n } from '@/core/i18n';
+import * as registry from '@/core/today/registry';
 import { useSession } from '@/core/session/session-store';
+import { COMPLETE_DELAY_MS, ToastProvider } from '@/core/ui';
 import { NewTaskScreen } from '../screens/NewTaskScreen';
 import { RequestsScreen } from '../screens/RequestsScreen';
 import { TaskDetailScreen } from '../screens/TaskDetailScreen';
@@ -18,7 +20,7 @@ import { TodayScreen } from '../screens/TodayScreen';
 import { completionFor, useTasks } from '../store';
 
 jest.mock('expo-router', () => ({
-  router: { push: jest.fn(), replace: jest.fn(), back: jest.fn() },
+  router: { push: jest.fn(), replace: jest.fn(), back: jest.fn(), canGoBack: jest.fn(() => true) },
   Stack: { Screen: () => null },
   useLocalSearchParams: jest.fn(() => ({})),
 }));
@@ -48,32 +50,80 @@ beforeEach(() => {
 afterAll(() => resetClock());
 
 describe('TodayScreen', () => {
+  afterEach(() => jest.restoreAllMocks());
+  const tick = async (row: string) => {
+    jest.useFakeTimers();
+    await fireEvent.press(screen.getByTestId(`today-${row}-check`));
+    await act(() => jest.advanceTimersByTime(COMPLETE_DELAY_MS + 10));
+    jest.useRealTimers();
+  };
   it('lets the helper complete a task in one tap', async () => {
     as(DEMO_IDS.helper);
     await render(<TodayScreen />);
-    expect(screen.getByTestId(`today-task:task_lunch@${TODAY}`)).toBeTruthy();
-    expect(screen.getByTestId('shortcut-requests')).toBeTruthy();
-    expect(screen.queryByTestId('shortcut-tasks')).toBeNull();
-    await fireEvent.press(screen.getByTestId(`complete-task:task_lunch@${TODAY}`));
+    expect(screen.getByTestId('now-card')).toBeTruthy();
+    expect(screen.getByText('Today')).toBeTruthy();
+    await tick(`task:task_lunch@${TODAY}`);
     expect(completionFor(useTasks.getState().completions, 'task_lunch', TODAY)?.status).toBe('done');
   });
   it('opens the detail for proof-required tasks', async () => {
     as(DEMO_IDS.helper);
     await render(<TodayScreen />);
-    await fireEvent.press(screen.getByTestId(`complete-task:task_bathroom@${TODAY}`));
+    await tick(`task:task_bathroom@${TODAY}`);
     expect(router.push).toHaveBeenCalledWith(`/tasks/task_bathroom?date=${TODAY}`);
+  });
+  it('groups by part of day and folds done items', async () => {
+    as(DEMO_IDS.helper);
+    await render(<TodayScreen />);
+    expect(screen.getByTestId('today-part-afternoon')).toBeTruthy();
+    expect(screen.queryByTestId(`today-task:task_sweep@${TODAY}`)).toBeNull();
+    await fireEvent.press(screen.getByTestId('today-done-morning'));
+    expect(screen.getByTestId(`today-task:task_sweep@${TODAY}`)).toBeTruthy();
+    expect(screen.getByText('Hide done')).toBeTruthy();
+    await fireEvent.press(screen.getByTestId(`today-task:task_walk@${TODAY}-open`));
+    expect(router.push).toHaveBeenCalledWith(`/tasks/task_walk?date=${TODAY}`);
+  });
+  it('shows answered and urgent tasks with a status chip', async () => {
+    as(DEMO_IDS.helper);
+    useTasks.getState().respond('task_walk', TODAY, DEMO_IDS.helper, { status: 'cantDo', reason: 'Hujan' });
+    await render(<TodayScreen />);
+    expect(screen.getByTestId(`today-task:task_walk@${TODAY}`)).toHaveTextContent(/Can't do/);
+    expect(screen.queryByTestId(`today-task:task_walk@${TODAY}-check`)).toBeNull();
+    expect(screen.getByTestId(`today-task:task_medicine@${TODAY}`)).toHaveTextContent(/Urgent/);
   });
   it('shows only urgent tasks on the rest day', async () => {
     useSession.getState().updateHousehold({ restDayOfWeek: 4 });
     as(DEMO_IDS.helper);
     await render(<TodayScreen />);
-    expect(screen.getByTestId(`today-task:task_medicine@${TODAY}`)).toBeTruthy();
+    expect(screen.getByText(/Collect Ah Ma/)).toBeTruthy();
     expect(screen.queryByTestId(`today-task:task_lunch@${TODAY}`)).toBeNull();
   });
-  it('family sees shortcuts and no complete button', async () => {
+  it('answers the Now task from the more sheet and undoes a Done from the toast', async () => {
+    as(DEMO_IDS.helper);
+    const real = registry.useAllTodayItems;
+    jest.spyOn(registry, 'useAllTodayItems').mockImplementation(() => real().filter((i) => i.source === 'tasks'));
+    await render(<ToastProvider><TodayScreen /></ToastProvider>);
+    const doneCount = () => useTasks.getState().completions.filter((c) => c.status === 'done').length;
+    const before = doneCount();
+    jest.useFakeTimers();
+    await fireEvent.press(screen.getByTestId('now-card-action'));
+    await act(() => jest.advanceTimersByTime(COMPLETE_DELAY_MS + 10));
+    jest.useRealTimers();
+    expect(doneCount()).toBe(before + 1);
+    await fireEvent.press(screen.getByText('Undo'));
+    expect(doneCount()).toBe(before);
+    await fireEvent.press(screen.getByTestId('now-card-more'));
+    await fireEvent.press(screen.getByTestId('more-cantDo'));
+    await fireEvent.press(screen.getByTestId('reason-noTime'));
+    await fireEvent.press(screen.getByTestId('respond-send'));
+    expect(useTasks.getState().completions.some((c) => c.status === 'cantDo')).toBe(true);
+    await fireEvent.press(screen.getByTestId('now-card-more'));
+    await fireEvent.press(screen.getByTestId('more-open'));
+    expect(router.push).toHaveBeenCalledWith(expect.stringMatching(/^\/tasks\//));
+  });
+  it('family sees no complete button', async () => {
     await render(<TodayScreen />);
-    expect(screen.getByTestId('shortcut-tasks')).toBeTruthy();
-    expect(screen.queryByTestId(`complete-task:task_lunch@${TODAY}`)).toBeNull();
+    expect(screen.getByTestId(`today-task:task_lunch@${TODAY}`)).toBeTruthy();
+    expect(screen.queryByTestId(`today-task:task_lunch@${TODAY}-check`)).toBeNull();
   });
 });
 
@@ -119,16 +169,19 @@ describe('TaskDetailScreen', () => {
     expect(screen.getByTestId('comment-tc_seed1')).toBeTruthy();
     expect(screen.queryByTestId('response-panel')).toBeNull();
     expect(screen.queryByTestId('comment-input')).toBeNull();
-    expect(screen.queryByTestId('task-edit')).toBeNull();
+    expect(screen.queryByTestId('task-manage')).toBeNull();
     await v.unmount();
     as(DEMO_IDS.owner);
     await render(<TaskDetailScreen />);
+    await fireEvent.press(screen.getByTestId('task-manage'));
     await fireEvent.press(screen.getByTestId('task-edit'));
     expect(router.push).toHaveBeenCalledWith('/tasks/new?id=task_lunch');
+    await fireEvent.press(screen.getByTestId('task-manage'));
     await fireEvent.press(screen.getByTestId('task-delete'));
     expect(Alert.alert).toHaveBeenCalledWith('Delete this task?', expect.any(String), expect.any(Array));
     pressAlertButton('cancel');
     expect(useTasks.getState().tasks.some((t) => t.id === 'task_lunch')).toBe(true);
+    await fireEvent.press(screen.getByTestId('task-manage'));
     await fireEvent.press(screen.getByTestId('task-delete'));
     pressAlertButton('destructive');
     expect(useTasks.getState().tasks.some((t) => t.id === 'task_lunch')).toBe(false);
@@ -148,6 +201,41 @@ describe('TaskDetailScreen', () => {
     params.mockReturnValue({ id: 'task_bills', date: TODAY });
     await render(<TaskDetailScreen />);
     expect(screen.queryByTestId('response-panel')).toBeNull();
+  });
+  it('helper picks a reason chip, asks for help or an item from sheets', async () => {
+    as(DEMO_IDS.helper);
+    params.mockReturnValue({ id: 'task_lunch', date: TODAY });
+    const v = await render(<TaskDetailScreen />);
+    await fireEvent.press(screen.getByTestId('respond-cantDo'));
+    await fireEvent.press(screen.getByTestId('reason-itemOut'));
+    await fireEvent.press(screen.getByTestId('respond-send'));
+    expect(completionFor(useTasks.getState().completions, 'task_lunch', TODAY)).toMatchObject({ status: 'cantDo', reason: 'Item ran out', reasonLang: 'id' });
+    expect(screen.queryByTestId('respond-sheet')).toBeNull();
+    await fireEvent.press(screen.getByTestId('respond-undo'));
+    await fireEvent.press(screen.getByTestId('respond-needItem'));
+    await fireEvent.press(screen.getByTestId('respond-send'));
+    expect(screen.getByTestId('respond-error')).toHaveTextContent('Please name the item');
+    await fireEvent.changeText(screen.getByTestId('respond-text'), 'Ikan 300 g');
+    await fireEvent.press(screen.getByTestId('respond-send'));
+    expect(completionFor(useTasks.getState().completions, 'task_lunch', TODAY)).toMatchObject({ status: 'needItem', itemName: 'Ikan 300 g' });
+    await fireEvent.press(screen.getByTestId('respond-undo'));
+    await fireEvent.press(screen.getByTestId('respond-needHelp'));
+    await fireEvent.press(screen.getByTestId('respond-sheet-close'));
+    expect(screen.queryByTestId('respond-sheet')).toBeNull();
+    await fireEvent.press(screen.getByTestId('respond-needHelp'));
+    await fireEvent.press(screen.getByTestId('respond-send'));
+    expect(completionFor(useTasks.getState().completions, 'task_lunch', TODAY)?.status).toBe('needHelp');
+    await v.unmount();
+  });
+  it('owner skips a day from the manage sheet; back goes to the right tab', async () => {
+    params.mockReturnValue({ id: 'task_lunch', date: TODAY });
+    await render(<TaskDetailScreen />);
+    await fireEvent.press(screen.getByTestId('task-manage'));
+    await fireEvent.press(screen.getByTestId('task-skip'));
+    expect(useTasks.getState().exceptions).toEqual([{ taskId: 'task_lunch', originalDateKey: TODAY, kind: 'skip' }]);
+    (router.canGoBack as jest.Mock).mockReturnValueOnce(false);
+    await fireEvent.press(screen.getByTestId('screen-back'));
+    expect(router.replace).toHaveBeenCalledWith('/plan');
   });
   it('shows not found', async () => {
     params.mockReturnValue({ id: 'missing' });
@@ -201,6 +289,24 @@ describe('NewTaskScreen', () => {
     await fireEvent.press(screen.getByTestId('task-save'));
     expect(useTasks.getState().tasks.find((t) => t.id === 'task_uniform')?.time).toBe('19:30');
   });
+  it('picks an icon, goes back to the library, and cancels', async () => {
+    await render(<NewTaskScreen />);
+    await fireEvent.press(screen.getByTestId('custom-task'));
+    await fireEvent.press(screen.getByTestId('icon-leaf'));
+    await fireEvent.changeText(screen.getByTestId('task-title'), 'Water orchids');
+    await fireEvent.press(screen.getByTestId('task-save'));
+    expect(useTasks.getState().tasks.at(-1)).toMatchObject({ title: 'Water orchids', icon: 'leaf' });
+  });
+  it('returns from the form to the library', async () => {
+    await render(<NewTaskScreen />);
+    await fireEvent.press(screen.getByTestId('custom-task'));
+    await fireEvent.press(screen.getByTestId('screen-back'));
+    expect(screen.getByTestId('template-search')).toBeTruthy();
+    await fireEvent.changeText(screen.getByTestId('template-search'), 'zzzz');
+    expect(screen.getByText('No tasks match your search')).toBeTruthy();
+    await fireEvent.press(screen.getByTestId('screen-back'));
+    expect(router.back).toHaveBeenCalled();
+  });
   it('blocks helpers', async () => {
     as(DEMO_IDS.helper);
     await render(<NewTaskScreen />);
@@ -222,6 +328,19 @@ describe('RequestsScreen', () => {
     expect(r).toMatchObject({ kind: 'needMoney', amountCents: 2000, status: 'new' });
     expect(screen.getByTestId(`request-${r.id}`)).toHaveTextContent(/Sent/);
     expect(screen.queryByTestId(`resolve-${r.id}-topUp`)).toBeNull();
+  });
+  it('helper sees tiles, the rest-day swap and an empty list', async () => {
+    as(DEMO_IDS.helper);
+    useTasks.setState({ requests: [] });
+    await render(<RequestsScreen />);
+    expect(screen.getByText('Ask the family for something. They see it right away.')).toBeTruthy();
+    expect(screen.getByText('No requests')).toBeTruthy();
+    await fireEvent.press(screen.getByTestId('kind-rest'));
+    expect(router.push).toHaveBeenCalledWith('/rest/propose');
+    await fireEvent.press(screen.getByTestId('kind-question'));
+    expect(screen.queryByTestId('request-amount')).toBeNull();
+    await fireEvent.press(screen.getByTestId('request-sheet-close'));
+    expect(screen.queryByTestId('request-sheet')).toBeNull();
   });
   it('formats request amounts like the wallet (#14)', async () => {
     as(DEMO_IDS.helper);
@@ -248,10 +367,30 @@ describe('RequestsScreen', () => {
     await fireEvent.press(screen.getByTestId(`done-${id}`));
     expect(useTasks.getState().requests.find((r) => r.id === id)?.status).toBe('done');
     expect(screen.queryByTestId('new-request')).toBeNull();
+    expect(screen.queryByTestId('kind-needMoney')).toBeNull();
+  });
+  it('family approves a request', async () => {
+    useTasks.getState().addRequest(DEMO_IDS.helper, { kind: 'question', text: 'Boleh libur Rabu?', lang: 'id' });
+    const id = useTasks.getState().requests[0].id;
+    await render(<RequestsScreen />);
+    await fireEvent.press(screen.getByTestId(`approve-${id}`));
+    expect(useTasks.getState().requests.find((r) => r.id === id)?.status).toBe('approved');
   });
 });
 
 describe('TasksScreen', () => {
+  it('shows empty states with a create action and goes back from the stack route', async () => {
+    useTasks.setState({ tasks: [], requests: [] });
+    await render(<TasksScreen back />);
+    expect(screen.getByText('No tasks today')).toBeTruthy();
+    expect(screen.getByTestId('tasks-requests')).not.toHaveTextContent(/new/);
+    await fireEvent.press(screen.getByText('New task'));
+    expect(router.push).toHaveBeenCalledWith('/tasks/new');
+    await fireEvent.press(screen.getByTestId('tab-all'));
+    expect(screen.getByText('No tasks yet')).toBeTruthy();
+    await fireEvent.press(screen.getByTestId('screen-back'));
+    expect(router.back).toHaveBeenCalled();
+  });
   it('shows live status and reschedules from the week view', async () => {
     await render(<TasksScreen />);
     expect(screen.getByTestId(`live-task_sweep@${TODAY}`)).toHaveTextContent(/Done/);
@@ -266,5 +405,24 @@ describe('TasksScreen', () => {
     expect(router.push).toHaveBeenCalledWith('/tasks/task_bills?date=2026-12-05');
     await fireEvent.press(screen.getByTestId('tasks-new'));
     expect(router.push).toHaveBeenCalledWith('/tasks/new');
+  });
+  it('picks a day from the strip and links to requests and festivals', async () => {
+    await render(<TasksScreen />);
+    await fireEvent.press(screen.getByTestId('strip-2026-11-21'));
+    expect(screen.getByTestId('tab-today')).toHaveTextContent('Sat 21/11');
+    expect(screen.getByTestId('live-task_sheets@2026-11-21')).toBeTruthy();
+    expect(screen.getByTestId('tasks-requests')).toHaveTextContent(/1 new/);
+    await fireEvent.press(screen.getByTestId('tasks-requests'));
+    expect(router.push).toHaveBeenCalledWith('/tasks/requests');
+    await fireEvent.press(screen.getByTestId('plan-culture'));
+    expect(router.push).toHaveBeenCalledWith('/culture');
+  });
+  it('viewer sees the plan without a new-task button or move controls', async () => {
+    as(DEMO_IDS.viewer);
+    await render(<TasksScreen back />);
+    expect(screen.queryByTestId('tasks-new')).toBeNull();
+    await fireEvent.press(screen.getByTestId('tab-week'));
+    expect(screen.queryByTestId(`move-task_tuition@${TODAY}`)).toBeNull();
+    expect(screen.getByTestId('screen-back')).toBeTruthy();
   });
 });

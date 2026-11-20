@@ -1,12 +1,17 @@
 import { useT } from '@/core/i18n';
-import { Pill } from '@/core/ui';
+import { StatusPill, type IconName, type PillTone } from '@/core/ui';
 import type { LiveStatus } from '../domain/schedule';
 
-const TONE: Record<LiveStatus, 'success' | 'warning' | 'danger' | 'neutral' | 'info'> = {
-  done: 'success', cantDo: 'danger', needHelp: 'warning', needItem: 'warning', notStarted: 'warning', upcoming: 'neutral',
+const LOOK: Record<LiveStatus, { tone: PillTone; icon: IconName }> = {
+  done: { tone: 'success', icon: 'check' },
+  cantDo: { tone: 'danger', icon: 'x-circle' },
+  needHelp: { tone: 'warning', icon: 'help' },
+  needItem: { tone: 'info', icon: 'package' },
+  notStarted: { tone: 'warning', icon: 'clock' },
+  upcoming: { tone: 'neutral', icon: 'clock' },
 };
 
-export function StatusPill({ status }: { readonly status: LiveStatus }) {
+export function TaskStatusPill({ status }: { readonly status: LiveStatus }) {
   const { t } = useT('tasks');
-  return <Pill label={t(`status.${status}`)} tone={TONE[status]} />;
+  return <StatusPill label={t(`status.${status}`)} tone={LOOK[status].tone} icon={LOOK[status].icon} />;
 }

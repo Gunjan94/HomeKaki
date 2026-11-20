@@ -59,10 +59,12 @@
     "photo": "参考照片",
     "proofRequired": "完成后需拍照",
     "urgent": "紧急（休息日也显示）",
-    "removeStep": "删除第 {{n}} 步"
+    "removeStep": "删除第 {{n}} 步",
+    "pickSub": "从任务库选择，或自己写一个。"
   },
   "templatesPicker": {
-    "search": "搜索任务库"
+    "search": "搜索任务库",
+    "none": "没有符合搜索的任务"
   },
   "categories": {
     "cleaning": "清洁",
@@ -89,7 +91,8 @@
     "proofNeeded": "需要照片",
     "responseBy": "{{status}} — {{name}}",
     "deleteTitle": "删除这项任务？",
-    "deleteBody": "它的记录、留言和回复也会一起删除。"
+    "deleteBody": "它的记录、留言和回复也会一起删除。",
+    "manage": "管理任务"
   },
   "respond": {
     "done": "完成",
@@ -101,7 +104,20 @@
     "needHelpPrompt": "需要什么帮助？（可选）",
     "needItemPrompt": "需要什么物品？",
     "proof": "完成照片",
-    "undo": "撤销我的回复"
+    "undo": "撤销我的回复",
+    "reasons": {
+      "noTime": "没有时间",
+      "itemOut": "东西用完了",
+      "unwell": "身体不舒服",
+      "other": "其他"
+    },
+    "note": "备注（可不填）",
+    "familyTold": "家人会收到通知。没关系的。",
+    "openDetails": "查看详情",
+    "sent": "已发送给家人",
+    "addedToList": "已加入购物清单",
+    "photoHint": "完成后请拍照",
+    "minutes": "{{count}} 分钟"
   },
   "comments": {
     "title": "留言",
@@ -157,7 +173,9 @@
       "task": "已建任务",
       "shopping": "已在购物清单",
       "topUp": "已申请充值"
-    }
+    },
+    "familySub": "帮佣提出的请求",
+    "newCount": "{{count}} 条新的"
   },
   "alerts": {
     "cantDo": "做不了",
@@ -451,5 +469,31 @@
     "springClean_windows": "清洗窗户和窗帘",
     "springClean_fans": "清洁风扇和灯",
     "springClean_floors": "刷洗所有地板"
+  },
+  "today": {
+    "parts": {
+      "morning": "上午",
+      "afternoon": "下午",
+      "evening": "晚上",
+      "anytime": "随时"
+    },
+    "left": "还剩 {{count}} 项",
+    "doneCount": "已完成 {{count}} 项",
+    "hideDone": "收起已完成",
+    "doneToast": "太好了！已完成",
+    "allDoneTitle": "今天的事都做完了",
+    "allDoneBody": "辛苦了，好好休息。",
+    "emptyTitle": "今天没有安排",
+    "emptyBody": "家人安排的新任务会显示在这里。"
+  },
+  "ask": {
+    "subtitle": "向家人提出需要，他们马上就能看到。",
+    "swapRest": "调换休息日"
+  },
+  "plan": {
+    "library": "任务库",
+    "festivals": "节日",
+    "festivalsTitle": "节日与季节任务包",
+    "festivalsBody": "节日的清洁、烹饪和采购，一键添加"
   }
 }
