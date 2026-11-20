@@ -59,10 +59,12 @@
     "photo": "Reference photo",
     "proofRequired": "Ask for a photo when done",
     "urgent": "Urgent (shows even on rest day)",
-    "removeStep": "Remove step {{n}}"
+    "removeStep": "Remove step {{n}}",
+    "pickSub": "Pick from the library or write your own."
   },
   "templatesPicker": {
-    "search": "Search the task library"
+    "search": "Search the task library",
+    "none": "No tasks match your search"
   },
   "categories": {
     "cleaning": "Cleaning",
@@ -89,7 +91,8 @@
     "proofNeeded": "Photo needed",
     "responseBy": "{{status}} — {{name}}",
     "deleteTitle": "Delete this task?",
-    "deleteBody": "Its history, comments and answers will be removed too."
+    "deleteBody": "Its history, comments and answers will be removed too.",
+    "manage": "Manage task"
   },
   "respond": {
     "done": "Done",
@@ -101,7 +104,20 @@
     "needHelpPrompt": "What help do you need? (optional)",
     "needItemPrompt": "Which item is needed?",
     "proof": "Proof photo",
-    "undo": "Undo my answer"
+    "undo": "Undo my answer",
+    "reasons": {
+      "noTime": "No time",
+      "itemOut": "Item ran out",
+      "unwell": "Unwell",
+      "other": "Other"
+    },
+    "note": "Note (optional)",
+    "familyTold": "The family will be told. That's okay.",
+    "openDetails": "Open details",
+    "sent": "Sent to family",
+    "addedToList": "Added to the shopping list",
+    "photoHint": "Take a photo when finished",
+    "minutes": "{{count}} min"
   },
   "comments": {
     "title": "Messages",
@@ -157,7 +173,9 @@
       "task": "Task created",
       "shopping": "On the shopping list",
       "topUp": "Top-up requested"
-    }
+    },
+    "familySub": "What your helper has asked for",
+    "newCount": "{{count}} new"
   },
   "alerts": {
     "cantDo": "Can't do",
@@ -451,5 +469,31 @@
     "springClean_windows": "Wash windows and curtains",
     "springClean_fans": "Clean fans and lights",
     "springClean_floors": "Scrub all floors"
+  },
+  "today": {
+    "parts": {
+      "morning": "Morning",
+      "afternoon": "Afternoon",
+      "evening": "Evening",
+      "anytime": "Anytime"
+    },
+    "left": "{{count}} left",
+    "doneCount": "{{count}} done",
+    "hideDone": "Hide done",
+    "doneToast": "Nice! Marked done",
+    "allDoneTitle": "All done for today",
+    "allDoneBody": "Great work. Rest well.",
+    "emptyTitle": "Nothing planned today",
+    "emptyBody": "New tasks from the family will show up here."
+  },
+  "ask": {
+    "subtitle": "Ask the family for something. They see it right away.",
+    "swapRest": "Swap rest day"
+  },
+  "plan": {
+    "library": "Library",
+    "festivals": "Festivals",
+    "festivalsTitle": "Festivals & seasonal packs",
+    "festivalsBody": "Festival cleaning, cooking and shopping, ready to add"
   }
 }

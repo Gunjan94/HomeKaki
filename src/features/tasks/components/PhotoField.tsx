@@ -24,14 +24,14 @@ export function PhotoField({ label, uri, onChange, testID, cameraOnly }: Props) 
   };
   return (
     <View style={styles.wrap}>
-      <AppText variant="caption" muted>{label}</AppText>
+      <AppText variant="subhead" weight="semibold">{label}</AppText>
       {uri ? <Image source={{ uri }} style={styles.photo} accessibilityLabel={label} testID={`${testID}-image`} /> : null}
       <Row wrap>
-        <Button compact kind="secondary" icon="📷" label={t('photo.camera')} onPress={() => void pick('camera')} testID={`${testID}-camera`} />
+        <Button size="sm" kind="secondary" icon="camera" label={t('photo.camera')} onPress={() => void pick('camera')} testID={`${testID}-camera`} />
         {cameraOnly ? null : (
-          <Button compact kind="secondary" icon="🖼️" label={t('photo.library')} onPress={() => void pick('library')} testID={`${testID}-library`} />
+          <Button size="sm" kind="secondary" icon="image" label={t('photo.library')} onPress={() => void pick('library')} testID={`${testID}-library`} />
         )}
-        {uri ? <Button compact kind="ghost" label={t('photo.remove')} onPress={() => onChange(undefined)} testID={`${testID}-remove`} /> : null}
+        {uri ? <Button size="sm" kind="ghost" icon="trash" label={t('photo.remove')} onPress={() => onChange(undefined)} testID={`${testID}-remove`} /> : null}
       </Row>
       {denied ? <AppText variant="caption" color={colors.danger}>{t('photo.denied')}</AppText> : null}
     </View>

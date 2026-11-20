@@ -59,10 +59,12 @@
     "photo": "Foto rujukan",
     "proofRequired": "Minta foto bila siap",
     "urgent": "Segera (muncul walaupun hari rehat)",
-    "removeStep": "Buang langkah {{n}}"
+    "removeStep": "Buang langkah {{n}}",
+    "pickSub": "Pilih daripada pustaka atau tulis sendiri."
   },
   "templatesPicker": {
-    "search": "Cari dalam perpustakaan tugas"
+    "search": "Cari dalam perpustakaan tugas",
+    "none": "Tiada tugasan yang sepadan"
   },
   "categories": {
     "cleaning": "Pembersihan",
@@ -89,7 +91,8 @@
     "proofNeeded": "Foto diperlukan",
     "responseBy": "{{status}} — {{name}}",
     "deleteTitle": "Padam tugasan ini?",
-    "deleteBody": "Sejarah, komen dan jawapannya juga akan dipadam."
+    "deleteBody": "Sejarah, komen dan jawapannya juga akan dipadam.",
+    "manage": "Urus tugasan"
   },
   "respond": {
     "done": "Siap",
@@ -101,7 +104,20 @@
     "needHelpPrompt": "Bantuan apa yang anda perlukan? (pilihan)",
     "needItemPrompt": "Barang apa yang diperlukan?",
     "proof": "Foto bukti",
-    "undo": "Batalkan jawapan saya"
+    "undo": "Batalkan jawapan saya",
+    "reasons": {
+      "noTime": "Tiada masa",
+      "itemOut": "Barang habis",
+      "unwell": "Tidak sihat",
+      "other": "Lain-lain"
+    },
+    "note": "Nota (pilihan)",
+    "familyTold": "Keluarga akan dimaklumkan. Tidak mengapa.",
+    "openDetails": "Buka butiran",
+    "sent": "Dihantar kepada keluarga",
+    "addedToList": "Ditambah ke senarai beli-belah",
+    "photoHint": "Ambil gambar selepas selesai",
+    "minutes": "{{count}} min"
   },
   "comments": {
     "title": "Mesej",
@@ -157,7 +173,9 @@
       "task": "Tugas dicipta",
       "shopping": "Dalam senarai membeli-belah",
       "topUp": "Tambah wang diminta"
-    }
+    },
+    "familySub": "Permintaan pembantu rumah anda",
+    "newCount": "{{count}} baharu"
   },
   "alerts": {
     "cantDo": "Tak boleh buat",
@@ -451,5 +469,31 @@
     "springClean_windows": "Cuci tingkap dan langsir",
     "springClean_fans": "Bersihkan kipas dan lampu",
     "springClean_floors": "Gosok semua lantai"
+  },
+  "today": {
+    "parts": {
+      "morning": "Pagi",
+      "afternoon": "Petang",
+      "evening": "Malam",
+      "anytime": "Bila-bila masa"
+    },
+    "left": "{{count}} lagi",
+    "doneCount": "{{count}} selesai",
+    "hideDone": "Sembunyikan yang selesai",
+    "doneToast": "Bagus! Sudah selesai",
+    "allDoneTitle": "Semua selesai hari ini",
+    "allDoneBody": "Syabas. Rehatlah.",
+    "emptyTitle": "Tiada rancangan hari ini",
+    "emptyBody": "Tugasan baharu daripada keluarga akan dipaparkan di sini."
+  },
+  "ask": {
+    "subtitle": "Minta sesuatu daripada keluarga. Mereka nampak serta-merta.",
+    "swapRest": "Tukar hari rehat"
+  },
+  "plan": {
+    "library": "Pustaka",
+    "festivals": "Perayaan",
+    "festivalsTitle": "Perayaan & pakej bermusim",
+    "festivalsBody": "Pembersihan, masakan dan beli-belah perayaan, sedia untuk ditambah"
   }
 }
