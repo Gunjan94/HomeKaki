@@ -13,7 +13,7 @@ import { showsTabBar, tabsFor, type TabName } from '@/core/navigation/role-tabs'
 import type { Role } from '@/core/session/types';
 import { CareScreen } from '@/features/care-hub/CareScreen';
 import { HomeScreen } from '@/features/home/HomeScreen';
-import { ViewerScreen } from '@/features/home/ViewerScreen';
+import { ViewerScreen } from '@/features/care-elderly/screens/ViewerScreen';
 import { HouseholdScreen } from '@/features/household/screens/HouseholdScreen';
 import { MeScreen } from '@/features/household/screens/MeScreen';
 import { ShoppingScreen } from '@/features/shopping/screens/ShoppingScreen';

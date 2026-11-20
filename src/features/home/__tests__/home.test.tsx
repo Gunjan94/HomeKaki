@@ -1,6 +1,5 @@
 import { fireEvent, render, screen } from '@testing-library/react-native';
 import { router } from 'expo-router';
-import { Linking } from 'react-native';
 
 import { bootstrapApp } from '@/core/bootstrap';
 import { resetClock, setClock } from '@/core/data/clock';
@@ -11,7 +10,6 @@ import type { InboxItem } from '@/core/inbox/types';
 import { useSession } from '@/core/session/session-store';
 import { HomeScreen } from '@/features/home/HomeScreen';
 import { InboxScreen } from '@/features/home/InboxScreen';
-import { ViewerScreen } from '@/features/home/ViewerScreen';
 import { dayPart, longDate, shortName } from '@/features/home/greeting';
 
 jest.mock('expo-router', () => ({ router: { push: jest.fn(), back: jest.fn(), replace: jest.fn() }, Stack: { Screen: () => null } }));
@@ -103,28 +101,5 @@ describe('InboxScreen', () => {
     }));
     await render(<InboxScreen />);
     expect(screen.getByText('Item d')).toBeTruthy();
-  });
-});
-
-describe('ViewerScreen', () => {
-  it('shows Ah Ma her medicine and the two big buttons', async () => {
-    const open = jest.spyOn(Linking, 'openURL').mockResolvedValue(undefined);
-    useSession.getState().switchMember(DEMO_IDS.viewer);
-    await render(<ViewerScreen />);
-    expect(screen.getByTestId('viewer-screen')).toBeTruthy();
-    expect(screen.queryAllByTestId(/^viewer-med-/).length).toBeGreaterThan(0);
-    expect(screen.getByRole('header')).toBeTruthy();
-    await fireEvent.press(screen.getByTestId('viewer-call'));
-    expect(open).toHaveBeenCalledWith(expect.stringMatching(/^tel:\+65/));
-    await fireEvent.press(screen.getByTestId('viewer-help'));
-    expect(router.push).toHaveBeenCalledWith('/help');
-  });
-
-  it('says so when there is no medicine today', async () => {
-    useSession.getState().updateHousehold({ care: { elderly: false, children: true, pets: true } });
-    useSession.getState().switchMember(DEMO_IDS.viewer);
-    await render(<ViewerScreen />);
-    expect(screen.queryAllByTestId(/^viewer-med-/)).toHaveLength(0);
-    expect(screen.getByText('Nothing to do right now')).toBeTruthy();
   });
 });
