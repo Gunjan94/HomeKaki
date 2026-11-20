@@ -1,34 +1,49 @@
-import { Text, type TextProps, type TextStyle } from 'react-native';
+import { Platform, Text, type TextProps, type TextStyle } from 'react-native';
 
-import { colors, fontSize } from '@/core/theme/tokens';
+import { fontFamilyFor } from '@/core/theme/fonts';
+import { colors, fontWeight, typeScale, type FontWeightName, type TypeVariant } from '@/core/theme/tokens';
 import { useTextScale } from './use-text-scale';
 
-type Variant = 'display' | 'title' | 'bodyLarge' | 'body' | 'caption';
-
 export interface AppTextProps extends TextProps {
-  variant?: Variant;
+  variant?: TypeVariant;
+  weight?: FontWeightName;
   muted?: boolean;
+  /** Shorthand for weight="bold". */
   bold?: boolean;
   color?: string;
+  /** Tabular figures for times and money, so digits line up. */
+  tabular?: boolean;
+  /** Uppercase overline style (eyebrow above a large title). */
+  eyebrow?: boolean;
 }
 
-const weights: Record<Variant, TextStyle['fontWeight']> = {
-  display: '800', title: '700', bodyLarge: '500', body: '400', caption: '400',
-};
+/** fontFamily + fontWeight for a weight; a bundled per-weight family must not also get fontWeight on native. */
+export function fontStyle(weight: FontWeightName, heavier = false): TextStyle {
+  const family = fontFamilyFor(weight);
+  if (family && Platform.OS !== 'web') return { fontFamily: family };
+  return { fontFamily: family, fontWeight: heavier && Platform.OS === 'web' ? '800' : fontWeight[weight] };
+}
 
-export function AppText({ variant = 'body', muted, bold, color, style, ...rest }: AppTextProps) {
+export function textStyleFor(variant: TypeVariant, weight: FontWeightName | undefined, scale: number): TextStyle {
+  const spec = typeScale[variant];
+  return {
+    fontSize: spec.size * scale,
+    lineHeight: Math.round(spec.line * scale),
+    letterSpacing: spec.tracking,
+    ...fontStyle(weight ?? spec.weight, variant === 'display' && !weight),
+  };
+}
+
+export function AppText({ variant = 'body', weight, muted, bold, color, tabular, eyebrow, style, ...rest }: AppTextProps) {
   const scale = useTextScale();
-  const size = fontSize[variant] * scale;
   return (
     <Text
       maxFontSizeMultiplier={2}
       style={[
-        {
-          fontSize: size,
-          lineHeight: Math.round(size * 1.4),
-          fontWeight: bold ? '700' : weights[variant],
-          color: color ?? (muted ? colors.textMuted : colors.text),
-        },
+        textStyleFor(eyebrow ? 'caption' : variant, bold ? 'bold' : eyebrow ? 'semibold' : weight, scale),
+        { color: color ?? (muted || eyebrow ? colors.textMuted : colors.text) },
+        tabular && { fontVariant: ['tabular-nums'] },
+        eyebrow && { textTransform: 'uppercase', letterSpacing: 0.52 },
         style,
       ]}
       {...rest}

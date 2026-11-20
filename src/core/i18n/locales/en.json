@@ -4,7 +4,13 @@
     "today": "Today",
     "shopping": "Shopping",
     "care": "Care",
-    "more": "More"
+    "more": "More",
+    "home": "Home",
+    "plan": "Plan",
+    "household": "Household",
+    "ask": "Ask",
+    "me": "Me",
+    "viewer": "Today"
   },
   "actions": {
     "save": "Save",
@@ -25,7 +31,8 @@
   "demo": {
     "banner": "Demo mode — sample data",
     "viewAs": "View as",
-    "reset": "Reset demo data"
+    "reset": "Reset demo data",
+    "pickStory": "Stories"
   },
   "roles": {
     "owner": "Owner",
@@ -41,5 +48,40 @@
     "title": "Alerts",
     "ack": "Got it"
   },
-  "help": "Help & emergency"
+  "help": "Help & emergency",
+  "ui": {
+    "now": "Now",
+    "late": "Late",
+    "next": "Next",
+    "moreOptions": "More options",
+    "seeOriginal": "See original",
+    "undo": "Undo",
+    "needsYou": "Needs you",
+    "allClear": "All clear",
+    "allClearBody": "Nothing needs you right now.",
+    "progress": "{{done}} of {{total}} done",
+    "goodMorning": "Good morning, {{name}}",
+    "goodAfternoon": "Good afternoon, {{name}}",
+    "goodEvening": "Good evening, {{name}}",
+    "callFamily": "Call family",
+    "myMedicine": "My medicine today",
+    "nothingNow": "Nothing to do right now",
+    "sos": "SOS"
+  },
+  "journey": {
+    "pickerTitle": "Try a story",
+    "pickerSubtitle": "Walk through HomeKaki as the people in this home.",
+    "minutes": "{{count}} min",
+    "start": "Start",
+    "stepOf": "Step {{current}} of {{total}}",
+    "exit": "Exit",
+    "finish": "Finish",
+    "lookAround": "Or look around as…",
+    "sitiMorning": {
+      "title": "Siti's first morning",
+      "s1": "Siti starts her day. Today shows every task in her own language.",
+      "s2": "Mei Ling sees what needs her and how the day is going — without sending a message.",
+      "s3": "Ah Ma sees only what matters: her medicine, and big buttons to call family or get help."
+    }
+  }
 }

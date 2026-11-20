@@ -3,10 +3,10 @@ import { Pressable, StyleSheet } from 'react-native';
 
 import { ttsTag, type LanguageCode } from '@/core/i18n/languages';
 import { useT } from '@/core/i18n';
-import { minTouch } from '@/core/theme/tokens';
-import { AppText } from './AppText';
+import { colors, minTouch } from '@/core/theme/tokens';
+import { Icon } from './icons';
 
-/** 🔊 Reads text aloud in the given language (J3). */
+/** Reads text aloud in the given language (J3). */
 export function SpeakButton({ text, language }: { text: string; language: LanguageCode }) {
   const { t } = useT();
   return (
@@ -18,11 +18,14 @@ export function SpeakButton({ text, language }: { text: string; language: Langua
         Speech.stop();
         Speech.speak(text, { language: ttsTag(language) });
       }}
-      style={styles.btn}
+      testID="speak-button"
+      style={({ pressed }) => [styles.btn, pressed && { opacity: 0.6 }]}
     >
-      <AppText variant="bodyLarge">🔊</AppText>
+      <Icon name="speak" size={24} color={colors.text} />
     </Pressable>
   );
 }
 
-const styles = StyleSheet.create({ btn: { minWidth: minTouch, minHeight: minTouch, alignItems: 'center', justifyContent: 'center' } });
+const styles = StyleSheet.create({
+  btn: { minWidth: minTouch, minHeight: minTouch, borderRadius: minTouch / 2, alignItems: 'center', justifyContent: 'center' },
+});
