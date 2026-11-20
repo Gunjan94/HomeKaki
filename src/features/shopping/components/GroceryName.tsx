@@ -9,7 +9,7 @@ import type { LangText } from '../domain/items';
 type Props = { name: LangText } & Pick<AppTextProps, 'variant' | 'bold' | 'muted' | 'style'>;
 
 /** D6 — the curated dictionary wins over machine translation; unknown names fall back to <TranslatedText>. */
-export function GroceryName({ name, variant = 'bodyLarge', ...rest }: Props) {
+export function GroceryName({ name, variant = 'headline', ...rest }: Props) {
   const reader = useCurrentMember()?.language ?? 'en';
   if (name.lang === reader) return <AppText variant={variant} {...rest}>{name.text}</AppText>;
   const curated = translateGroceryName(name.text, reader);

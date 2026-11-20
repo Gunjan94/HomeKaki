@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from '@testing-library/react-native';
+import { fireEvent, render, screen, within } from '@testing-library/react-native';
 import { Alert, type AlertButton } from 'react-native';
 
 import { useAlerts } from '@/core/alerts/store';
@@ -16,6 +16,8 @@ import { ShoppingScreen } from '../screens/ShoppingScreen';
 import { StoreModeScreen } from '../screens/StoreModeScreen';
 import { useShopping } from '../store';
 import { useWallet } from '../wallet-store';
+import { walletBalance } from '../domain/petty-cash';
+import { formatMoney } from '@/core/ui';
 
 const mockRouter = { push: jest.fn(), back: jest.fn(), replace: jest.fn() };
 let mockParams: Record<string, string> = {};
@@ -65,7 +67,8 @@ describe('ShoppingScreen (D1)', () => {
     await render(<ShoppingScreen />);
     expect(screen.getAllByText('Bok choy').length).toBeGreaterThan(0);
     expect(screen.getByTestId('questions-card')).toBeTruthy();
-    await fireEvent.press(screen.getByTestId('shop-online'));
+    await fireEvent.press(screen.getByTestId('shop-filter'));
+    await fireEvent.press(screen.getByTestId('shop-pick-online'));
     expect(screen.queryByTestId('group-vegetables')).toBeNull();
     expect(screen.getByTestId('group-baby')).toBeTruthy();
   });
@@ -87,6 +90,7 @@ describe('ItemScreen (D2/D3/D7)', () => {
     await fireEvent.changeText(screen.getByTestId('item-name'), 'kail');
     await fireEvent.press(screen.getByTestId('suggest-kailan'));
     await fireEvent.changeText(screen.getByTestId('item-qty'), '2');
+    await fireEvent.press(screen.getByTestId('item-more'));
     await fireEvent.press(screen.getByTestId('item-shop-wetMarket'));
     await fireEvent.press(screen.getByTestId('diet-vegetarian'));
     await fireEvent.press(screen.getByTestId('save-item'));
@@ -111,6 +115,7 @@ describe('ItemScreen (D2/D3/D7)', () => {
     expect(screen.getByText('Quantity is too long')).toBeTruthy();
     expect(screen.queryByText('Please enter a name')).toBeNull();
     await fireEvent.changeText(screen.getByTestId('item-qty'), '1');
+    await fireEvent.press(screen.getByTestId('item-more'));
     await fireEvent.changeText(screen.getByTestId('item-brand'), 'x'.repeat(201));
     await fireEvent.press(screen.getByTestId('save-item'));
     expect(screen.getByText('That note is too long')).toBeTruthy();
@@ -155,9 +160,15 @@ describe('StoreModeScreen (D4)', () => {
     await fireEvent.press(screen.getByTestId('send-question-si_salmon'));
     expect(useShopping.getState().items.find((i) => i.id === 'si_salmon')?.substitution?.question.lang).toBe('id');
     expect(useAlerts.getState().alerts[0].source).toBe('shopping');
+    expect(screen.getAllByText("Waiting for the family's answer").length).toBeGreaterThan(0);
     await fireEvent.press(screen.getByTestId('check-si_eggs'));
     await fireEvent.press(screen.getByTestId('finish-trip'));
-    expect(mockRouter.replace).toHaveBeenCalledWith(expect.objectContaining({ pathname: '/shopping/money' }));
+    const tripId = useShopping.getState().trips[0].id;
+    expect(screen.getByText('Linked to this trip')).toBeTruthy();
+    await fireEvent.changeText(screen.getByTestId('spend-amount'), '23.40');
+    await fireEvent.press(screen.getByTestId('save-spend'));
+    expect(useWallet.getState().spends.at(-1)).toMatchObject({ amountCents: 2340, tripId, status: 'pending' });
+    expect(mockRouter.back).toHaveBeenCalled();
   });
 
   it('only offers to finish a trip for items bought at the chosen shop (#5)', async () => {
@@ -165,7 +176,8 @@ describe('StoreModeScreen (D4)', () => {
     useShopping.setState({ items: useShopping.getState().items.map((i) => ({ ...i, checked: i.id === 'si_eggs' })) });
     await render(<StoreModeScreen />);
     expect(screen.getByTestId('finish-trip')).toBeTruthy();
-    await fireEvent.press(screen.getByTestId('store-shop-wetMarket'));
+    await fireEvent.press(screen.getByTestId('store-shop'));
+    await fireEvent.press(screen.getByTestId('shop-pick-wetMarket'));
     expect(screen.queryByTestId('finish-trip')).toBeNull();
   });
 
@@ -191,12 +203,15 @@ describe('PantryScreen (D5)', () => {
     await render(<PantryScreen />);
     await fireEvent.press(screen.getByTestId('level-pi_oil-low'));
     expect(useShopping.getState().items.some((i) => i.pantryItemId === 'pi_oil')).toBe(true);
+    await fireEvent.press(screen.getByTestId('pantry-new'));
     await fireEvent.changeText(screen.getByTestId('pantry-name'), 'Kicap');
     await fireEvent.press(screen.getByTestId('pantry-add'));
     expect(useShopping.getState().pantry.some((p) => p.name.text === 'Kicap')).toBe(true);
+    await fireEvent.press(screen.getByTestId('pantry-open-pi_salt'));
     await fireEvent.press(screen.getByTestId('pantry-remove-pi_salt'));
     pressAlertButton('cancel');
     expect(useShopping.getState().pantry.some((p) => p.id === 'pi_salt')).toBe(true);
+    await fireEvent.press(screen.getByTestId('pantry-open-pi_salt'));
     await fireEvent.press(screen.getByTestId('pantry-remove-pi_salt'));
     pressAlertButton('destructive');
     expect(useShopping.getState().pantry.some((p) => p.id === 'pi_salt')).toBe(false);
@@ -222,6 +237,7 @@ describe('MoneyScreen (E1–E3)', () => {
   it('rejects an invalid amount', async () => {
     viewAs(DEMO_IDS.helper);
     await render(<MoneyScreen />);
+    await fireEvent.press(screen.getByTestId('open-spend'));
     await fireEvent.changeText(screen.getByTestId('spend-amount'), '12.345');
     await fireEvent.press(screen.getByTestId('save-spend'));
     expect(screen.getByText('Enter an amount like 12.50')).toBeTruthy();
@@ -230,24 +246,28 @@ describe('MoneyScreen (E1–E3)', () => {
   it('owner tops up, gives requested cash and approves spends; summary updates', async () => {
     viewAs(DEMO_IDS.owner);
     await render(<MoneyScreen />);
-    const before = screen.getByTestId('wallet-balance').props.children as string;
+    const before = walletBalance(useWallet.getState().topUps, useWallet.getState().spends);
+    expect(within(screen.getByTestId('wallet-balance')).getByText(formatMoney(before))).toBeTruthy();
+    await fireEvent.press(screen.getByTestId('open-topup'));
     await fireEvent.changeText(screen.getByTestId('topup-amount'), '100');
     await fireEvent.press(screen.getByTestId('save-topup'));
-    expect(screen.getByTestId('wallet-balance').props.children).not.toBe(before);
+    expect(within(screen.getByTestId('wallet-balance')).getByText(formatMoney(before + 10000))).toBeTruthy();
+    expect(screen.queryByTestId('topup-form')).toBeNull();
     await fireEvent.press(screen.getByTestId('fulfil-tu_demo_req'));
     await fireEvent.press(screen.getByTestId('approve-sp_demo_4'));
     await fireEvent.press(screen.getByTestId('reject-sp_demo_5'));
     expect(useWallet.getState().spends.find((s) => s.id === 'sp_demo_4')?.status).toBe('approved');
     expect(screen.getByText('Nothing waiting for approval.')).toBeTruthy();
-    expect(screen.getByTestId('summary-month').props.children).toBe('2026-11');
+    expect(screen.getByTestId('summary-month').props.children).toBe('November 2026');
     await fireEvent.press(screen.getByTestId('prev-month'));
-    expect(screen.getByTestId('summary-month').props.children).toBe('2026-10');
+    expect(screen.getByTestId('summary-month').props.children).toBe('October 2026');
     await fireEvent.press(screen.getByTestId('next-month'));
   });
 
   it('rejects a top-up request over the cap with an amount message (#11)', async () => {
     viewAs(DEMO_IDS.helper);
     await render(<MoneyScreen />);
+    await fireEvent.press(screen.getByTestId('open-request'));
     await fireEvent.changeText(screen.getByTestId('request-amount'), '20000');
     await fireEvent.changeText(screen.getByTestId('request-reason'), 'Aircon');
     await fireEvent.press(screen.getByTestId('send-request'));

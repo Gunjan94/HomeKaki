@@ -27,6 +27,7 @@ jest.mock('expo-notifications', () => ({
 
 const mockInbox: { items: InboxItem[] } = { items: [] };
 jest.mock('@/features/tasks/inbox', () => ({ useInboxItems: () => mockInbox.items }));
+jest.mock('@/features/shopping/inbox', () => ({ useInboxItems: () => [] }));
 
 beforeAll(() => {
   initI18n('en');

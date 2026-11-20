@@ -10,7 +10,7 @@
   "editItem": "编辑物品",
   "allShops": "所有商店",
   "clearChecked": "清除已买的物品",
-  "emptyList": "清单是空的。请添加家里需要的东西。",
+  "emptyList": "添加家里需要的东西，或把储物柜里快用完的标记为“少”。",
   "markBought": "将{{name}}标记为已买",
   "markNotBought": "将{{name}}标记为未买",
   "bought": "已买",
@@ -83,7 +83,9 @@
     "brandTooLong": "备注太长",
     "invalid": "请检查填写内容",
     "noPermission": "你不能修改购物清单",
-    "deleteTitle": "从清单中删除{{name}}？"
+    "deleteTitle": "从清单中删除{{name}}？",
+    "moreDetails": "更多详情",
+    "lessDetails": "收起详情"
   },
   "photo": {
     "take": "拍照",
@@ -104,7 +106,11 @@
     "sendAnswer": "发送回复",
     "quickSkip": "这次不用买",
     "quickAny": "任何牌子都可以",
-    "quickSimilar": "买类似的"
+    "quickSimilar": "买类似的",
+    "title": "没有{{name}}？",
+    "subtitle": "问家人要换成什么",
+    "sent": "已发送给家人",
+    "quickReplies": "快速回复"
   },
   "store": {
     "title": "店内模式",
@@ -112,7 +118,8 @@
     "remaining": "还剩 {{count}} 样",
     "allDone": "全部买完了！",
     "finishTrip": "完成购物并记录花费",
-    "noAccess": "店内模式供负责购物的人使用。"
+    "noAccess": "店内模式供负责购物的人使用。",
+    "otherShops": "其他商店"
   },
   "pantry": {
     "title": "储物柜",
@@ -183,6 +190,29 @@
       "completed": "完成",
       "declined": "已拒绝"
     },
-    "requestFailed": "无法发送请求"
+    "requestFailed": "无法发送请求",
+    "inWallet": "{{name}} 的钱包",
+    "heroPending": "{{count}} 笔待审批 · {{month}}",
+    "toApprove": "待审批",
+    "linkedTrip": "已关联本次购物",
+    "savedPending": "已保存 · 等待审批",
+    "requestSent": "申请已发送",
+    "toppedUpToast": "已充值 {{amount}}",
+    "approvedToast": "已批准 · {{amount}}"
+  },
+  "listCount": "清单 · {{count}}",
+  "start": {
+    "title": "开始购物",
+    "sub": "{{count}} 件 · {{shops}} 家店"
+  },
+  "filterShop": "按商店筛选",
+  "emptyTitle": "清单是空的",
+  "itemsCount": "{{count}} 件",
+  "inbox": {
+    "answer": "回复",
+    "review": "查看",
+    "spendsTitle": "待审批支出：{{count}} 笔 · {{amount}}",
+    "spendsBody": "来自 {{name}}",
+    "topUpTitle": "零用金充值申请 · {{amount}}"
   }
 }

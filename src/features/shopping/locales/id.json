@@ -10,7 +10,7 @@
   "editItem": "Ubah barang",
   "allShops": "Semua toko",
   "clearChecked": "Hapus barang yang sudah dibeli",
-  "emptyList": "Daftar masih kosong. Tambahkan yang dibutuhkan rumah.",
+  "emptyList": "Tambahkan kebutuhan rumah — atau tandai stok dapur yang menipis.",
   "markBought": "Tandai {{name}} sudah dibeli",
   "markNotBought": "Tandai {{name}} belum dibeli",
   "bought": "Sudah dibeli",
@@ -83,7 +83,9 @@
     "brandTooLong": "Catatan terlalu panjang",
     "invalid": "Mohon periksa isiannya",
     "noPermission": "Anda tidak bisa mengubah daftar belanja",
-    "deleteTitle": "Hapus {{name}} dari daftar?"
+    "deleteTitle": "Hapus {{name}} dari daftar?",
+    "moreDetails": "Detail lainnya",
+    "lessDetails": "Sembunyikan detail"
   },
   "photo": {
     "take": "Ambil foto",
@@ -104,7 +106,11 @@
     "sendAnswer": "Kirim jawaban",
     "quickSkip": "Kali ini tidak usah",
     "quickAny": "Merek apa saja boleh",
-    "quickSimilar": "Beli yang mirip"
+    "quickSimilar": "Beli yang mirip",
+    "title": "{{name}} tidak ada?",
+    "subtitle": "Tanya keluarga mau diganti apa",
+    "sent": "Terkirim ke keluarga",
+    "quickReplies": "Balasan cepat"
   },
   "store": {
     "title": "Mode di toko",
@@ -112,7 +118,8 @@
     "remaining": "Sisa {{count}}",
     "allDone": "Selesai! Semua sudah dibeli.",
     "finishTrip": "Selesai belanja & catat pengeluaran",
-    "noAccess": "Mode di toko untuk orang yang sedang berbelanja."
+    "noAccess": "Mode di toko untuk orang yang sedang berbelanja.",
+    "otherShops": "Toko lain"
   },
   "pantry": {
     "title": "Stok dapur",
@@ -183,6 +190,29 @@
       "completed": "Selesai",
       "declined": "Ditolak"
     },
-    "requestFailed": "Permintaan tidak bisa dikirim"
+    "requestFailed": "Permintaan tidak bisa dikirim",
+    "inWallet": "Di dompet {{name}}",
+    "heroPending": "{{count}} menunggu · {{month}}",
+    "toApprove": "Perlu disetujui",
+    "linkedTrip": "Terhubung ke belanja ini",
+    "savedPending": "Tersimpan · menunggu persetujuan",
+    "requestSent": "Permintaan terkirim",
+    "toppedUpToast": "Diisi {{amount}}",
+    "approvedToast": "Disetujui · {{amount}}"
+  },
+  "listCount": "Daftar · {{count}}",
+  "start": {
+    "title": "Mulai belanja",
+    "sub": "{{count}} barang · {{shops}} toko"
+  },
+  "filterShop": "Saring menurut toko",
+  "emptyTitle": "Daftar masih kosong",
+  "itemsCount": "{{count}} barang",
+  "inbox": {
+    "answer": "Jawab",
+    "review": "Lihat",
+    "spendsTitle": "Pengeluaran perlu disetujui: {{count}} · {{amount}}",
+    "spendsBody": "Dari {{name}}",
+    "topUpTitle": "Permintaan isi uang · {{amount}}"
   }
 }

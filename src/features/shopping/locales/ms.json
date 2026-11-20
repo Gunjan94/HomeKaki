@@ -10,7 +10,7 @@
   "editItem": "Ubah barang",
   "allShops": "Semua kedai",
   "clearChecked": "Kosongkan barang dibeli",
-  "emptyList": "Senarai kosong. Tambah apa yang diperlukan isi rumah.",
+  "emptyList": "Tambah keperluan rumah — atau tandakan stok dapur yang hampir habis.",
   "markBought": "Tandakan {{name}} sudah dibeli",
   "markNotBought": "Tandakan {{name}} belum dibeli",
   "bought": "Dibeli",
@@ -83,7 +83,9 @@
     "brandTooLong": "Nota terlalu panjang",
     "invalid": "Sila semak butirannya",
     "noPermission": "Anda tidak boleh mengubah senarai belian",
-    "deleteTitle": "Buang {{name}} daripada senarai?"
+    "deleteTitle": "Buang {{name}} daripada senarai?",
+    "moreDetails": "Butiran lanjut",
+    "lessDetails": "Kurangkan butiran"
   },
   "photo": {
     "take": "Ambil foto",
@@ -104,7 +106,11 @@
     "sendAnswer": "Hantar jawapan",
     "quickSkip": "Tak payah kali ini",
     "quickAny": "Mana-mana jenama boleh",
-    "quickSimilar": "Beli yang serupa"
+    "quickSimilar": "Beli yang serupa",
+    "title": "Tiada {{name}}?",
+    "subtitle": "Tanya keluarga apa yang hendak dibeli sebagai ganti",
+    "sent": "Dihantar kepada keluarga",
+    "quickReplies": "Balasan pantas"
   },
   "store": {
     "title": "Mod di kedai",
@@ -112,7 +118,8 @@
     "remaining": "{{count}} lagi",
     "allDone": "Siap! Semua sudah dibeli.",
     "finishTrip": "Tamat perjalanan & rekod perbelanjaan",
-    "noAccess": "Mod di kedai untuk orang yang membeli-belah."
+    "noAccess": "Mod di kedai untuk orang yang membeli-belah.",
+    "otherShops": "Kedai lain"
   },
   "pantry": {
     "title": "Stok dapur",
@@ -183,6 +190,29 @@
       "completed": "Siap",
       "declined": "Ditolak"
     },
-    "requestFailed": "Permintaan tidak dapat dihantar"
+    "requestFailed": "Permintaan tidak dapat dihantar",
+    "inWallet": "Dalam dompet {{name}}",
+    "heroPending": "{{count}} menunggu · {{month}}",
+    "toApprove": "Untuk diluluskan",
+    "linkedTrip": "Dipautkan kepada lawatan ini",
+    "savedPending": "Disimpan · menunggu kelulusan",
+    "requestSent": "Permintaan dihantar",
+    "toppedUpToast": "Ditambah {{amount}}",
+    "approvedToast": "Diluluskan · {{amount}}"
+  },
+  "listCount": "Senarai · {{count}}",
+  "start": {
+    "title": "Mula membeli-belah",
+    "sub": "{{count}} barang · {{shops}} kedai"
+  },
+  "filterShop": "Tapis mengikut kedai",
+  "emptyTitle": "Senarai anda kosong",
+  "itemsCount": "{{count}} barang",
+  "inbox": {
+    "answer": "Jawab",
+    "review": "Semak",
+    "spendsTitle": "Perbelanjaan untuk diluluskan: {{count}} · {{amount}}",
+    "spendsBody": "Daripada {{name}}",
+    "topUpTitle": "Permintaan tambah wang · {{amount}}"
   }
 }

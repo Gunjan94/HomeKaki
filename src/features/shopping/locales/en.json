@@ -10,7 +10,7 @@
   "editItem": "Edit item",
   "allShops": "All shops",
   "clearChecked": "Clear bought items",
-  "emptyList": "The list is empty. Add what the household needs.",
+  "emptyList": "Add what the home needs — or mark pantry items as low.",
   "markBought": "Mark {{name}} as bought",
   "markNotBought": "Mark {{name}} as not bought",
   "bought": "Bought",
@@ -83,7 +83,9 @@
     "brandTooLong": "That note is too long",
     "invalid": "Please check the details",
     "noPermission": "You can't change the shopping list",
-    "deleteTitle": "Remove {{name}} from the list?"
+    "deleteTitle": "Remove {{name}} from the list?",
+    "moreDetails": "More details",
+    "lessDetails": "Fewer details"
   },
   "photo": {
     "take": "Take photo",
@@ -92,7 +94,7 @@
     "preview": "Photo preview"
   },
   "substitution": {
-    "notAvailable": "Not available → ask family",
+    "notAvailable": "Not here? Ask family",
     "defaultQuestion": "{{name}} is not available. What should I buy instead?",
     "message": "Message to family",
     "send": "Ask family",
@@ -104,7 +106,11 @@
     "sendAnswer": "Send answer",
     "quickSkip": "Skip it this time",
     "quickAny": "Any brand is fine",
-    "quickSimilar": "Buy something similar"
+    "quickSimilar": "Buy something similar",
+    "title": "{{name}} not here?",
+    "subtitle": "Ask the family what to buy instead",
+    "sent": "Sent to the family",
+    "quickReplies": "Quick replies"
   },
   "store": {
     "title": "In-store mode",
@@ -112,7 +118,8 @@
     "remaining": "{{count}} left",
     "allDone": "All done! Everything is bought.",
     "finishTrip": "Finish trip & record spend",
-    "noAccess": "In-store mode is for whoever is doing the shopping."
+    "noAccess": "In-store mode is for whoever is doing the shopping.",
+    "otherShops": "Other shops"
   },
   "pantry": {
     "title": "Pantry",
@@ -183,6 +190,29 @@
       "completed": "Done",
       "declined": "Declined"
     },
-    "requestFailed": "Couldn't send the request"
+    "requestFailed": "Couldn't send the request",
+    "inWallet": "In {{name}}'s wallet",
+    "heroPending": "{{count}} pending · {{month}}",
+    "toApprove": "To approve",
+    "linkedTrip": "Linked to this trip",
+    "savedPending": "Saved · waiting for approval",
+    "requestSent": "Request sent",
+    "toppedUpToast": "Topped up {{amount}}",
+    "approvedToast": "Approved · {{amount}}"
+  },
+  "listCount": "List · {{count}}",
+  "start": {
+    "title": "Start shopping",
+    "sub": "{{count}} items · {{shops}} shops"
+  },
+  "filterShop": "Filter by shop",
+  "emptyTitle": "Your list is empty",
+  "itemsCount": "{{count}} items",
+  "inbox": {
+    "answer": "Answer",
+    "review": "Review",
+    "spendsTitle": "Spends to approve: {{count}} · {{amount}}",
+    "spendsBody": "From {{name}}",
+    "topUpTitle": "Top-up request · {{amount}}"
   }
 }
