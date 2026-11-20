@@ -6,6 +6,7 @@ module.exports = {
       preset: 'jest-expo',
       testMatch: ['<rootDir>/src/**/__tests__/**/*.test.ts?(x)'],
       setupFiles: ['<rootDir>/jest.setup.js'],
+      resolver: 'react-native-reanimated/jest/resolver',
       moduleNameMapper: { '^@/assets/(.*)$': '<rootDir>/assets/$1', '^@/(.*)$': '<rootDir>/src/$1' },
       transformIgnorePatterns: [
         'node_modules/(?!((jest-)?react-native|@react-native(-community)?)|expo(nent)?|@expo(nent)?/.*|@expo-google-fonts/.*|react-navigation|@react-navigation/.*|@sentry/react-native|native-base|react-native-svg|i18next|react-i18next|zustand|@tanstack)',
