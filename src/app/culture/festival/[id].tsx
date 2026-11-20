@@ -8,7 +8,7 @@ export default function CultureFestivalRoute() {
   const { id } = useLocalSearchParams<{ id: string }>();
   return (
     <>
-      <Stack.Screen options={{ title: t('title') }} />
+      <Stack.Screen options={{ title: t('title'), headerShown: false }} />
       <FestivalScreen occurrenceId={String(id ?? '')} />
     </>
   );

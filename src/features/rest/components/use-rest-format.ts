@@ -1,8 +1,10 @@
 import { useCallback, useMemo } from 'react';
 
 import { useT } from '@/core/i18n';
+import type { Tone } from '@/core/theme/tokens';
+import type { IconName } from '@/core/ui';
 import { dayOfWeek } from '../domain/dates';
-import type { RestPattern, RestStatus } from '../domain/types';
+import type { LeaveType, RestPattern, RestStatus } from '../domain/types';
 
 export function useRestFormat() {
   const { t } = useT('rest');
@@ -23,13 +25,28 @@ export function useRestFormat() {
     },
     [t],
   );
-  return useMemo(() => ({ t, date, status, pattern }), [t, date, status, pattern]);
+  const range = useCallback(
+    (from: string, to: string) => (from === to ? date(from) : t('range', { from: date(from), to: date(to) })),
+    [t, date],
+  );
+  return useMemo(() => ({ t, date, status, pattern, range }), [t, date, status, pattern, range]);
 }
 
 export const STATUS_TONE: Record<RestStatus, 'neutral' | 'success' | 'info' | 'warning'> = {
   work: 'neutral', restFull: 'success', restHalfAm: 'info', restHalfPm: 'info', leave: 'warning',
 };
 
-export const STATUS_ICON: Record<RestStatus, string> = {
-  work: '🧹', restFull: '🌙', restHalfAm: '🌗', restHalfPm: '🌓', leave: '✈️',
+export const STATUS_LOOK: Record<RestStatus, { icon: IconName; tone: Tone }> = {
+  work: { icon: 'home', tone: 'sand' },
+  restFull: { icon: 'rest', tone: 'success' },
+  restHalfAm: { icon: 'sun', tone: 'sky' },
+  restHalfPm: { icon: 'sunset', tone: 'sky' },
+  leave: { icon: 'calendar', tone: 'amber' },
+};
+
+export const LEAVE_LOOK: Record<LeaveType, { icon: IconName; tone: Tone }> = {
+  annual: { icon: 'sun', tone: 'amber' },
+  home: { icon: 'home', tone: 'sky' },
+  medical: { icon: 'medical', tone: 'danger' },
+  unpaid: { icon: 'calendar', tone: 'sand' },
 };

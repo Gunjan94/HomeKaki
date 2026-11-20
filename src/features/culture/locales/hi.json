@@ -88,7 +88,15 @@
     "acceptDone": "{{tasks}} काम और {{shopping}} खरीदारी की चीज़ें जोड़ी गईं।",
     "acceptNothing": "यहाँ जो चालू है वह पहले ही जोड़ा जा चुका है।",
     "acceptFailed": "कुछ चीज़ें नहीं जोड़ सके। बाद में फिर कोशिश करें।",
-    "due": "{{date}}"
+    "due": "{{date}}",
+    "sheetHint": "जो ज़रूरी नहीं, उसे बंद करें",
+    "addCount_one": "{{count}} आइटम जोड़ें",
+    "addCount_other": "{{count}} आइटम जोड़ें",
+    "counts": "काम: {{tasks}} · ख़रीदारी: {{shopping}}",
+    "added": "योजना में जोड़ा गया",
+    "add": "तैयारी जोड़ें",
+    "header": "त्योहार",
+    "all": "सभी त्योहार और पैक"
   },
   "today": {
     "isToday": "आज {{name}} है",

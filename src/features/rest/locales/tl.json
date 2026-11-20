@@ -44,7 +44,12 @@
     "openSettings": "Lingguhang araw ng pahinga",
     "openPropose": "Magmungkahi ng pagbabago ng araw ng pahinga",
     "openProposals": "Mga mungkahi sa araw ng pahinga",
-    "openLeave": "Mga talaan ng leave"
+    "openLeave": "Mga talaan ng leave",
+    "nextRest": "Susunod na day off",
+    "today": "Ngayon",
+    "swappedFrom": "Ipinalit mula {{date}}",
+    "toReview_one": "{{count}} na susuriin",
+    "toReview_other": "{{count}} na susuriin"
   },
   "later": {
     "title": "Darating sa susunod na bersyon",
@@ -95,7 +100,9 @@
       "onLeave": "Nasa leave ang araw na iyon.",
       "forbidden": "Hindi mo ito magagawa.",
       "notPending": "Napagpasyahan na o binawi na ang kahilingang ito."
-    }
+    },
+    "pick": "Pumili ng araw",
+    "historyTitle": "Lahat ng hiling"
   },
   "decision": {
     "approve": "Aprubahan",
@@ -154,5 +161,10 @@
     "leaveDeclined": "Tinanggihan ang leave",
     "leaveRecorded": "Nagtala si {{name}} ng {{type}} na leave para sa iyo",
     "leaveCancelled": "Kinansela ni {{name}} ang {{type}} na leave"
+  },
+  "inbox": {
+    "swap": "Palit ng day off: {{from}} → {{to}}",
+    "extra": "Dagdag na day off: {{date}}",
+    "leave": "{{type}}: {{range}} · {{days}}"
   }
 }

@@ -8,8 +8,29 @@
     "leave": "On leave"
   },
   "todayStatus": "Today: {{status}}",
-  "weekdays": { "0": "Sunday", "1": "Monday", "2": "Tuesday", "3": "Wednesday", "4": "Thursday", "5": "Friday", "6": "Saturday" },
-  "months": { "1": "Jan", "2": "Feb", "3": "Mar", "4": "Apr", "5": "May", "6": "Jun", "7": "Jul", "8": "Aug", "9": "Sep", "10": "Oct", "11": "Nov", "12": "Dec" },
+  "weekdays": {
+    "0": "Sunday",
+    "1": "Monday",
+    "2": "Tuesday",
+    "3": "Wednesday",
+    "4": "Thursday",
+    "5": "Friday",
+    "6": "Saturday"
+  },
+  "months": {
+    "1": "Jan",
+    "2": "Feb",
+    "3": "Mar",
+    "4": "Apr",
+    "5": "May",
+    "6": "Jun",
+    "7": "Jul",
+    "8": "Aug",
+    "9": "Sep",
+    "10": "Oct",
+    "11": "Nov",
+    "12": "Dec"
+  },
   "dateFormat": "{{weekday}}, {{day}} {{month}}",
   "range": "{{from}} – {{to}}",
   "days_one": "{{count}} day",
@@ -23,7 +44,12 @@
     "openSettings": "Weekly rest day",
     "openPropose": "Propose a rest-day change",
     "openProposals": "Rest-day proposals",
-    "openLeave": "Leave records"
+    "openLeave": "Leave records",
+    "nextRest": "Next rest day",
+    "today": "Today",
+    "swappedFrom": "Swapped from {{date}}",
+    "toReview_one": "{{count}} to review",
+    "toReview_other": "{{count}} to review"
   },
   "later": {
     "title": "Coming in a later version",
@@ -74,18 +100,35 @@
       "onLeave": "That day is during leave.",
       "forbidden": "You can't do this.",
       "notPending": "This request has already been decided or withdrawn."
-    }
+    },
+    "pick": "Choose a day",
+    "historyTitle": "All requests"
   },
   "decision": {
     "approve": "Approve",
     "decline": "Decline",
     "cancel": "Withdraw",
-    "status": { "pending": "Waiting", "approved": "Approved", "declined": "Declined", "cancelled": "Withdrawn" }
+    "status": {
+      "pending": "Waiting",
+      "approved": "Approved",
+      "declined": "Declined",
+      "cancelled": "Withdrawn"
+    }
   },
   "leave": {
     "title": "Leave",
-    "types": { "annual": "annual", "home": "home", "medical": "medical", "unpaid": "unpaid" },
-    "typeLabels": { "annual": "Annual leave", "home": "Home leave", "medical": "Medical leave", "unpaid": "Unpaid leave" },
+    "types": {
+      "annual": "annual",
+      "home": "home",
+      "medical": "medical",
+      "unpaid": "unpaid"
+    },
+    "typeLabels": {
+      "annual": "Annual leave",
+      "home": "Home leave",
+      "medical": "Medical leave",
+      "unpaid": "Unpaid leave"
+    },
     "add": "Record leave",
     "type": "Type of leave",
     "from": "First day (YYYY-MM-DD)",
@@ -118,5 +161,10 @@
     "leaveDeclined": "Leave declined",
     "leaveRecorded": "{{name}} recorded {{type}} leave for you",
     "leaveCancelled": "{{name}} cancelled {{type}} leave"
+  },
+  "inbox": {
+    "swap": "Rest-day swap: {{from}} → {{to}}",
+    "extra": "Extra rest day: {{date}}",
+    "leave": "{{type}}: {{range}} · {{days}}"
   }
 }

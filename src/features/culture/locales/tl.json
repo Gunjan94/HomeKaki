@@ -88,7 +88,15 @@
     "acceptDone": "Naidagdag ang {{tasks}} gawain at {{shopping}} bilihin.",
     "acceptNothing": "Naidagdag na ang lahat ng naka-on dito.",
     "acceptFailed": "May mga hindi naidagdag. Subukan mamaya.",
-    "due": "{{date}}"
+    "due": "{{date}}",
+    "sheetHint": "i-off ang hindi kailangan",
+    "addCount_one": "Idagdag ang {{count}} item",
+    "addCount_other": "Idagdag ang {{count}} item",
+    "counts": "Gawain: {{tasks}} · Pamimili: {{shopping}}",
+    "added": "Naidagdag na sa Plano",
+    "add": "Idagdag ang paghahanda",
+    "header": "Mga pista",
+    "all": "Lahat ng pista at pack"
   },
   "today": {
     "isToday": "Ngayon ay {{name}}",

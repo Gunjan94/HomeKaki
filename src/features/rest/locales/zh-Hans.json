@@ -8,8 +8,29 @@
     "leave": "休假中"
   },
   "todayStatus": "今天：{{status}}",
-  "weekdays": { "0": "星期日", "1": "星期一", "2": "星期二", "3": "星期三", "4": "星期四", "5": "星期五", "6": "星期六" },
-  "months": { "1": "1月", "2": "2月", "3": "3月", "4": "4月", "5": "5月", "6": "6月", "7": "7月", "8": "8月", "9": "9月", "10": "10月", "11": "11月", "12": "12月" },
+  "weekdays": {
+    "0": "星期日",
+    "1": "星期一",
+    "2": "星期二",
+    "3": "星期三",
+    "4": "星期四",
+    "5": "星期五",
+    "6": "星期六"
+  },
+  "months": {
+    "1": "1月",
+    "2": "2月",
+    "3": "3月",
+    "4": "4月",
+    "5": "5月",
+    "6": "6月",
+    "7": "7月",
+    "8": "8月",
+    "9": "9月",
+    "10": "10月",
+    "11": "11月",
+    "12": "12月"
+  },
   "dateFormat": "{{month}}{{day}}日 {{weekday}}",
   "range": "{{from}} 至 {{to}}",
   "days_other": "{{count}} 天",
@@ -22,7 +43,11 @@
     "openSettings": "每周休息日",
     "openPropose": "提议调整休息日",
     "openProposals": "休息日提议",
-    "openLeave": "假期记录"
+    "openLeave": "假期记录",
+    "nextRest": "下一个休息日",
+    "today": "今天",
+    "swappedFrom": "由{{date}}调换",
+    "toReview_other": "{{count}} 项待审批"
   },
   "later": {
     "title": "后续版本推出",
@@ -73,18 +98,35 @@
       "onLeave": "这一天在假期内。",
       "forbidden": "您不能执行此操作。",
       "notPending": "这个申请已经处理或撤回了。"
-    }
+    },
+    "pick": "选择日期",
+    "historyTitle": "所有申请"
   },
   "decision": {
     "approve": "批准",
     "decline": "拒绝",
     "cancel": "撤回",
-    "status": { "pending": "等待中", "approved": "已批准", "declined": "已拒绝", "cancelled": "已撤回" }
+    "status": {
+      "pending": "等待中",
+      "approved": "已批准",
+      "declined": "已拒绝",
+      "cancelled": "已撤回"
+    }
   },
   "leave": {
     "title": "假期",
-    "types": { "annual": "年假", "home": "回国假", "medical": "病假", "unpaid": "无薪假" },
-    "typeLabels": { "annual": "年假", "home": "回国假", "medical": "病假", "unpaid": "无薪假" },
+    "types": {
+      "annual": "年假",
+      "home": "回国假",
+      "medical": "病假",
+      "unpaid": "无薪假"
+    },
+    "typeLabels": {
+      "annual": "年假",
+      "home": "回国假",
+      "medical": "病假",
+      "unpaid": "无薪假"
+    },
     "add": "记录假期",
     "type": "假期类型",
     "from": "第一天（YYYY-MM-DD）",
@@ -117,5 +159,10 @@
     "leaveDeclined": "假期被拒绝",
     "leaveRecorded": "{{name}} 为你记录了{{type}}",
     "leaveCancelled": "{{name}} 取消了{{type}}"
+  },
+  "inbox": {
+    "swap": "休息日调换：{{from}} → {{to}}",
+    "extra": "额外休息日：{{date}}",
+    "leave": "{{type}}：{{range}} · {{days}}"
   }
 }

@@ -22,7 +22,11 @@ jest.mock('expo-image-picker', () => ({
 }));
 jest.mock('react-native-safe-area-context', () => {
   const { View } = jest.requireActual('react-native');
-  return { SafeAreaView: View, SafeAreaProvider: View, useSafeAreaInsets: () => ({ top: 0, bottom: 0, left: 0, right: 0 }) };
+  const { createContext } = jest.requireActual('react');
+  return {
+    SafeAreaView: View, SafeAreaProvider: View, SafeAreaInsetsContext: createContext(null),
+    useSafeAreaInsets: () => ({ top: 0, bottom: 0, left: 0, right: 0 }),
+  };
 });
 
 const NOW = new Date(2026, 10, 19, 10, 0, 0); // Thu 19 Nov 2026
@@ -111,6 +115,7 @@ describe('ProposeScreen', () => {
   it('lets the helper propose a swap with a note and alerts the family', async () => {
     as(DEMO_IDS.helper);
     await render(<ProposeScreen />);
+    await fireEvent.press(screen.getByTestId('propose-open'));
     await fireEvent.press(screen.getByTestId('from-2026-12-06'));
     await fireEvent.press(screen.getByTestId('to-2026-12-08'));
     await fireEvent.changeText(screen.getByTestId('propose-note'), 'Mau ke gereja');
@@ -123,6 +128,7 @@ describe('ProposeScreen', () => {
   it('shows a validation error for a duplicate pending proposal', async () => {
     as(DEMO_IDS.helper);
     await render(<ProposeScreen />);
+    await fireEvent.press(screen.getByTestId('propose-open'));
     await fireEvent.press(screen.getByTestId('from-2026-11-29'));
     await fireEvent.press(screen.getByTestId('to-2026-11-30'));
     await fireEvent.press(screen.getByTestId('propose-submit'));
@@ -132,6 +138,7 @@ describe('ProposeScreen', () => {
   it('lets the helper ask for an extra rest day', async () => {
     as(DEMO_IDS.helper);
     await render(<ProposeScreen />);
+    await fireEvent.press(screen.getByTestId('propose-open'));
     await fireEvent.press(screen.getByTestId('mode-plan'));
     await fireEvent.press(screen.getByTestId('plan-2026-11-27'));
     await fireEvent.press(screen.getByTestId('propose-submit'));
@@ -153,6 +160,7 @@ describe('LeaveScreen', () => {
     await render(<LeaveScreen />);
     expect(screen.getByTestId('leave-summary-medical')).toHaveTextContent(/1 day/);
     expect(screen.getByTestId('leave-summary-home')).toHaveTextContent(/14 days/);
+    await fireEvent.press(screen.getByTestId('leave-add'));
     await fireEvent.press(screen.getByTestId('leave-type-medical'));
     await fireEvent.changeText(screen.getByTestId('leave-from'), '2026-11-20');
     await fireEvent.changeText(screen.getByTestId('leave-to'), '2026-11-21');
@@ -165,6 +173,7 @@ describe('LeaveScreen', () => {
 
   it('shows errors for bad dates', async () => {
     await render(<LeaveScreen />);
+    await fireEvent.press(screen.getByTestId('leave-add'));
     await fireEvent.changeText(screen.getByTestId('leave-to'), '2026-11-01');
     await fireEvent.press(screen.getByTestId('leave-submit'));
     expect(screen.getByTestId('leave-message')).toHaveTextContent('The last day is before the first day.');
@@ -174,7 +183,42 @@ describe('LeaveScreen', () => {
     as(DEMO_IDS.viewer);
     await render(<LeaveScreen />);
     expect(screen.getByTestId('leave-readonly')).toBeTruthy();
+    expect(screen.queryByTestId('leave-add')).toBeNull();
     expect(screen.queryByTestId('leave-submit')).toBeNull();
     expect(screen.queryByTestId('leave-lv_demo_home-withdraw')).toBeNull();
+  });
+});
+
+describe('helper flows from the rest home', () => {
+  it('opens the swap sheet, sends a proposal and lists it as pending', async () => {
+    as(DEMO_IDS.helper);
+    await render(<RestHomeScreen />);
+    expect(screen.queryByTestId('propose-submit')).toBeNull();
+    await fireEvent.press(screen.getByTestId('rest-propose-open'));
+    expect(screen.getByTestId('propose-submit')).toBeDisabled();
+    await fireEvent.press(screen.getByTestId('from-2026-12-06'));
+    await fireEvent.press(screen.getByTestId('to-2026-12-09'));
+    await fireEvent.press(screen.getByTestId('propose-submit'));
+    expect(screen.queryByTestId('propose-submit')).toBeNull();
+    const created = useRest.getState().proposals[0];
+    expect(created).toMatchObject({ date: '2026-12-06', swapTo: '2026-12-09', status: 'pending' });
+    expect(screen.getByTestId(`proposal-${created.id}`)).toHaveTextContent(/Sunday, 6 Dec → Wednesday, 9 Dec/);
+  });
+
+  it('shows the next rest day as the approved swap', async () => {
+    await render(<RestHomeScreen />);
+    expect(screen.getByTestId('rest-next')).toHaveTextContent('Saturday, 21 Nov');
+    expect(screen.getByTestId('rest-summary')).toHaveTextContent(/Swapped from Sunday, 22 Nov/);
+    expect(screen.queryByTestId('rest-propose-open')).toBeNull();
+  });
+
+  it('removes an attached photo before saving leave', async () => {
+    as(DEMO_IDS.helper);
+    await render(<LeaveScreen />);
+    await fireEvent.press(screen.getByTestId('leave-add'));
+    await fireEvent.press(screen.getByTestId('leave-photo'));
+    await waitFor(() => expect(screen.getByTestId('leave-photo-remove')).toBeTruthy());
+    await fireEvent.press(screen.getByTestId('leave-photo-remove'));
+    expect(screen.getByTestId('leave-photo')).toBeTruthy();
   });
 });

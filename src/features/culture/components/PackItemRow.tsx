@@ -1,13 +1,15 @@
 import { useState } from 'react';
-import { StyleSheet, View } from 'react-native';
+import { Pressable, StyleSheet, View } from 'react-native';
 
-import { colors, spacing } from '@/core/theme/tokens';
-import { AppText, Button, Pill, Row, TextField, TranslatedText } from '@/core/ui';
+import { colors, ramp, spacing } from '@/core/theme/tokens';
+import { AppText, Button, Icon, IconTile, Sheet, StatusPill, TextField, TranslatedText } from '@/core/ui';
 
 import { STANDING, acceptKey } from '../domain/accept';
 import type { ResolvedItem, Translate } from '../domain/types';
 import { useAcceptBy, useActor, useCultureT } from '../hooks';
 import { useCultureStore } from '../store';
+import { KIND_LOOK } from './look';
+import { PackToggle } from './PackToggle';
 
 export interface PackItemRowProps {
   item: ResolvedItem;
@@ -15,6 +17,8 @@ export interface PackItemRowProps {
   /** Extra line under the title, e.g. the due date on a festival page. */
   detail?: string;
   added?: boolean;
+  /** Draw a separator above (rows inside a grouped card). */
+  separated?: boolean;
 }
 
 const hasLeadTime = (item: ResolvedItem) => item.festivals.length > 0 && !item.during && item.kind !== 'rule';
@@ -29,36 +33,20 @@ export function timingLabel(item: ResolvedItem, t: Translate): string {
   return `${lead} · ${festivals}`;
 }
 
-export function PackItemRow({ item, canConfigure, detail, added }: PackItemRowProps) {
+function EditSheet({ item, onClose }: { item: ResolvedItem; onClose: () => void }) {
   const { t } = useCultureT();
   const by = useAcceptBy();
   const actor = useActor();
-  const setItemEnabled = useCultureStore((s) => s.setItemEnabled);
   const editItem = useCultureStore((s) => s.editItem);
   const resetItem = useCultureStore((s) => s.resetItem);
-  const acceptStanding = useCultureStore((s) => s.acceptStanding);
-  const standingAdded = useCultureStore((s) => !!s.accepted[acceptKey(item.id, STANDING)]);
-
-  const [editing, setEditing] = useState(false);
-  const [title, setTitle] = useState('');
-  const [days, setDays] = useState('');
+  const [title, setTitle] = useState(item.customTitle?.text ?? '');
+  const [days, setDays] = useState(String(item.daysBefore));
   const [errors, setErrors] = useState<{ title?: string; daysBefore?: string }>({});
-  const [standingFailed, setStandingFailed] = useState(false);
-
-  const timing = timingLabel(item, t);
-  const subtitle = [t(`kinds.${item.kind}`), timing].filter(Boolean).join(' · ');
-
-  const startEdit = () => {
-    setTitle(item.customTitle?.text ?? '');
-    setDays(String(item.daysBefore));
-    setErrors({});
-    setEditing(true);
-  };
 
   const save = () => {
     const result = editItem(item.id, { title, daysBefore: days }, by.lang, actor);
     if (result === 'forbidden' || result.ok) {
-      setEditing(false);
+      onClose();
       return;
     }
     setErrors({
@@ -68,75 +56,111 @@ export function PackItemRow({ item, canConfigure, detail, added }: PackItemRowPr
   };
 
   return (
-    <View style={[styles.row, !item.enabled && styles.off]} testID={`item-${item.id}`}>
-      <Row gap={spacing.md}>
-        <AppText style={styles.icon}>{item.icon}</AppText>
-        <View style={styles.body}>
-          {item.customTitle ? (
-            <TranslatedText text={item.customTitle.text} lang={item.customTitle.lang} />
-          ) : (
-            <AppText variant="bodyLarge">{t(item.titleKey)}</AppText>
-          )}
-          <AppText variant="caption" muted>{subtitle}</AppText>
-          {detail ? <AppText variant="caption" muted>{detail}</AppText> : null}
-          <Row wrap>
-            {!item.enabled ? <Pill label={t('status.off')} /> : null}
-            {item.edited ? <Pill label={t('status.edited')} tone="info" /> : null}
-            {added || standingAdded ? <Pill label={t('status.added')} tone="success" /> : null}
-          </Row>
-        </View>
-      </Row>
+    <Sheet
+      visible
+      onClose={onClose}
+      title={t('item.edit')}
+      subtitle={t(item.titleKey)}
+      icon={KIND_LOOK[item.kind].icon}
+      tone={KIND_LOOK[item.kind].tone}
+      testID={`edit-sheet-${item.id}`}
+      footer={<Button size="lg" block label={t('item.save')} onPress={save} testID={`save-${item.id}`} />}
+    >
+      <View style={styles.form}>
+        <TextField label={t('item.titleLabel')} value={title} onChangeText={setTitle} placeholder={t(item.titleKey)}
+          error={errors.title} testID={`title-${item.id}`} />
+        <AppText variant="caption" muted>{t('item.titleHint')}</AppText>
+      </View>
+      {hasLeadTime(item) ? (
+        <TextField label={t('item.daysBeforeLabel')} value={days} onChangeText={setDays} keyboardType="number-pad"
+          error={errors.daysBefore} testID={`days-${item.id}`} />
+      ) : null}
+      {item.edited ? (
+        <Button kind="ghost" icon="undo" label={t('item.reset')} testID={`reset-${item.id}`}
+          onPress={() => { resetItem(item.id, actor); onClose(); }} />
+      ) : null}
+    </Sheet>
+  );
+}
 
+export function PackItemRow({ item, canConfigure, detail, added, separated }: PackItemRowProps) {
+  const { t } = useCultureT();
+  const by = useAcceptBy();
+  const actor = useActor();
+  const setItemEnabled = useCultureStore((s) => s.setItemEnabled);
+  const acceptStanding = useCultureStore((s) => s.acceptStanding);
+  const standingAdded = useCultureStore((s) => !!s.accepted[acceptKey(item.id, STANDING)]);
+  const [editing, setEditing] = useState(false);
+  const [standingFailed, setStandingFailed] = useState(false);
+
+  const look = KIND_LOOK[item.kind];
+  const subtitle = [t(`kinds.${item.kind}`), timingLabel(item, t)].filter(Boolean).join(' · ');
+  const title = item.customTitle?.text ?? t(item.titleKey);
+  const editable = canConfigure && item.kind !== 'rule';
+
+  const body = (
+    <View style={styles.body}>
+      {item.customTitle ? (
+        <TranslatedText text={item.customTitle.text} lang={item.customTitle.lang} variant="headline" />
+      ) : (
+        <AppText variant="headline">{title}</AppText>
+      )}
+      <AppText variant="subhead" muted>{subtitle}</AppText>
+      {detail ? <AppText variant="caption" muted>{detail}</AppText> : null}
       {item.stepKeys ? (
         <View style={styles.steps}>
-          {item.stepKeys.map((k) => (
-            <AppText key={k} variant="caption">• {t(k)}</AppText>
-          ))}
+          {item.stepKeys.map((k) => <AppText key={k} variant="caption" color={ramp.sand[700]}>{`•  ${t(k)}`}</AppText>)}
         </View>
       ) : null}
-
-      {canConfigure && !editing ? (
-        <Row wrap>
-          {item.kind !== 'rule' ? (
-            <Button compact kind="ghost" label={t('item.edit')} onPress={startEdit} testID={`edit-${item.id}`} />
-          ) : null}
-          <Button compact kind="secondary" label={item.enabled ? t('item.switchOff') : t('item.switchOn')}
-            onPress={() => setItemEnabled(item.id, !item.enabled, actor)} testID={`toggle-${item.id}`} />
-          {item.repeat && item.enabled && !standingAdded ? (
-            <Button compact label={t('item.addTask')} testID={`standing-${item.id}`}
-              onPress={() => setStandingFailed(!acceptStanding(item.id, by))} />
-          ) : null}
-        </Row>
-      ) : null}
-      {standingFailed ? <AppText variant="caption" color={colors.danger}>{t('item.notAdded')}</AppText> : null}
-
-      {editing ? (
-        <View style={styles.form}>
-          <TextField label={t('item.titleLabel')} value={title} onChangeText={setTitle} placeholder={t(item.titleKey)}
-            error={errors.title} testID={`title-${item.id}`} />
-          <AppText variant="caption" muted>{t('item.titleHint')}</AppText>
-          {hasLeadTime(item) ? (
-            <TextField label={t('item.daysBeforeLabel')} value={days} onChangeText={setDays} keyboardType="number-pad"
-              error={errors.daysBefore} testID={`days-${item.id}`} />
-          ) : null}
-          <Row wrap>
-            <Button compact label={t('item.save')} onPress={save} testID={`save-${item.id}`} />
-            <Button compact kind="ghost" label={t('item.cancel')} onPress={() => setEditing(false)} />
-            {item.edited ? (
-              <Button compact kind="ghost" label={t('item.reset')} onPress={() => { resetItem(item.id, actor); setEditing(false); }} />
-            ) : null}
-          </Row>
+      {!item.enabled || item.edited || added || standingAdded ? (
+        <View style={styles.pills}>
+          {!item.enabled ? <StatusPill label={t('status.off')} /> : null}
+          {item.edited ? <StatusPill label={t('status.edited')} tone="info" icon="pencil" /> : null}
+          {added || standingAdded ? <StatusPill label={t('status.added')} tone="success" icon="check" /> : null}
         </View>
       ) : null}
+    </View>
+  );
+
+  return (
+    <View style={[styles.row, separated && styles.sep, !item.enabled && styles.off]} testID={`item-${item.id}`}>
+      <View style={styles.top}>
+        <IconTile name={look.icon} tone={look.tone} size="sm" />
+        {editable ? (
+          <Pressable accessibilityRole="button" accessibilityLabel={`${t('item.edit')}: ${title}`} onPress={() => setEditing(true)}
+            testID={`edit-${item.id}`} style={({ pressed }) => [styles.flex, pressed && styles.pressed]}>
+            {body}
+          </Pressable>
+        ) : <View style={styles.flex}>{body}</View>}
+        {editable ? <Icon name="pencil" size={16} color={ramp.sand[400]} /> : null}
+        {canConfigure ? (
+          <PackToggle on={item.enabled} label={title} testID={`toggle-${item.id}`}
+            stateLabel={item.enabled ? t('status.on') : t('status.off')}
+            onToggle={(on) => setItemEnabled(item.id, on, actor)} />
+        ) : null}
+      </View>
+      {canConfigure && item.repeat && item.enabled && !standingAdded ? (
+        <View style={styles.indent}>
+          <Button size="sm" kind="secondary" icon="plus" label={t('item.addTask')} testID={`standing-${item.id}`}
+            onPress={() => setStandingFailed(!acceptStanding(item.id, by))} />
+        </View>
+      ) : null}
+      {standingFailed ? <AppText variant="caption" color={colors.danger} style={styles.indent}>{t('item.notAdded')}</AppText> : null}
+      {editing ? <EditSheet item={item} onClose={() => setEditing(false)} /> : null}
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  row: { gap: spacing.sm, paddingVertical: spacing.md, borderBottomWidth: StyleSheet.hairlineWidth, borderBottomColor: colors.border },
+  row: { gap: spacing.sm, paddingVertical: spacing.md, paddingHorizontal: 14 },
+  sep: { borderTopWidth: StyleSheet.hairlineWidth * 2, borderTopColor: colors.border },
   off: { opacity: 0.6 },
-  icon: { fontSize: 28, width: 40, textAlign: 'center' },
-  body: { flex: 1, gap: 2 },
-  steps: { paddingLeft: 52, gap: 2 },
-  form: { gap: spacing.sm },
+  top: { flexDirection: 'row', alignItems: 'flex-start', gap: spacing.md },
+  flex: { flex: 1, minWidth: 0 },
+  pressed: { opacity: 0.7 },
+  body: { gap: 2 },
+  steps: { gap: 2, marginTop: spacing.xs },
+  pills: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.xs, marginTop: spacing.xs },
+  indent: { marginLeft: 48 },
+  form: { gap: spacing.xs },
 });

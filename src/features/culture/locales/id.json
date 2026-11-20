@@ -88,7 +88,15 @@
     "acceptDone": "Ditambahkan {{tasks}} tugas dan {{shopping}} barang belanja.",
     "acceptNothing": "Semua item yang aktif di sini sudah ditambahkan.",
     "acceptFailed": "Beberapa item tidak bisa ditambahkan. Coba lagi nanti.",
-    "due": "{{date}}"
+    "due": "{{date}}",
+    "sheetHint": "matikan yang tidak perlu",
+    "addCount_one": "Tambah {{count}} item",
+    "addCount_other": "Tambah {{count}} item",
+    "counts": "Tugas: {{tasks}} · Belanja: {{shopping}}",
+    "added": "Sudah masuk Rencana",
+    "add": "Tambah persiapan",
+    "header": "Hari raya",
+    "all": "Semua hari raya & paket"
   },
   "today": {
     "isToday": "Hari ini {{name}}",

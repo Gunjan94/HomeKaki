@@ -44,7 +44,12 @@
     "openSettings": "සතිපතා විවේක දිනය",
     "openPropose": "විවේක දිනය වෙනස් කිරීමට යෝජනා කරන්න",
     "openProposals": "විවේක දින යෝජනා",
-    "openLeave": "නිවාඩු වාර්තා"
+    "openLeave": "නිවාඩු වාර්තා",
+    "nextRest": "ඊළඟ විවේක දිනය",
+    "today": "අද",
+    "swappedFrom": "{{date}} සිට මාරු කළා",
+    "toReview_one": "සමාලෝචනයට {{count}}",
+    "toReview_other": "සමාලෝචනයට {{count}}"
   },
   "later": {
     "title": "පසුව එන අනුවාදයක",
@@ -95,7 +100,9 @@
       "onLeave": "එම දිනය නිවාඩු කාලයක් තුළ ඇත.",
       "forbidden": "ඔබට මෙය කළ නොහැක.",
       "notPending": "මෙම ඉල්ලීම දැනටමත් තීරණය කර හෝ ආපසු ගෙන ඇත."
-    }
+    },
+    "pick": "දිනයක් තෝරන්න",
+    "historyTitle": "සියලු ඉල්ලීම්"
   },
   "decision": {
     "approve": "අනුමත කරන්න",
@@ -154,5 +161,10 @@
     "leaveDeclined": "නිවාඩුව ප්‍රතික්ෂේප කළා",
     "leaveRecorded": "{{name}} ඔබ වෙනුවෙන් {{type}} නිවාඩුවක් සටහන් කළා",
     "leaveCancelled": "{{name}} {{type}} නිවාඩුව අවලංගු කළා"
+  },
+  "inbox": {
+    "swap": "විවේක දින මාරුව: {{from}} → {{to}}",
+    "extra": "අමතර විවේක දිනය: {{date}}",
+    "leave": "{{type}}: {{range}} · {{days}}"
   }
 }
