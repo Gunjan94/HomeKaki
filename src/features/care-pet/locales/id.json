@@ -2,13 +2,54 @@
   "title": "Hewan peliharaan",
   "disclaimer": "HomeKaki tidak memberikan saran dokter hewan. Jika hewan terlihat sakit, hubungi dokter hewan.",
   "viewOnly": "Hanya lihat",
-  "types": { "dog": "Anjing", "cat": "Kucing", "bird": "Burung", "fish": "Ikan", "hamster": "Hamster", "rabbit": "Kelinci", "other": "Lainnya" },
-  "duties": { "walk": "Jalan-jalan", "litter": "Bersihkan kotak pasir", "cageClean": "Bersihkan kandang", "tankClean": "Bersihkan akuarium", "waterChange": "Ganti air" },
-  "groomKinds": { "grooming": "Grooming", "bath": "Mandi", "nails": "Potong kuku" },
-  "medKinds": { "medication": "Obat", "vaccination": "Vaksin", "licence": "Perpanjangan lisensi" },
-  "symptoms": { "vomiting": "Muntah", "notEating": "Tidak mau makan", "injury": "Luka", "diarrhoea": "Diare", "lethargy": "Lemas / lesu", "other": "Lainnya" },
-  "due": { "overdue": "Terlambat", "today": "Hari ini", "soon": "Jatuh tempo {{date}}", "later": "Berikutnya {{date}}" },
-  "list": { "empty": "Belum ada hewan peliharaan", "add": "Tambah hewan", "schedule": "Jadwal hewan hari ini", "health": "Catatan kesehatan" },
+  "types": {
+    "dog": "Anjing",
+    "cat": "Kucing",
+    "bird": "Burung",
+    "fish": "Ikan",
+    "hamster": "Hamster",
+    "rabbit": "Kelinci",
+    "other": "Lainnya"
+  },
+  "duties": {
+    "walk": "Jalan-jalan",
+    "litter": "Bersihkan kotak pasir",
+    "cageClean": "Bersihkan kandang",
+    "tankClean": "Bersihkan akuarium",
+    "waterChange": "Ganti air"
+  },
+  "groomKinds": {
+    "grooming": "Grooming",
+    "bath": "Mandi",
+    "nails": "Potong kuku"
+  },
+  "medKinds": {
+    "medication": "Obat",
+    "vaccination": "Vaksin",
+    "licence": "Perpanjangan lisensi"
+  },
+  "symptoms": {
+    "vomiting": "Muntah",
+    "notEating": "Tidak mau makan",
+    "injury": "Luka",
+    "diarrhoea": "Diare",
+    "lethargy": "Lemas / lesu",
+    "other": "Lainnya"
+  },
+  "due": {
+    "overdue": "Terlambat",
+    "today": "Hari ini",
+    "soon": "Jatuh tempo {{date}}",
+    "later": "Berikutnya {{date}}"
+  },
+  "list": {
+    "empty": "Belum ada hewan peliharaan",
+    "add": "Tambah hewan",
+    "schedule": "Jadwal hewan hari ini",
+    "health": "Catatan kesehatan",
+    "emptyHint": "Tambahkan hewan untuk mengatur makan, jalan-jalan, dan kunjungan dokter hewan",
+    "open": "Buka {{name}}"
+  },
   "profile": {
     "title": "Profil",
     "name": "Nama",
@@ -25,7 +66,10 @@
     "save": "Simpan profil",
     "edit": "Ubah profil",
     "remove": "Hapus hewan",
-    "notFound": "Hewan tidak ditemukan"
+    "notFound": "Hewan tidak ditemukan",
+    "allergyChip": "Alergi: {{allergens}}",
+    "call": "Telepon",
+    "nextVisit": "Kunjungan berikutnya {{date}} {{time}}"
   },
   "feeding": {
     "title": "Pemberian makan",
@@ -33,15 +77,34 @@
     "food": "Makanan",
     "portion": "Porsi",
     "add": "Tambah jadwal makan",
-    "fed": "Sudah diberi makan",
-    "fedDone": "Sudah makan ✓",
+    "fed": "Diberi makan",
+    "fedDone": "Sudah makan",
     "addPhoto": "Tambah foto makanan",
     "changePhoto": "Ganti foto",
     "photoOf": "Foto {{food}}",
     "empty": "Belum ada jadwal makan"
   },
-  "care": { "title": "Perawatan harian", "done": "Selesai", "noDuties": "Tidak ada perawatan rutin untuk jenis hewan ini", "every": "setiap {{count}} hari", "daily": "setiap hari", "completed": "Selesai ✓" },
-  "grooming": { "title": "Grooming & mandi", "kind": "Jenis", "everyWeeks": "Setiap berapa minggu", "lastDone": "Terakhir (YYYY-MM-DD, opsional)", "nextDue": "Berikutnya: {{date}}", "add": "Tambah grooming", "markDone": "Selesai hari ini", "every": "setiap {{count}} minggu" },
+  "care": {
+    "title": "Perawatan harian",
+    "done": "Selesai",
+    "noDuties": "Tidak ada perawatan rutin untuk jenis hewan ini",
+    "every": "setiap {{count}} hari",
+    "daily": "setiap hari",
+    "completed": "Selesai",
+    "left_one": "{{count}} lagi",
+    "left_other": "{{count}} lagi"
+  },
+  "grooming": {
+    "title": "Grooming & mandi",
+    "kind": "Jenis",
+    "everyWeeks": "Setiap berapa minggu",
+    "lastDone": "Terakhir (YYYY-MM-DD, opsional)",
+    "nextDue": "Berikutnya: {{date}}",
+    "add": "Tambah grooming",
+    "markDone": "Selesai hari ini",
+    "every": "setiap {{count}} minggu",
+    "empty": "Belum ada jadwal grooming"
+  },
   "meds": {
     "title": "Obat, vaksin & lisensi",
     "kind": "Jenis",
@@ -52,13 +115,22 @@
     "nextDue": "Jatuh tempo berikutnya (YYYY-MM-DD)",
     "add": "Tambah pengingat",
     "markDone": "Tandai selesai",
-    "closed": "Selesai"
+    "closed": "Selesai",
+    "empty": "Belum ada pengingat"
   },
-  "appointments": { "title": "Janji dokter hewan", "date": "Tanggal (YYYY-MM-DD)", "time": "Jam (HH:mm)", "clinic": "Klinik", "reason": "Alasan", "add": "Tambah janji", "markDone": "Sudah ke dokter" },
+  "appointments": {
+    "title": "Janji dokter hewan",
+    "date": "Tanggal (YYYY-MM-DD)",
+    "time": "Jam (HH:mm)",
+    "clinic": "Klinik",
+    "reason": "Alasan",
+    "add": "Tambah janji",
+    "markDone": "Sudah ke dokter",
+    "empty": "Belum ada kunjungan dokter hewan"
+  },
   "health": {
     "title": "Catatan kesehatan",
     "report": "Laporkan masalah kesehatan",
-    "pet": "Hewan yang mana?",
     "symptom": "Ada masalah apa?",
     "details": "Keterangan (opsional)",
     "send": "Kirim ke keluarga",
@@ -66,7 +138,11 @@
     "history": "Catatan terbaru",
     "empty": "Belum ada catatan kesehatan",
     "alertTitle": "{{pet}}: {{symptom}}",
-    "by": "oleh {{name}}"
+    "by": "oleh {{name}}",
+    "familyWillKnow": "Keluarga akan diberi tahu",
+    "selected": "Dipilih",
+    "sheetTitle": "Catatan kesehatan {{pet}}",
+    "write": "Tulis catatan kesehatan"
   },
   "supplies": {
     "title": "Makanan & perlengkapan",
@@ -75,7 +151,8 @@
     "report": "Hampir habis → daftar belanja",
     "quick": "{{food}} hampir habis",
     "added": "Ditambahkan ke daftar belanja",
-    "unavailable": "Daftar belanja belum tersedia"
+    "unavailable": "Daftar belanja belum tersedia",
+    "low": "Hampir habis"
   },
   "today": {
     "feed": "Beri makan {{pet}}",
@@ -89,6 +166,26 @@
     "appointment": "Ke dokter hewan: {{pet}}"
   },
   "reminder": "{{pet}} — {{name}} jatuh tempo {{date}}",
-  "section": { "upcoming": "Akan datang", "nothingDue": "Tidak ada yang jatuh tempo minggu ini", "open": "Buka" },
-  "errors": { "invalid": "Periksa kolom yang ditandai" }
+  "section": {
+    "open": "Buka",
+    "reminders": "Pengingat hewan"
+  },
+  "errors": {
+    "invalid": "Periksa kolom yang ditandai"
+  },
+  "segments": {
+    "overview": "Ringkasan",
+    "schedule": "Jadwal",
+    "log": "Catatan",
+    "profile": "Profil"
+  },
+  "card": {
+    "fed": "Diberi makan {{time}}",
+    "feed": "Makan {{time}}",
+    "vet": "Dokter hewan {{date}} {{time}}"
+  },
+  "schedule": {
+    "empty": "Tidak ada jadwal hari ini",
+    "today": "Hari ini"
+  }
 }

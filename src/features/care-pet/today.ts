@@ -6,6 +6,7 @@ import { can } from '@/core/session/permissions';
 import { useCurrentMember, useSession } from '@/core/session/session-store';
 import { careEnabled } from '@/core/session/types';
 import type { TodayItem } from '@/core/today/types';
+import type { IconName } from '@/core/ui/icons/paths';
 import { buildDayPlan, type PlanEntry } from './domain/day-plan';
 import type { PetData } from './domain/types';
 import { usePetStore, type Actor, type PetActions } from './store';
@@ -17,18 +18,18 @@ export function asTranslate(t: ReturnType<typeof useT>['t']): Translate {
 }
 
 /** Localised title / subtitle / icon for a plan entry (shared by Today and the schedule screen). */
-export function describeEntry(e: PlanEntry, petName: string, t: Translate): { icon: string; title: string; subtitle?: string } {
+export function describeEntry(e: PlanEntry, petName: string, t: Translate): { icon: IconName; title: string; subtitle?: string } {
   switch (e.kind) {
     case 'feed':
-      return { icon: '🍖', title: t('today.feed', { pet: petName }), subtitle: `${e.food} · ${e.portion}` };
+      return { icon: 'paw', title: t('today.feed', { pet: petName }), subtitle: `${e.food} · ${e.portion}` };
     case 'duty':
       return { icon: e.icon, title: t(`today.${e.duty}`, { pet: petName }) };
     case 'grooming':
-      return { icon: '🛁', title: t('today.grooming', { pet: petName, kind: t(`groomKinds.${e.groom}`) }), subtitle: e.overdue ? t('due.overdue') : undefined };
+      return { icon: 'bath', title: t('today.grooming', { pet: petName, kind: t(`groomKinds.${e.groom}`) }), subtitle: e.overdue ? t('due.overdue') : undefined };
     case 'medication':
-      return { icon: e.med === 'licence' ? '📄' : '💊', title: t('today.medication', { pet: petName, name: e.name }), subtitle: e.overdue ? t('due.overdue') : t(`medKinds.${e.med}`) };
+      return { icon: e.med === 'licence' ? 'note' : 'pill', title: t('today.medication', { pet: petName, name: e.name }), subtitle: e.overdue ? t('due.overdue') : t(`medKinds.${e.med}`) };
     case 'appointment':
-      return { icon: '🏥', title: t('today.appointment', { pet: petName }), subtitle: `${e.reason} · ${e.clinic}` };
+      return { icon: 'medical', title: t('today.appointment', { pet: petName }), subtitle: `${e.reason} · ${e.clinic}` };
   }
 }
 

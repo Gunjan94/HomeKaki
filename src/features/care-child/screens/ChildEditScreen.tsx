@@ -3,7 +3,7 @@ import { useState } from 'react';
 
 import { useT } from '@/core/i18n';
 import { can } from '@/core/session/permissions';
-import { Button, Card, EmptyState, ListRow, Screen, SectionHeader, TextField } from '@/core/ui';
+import { Button, Card, EmptyState, ListGroup, ListRow, Screen, SectionHeader, TextField } from '@/core/ui';
 import { Message, resultMessage } from '../components/form';
 import { useActor } from '../components/use-actor';
 import { parseList, type Contact } from '../domain/profile';
@@ -19,20 +19,34 @@ function ContactEditor({ title, contacts, onChange, testID }: {
   const add = () => {
     if (!name.trim()) return;
     onChange([...contacts, { name: name.trim(), relationship: relationship.trim(), phone: phone.trim() }]);
-    setName(''); setRelationship(''); setPhone('');
+    setName('');
+    setRelationship('');
+    setPhone('');
   };
   return (
-    <Card>
-      <SectionHeader title={title} />
-      {contacts.map((c, i) => (
-        <ListRow key={`${c.name}-${i}`} icon="👤" title={`${c.name} (${c.relationship})`} subtitle={c.phone}
-          right={<Button compact kind="ghost" label={t('profile.remove')} onPress={() => onChange(contacts.filter((_, j) => j !== i))} />} />
-      ))}
-      <TextField label={t('fields.name')} value={name} onChangeText={setName} testID={`${testID}-name`} />
-      <TextField label={t('fields.relationship')} value={relationship} onChangeText={setRelationship} testID={`${testID}-rel`} />
-      <TextField label={t('fields.phone')} value={phone} onChangeText={setPhone} keyboardType="phone-pad" testID={`${testID}-phone`} />
-      <Button kind="secondary" label={t('profile.addPickup')} onPress={add} testID={`${testID}-add`} />
-    </Card>
+    <>
+      <SectionHeader title={title} icon={testID === 'cc-pickup' ? 'shield' : 'phone'} />
+      {contacts.length ? (
+        <ListGroup>
+          {contacts.map((c, i) => (
+            <ListRow
+              key={`${c.name}-${i}`}
+              icon="user"
+              tone="teal"
+              title={`${c.name} (${c.relationship})`}
+              subtitle={c.phone}
+              right={<Button size="sm" kind="ghost" label={t('profile.remove')} onPress={() => onChange(contacts.filter((_, j) => j !== i))} />}
+            />
+          ))}
+        </ListGroup>
+      ) : null}
+      <Card>
+        <TextField label={t('fields.name')} value={name} onChangeText={setName} testID={`${testID}-name`} />
+        <TextField label={t('fields.relationship')} value={relationship} onChangeText={setRelationship} testID={`${testID}-rel`} />
+        <TextField label={t('fields.phone')} value={phone} onChangeText={setPhone} keyboardType="phone-pad" testID={`${testID}-phone`} />
+        <Button kind="secondary" icon="plus" label={t('profile.addPickup')} onPress={add} testID={`${testID}-add`} />
+      </Card>
+    </>
   );
 }
 
@@ -50,7 +64,6 @@ export function ChildEditScreen() {
   const [className, setClassName] = useState(existing?.className ?? '');
   const [allergies, setAllergies] = useState(existing?.allergies.join(', ') ?? '');
   const [diet, setDiet] = useState(existing?.diet ?? '');
-  const [emoji, setEmoji] = useState(existing?.avatarEmoji ?? '🧒');
   const [emergency, setEmergency] = useState<Contact[]>([...(existing?.emergencyContacts ?? [])]);
   const [pickup, setPickup] = useState<Contact[]>([...(existing?.pickupAllowList ?? [])]);
   const [error, setError] = useState<string | null>(null);
@@ -58,16 +71,16 @@ export function ChildEditScreen() {
 
   if (!can(actor.role, 'care.configure')) {
     return (
-      <Screen>
+      <Screen back onBack={() => router.back()}>
         <Stack.Screen options={{ title }} />
-        <EmptyState icon="🔒" message={t('errors.forbidden')} />
+        <EmptyState icon="lock" tone="sand" message={t('errors.forbidden')} />
       </Screen>
     );
   }
 
   const submit = () => {
     const r = save({
-      name, dateOfBirth: dob.trim(), school, className, allergies: parseList(allergies), diet, avatarEmoji: emoji.trim() || '🧒',
+      name, dateOfBirth: dob.trim(), school, className, allergies: parseList(allergies), diet, ...(existing ? { avatarEmoji: existing.avatarEmoji } : {}),
       emergencyContacts: emergency, pickupAllowList: pickup, dailyNotesEnabled: existing?.dailyNotesEnabled ?? true,
     }, actor, existing?.id);
     setError(resultMessage(t, r));
@@ -75,20 +88,37 @@ export function ChildEditScreen() {
   };
 
   return (
-    <Screen testID="cc-edit-screen" footer={<Button label={t('actions.save')} onPress={submit} testID="cc-save" />}>
+    <Screen
+      back
+      onBack={() => router.back()}
+      title={title}
+      testID="cc-edit-screen"
+      footer={<Button size="lg" block icon="check" label={t('common:actions.save')} onPress={submit} testID="cc-save" />}
+    >
       <Stack.Screen options={{ title }} />
       <Message text={error} tone="error" />
-      <TextField label={t('fields.name')} value={name} onChangeText={setName} testID="cc-name" />
-      <TextField label={t('fields.dateOfBirth')} value={dob} onChangeText={setDob} placeholder="2019-03-14" testID="cc-dob" />
-      <TextField label={t('fields.avatarEmoji')} value={emoji} onChangeText={setEmoji} />
-      <TextField label={t('fields.school')} value={school} onChangeText={setSchool} />
-      <TextField label={t('fields.className')} value={className} onChangeText={setClassName} />
-      <TextField label={t('fields.allergies')} value={allergies} onChangeText={setAllergies} testID="cc-allergies" />
-      <TextField label={t('fields.diet')} value={diet} onChangeText={setDiet} />
+      <Card>
+        <TextField label={t('fields.name')} value={name} onChangeText={setName} testID="cc-name" />
+        <TextField label={t('fields.dateOfBirth')} value={dob} onChangeText={setDob} placeholder="2019-03-14" testID="cc-dob" />
+        <TextField label={t('fields.school')} value={school} onChangeText={setSchool} />
+        <TextField label={t('fields.className')} value={className} onChangeText={setClassName} />
+        <TextField label={t('fields.allergies')} value={allergies} onChangeText={setAllergies} testID="cc-allergies" />
+        <TextField label={t('fields.diet')} value={diet} onChangeText={setDiet} />
+      </Card>
       <ContactEditor title={t('fields.emergencyContacts')} contacts={emergency} onChange={setEmergency} testID="cc-emergency" />
       <ContactEditor title={t('fields.pickupAllowList')} contacts={pickup} onChange={setPickup} testID="cc-pickup" />
       {existing ? (
-        <Button kind="danger" label={t('profile.removeChild')} onPress={() => { remove(existing.id, actor); router.replace('/care-child'); }} />
+        <Button
+          kind="dangerSoft"
+          block
+          icon="trash"
+          label={t('profile.removeChild')}
+          onPress={() => {
+            remove(existing.id, actor);
+            router.replace('/care-child');
+          }}
+          testID="cc-remove"
+        />
       ) : null}
     </Screen>
   );

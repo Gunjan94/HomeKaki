@@ -54,7 +54,9 @@
     "addPickup": "Add person",
     "remove": "Remove",
     "removeChild": "Remove child",
-    "saved": "Saved"
+    "saved": "Saved",
+    "age": "Age",
+    "allergies": "Allergies"
   },
   "checkin": {
     "title": "Pick-up & drop-off",
@@ -63,7 +65,31 @@
     "last": "Last: {{kind}} at {{time}}",
     "none": "No check-in yet today",
     "collectedBy": "Collected by someone else? (name or phone)",
-    "sent": "Parents notified"
+    "sent": "Parents notified",
+    "next": {
+      "pickedUp": "Pick-up {{time}}",
+      "droppedOff": "Drop-off {{time}}"
+    },
+    "allDone": "All check-ins done today",
+    "by": "By {{name}}",
+    "doneAt": {
+      "pickedUp": "Picked up {{time}}",
+      "droppedOff": "Dropped off {{time}}"
+    },
+    "sheet": {
+      "pickedUp": "Pick up {{name}}",
+      "droppedOff": "Drop off {{name}}"
+    },
+    "confirm": {
+      "pickedUp": "Confirm pick-up",
+      "droppedOff": "Confirm drop-off"
+    },
+    "with": {
+      "pickedUp": "{{name}} is with me",
+      "droppedOff": "{{name}} has been dropped off"
+    },
+    "parentsWillKnow": "Parents will be notified",
+    "someoneElse": "Someone else collected"
   },
   "alerts": {
     "pickedUp": "{{name}} picked up at {{time}}",
@@ -99,7 +125,9 @@
       "5": "Fri",
       "6": "Sat"
     },
-    "remove": "Remove {{name}}"
+    "remove": "Remove {{name}}",
+    "week": "Weekly timetable",
+    "weekHint": "School, tuition and activities"
   },
   "today": {
     "pickedUp": "Pick up {{name}}",
@@ -144,8 +172,8 @@
     "add": "Add item",
     "empty": "Nothing to bring",
     "uniform": {
-      "pe": "👟 PE attire today",
-      "school": "👕 School uniform today",
+      "pe": "PE attire today",
+      "school": "School uniform today",
       "none": "No school today"
     },
     "kinds": {
@@ -157,7 +185,10 @@
     "needsParent": "Needs a parent",
     "askParent": "Ask parent",
     "requested": "Parent asked",
-    "markDone": "Done"
+    "markDone": "Done",
+    "sign": "Sign",
+    "forParent_one": "{{count}} for a parent",
+    "forParent_other": "{{count}} for a parent"
   },
   "appointments": {
     "title": "Doctor & vaccinations",
@@ -179,25 +210,36 @@
     "send": "Send note",
     "sent": "Note sent",
     "off": "Daily notes are switched off for {{name}}",
-    "toggleOn": "Daily notes: on",
-    "toggleOff": "Daily notes: off",
     "addPhoto": "Add photo",
     "removePhoto": "Remove photo",
     "photo": "Photo",
-    "recent": "Recent notes"
+    "section": "Daily note",
+    "empty": "No note yet today",
+    "write": "Write daily note",
+    "sheetTitle": "{{name}}'s daily note",
+    "forParents": "For the parents",
+    "topics": {
+      "meals": "Meals",
+      "homework": "Homework",
+      "sleep": "Sleep",
+      "mood": "Mood"
+    },
+    "onHint": "A short note to the parents each day",
+    "turnOn": "Turn on",
+    "turnOff": "Turn off"
   },
   "baby": {
     "title": "Baby log",
     "open": "Baby log",
     "feed": "Milk feed",
-    "feedMl": "🍼 {{ml}} ml",
+    "feedMl": "{{ml}} ml",
     "diaper": "Diaper",
-    "wet": "💧 Wet",
-    "dirty": "💩 Dirty",
+    "wet": "Wet",
+    "dirty": "Dirty",
     "both": "Wet + dirty",
     "nap": "Nap",
-    "napStart": "😴 Start nap",
-    "napEnd": "⏰ End nap",
+    "napStart": "Start nap",
+    "napEnd": "End nap",
     "napping": "Napping since {{time}}",
     "temperature": "Temperature",
     "logTemp": "Log temperature",
@@ -209,6 +251,19 @@
     "fever": "Fever — parents have been alerted",
     "recent": "Recent",
     "logged": "Logged",
-    "chooseChild": "Choose child"
+    "chooseChild": "Choose child",
+    "hint": "Feeds, diapers, naps and temperature",
+    "none": "Nothing logged yet today"
+  },
+  "segments": {
+    "overview": "Overview",
+    "schedule": "Schedule",
+    "log": "Log",
+    "profile": "Profile"
+  },
+  "schedule": {
+    "done": "Done",
+    "now": "Now",
+    "due": "Due"
   }
 }

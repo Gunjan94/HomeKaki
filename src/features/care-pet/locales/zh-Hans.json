@@ -2,13 +2,54 @@
   "title": "宠物",
   "disclaimer": "HomeKaki 不提供兽医建议。如果宠物看起来不舒服，请联系您的兽医。",
   "viewOnly": "仅查看",
-  "types": { "dog": "狗", "cat": "猫", "bird": "鸟", "fish": "鱼", "hamster": "仓鼠", "rabbit": "兔子", "other": "其他" },
-  "duties": { "walk": "遛狗", "litter": "清理猫砂", "cageClean": "清洁笼子", "tankClean": "清洁鱼缸", "waterChange": "换水" },
-  "groomKinds": { "grooming": "美容", "bath": "洗澡", "nails": "剪指甲" },
-  "medKinds": { "medication": "药物", "vaccination": "疫苗", "licence": "执照续期" },
-  "symptoms": { "vomiting": "呕吐", "notEating": "不吃东西", "injury": "受伤", "diarrhoea": "腹泻", "lethargy": "疲倦 / 无力", "other": "其他情况" },
-  "due": { "overdue": "已逾期", "today": "今天到期", "soon": "{{date}} 到期", "later": "下次 {{date}}" },
-  "list": { "empty": "还没有宠物", "add": "添加宠物", "schedule": "今天的宠物日程", "health": "健康记录" },
+  "types": {
+    "dog": "狗",
+    "cat": "猫",
+    "bird": "鸟",
+    "fish": "鱼",
+    "hamster": "仓鼠",
+    "rabbit": "兔子",
+    "other": "其他"
+  },
+  "duties": {
+    "walk": "遛狗",
+    "litter": "清理猫砂",
+    "cageClean": "清洁笼子",
+    "tankClean": "清洁鱼缸",
+    "waterChange": "换水"
+  },
+  "groomKinds": {
+    "grooming": "美容",
+    "bath": "洗澡",
+    "nails": "剪指甲"
+  },
+  "medKinds": {
+    "medication": "药物",
+    "vaccination": "疫苗",
+    "licence": "执照续期"
+  },
+  "symptoms": {
+    "vomiting": "呕吐",
+    "notEating": "不吃东西",
+    "injury": "受伤",
+    "diarrhoea": "腹泻",
+    "lethargy": "疲倦 / 无力",
+    "other": "其他情况"
+  },
+  "due": {
+    "overdue": "已逾期",
+    "today": "今天到期",
+    "soon": "{{date}} 到期",
+    "later": "下次 {{date}}"
+  },
+  "list": {
+    "empty": "还没有宠物",
+    "add": "添加宠物",
+    "schedule": "今天的宠物日程",
+    "health": "健康记录",
+    "emptyHint": "添加宠物，安排喂食、遛狗和看兽医",
+    "open": "打开 {{name}}"
+  },
   "profile": {
     "title": "资料",
     "name": "名字",
@@ -25,7 +66,10 @@
     "save": "保存资料",
     "edit": "编辑资料",
     "remove": "删除宠物",
-    "notFound": "找不到这只宠物"
+    "notFound": "找不到这只宠物",
+    "allergyChip": "过敏：{{allergens}}",
+    "call": "打电话",
+    "nextVisit": "下次就诊 {{date}} {{time}}"
   },
   "feeding": {
     "title": "喂食",
@@ -34,14 +78,33 @@
     "portion": "份量",
     "add": "添加喂食",
     "fed": "已喂",
-    "fedDone": "已喂 ✓",
+    "fedDone": "已喂",
     "addPhoto": "添加食物照片",
     "changePhoto": "更换照片",
     "photoOf": "{{food}} 的照片",
     "empty": "没有喂食安排"
   },
-  "care": { "title": "日常照顾", "done": "完成", "noDuties": "这种宠物没有固定的日常照顾", "every": "每 {{count}} 天", "daily": "每天", "completed": "已完成 ✓" },
-  "grooming": { "title": "美容与洗澡", "kind": "类型", "everyWeeks": "每隔几周", "lastDone": "上次日期（YYYY-MM-DD，可选）", "nextDue": "下次：{{date}}", "add": "添加美容安排", "markDone": "今天已完成", "every": "每 {{count}} 周" },
+  "care": {
+    "title": "日常照顾",
+    "done": "完成",
+    "noDuties": "这种宠物没有固定的日常照顾",
+    "every": "每 {{count}} 天",
+    "daily": "每天",
+    "completed": "已完成",
+    "left_one": "还剩 {{count}} 项",
+    "left_other": "还剩 {{count}} 项"
+  },
+  "grooming": {
+    "title": "美容与洗澡",
+    "kind": "类型",
+    "everyWeeks": "每隔几周",
+    "lastDone": "上次日期（YYYY-MM-DD，可选）",
+    "nextDue": "下次：{{date}}",
+    "add": "添加美容安排",
+    "markDone": "今天已完成",
+    "every": "每 {{count}} 周",
+    "empty": "没有美容安排"
+  },
   "meds": {
     "title": "药物、疫苗与执照",
     "kind": "类型",
@@ -52,13 +115,22 @@
     "nextDue": "下次到期（YYYY-MM-DD）",
     "add": "添加提醒",
     "markDone": "标记完成",
-    "closed": "已完成"
+    "closed": "已完成",
+    "empty": "还没有提醒"
   },
-  "appointments": { "title": "兽医预约", "date": "日期（YYYY-MM-DD）", "time": "时间 (HH:mm)", "clinic": "诊所", "reason": "原因", "add": "添加预约", "markDone": "已就诊" },
+  "appointments": {
+    "title": "兽医预约",
+    "date": "日期（YYYY-MM-DD）",
+    "time": "时间 (HH:mm)",
+    "clinic": "诊所",
+    "reason": "原因",
+    "add": "添加预约",
+    "markDone": "已就诊",
+    "empty": "没有预约兽医"
+  },
   "health": {
     "title": "健康记录",
     "report": "报告健康问题",
-    "pet": "哪只宠物？",
     "symptom": "有什么问题？",
     "details": "详情（可选）",
     "send": "发送给家人",
@@ -66,7 +138,11 @@
     "history": "最近记录",
     "empty": "没有健康记录",
     "alertTitle": "{{pet}}：{{symptom}}",
-    "by": "由 {{name}} 记录"
+    "by": "由 {{name}} 记录",
+    "familyWillKnow": "将通知家人",
+    "selected": "已选择",
+    "sheetTitle": "{{pet}} 的健康记录",
+    "write": "写健康记录"
   },
   "supplies": {
     "title": "食物与用品",
@@ -75,7 +151,8 @@
     "report": "快用完了 → 购物清单",
     "quick": "{{food}} 快用完了",
     "added": "已加入购物清单",
-    "unavailable": "购物清单暂时不可用"
+    "unavailable": "购物清单暂时不可用",
+    "low": "快用完了"
   },
   "today": {
     "feed": "喂 {{pet}}",
@@ -89,6 +166,26 @@
     "appointment": "看兽医：{{pet}}"
   },
   "reminder": "{{pet}} — {{name}} 于 {{date}} 到期",
-  "section": { "upcoming": "即将到来", "nothingDue": "本周没有到期事项", "open": "打开" },
-  "errors": { "invalid": "请检查标出的栏位" }
+  "section": {
+    "open": "打开",
+    "reminders": "宠物提醒"
+  },
+  "errors": {
+    "invalid": "请检查标出的栏位"
+  },
+  "segments": {
+    "overview": "概览",
+    "schedule": "日程",
+    "log": "记录",
+    "profile": "资料"
+  },
+  "card": {
+    "fed": "{{time}} 已喂",
+    "feed": "{{time}} 喂食",
+    "vet": "兽医 {{date}} {{time}}"
+  },
+  "schedule": {
+    "empty": "今天没有安排",
+    "today": "今天"
+  }
 }

@@ -1,11 +1,12 @@
 import { z } from 'zod';
 
+import type { IconName } from '@/core/ui/icons/paths';
 import { parseWith, type Parsed } from './parse';
 import { daysSchema } from './timetable';
 
 export const MEAL_SLOTS = ['breakfast', 'lunchbox', 'snack', 'dinner'] as const;
 export type MealSlot = (typeof MEAL_SLOTS)[number];
-export const MEAL_ICON: Readonly<Record<MealSlot, string>> = { breakfast: '🥣', lunchbox: '🍱', snack: '🍎', dinner: '🍲' };
+export const MEAL_ICON: Readonly<Record<MealSlot, IconName>> = { breakfast: 'sun', lunchbox: 'package', snack: 'leaf', dinner: 'utensils' };
 
 export const mealSchema = z.object({
   childId: z.string().min(1),

@@ -55,7 +55,7 @@ export function PetForm({ initial, lang, onSubmit, onCancel }: Props) {
       <TextField label={t('profile.microchip')} placeholder={t('profile.microchipHint')} value={microchip} onChangeText={setMicrochip} keyboardType="number-pad" error={err('microchip')} testID="pet-microchip" />
       <Row>
         <Button label={t('profile.save')} onPress={submit} testID="pet-save" />
-        {onCancel ? <Button kind="ghost" label={t('actions.cancel')} onPress={onCancel} /> : null}
+        {onCancel ? <Button kind="ghost" label={t('common:actions.cancel')} onPress={onCancel} /> : null}
       </Row>
     </>
   );

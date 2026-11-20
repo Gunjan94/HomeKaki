@@ -1,6 +1,7 @@
 import { z } from 'zod';
 
 import type { TaskDraft } from '@/core/contracts/tasks';
+import type { IconName } from '@/core/ui/icons/paths';
 import { parseWith, type Parsed } from './parse';
 import { isTime, uniqueSortedDays } from './time';
 
@@ -8,7 +9,12 @@ import { isTime, uniqueSortedDays } from './time';
 export const TIMETABLE_KINDS = ['schoolBus', 'dropOff', 'pickUp', 'tuition', 'cca', 'enrichment', 'pe'] as const;
 export type TimetableKind = (typeof TIMETABLE_KINDS)[number];
 
-export const TIMETABLE_ICON: Readonly<Record<TimetableKind, string>> = {
+export const TIMETABLE_ICON: Readonly<Record<TimetableKind, IconName>> = {
+  schoolBus: 'school', dropOff: 'school', pickUp: 'pin', tuition: 'note', cca: 'flag', enrichment: 'sparkle', pe: 'shirt',
+};
+
+/** Task drafts carry an emoji: the tasks contract renders `icon` as text. */
+export const TIMETABLE_TASK_EMOJI: Readonly<Record<TimetableKind, string>> = {
   schoolBus: '🚌', dropOff: '🏫', pickUp: '🎒', tuition: '📚', cca: '⚽', enrichment: '🎨', pe: '👟',
 };
 
@@ -59,7 +65,7 @@ export function timetableToTaskDrafts(
       return {
         title: `${child.name}: ${custom || labels.kindLabel(e.kind)}`,
         lang: custom ? e.labelLang : labels.lang,
-        icon: TIMETABLE_ICON[e.kind],
+        icon: TIMETABLE_TASK_EMOJI[e.kind],
         repeat: { kind: 'weekly', daysOfWeek: uniqueSortedDays(e.daysOfWeek) },
         time: e.time,
         ...(e.place ? { steps: [e.place] } : {}),

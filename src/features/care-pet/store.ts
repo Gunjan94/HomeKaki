@@ -8,7 +8,7 @@ import { createPersistedStore } from '@/core/data/persisted-store';
 import { can, type Action } from '@/core/session/permissions';
 import type { Role } from '@/core/session/types';
 import type { CareDuty } from './domain/duties';
-import { healthAlertSeverity, SYMPTOM_ICONS } from './domain/health';
+import { healthAlertSeverity, SYMPTOM_EMOJI } from './domain/health';
 import { completeMedication, remindersToSend, upcomingReminders, type Reminder } from './domain/schedule';
 import {
   appointmentInputSchema, feedingInputSchema, groomingInputSchema, healthNoteInputSchema, invalidFields,
@@ -228,7 +228,7 @@ export const usePetStore = createPersistedStore<PetData, PetActions>('carePet', 
       if (!hasPet(p.data.petId)) return NOT_FOUND;
       const id = newId('ph');
       const alertId = notifyFamily({
-        source: 'carePet', severity: healthAlertSeverity(p.data.symptom), icon: SYMPTOM_ICONS[p.data.symptom],
+        source: 'carePet', severity: healthAlertSeverity(p.data.symptom), icon: SYMPTOM_EMOJI[p.data.symptom],
         title: alert.title, titleLang: alert.titleLang, body: alert.body, href: '/care-pet/health', fromMemberId: actor.id,
       });
       set({ healthNotes: [{ ...p.data, id, at: stamp(), byMemberId: actor.id, alertId }, ...get().healthNotes] });

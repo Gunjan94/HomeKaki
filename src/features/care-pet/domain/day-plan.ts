@@ -1,3 +1,4 @@
+import type { IconName } from '@/core/ui/icons/paths';
 import { daysBetween } from './dates';
 import { ANY_SLOT, dutiesForPetType, dutySlots, isDutyDue, type CareDuty } from './duties';
 import { nextGroomingDue } from './schedule';
@@ -14,7 +15,7 @@ interface Base {
 
 export type PlanEntry =
   | (Base & { readonly kind: 'feed'; readonly food: string; readonly portion: string; readonly lang: string })
-  | (Base & { readonly kind: 'duty'; readonly duty: CareDuty; readonly icon: string; readonly slot: string })
+  | (Base & { readonly kind: 'duty'; readonly duty: CareDuty; readonly icon: IconName; readonly slot: string })
   | (Base & { readonly kind: 'grooming'; readonly groom: GroomKind; readonly overdue: boolean })
   | (Base & { readonly kind: 'medication'; readonly med: MedKind; readonly name: string; readonly lang: string; readonly overdue: boolean })
   | (Base & { readonly kind: 'appointment'; readonly reason: string; readonly clinic: string; readonly lang: string });

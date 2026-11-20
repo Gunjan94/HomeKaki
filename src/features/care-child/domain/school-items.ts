@@ -1,12 +1,13 @@
 import { z } from 'zod';
 
+import type { IconName } from '@/core/ui/icons/paths';
 import { isDateKey, parseWith, type Parsed } from './parse';
 import { dayOfWeek } from './time';
 import { uniformFor, type TimetableEntry, type Uniform } from './timetable';
 
 export const SCHOOL_ITEM_KINDS = ['libraryBook', 'form', 'item'] as const;
 export type SchoolItemKind = (typeof SCHOOL_ITEM_KINDS)[number];
-export const SCHOOL_ITEM_ICON: Readonly<Record<SchoolItemKind, string>> = { libraryBook: '📖', form: '📝', item: '🎒' };
+export const SCHOOL_ITEM_ICON: Readonly<Record<SchoolItemKind, IconName>> = { libraryBook: 'list', form: 'note', item: 'package' };
 
 export const schoolItemSchema = z
   .object({

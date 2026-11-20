@@ -1,11 +1,12 @@
 import { z } from 'zod';
 
+import type { IconName } from '@/core/ui/icons/paths';
 import { parseWith, type Parsed } from './parse';
 import { daysSchema, timeSchema } from './timetable';
 
 export const ROUTINE_KINDS = ['bath', 'homework', 'screenTime', 'bedtime'] as const;
 export type RoutineKind = (typeof ROUTINE_KINDS)[number];
-export const ROUTINE_ICON: Readonly<Record<RoutineKind, string>> = { bath: '🛁', homework: '✏️', screenTime: '📱', bedtime: '🌙' };
+export const ROUTINE_ICON: Readonly<Record<RoutineKind, IconName>> = { bath: 'bath', homework: 'pencil', screenTime: 'clock', bedtime: 'moon' };
 
 export const routineSchema = z
   .object({

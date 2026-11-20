@@ -46,7 +46,9 @@
     "empty": "Belum ada haiwan peliharaan",
     "add": "Tambah haiwan",
     "schedule": "Jadual haiwan hari ini",
-    "health": "Nota kesihatan"
+    "health": "Nota kesihatan",
+    "emptyHint": "Tambah haiwan untuk merancang makan, berjalan dan lawatan doktor haiwan",
+    "open": "Buka {{name}}"
   },
   "profile": {
     "title": "Profil",
@@ -64,7 +66,10 @@
     "save": "Simpan profil",
     "edit": "Ubah profil",
     "remove": "Buang haiwan",
-    "notFound": "Haiwan tidak dijumpai"
+    "notFound": "Haiwan tidak dijumpai",
+    "allergyChip": "Alahan: {{allergens}}",
+    "call": "Telefon",
+    "nextVisit": "Lawatan seterusnya {{date}} {{time}}"
   },
   "feeding": {
     "title": "Pemberian makan",
@@ -72,8 +77,8 @@
     "food": "Makanan",
     "portion": "Kuantiti",
     "add": "Tambah waktu makan",
-    "fed": "Sudah diberi makan",
-    "fedDone": "Sudah makan ✓",
+    "fed": "Diberi makan",
+    "fedDone": "Sudah makan",
     "addPhoto": "Tambah foto makanan",
     "changePhoto": "Tukar foto",
     "photoOf": "Foto {{food}}",
@@ -85,7 +90,9 @@
     "noDuties": "Tiada penjagaan rutin untuk jenis haiwan ini",
     "every": "setiap {{count}} hari",
     "daily": "setiap hari",
-    "completed": "Selesai ✓"
+    "completed": "Selesai",
+    "left_one": "{{count}} lagi",
+    "left_other": "{{count}} lagi"
   },
   "grooming": {
     "title": "Dandanan & mandi",
@@ -95,7 +102,8 @@
     "nextDue": "Seterusnya: {{date}}",
     "add": "Tambah dandanan",
     "markDone": "Siap hari ini",
-    "every": "setiap {{count}} minggu"
+    "every": "setiap {{count}} minggu",
+    "empty": "Tiada dandanan dijadualkan"
   },
   "meds": {
     "title": "Ubat, vaksin & lesen",
@@ -107,7 +115,8 @@
     "nextDue": "Akhir seterusnya (YYYY-MM-DD)",
     "add": "Tambah peringatan",
     "markDone": "Tandakan siap",
-    "closed": "Selesai"
+    "closed": "Selesai",
+    "empty": "Belum ada peringatan"
   },
   "appointments": {
     "title": "Temu janji doktor haiwan",
@@ -116,12 +125,12 @@
     "clinic": "Klinik",
     "reason": "Sebab",
     "add": "Tambah temu janji",
-    "markDone": "Sudah pergi"
+    "markDone": "Sudah pergi",
+    "empty": "Tiada lawatan doktor haiwan ditempah"
   },
   "health": {
     "title": "Nota kesihatan",
     "report": "Laporkan masalah kesihatan",
-    "pet": "Haiwan yang mana?",
     "symptom": "Apa yang tidak kena?",
     "details": "Butiran (pilihan)",
     "send": "Hantar kepada keluarga",
@@ -129,7 +138,11 @@
     "history": "Nota terkini",
     "empty": "Tiada nota kesihatan",
     "alertTitle": "{{pet}}: {{symptom}}",
-    "by": "oleh {{name}}"
+    "by": "oleh {{name}}",
+    "familyWillKnow": "Keluarga akan dimaklumkan",
+    "selected": "Dipilih",
+    "sheetTitle": "Nota kesihatan {{pet}}",
+    "write": "Tulis nota kesihatan"
   },
   "supplies": {
     "title": "Makanan & bekalan",
@@ -138,7 +151,8 @@
     "report": "Hampir habis → senarai membeli-belah",
     "quick": "{{food}} hampir habis",
     "added": "Ditambah ke senarai membeli-belah",
-    "unavailable": "Senarai membeli-belah tidak tersedia"
+    "unavailable": "Senarai membeli-belah tidak tersedia",
+    "low": "Hampir habis"
   },
   "today": {
     "feed": "Beri makan {{pet}}",
@@ -153,11 +167,25 @@
   },
   "reminder": "{{pet}} — {{name}} akhir {{date}}",
   "section": {
-    "upcoming": "Akan datang",
-    "nothingDue": "Tiada yang perlu dibuat minggu ini",
-    "open": "Buka"
+    "open": "Buka",
+    "reminders": "Peringatan haiwan"
   },
   "errors": {
     "invalid": "Sila semak ruang yang ditandakan"
+  },
+  "segments": {
+    "overview": "Ringkasan",
+    "schedule": "Jadual",
+    "log": "Log",
+    "profile": "Profil"
+  },
+  "card": {
+    "fed": "Diberi makan {{time}}",
+    "feed": "Makan {{time}}",
+    "vet": "Doktor haiwan {{date}} {{time}}"
+  },
+  "schedule": {
+    "empty": "Tiada jadual hari ini",
+    "today": "Hari ini"
   }
 }
