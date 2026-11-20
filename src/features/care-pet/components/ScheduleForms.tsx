@@ -52,7 +52,7 @@ export function FeedingForm({ petId, lang, onSubmit }: FormProps<FeedingInput>) 
       <TextField label={t('feeding.time')} value={time} onChangeText={setTime} error={err('time')} testID="feed-time" />
       <TextField label={t('feeding.portion')} value={portion} onChangeText={setPortion} error={err('portion')} testID="feed-portion" />
       <TextField label={t('feeding.food')} value={food} onChangeText={setFood} error={err('food')} testID="feed-food" />
-      <Button kind="secondary" icon="➕" label={t('feeding.add')} onPress={submit} testID="feed-add" />
+      <Button size="lg" block icon="plus" label={t('feeding.add')} onPress={submit} testID="feed-add" />
     </>
   );
 }
@@ -76,7 +76,7 @@ export function GroomingForm({ petId, onSubmit }: Omit<FormProps<GroomingInput>,
       </Row>
       <TextField label={t('grooming.everyWeeks')} value={everyWeeks} onChangeText={setEveryWeeks} keyboardType="number-pad" error={bad.has('everyWeeks') ? t('errors.invalid') : undefined} testID="groom-weeks" />
       <TextField label={t('grooming.lastDone')} value={lastDone} onChangeText={setLastDone} error={bad.has('lastDone') ? t('errors.invalid') : undefined} testID="groom-last" />
-      <Button kind="secondary" icon="➕" label={t('grooming.add')} onPress={submit} testID="groom-add" />
+      <Button size="lg" block icon="plus" label={t('grooming.add')} onPress={submit} testID="groom-add" />
     </>
   );
 }
@@ -113,7 +113,7 @@ export function MedicationForm({ petId, lang, onSubmit }: FormProps<MedicationIn
       <TextField label={t('meds.everyDays')} value={everyDays} onChangeText={setEveryDays} keyboardType="number-pad" error={err('everyDays')} testID="med-every" />
       <AppText variant="caption" muted>{t('meds.everyDaysHint')}</AppText>
       <TextField label={t('meds.nextDue')} value={nextDue} onChangeText={setNextDue} error={err('nextDue')} testID="med-due" />
-      <Button kind="secondary" icon="➕" label={t('meds.add')} onPress={submit} testID="med-add" />
+      <Button size="lg" block icon="plus" label={t('meds.add')} onPress={submit} testID="med-add" />
     </>
   );
 }
@@ -138,7 +138,7 @@ export function AppointmentForm({ petId, lang, defaultClinic, onSubmit }: FormPr
       <TextField label={t('appointments.time')} value={time} onChangeText={setTime} error={err('time')} testID="appt-time" />
       <TextField label={t('appointments.clinic')} value={clinic} onChangeText={setClinic} error={err('clinic')} testID="appt-clinic" />
       <TextField label={t('appointments.reason')} value={reason} onChangeText={setReason} error={err('reason')} testID="appt-reason" />
-      <Button kind="secondary" icon="➕" label={t('appointments.add')} onPress={submit} testID="appt-add" />
+      <Button size="lg" block icon="plus" label={t('appointments.add')} onPress={submit} testID="appt-add" />
     </>
   );
 }

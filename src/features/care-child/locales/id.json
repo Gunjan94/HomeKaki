@@ -54,7 +54,9 @@
     "addPickup": "Tambah orang",
     "remove": "Hapus",
     "removeChild": "Hapus anak",
-    "saved": "Tersimpan"
+    "saved": "Tersimpan",
+    "age": "Usia",
+    "allergies": "Alergi"
   },
   "checkin": {
     "title": "Antar & jemput",
@@ -63,7 +65,31 @@
     "last": "Terakhir: {{kind}} jam {{time}}",
     "none": "Belum ada antar-jemput hari ini",
     "collectedBy": "Dijemput orang lain? (nama atau telepon)",
-    "sent": "Orang tua sudah diberi tahu"
+    "sent": "Orang tua sudah diberi tahu",
+    "next": {
+      "pickedUp": "Jemput {{time}}",
+      "droppedOff": "Antar {{time}}"
+    },
+    "allDone": "Semua antar-jemput hari ini selesai",
+    "by": "Oleh {{name}}",
+    "doneAt": {
+      "pickedUp": "Dijemput {{time}}",
+      "droppedOff": "Diantar {{time}}"
+    },
+    "sheet": {
+      "pickedUp": "Jemput {{name}}",
+      "droppedOff": "Antar {{name}}"
+    },
+    "confirm": {
+      "pickedUp": "Konfirmasi jemput",
+      "droppedOff": "Konfirmasi antar"
+    },
+    "with": {
+      "pickedUp": "{{name}} bersama saya",
+      "droppedOff": "{{name}} sudah diantar"
+    },
+    "parentsWillKnow": "Orang tua akan diberi tahu",
+    "someoneElse": "Dijemput orang lain"
   },
   "alerts": {
     "pickedUp": "{{name}} sudah dijemput jam {{time}}",
@@ -99,7 +125,9 @@
       "5": "Jum",
       "6": "Sab"
     },
-    "remove": "Hapus {{name}}"
+    "remove": "Hapus {{name}}",
+    "week": "Jadwal mingguan",
+    "weekHint": "Sekolah, les, dan kegiatan"
   },
   "today": {
     "pickedUp": "Jemput {{name}}",
@@ -144,8 +172,8 @@
     "add": "Tambah barang",
     "empty": "Tidak ada yang perlu dibawa",
     "uniform": {
-      "pe": "👟 Baju olahraga hari ini",
-      "school": "👕 Seragam sekolah hari ini",
+      "pe": "Baju olahraga hari ini",
+      "school": "Seragam sekolah hari ini",
       "none": "Hari ini tidak sekolah"
     },
     "kinds": {
@@ -157,7 +185,10 @@
     "needsParent": "Perlu orang tua",
     "askParent": "Minta orang tua",
     "requested": "Sudah minta orang tua",
-    "markDone": "Selesai"
+    "markDone": "Selesai",
+    "sign": "Tanda tangan",
+    "forParent_one": "{{count}} untuk orang tua",
+    "forParent_other": "{{count}} untuk orang tua"
   },
   "appointments": {
     "title": "Dokter & vaksinasi",
@@ -179,25 +210,36 @@
     "send": "Kirim catatan",
     "sent": "Catatan terkirim",
     "off": "Catatan harian untuk {{name}} dimatikan",
-    "toggleOn": "Catatan harian: nyala",
-    "toggleOff": "Catatan harian: mati",
     "addPhoto": "Tambah foto",
     "removePhoto": "Hapus foto",
     "photo": "Foto",
-    "recent": "Catatan terbaru"
+    "section": "Catatan harian",
+    "empty": "Belum ada catatan hari ini",
+    "write": "Tulis catatan harian",
+    "sheetTitle": "Catatan harian {{name}}",
+    "forParents": "Untuk orang tua",
+    "topics": {
+      "meals": "Makan",
+      "homework": "PR",
+      "sleep": "Tidur",
+      "mood": "Suasana hati"
+    },
+    "onHint": "Catatan singkat untuk orang tua setiap hari",
+    "turnOn": "Nyalakan",
+    "turnOff": "Matikan"
   },
   "baby": {
     "title": "Catatan bayi",
     "open": "Catatan bayi",
     "feed": "Minum susu",
-    "feedMl": "🍼 {{ml}} ml",
+    "feedMl": "{{ml}} ml",
     "diaper": "Popok",
-    "wet": "💧 Basah",
-    "dirty": "💩 Kotor",
+    "wet": "Basah",
+    "dirty": "Kotor",
     "both": "Basah + kotor",
     "nap": "Tidur siang",
-    "napStart": "😴 Mulai tidur",
-    "napEnd": "⏰ Selesai tidur",
+    "napStart": "Mulai tidur",
+    "napEnd": "Selesai tidur",
     "napping": "Tidur sejak {{time}}",
     "temperature": "Suhu",
     "logTemp": "Catat suhu",
@@ -209,6 +251,19 @@
     "fever": "Demam — orang tua sudah diberi tahu",
     "recent": "Terbaru",
     "logged": "Tercatat",
-    "chooseChild": "Pilih anak"
+    "chooseChild": "Pilih anak",
+    "hint": "Susu, popok, tidur, dan suhu",
+    "none": "Belum ada catatan hari ini"
+  },
+  "segments": {
+    "overview": "Ringkasan",
+    "schedule": "Jadwal",
+    "log": "Catatan",
+    "profile": "Profil"
+  },
+  "schedule": {
+    "done": "Selesai",
+    "now": "Sekarang",
+    "due": "Belum"
   }
 }

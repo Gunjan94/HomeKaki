@@ -1,3 +1,4 @@
+import type { IconName } from '@/core/ui/icons/paths';
 import { daysBetween } from './dates';
 import type { PetType } from './schemas';
 
@@ -5,7 +6,7 @@ export type CareDuty = 'walk' | 'litter' | 'cageClean' | 'tankClean' | 'waterCha
 
 export interface DutyPlan {
   readonly duty: CareDuty;
-  readonly icon: string;
+  readonly icon: IconName;
   /** Daily slots ("HH:mm"); empty = once, any time on a due day. */
   readonly times: readonly string[];
   /** 1 = every day, 7 = weekly… counted from the last time it was done. */
@@ -13,15 +14,15 @@ export interface DutyPlan {
 }
 
 const PLANS: Readonly<Record<PetType, readonly DutyPlan[]>> = {
-  dog: [{ duty: 'walk', icon: '🦮', times: ['07:30', '18:30'], everyDays: 1 }],
-  cat: [{ duty: 'litter', icon: '🪣', times: [], everyDays: 1 }],
+  dog: [{ duty: 'walk', icon: 'walk', times: ['07:30', '18:30'], everyDays: 1 }],
+  cat: [{ duty: 'litter', icon: 'sparkle', times: [], everyDays: 1 }],
   bird: [
-    { duty: 'waterChange', icon: '💧', times: [], everyDays: 1 },
-    { duty: 'cageClean', icon: '🧽', times: [], everyDays: 7 },
+    { duty: 'waterChange', icon: 'drop', times: [], everyDays: 1 },
+    { duty: 'cageClean', icon: 'sparkle', times: [], everyDays: 7 },
   ],
-  fish: [{ duty: 'tankClean', icon: '🫧', times: [], everyDays: 7 }],
-  hamster: [{ duty: 'cageClean', icon: '🧽', times: [], everyDays: 7 }],
-  rabbit: [{ duty: 'cageClean', icon: '🧽', times: [], everyDays: 3 }],
+  fish: [{ duty: 'tankClean', icon: 'drop', times: [], everyDays: 7 }],
+  hamster: [{ duty: 'cageClean', icon: 'sparkle', times: [], everyDays: 7 }],
+  rabbit: [{ duty: 'cageClean', icon: 'sparkle', times: [], everyDays: 3 }],
   other: [],
 };
 

@@ -1,6 +1,6 @@
 import { addDaysKey, dayOfWeek, hhmm, isTime } from '../domain/time';
 import {
-  TIMETABLE_ICON, entriesForDay, parseTimetableEntry, timetableToTaskDrafts, uniformFor, type TimetableEntry,
+  TIMETABLE_TASK_EMOJI, entriesForDay, parseTimetableEntry, timetableToTaskDrafts, uniformFor, type TimetableEntry,
 } from '../domain/timetable';
 
 const child = { id: 'c1', name: 'Chloe' };
@@ -45,7 +45,7 @@ describe('timetableToTaskDrafts (MC2)', () => {
     ], labels);
     expect(drafts).toEqual([
       {
-        title: 'Chloe: K:cca', lang: 'en', icon: TIMETABLE_ICON.cca, repeat: { kind: 'weekly', daysOfWeek: [1, 2, 3, 4, 5] },
+        title: 'Chloe: K:cca', lang: 'en', icon: TIMETABLE_TASK_EMOJI.cca, repeat: { kind: 'weekly', daysOfWeek: [1, 2, 3, 4, 5] },
         time: '06:45', steps: ['Blk 123 void deck'], templateId: 'careChild:timetable:e1', createdBy: 'm_meiling', source: 'careChild',
       },
       {

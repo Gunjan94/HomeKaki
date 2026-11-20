@@ -55,9 +55,9 @@ export function buildTodayItems(s: Data, dateKey: string, nowDate: Date, t: Tran
       const key = `lunchbox:${m.id}`;
       const allergens = warnings[m.id];
       items.push({
-        id: `cc-lb-${m.id}`, source: 'careChild', icon: '🍱',
+        id: `cc-lb-${m.id}`, source: 'careChild', icon: 'package',
         title: t('today.lunchbox', { name: child.name }),
-        subtitle: allergens ? `⚠️ ${t('meals.warning', { allergens: allergens.join(', ') })} · ${m.text}` : m.text,
+        subtitle: allergens ? `${t('meals.warning', { allergens: allergens.join(', ') })} · ${m.text}` : m.text,
         status: done(key) ? 'done' : 'todo', urgent: !!allergens, href,
         ...(act ? { onComplete: () => s.complete(key, act) } : {}),
       });

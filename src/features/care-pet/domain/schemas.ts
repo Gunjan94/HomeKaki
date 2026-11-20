@@ -1,10 +1,12 @@
 import { z } from 'zod';
 
+import type { IconName } from '@/core/ui/icons/paths';
+
 export const PET_TYPES = ['dog', 'cat', 'bird', 'fish', 'hamster', 'rabbit', 'other'] as const;
 export type PetType = (typeof PET_TYPES)[number];
 
-export const PET_ICONS: Readonly<Record<PetType, string>> = {
-  dog: '🐕', cat: '🐈', bird: '🐦', fish: '🐟', hamster: '🐹', rabbit: '🐇', other: '🐾',
+export const PET_ICONS: Readonly<Record<PetType, IconName>> = {
+  dog: 'paw', cat: 'paw', bird: 'paw', fish: 'fish', hamster: 'paw', rabbit: 'paw', other: 'paw',
 };
 
 const TIME = /^([01]\d|2[0-3]):[0-5]\d$/;

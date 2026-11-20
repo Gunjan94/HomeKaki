@@ -2,13 +2,54 @@
   "title": "Pets",
   "disclaimer": "HomeKaki does not give veterinary advice. If your pet seems unwell, call your vet.",
   "viewOnly": "View only",
-  "types": { "dog": "Dog", "cat": "Cat", "bird": "Bird", "fish": "Fish", "hamster": "Hamster", "rabbit": "Rabbit", "other": "Other" },
-  "duties": { "walk": "Walk", "litter": "Clean litter box", "cageClean": "Clean cage", "tankClean": "Clean tank", "waterChange": "Change water" },
-  "groomKinds": { "grooming": "Grooming", "bath": "Bath", "nails": "Nail trim" },
-  "medKinds": { "medication": "Medication", "vaccination": "Vaccination", "licence": "Licence renewal" },
-  "symptoms": { "vomiting": "Vomiting", "notEating": "Not eating", "injury": "Injury", "diarrhoea": "Diarrhoea", "lethargy": "Tired / weak", "other": "Something else" },
-  "due": { "overdue": "Overdue", "today": "Due today", "soon": "Due {{date}}", "later": "Next {{date}}" },
-  "list": { "empty": "No pets yet", "add": "Add a pet", "schedule": "Today's pet schedule", "health": "Health notes" },
+  "types": {
+    "dog": "Dog",
+    "cat": "Cat",
+    "bird": "Bird",
+    "fish": "Fish",
+    "hamster": "Hamster",
+    "rabbit": "Rabbit",
+    "other": "Other"
+  },
+  "duties": {
+    "walk": "Walk",
+    "litter": "Clean litter box",
+    "cageClean": "Clean cage",
+    "tankClean": "Clean tank",
+    "waterChange": "Change water"
+  },
+  "groomKinds": {
+    "grooming": "Grooming",
+    "bath": "Bath",
+    "nails": "Nail trim"
+  },
+  "medKinds": {
+    "medication": "Medication",
+    "vaccination": "Vaccination",
+    "licence": "Licence renewal"
+  },
+  "symptoms": {
+    "vomiting": "Vomiting",
+    "notEating": "Not eating",
+    "injury": "Injury",
+    "diarrhoea": "Diarrhoea",
+    "lethargy": "Tired / weak",
+    "other": "Something else"
+  },
+  "due": {
+    "overdue": "Overdue",
+    "today": "Due today",
+    "soon": "Due {{date}}",
+    "later": "Next {{date}}"
+  },
+  "list": {
+    "empty": "No pets yet",
+    "add": "Add a pet",
+    "schedule": "Today's pet schedule",
+    "health": "Health notes",
+    "emptyHint": "Add a pet to plan feeds, walks and vet visits",
+    "open": "Open {{name}}"
+  },
   "profile": {
     "title": "Profile",
     "name": "Name",
@@ -25,7 +66,10 @@
     "save": "Save profile",
     "edit": "Edit profile",
     "remove": "Remove pet",
-    "notFound": "Pet not found"
+    "notFound": "Pet not found",
+    "allergyChip": "Allergy: {{allergens}}",
+    "call": "Call",
+    "nextVisit": "Next visit {{date}} {{time}}"
   },
   "feeding": {
     "title": "Feeding",
@@ -34,14 +78,33 @@
     "portion": "Portion",
     "add": "Add feed",
     "fed": "Fed",
-    "fedDone": "Fed ✓",
+    "fedDone": "Fed",
     "addPhoto": "Add food photo",
     "changePhoto": "Change photo",
     "photoOf": "Photo of {{food}}",
     "empty": "No feeds scheduled"
   },
-  "care": { "title": "Daily care", "done": "Done", "noDuties": "No routine care for this pet type", "every": "every {{count}} days", "daily": "daily", "completed": "Done ✓" },
-  "grooming": { "title": "Grooming & bath", "kind": "Kind", "everyWeeks": "Every how many weeks", "lastDone": "Last done (YYYY-MM-DD, optional)", "nextDue": "Next: {{date}}", "add": "Add grooming", "markDone": "Done today", "every": "every {{count}} weeks" },
+  "care": {
+    "title": "Daily care",
+    "done": "Done",
+    "noDuties": "No routine care for this pet type",
+    "every": "every {{count}} days",
+    "daily": "daily",
+    "completed": "Done",
+    "left_one": "{{count}} left",
+    "left_other": "{{count}} left"
+  },
+  "grooming": {
+    "title": "Grooming & bath",
+    "kind": "Kind",
+    "everyWeeks": "Every how many weeks",
+    "lastDone": "Last done (YYYY-MM-DD, optional)",
+    "nextDue": "Next: {{date}}",
+    "add": "Add grooming",
+    "markDone": "Done today",
+    "every": "every {{count}} weeks",
+    "empty": "No grooming scheduled"
+  },
   "meds": {
     "title": "Medication, vaccines & licence",
     "kind": "Kind",
@@ -52,13 +115,22 @@
     "nextDue": "Next due (YYYY-MM-DD)",
     "add": "Add reminder",
     "markDone": "Mark done",
-    "closed": "Completed"
+    "closed": "Completed",
+    "empty": "No reminders yet"
   },
-  "appointments": { "title": "Vet appointments", "date": "Date (YYYY-MM-DD)", "time": "Time (HH:mm)", "clinic": "Clinic", "reason": "Reason", "add": "Add appointment", "markDone": "Visited" },
+  "appointments": {
+    "title": "Vet appointments",
+    "date": "Date (YYYY-MM-DD)",
+    "time": "Time (HH:mm)",
+    "clinic": "Clinic",
+    "reason": "Reason",
+    "add": "Add appointment",
+    "markDone": "Visited",
+    "empty": "No vet visits booked"
+  },
   "health": {
     "title": "Health notes",
     "report": "Report a health concern",
-    "pet": "Which pet?",
     "symptom": "What's wrong?",
     "details": "Details (optional)",
     "send": "Send to family",
@@ -66,7 +138,11 @@
     "history": "Recent notes",
     "empty": "No health notes",
     "alertTitle": "{{pet}}: {{symptom}}",
-    "by": "by {{name}}"
+    "by": "by {{name}}",
+    "familyWillKnow": "The family will be notified",
+    "selected": "Selected",
+    "sheetTitle": "{{pet}}'s health note",
+    "write": "Write a health note"
   },
   "supplies": {
     "title": "Food & supplies",
@@ -75,7 +151,8 @@
     "report": "Running low → shopping list",
     "quick": "{{food}} running low",
     "added": "Added to the shopping list",
-    "unavailable": "Shopping list is not available"
+    "unavailable": "Shopping list is not available",
+    "low": "Running low"
   },
   "today": {
     "feed": "Feed {{pet}}",
@@ -89,6 +166,26 @@
     "appointment": "Vet visit: {{pet}}"
   },
   "reminder": "{{pet}} — {{name}} due {{date}}",
-  "section": { "upcoming": "Coming up", "nothingDue": "Nothing due this week", "open": "Open" },
-  "errors": { "invalid": "Please check the highlighted fields" }
+  "section": {
+    "open": "Open",
+    "reminders": "Pet reminders"
+  },
+  "errors": {
+    "invalid": "Please check the highlighted fields"
+  },
+  "segments": {
+    "overview": "Overview",
+    "schedule": "Schedule",
+    "log": "Log",
+    "profile": "Profile"
+  },
+  "card": {
+    "fed": "Fed {{time}}",
+    "feed": "Feed {{time}}",
+    "vet": "Vet {{date}} {{time}}"
+  },
+  "schedule": {
+    "empty": "Nothing scheduled today",
+    "today": "Today"
+  }
 }

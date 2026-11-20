@@ -54,7 +54,9 @@
     "addPickup": "Magdagdag ng tao",
     "remove": "Alisin",
     "removeChild": "Alisin ang bata",
-    "saved": "Na-save"
+    "saved": "Na-save",
+    "age": "Edad",
+    "allergies": "Mga allergy"
   },
   "checkin": {
     "title": "Sundo at hatid",
@@ -63,7 +65,31 @@
     "last": "Huli: {{kind}} nang {{time}}",
     "none": "Wala pang check-in ngayon",
     "collectedBy": "Iba ang sumundo? (pangalan o telepono)",
-    "sent": "Naabisuhan ang mga magulang"
+    "sent": "Naabisuhan ang mga magulang",
+    "next": {
+      "pickedUp": "Sundo {{time}}",
+      "droppedOff": "Hatid {{time}}"
+    },
+    "allDone": "Tapos na lahat ng sundo at hatid ngayon",
+    "by": "Ni {{name}}",
+    "doneAt": {
+      "pickedUp": "Nasundo {{time}}",
+      "droppedOff": "Naihatid {{time}}"
+    },
+    "sheet": {
+      "pickedUp": "Sunduin si {{name}}",
+      "droppedOff": "Ihatid si {{name}}"
+    },
+    "confirm": {
+      "pickedUp": "Kumpirmahin ang sundo",
+      "droppedOff": "Kumpirmahin ang hatid"
+    },
+    "with": {
+      "pickedUp": "Kasama ko si {{name}}",
+      "droppedOff": "Naihatid na si {{name}}"
+    },
+    "parentsWillKnow": "Aabisuhan ang mga magulang",
+    "someoneElse": "Ibang tao ang sumundo"
   },
   "alerts": {
     "pickedUp": "Sinundo si {{name}} nang {{time}}",
@@ -99,7 +125,9 @@
       "5": "Biy",
       "6": "Sab"
     },
-    "remove": "Alisin si {{name}}"
+    "remove": "Alisin si {{name}}",
+    "week": "Lingguhang iskedyul",
+    "weekHint": "Paaralan, tuition at mga aktibidad"
   },
   "today": {
     "pickedUp": "Sunduin si {{name}}",
@@ -144,8 +172,8 @@
     "add": "Magdagdag ng gamit",
     "empty": "Walang dadalhin",
     "uniform": {
-      "pe": "👟 PE attire ngayon",
-      "school": "👕 School uniform ngayon",
+      "pe": "PE attire ngayon",
+      "school": "School uniform ngayon",
       "none": "Walang pasok ngayon"
     },
     "kinds": {
@@ -157,7 +185,10 @@
     "needsParent": "Kailangan ang magulang",
     "askParent": "Tanungin ang magulang",
     "requested": "Natanong na ang magulang",
-    "markDone": "Tapos na"
+    "markDone": "Tapos na",
+    "sign": "Pirmahan",
+    "forParent_one": "{{count}} para sa magulang",
+    "forParent_other": "{{count}} para sa magulang"
   },
   "appointments": {
     "title": "Doktor at bakuna",
@@ -179,25 +210,36 @@
     "send": "Ipadala ang note",
     "sent": "Naipadala ang note",
     "off": "Naka-off ang daily notes para kay {{name}}",
-    "toggleOn": "Daily notes: naka-on",
-    "toggleOff": "Daily notes: naka-off",
     "addPhoto": "Magdagdag ng litrato",
     "removePhoto": "Alisin ang litrato",
     "photo": "Litrato",
-    "recent": "Mga huling note"
+    "section": "Pang-araw-araw na tala",
+    "empty": "Wala pang tala ngayon",
+    "write": "Sumulat ng pang-araw-araw na tala",
+    "sheetTitle": "Pang-araw-araw na tala ni {{name}}",
+    "forParents": "Para sa mga magulang",
+    "topics": {
+      "meals": "Pagkain",
+      "homework": "Takdang-aralin",
+      "sleep": "Tulog",
+      "mood": "Mood"
+    },
+    "onHint": "Maikling tala sa mga magulang araw-araw",
+    "turnOn": "I-on",
+    "turnOff": "I-off"
   },
   "baby": {
     "title": "Talaan ng sanggol",
     "open": "Talaan ng sanggol",
     "feed": "Pagpapadede",
-    "feedMl": "🍼 {{ml}} ml",
+    "feedMl": "{{ml}} ml",
     "diaper": "Diaper",
-    "wet": "💧 Basa",
-    "dirty": "💩 Madumi",
+    "wet": "Basa",
+    "dirty": "Madumi",
     "both": "Basa + madumi",
     "nap": "Idlip",
-    "napStart": "😴 Simula ng idlip",
-    "napEnd": "⏰ Tapos ng idlip",
+    "napStart": "Simula ng idlip",
+    "napEnd": "Tapos ng idlip",
     "napping": "Natutulog mula {{time}}",
     "temperature": "Temperatura",
     "logTemp": "I-log ang temperatura",
@@ -209,6 +251,19 @@
     "fever": "Lagnat — naabisuhan na ang mga magulang",
     "recent": "Kamakailan",
     "logged": "Na-log",
-    "chooseChild": "Pumili ng bata"
+    "chooseChild": "Pumili ng bata",
+    "hint": "Gatas, diaper, tulog at temperatura",
+    "none": "Wala pang naitala ngayon"
+  },
+  "segments": {
+    "overview": "Buod",
+    "schedule": "Iskedyul",
+    "log": "Tala",
+    "profile": "Profile"
+  },
+  "schedule": {
+    "done": "Tapos",
+    "now": "Ngayon",
+    "due": "Hindi pa"
   }
 }

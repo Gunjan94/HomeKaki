@@ -54,7 +54,9 @@
     "addPickup": "Tambah orang",
     "remove": "Buang",
     "removeChild": "Buang anak",
-    "saved": "Disimpan"
+    "saved": "Disimpan",
+    "age": "Umur",
+    "allergies": "Alahan"
   },
   "checkin": {
     "title": "Ambil & hantar",
@@ -63,7 +65,31 @@
     "last": "Terakhir: {{kind}} pada {{time}}",
     "none": "Belum daftar masuk hari ini",
     "collectedBy": "Diambil orang lain? (nama atau telefon)",
-    "sent": "Ibu bapa telah dimaklumkan"
+    "sent": "Ibu bapa telah dimaklumkan",
+    "next": {
+      "pickedUp": "Ambil {{time}}",
+      "droppedOff": "Hantar {{time}}"
+    },
+    "allDone": "Semua ambil dan hantar hari ini selesai",
+    "by": "Oleh {{name}}",
+    "doneAt": {
+      "pickedUp": "Diambil {{time}}",
+      "droppedOff": "Dihantar {{time}}"
+    },
+    "sheet": {
+      "pickedUp": "Ambil {{name}}",
+      "droppedOff": "Hantar {{name}}"
+    },
+    "confirm": {
+      "pickedUp": "Sahkan ambil",
+      "droppedOff": "Sahkan hantar"
+    },
+    "with": {
+      "pickedUp": "{{name}} bersama saya",
+      "droppedOff": "{{name}} telah dihantar"
+    },
+    "parentsWillKnow": "Ibu bapa akan dimaklumkan",
+    "someoneElse": "Diambil oleh orang lain"
   },
   "alerts": {
     "pickedUp": "{{name}} diambil pada {{time}}",
@@ -99,7 +125,9 @@
       "5": "Jum",
       "6": "Sab"
     },
-    "remove": "Buang {{name}}"
+    "remove": "Buang {{name}}",
+    "week": "Jadual mingguan",
+    "weekHint": "Sekolah, tuisyen dan aktiviti"
   },
   "today": {
     "pickedUp": "Ambil {{name}}",
@@ -144,8 +172,8 @@
     "add": "Tambah barang",
     "empty": "Tiada barang untuk dibawa",
     "uniform": {
-      "pe": "👟 Pakaian PE hari ini",
-      "school": "👕 Pakaian seragam sekolah hari ini",
+      "pe": "Pakaian PE hari ini",
+      "school": "Pakaian seragam sekolah hari ini",
       "none": "Tiada sekolah hari ini"
     },
     "kinds": {
@@ -157,7 +185,10 @@
     "needsParent": "Perlu ibu bapa",
     "askParent": "Tanya ibu bapa",
     "requested": "Ibu bapa telah ditanya",
-    "markDone": "Siap"
+    "markDone": "Siap",
+    "sign": "Tandatangan",
+    "forParent_one": "{{count}} untuk ibu bapa",
+    "forParent_other": "{{count}} untuk ibu bapa"
   },
   "appointments": {
     "title": "Doktor & vaksin",
@@ -179,25 +210,36 @@
     "send": "Hantar nota",
     "sent": "Nota dihantar",
     "off": "Nota harian dimatikan untuk {{name}}",
-    "toggleOn": "Nota harian: hidup",
-    "toggleOff": "Nota harian: mati",
     "addPhoto": "Tambah foto",
     "removePhoto": "Buang foto",
     "photo": "Foto",
-    "recent": "Nota terkini"
+    "section": "Nota harian",
+    "empty": "Belum ada nota hari ini",
+    "write": "Tulis nota harian",
+    "sheetTitle": "Nota harian {{name}}",
+    "forParents": "Untuk ibu bapa",
+    "topics": {
+      "meals": "Makan",
+      "homework": "Kerja rumah",
+      "sleep": "Tidur",
+      "mood": "Emosi"
+    },
+    "onHint": "Nota ringkas kepada ibu bapa setiap hari",
+    "turnOn": "Hidupkan",
+    "turnOff": "Matikan"
   },
   "baby": {
     "title": "Log bayi",
     "open": "Log bayi",
     "feed": "Susu",
-    "feedMl": "🍼 {{ml}} ml",
+    "feedMl": "{{ml}} ml",
     "diaper": "Lampin",
-    "wet": "💧 Basah",
-    "dirty": "💩 Kotor",
+    "wet": "Basah",
+    "dirty": "Kotor",
     "both": "Basah + kotor",
     "nap": "Tidur",
-    "napStart": "😴 Mula tidur",
-    "napEnd": "⏰ Tamat tidur",
+    "napStart": "Mula tidur",
+    "napEnd": "Tamat tidur",
     "napping": "Tidur sejak {{time}}",
     "temperature": "Suhu",
     "logTemp": "Catat suhu",
@@ -209,6 +251,19 @@
     "fever": "Demam — ibu bapa telah dimaklumkan",
     "recent": "Terkini",
     "logged": "Dicatat",
-    "chooseChild": "Pilih anak"
+    "chooseChild": "Pilih anak",
+    "hint": "Susu, lampin, tidur dan suhu",
+    "none": "Belum ada catatan hari ini"
+  },
+  "segments": {
+    "overview": "Ringkasan",
+    "schedule": "Jadual",
+    "log": "Log",
+    "profile": "Profil"
+  },
+  "schedule": {
+    "done": "Selesai",
+    "now": "Sekarang",
+    "due": "Belum"
   }
 }

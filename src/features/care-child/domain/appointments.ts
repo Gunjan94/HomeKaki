@@ -1,12 +1,13 @@
 import { z } from 'zod';
 
 import { toDateKey } from '@/core/data/clock';
+import type { IconName } from '@/core/ui/icons/paths';
 import { isDateKey, parseWith, type Parsed } from './parse';
 import { addDaysKey, dateKeyOf, fromDateKey, isTime } from './time';
 
 export const APPOINTMENT_KINDS = ['doctor', 'vaccination', 'dental'] as const;
 export type AppointmentKind = (typeof APPOINTMENT_KINDS)[number];
-export const APPOINTMENT_ICON: Readonly<Record<AppointmentKind, string>> = { doctor: '🩺', vaccination: '💉', dental: '🦷' };
+export const APPOINTMENT_ICON: Readonly<Record<AppointmentKind, IconName>> = { doctor: 'medical', vaccination: 'shield', dental: 'smile' };
 
 export const appointmentInputSchema = z
   .object({

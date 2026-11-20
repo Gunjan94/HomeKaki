@@ -46,7 +46,9 @@
     "empty": "Wala pang alagang hayop",
     "add": "Magdagdag ng alaga",
     "schedule": "Iskedyul ng alaga ngayon",
-    "health": "Tala sa kalusugan"
+    "health": "Tala sa kalusugan",
+    "emptyHint": "Magdagdag ng alaga para maplano ang pagpapakain, lakad at pagbisita sa beterinaryo",
+    "open": "Buksan si {{name}}"
   },
   "profile": {
     "title": "Profile",
@@ -64,7 +66,10 @@
     "save": "I-save ang profile",
     "edit": "I-edit ang profile",
     "remove": "Alisin ang alaga",
-    "notFound": "Hindi nahanap ang alaga"
+    "notFound": "Hindi nahanap ang alaga",
+    "allergyChip": "Allergy: {{allergens}}",
+    "call": "Tawagan",
+    "nextVisit": "Susunod na pagbisita {{date}} {{time}}"
   },
   "feeding": {
     "title": "Pagpapakain",
@@ -73,7 +78,7 @@
     "portion": "Dami",
     "add": "Magdagdag ng pakain",
     "fed": "Napakain na",
-    "fedDone": "Napakain na ✓",
+    "fedDone": "Napakain na",
     "addPhoto": "Magdagdag ng litrato ng pagkain",
     "changePhoto": "Palitan ang litrato",
     "photoOf": "Litrato ng {{food}}",
@@ -85,7 +90,9 @@
     "noDuties": "Walang karaniwang gawain para sa ganitong alaga",
     "every": "tuwing {{count}} araw",
     "daily": "araw-araw",
-    "completed": "Tapos na ✓"
+    "completed": "Tapos na",
+    "left_one": "{{count}} pa",
+    "left_other": "{{count}} pa"
   },
   "grooming": {
     "title": "Grooming at paligo",
@@ -95,7 +102,8 @@
     "nextDue": "Susunod: {{date}}",
     "add": "Magdagdag ng grooming",
     "markDone": "Tapos na ngayon",
-    "every": "tuwing {{count}} linggo"
+    "every": "tuwing {{count}} linggo",
+    "empty": "Walang nakaiskedyul na grooming"
   },
   "meds": {
     "title": "Gamot, bakuna at lisensya",
@@ -107,7 +115,8 @@
     "nextDue": "Susunod na takda (YYYY-MM-DD)",
     "add": "Magdagdag ng paalala",
     "markDone": "Markahang tapos na",
-    "closed": "Natapos na"
+    "closed": "Natapos na",
+    "empty": "Wala pang paalala"
   },
   "appointments": {
     "title": "Appointment sa vet",
@@ -116,12 +125,12 @@
     "clinic": "Klinika",
     "reason": "Dahilan",
     "add": "Magdagdag ng appointment",
-    "markDone": "Nakapunta na"
+    "markDone": "Nakapunta na",
+    "empty": "Walang naka-book na pagbisita sa beterinaryo"
   },
   "health": {
     "title": "Tala sa kalusugan",
     "report": "Mag-ulat ng alalahanin sa kalusugan",
-    "pet": "Aling alaga?",
     "symptom": "Ano ang problema?",
     "details": "Detalye (opsyonal)",
     "send": "Ipadala sa pamilya",
@@ -129,7 +138,11 @@
     "history": "Mga huling tala",
     "empty": "Walang tala sa kalusugan",
     "alertTitle": "{{pet}}: {{symptom}}",
-    "by": "ni {{name}}"
+    "by": "ni {{name}}",
+    "familyWillKnow": "Aabisuhan ang pamilya",
+    "selected": "Napili",
+    "sheetTitle": "Tala sa kalusugan ni {{pet}}",
+    "write": "Sumulat ng tala sa kalusugan"
   },
   "supplies": {
     "title": "Pagkain at gamit",
@@ -138,7 +151,8 @@
     "report": "Paubos na → listahan ng pamimili",
     "quick": "Paubos na ang {{food}}",
     "added": "Naidagdag sa listahan ng pamimili",
-    "unavailable": "Hindi available ang listahan ng pamimili"
+    "unavailable": "Hindi available ang listahan ng pamimili",
+    "low": "Paubos na"
   },
   "today": {
     "feed": "Pakainin si {{pet}}",
@@ -153,11 +167,25 @@
   },
   "reminder": "{{pet}} — {{name}} sa {{date}}",
   "section": {
-    "upcoming": "Paparating",
-    "nothingDue": "Walang takda ngayong linggo",
-    "open": "Buksan"
+    "open": "Buksan",
+    "reminders": "Mga paalala sa alaga"
   },
   "errors": {
     "invalid": "Pakisuri ang mga naka-highlight na field"
+  },
+  "segments": {
+    "overview": "Buod",
+    "schedule": "Iskedyul",
+    "log": "Tala",
+    "profile": "Profile"
+  },
+  "card": {
+    "fed": "Napakain {{time}}",
+    "feed": "Pakain {{time}}",
+    "vet": "Beterinaryo {{date}} {{time}}"
+  },
+  "schedule": {
+    "empty": "Walang nakaiskedyul ngayon",
+    "today": "Ngayon"
   }
 }

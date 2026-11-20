@@ -1,52 +1,94 @@
-import { useState } from 'react';
+import { StyleSheet, View } from 'react-native';
 import { useShallow } from 'zustand/react/shallow';
 
-import { todayKey } from '@/core/data/clock';
+import { now, todayKey } from '@/core/data/clock';
 import { useT } from '@/core/i18n';
+import { JourneyTarget } from '@/core/journey/JourneyTarget';
 import { can } from '@/core/session/permissions';
-import { AppText, Button, Card, Row, SectionHeader, TextField } from '@/core/ui';
-import { checkinsForDay, type CheckinKind } from '../domain/checkins';
+import { memberName, useSession } from '@/core/session/session-store';
+import { radius, spacing } from '@/core/theme/tokens';
+import { AppText, Button, Card, IconTile, StatusPill } from '@/core/ui';
+import { checkinSlots, checkinsForDay, nextSlot, type CheckinKind } from '../domain/checkins';
 import type { Child } from '../domain/profile';
-import { hhmm } from '../domain/time';
+import { dayOfWeek, hhmm } from '../domain/time';
+import { entriesForDay } from '../domain/timetable';
 import { useCareChild } from '../store';
-import { Message, resultMessage } from './form';
+import type { CheckInRequest } from './CheckInSheet';
 import { useActor } from './use-actor';
 
-/** MC3 — one tap "Picked up" / "Dropped off"; parents are notified with the time. */
-export function CheckInCard({ child }: { child: Child }) {
+const OTHER: Readonly<Record<CheckinKind, CheckinKind>> = { pickedUp: 'droppedOff', droppedOff: 'pickedUp' };
+
+/** MC3 — today's pick-ups and drop-offs at a glance, with the one-tap check-in as the screen's main action. */
+export function CheckInCard({ child, onCheckIn }: { child: Child; onCheckIn: (r: CheckInRequest) => void }) {
   const { t } = useT('careChild');
   const actor = useActor();
-  const { checkins, checkIn } = useCareChild(useShallow((s) => ({ checkins: s.checkins, checkIn: s.checkIn })));
-  const [collectedBy, setCollectedBy] = useState('');
-  const [msg, setMsg] = useState<{ text: string | null; tone: 'info' | 'error' }>({ text: null, tone: 'info' });
-  const today = checkinsForDay(checkins, child.id, todayKey());
+  const members = useSession((s) => s.members);
+  const { checkins, timetable } = useCareChild(useShallow((s) => ({ checkins: s.checkins, timetable: s.timetable })));
+  const today = todayKey();
+  const done = checkinsForDay(checkins, child.id, today);
+  const slots = checkinSlots(entriesForDay(timetable, child.id, dayOfWeek(today)), done);
+  const next = nextSlot(slots, hhmm(now()));
+  const primary: CheckinKind = next?.kind ?? 'pickedUp';
   const canLog = can(actor.role, 'care.log');
-
-  const tap = (kind: CheckinKind) => {
-    const r = checkIn(child.id, kind, actor, { collectedBy });
-    if (r.ok) setCollectedBy('');
-    setMsg(r.ok ? { text: t('checkin.sent'), tone: 'info' } : { text: resultMessage(t, r, { name: collectedBy.trim() }), tone: 'error' });
+  const last = done.at(-1);
+  const request = (kind: CheckinKind): CheckInRequest => {
+    const slot = next?.kind === kind ? next : slots.find((s) => !s.done && s.kind === kind);
+    return { kind, ...(slot ? { entryId: slot.entryId, place: slot.place } : {}) };
   };
 
   return (
-    <Card testID="cc-checkin">
-      <SectionHeader title={t('checkin.title')} />
-      {today.length === 0 ? <AppText muted>{t('checkin.none')}</AppText> : null}
-      {today.map((c) => (
-        <AppText key={c.id}>
-          {c.kind === 'pickedUp' ? '🎒' : '🏫'} {t(`checkin.${c.kind}`)} · {hhmm(new Date(c.at))}{c.collectedBy ? ` · ${c.collectedBy}` : ''}
-        </AppText>
+    <Card testID="cc-checkin" style={styles.card}>
+      <View style={styles.head}>
+        <IconTile name="pin" tone="amber" />
+        <View style={styles.text}>
+          <AppText variant="headline">{t('checkin.title')}</AppText>
+          <AppText variant="subhead" muted testID="cc-checkin-next">
+            {next ? [t(`checkin.next.${next.kind}`, { time: next.time }), next.place].filter(Boolean).join(' · ') : t('checkin.allDone')}
+          </AppText>
+        </View>
+      </View>
+      {done.length === 0 ? <AppText variant="subhead" muted>{t('checkin.none')}</AppText> : null}
+      {done.map((c) => (
+        <View key={c.id} style={styles.done} testID={`cc-checkin-${c.id}`}>
+          <View style={styles.text}>
+            <AppText variant="callout" weight="semibold">
+              {t(`checkin.${c.kind}`)} · <AppText variant="callout" weight="semibold" tabular>{hhmm(new Date(c.at))}</AppText>
+            </AppText>
+            <AppText variant="caption" muted>{t('checkin.by', { name: c.collectedBy ?? memberName(members, c.by) })}</AppText>
+          </View>
+          {c.id === last?.id ? <StatusPill tone="success" icon="check" label={t('checkin.sent')} /> : null}
+        </View>
       ))}
       {canLog ? (
-        <>
-          <TextField label={t('checkin.collectedBy')} value={collectedBy} onChangeText={setCollectedBy} testID="cc-collected-by" />
-          <Row wrap>
-            <Button kind="success" icon="🏫" label={t('checkin.droppedOff')} onPress={() => tap('droppedOff')} testID="cc-dropped-off" />
-            <Button kind="success" icon="🎒" label={t('checkin.pickedUp')} onPress={() => tap('pickedUp')} testID="cc-picked-up" />
-          </Row>
-          <Message text={msg.text} tone={msg.tone} />
-        </>
+        <View style={styles.actions}>
+          <JourneyTarget id="child.pickup.checkin" radius={radius.md}>
+            <Button
+              size="lg"
+              block
+              icon="check"
+              label={t(`checkin.${primary}`)}
+              onPress={() => onCheckIn(request(primary))}
+              testID={primary === 'pickedUp' ? 'cc-picked-up' : 'cc-dropped-off'}
+            />
+          </JourneyTarget>
+          <Button
+            kind="ghost"
+            block
+            icon={OTHER[primary] === 'pickedUp' ? 'pin' : 'school'}
+            label={t(`checkin.${OTHER[primary]}`)}
+            onPress={() => onCheckIn(request(OTHER[primary]))}
+            testID={OTHER[primary] === 'pickedUp' ? 'cc-picked-up' : 'cc-dropped-off'}
+          />
+        </View>
       ) : null}
     </Card>
   );
 }
+
+const styles = StyleSheet.create({
+  card: { gap: spacing.md },
+  head: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },
+  text: { flex: 1, gap: 2 },
+  done: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
+  actions: { gap: spacing.sm },
+});

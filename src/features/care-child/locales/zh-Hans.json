@@ -54,7 +54,9 @@
     "addPickup": "添加人员",
     "remove": "移除",
     "removeChild": "删除孩子",
-    "saved": "已保存"
+    "saved": "已保存",
+    "age": "年龄",
+    "allergies": "过敏"
   },
   "checkin": {
     "title": "接送",
@@ -63,7 +65,31 @@
     "last": "最近：{{time}} {{kind}}",
     "none": "今天还没有接送记录",
     "collectedBy": "由其他人接送？（姓名或电话）",
-    "sent": "已通知家长"
+    "sent": "已通知家长",
+    "next": {
+      "pickedUp": "{{time}} 接",
+      "droppedOff": "{{time}} 送"
+    },
+    "allDone": "今天的接送都已完成",
+    "by": "由 {{name}}",
+    "doneAt": {
+      "pickedUp": "{{time}} 已接到",
+      "droppedOff": "{{time}} 已送达"
+    },
+    "sheet": {
+      "pickedUp": "接 {{name}}",
+      "droppedOff": "送 {{name}}"
+    },
+    "confirm": {
+      "pickedUp": "确认已接到",
+      "droppedOff": "确认已送达"
+    },
+    "with": {
+      "pickedUp": "{{name}} 和我在一起",
+      "droppedOff": "{{name}} 已送达"
+    },
+    "parentsWillKnow": "将通知家长",
+    "someoneElse": "由其他人接"
   },
   "alerts": {
     "pickedUp": "{{name}} 已于 {{time}} 接到",
@@ -99,7 +125,9 @@
       "5": "五",
       "6": "六"
     },
-    "remove": "删除 {{name}}"
+    "remove": "删除 {{name}}",
+    "week": "每周时间表",
+    "weekHint": "学校、补习和活动"
   },
   "today": {
     "pickedUp": "接 {{name}}",
@@ -144,8 +172,8 @@
     "add": "添加物品",
     "empty": "没有需要带的东西",
     "uniform": {
-      "pe": "👟 今天穿体育服",
-      "school": "👕 今天穿校服",
+      "pe": "今天穿体育服",
+      "school": "今天穿校服",
       "none": "今天不上学"
     },
     "kinds": {
@@ -157,7 +185,10 @@
     "needsParent": "需要家长",
     "askParent": "请家长处理",
     "requested": "已通知家长",
-    "markDone": "完成"
+    "markDone": "完成",
+    "sign": "签名",
+    "forParent_one": "{{count}} 项需家长处理",
+    "forParent_other": "{{count}} 项需家长处理"
   },
   "appointments": {
     "title": "看医生与疫苗",
@@ -179,25 +210,36 @@
     "send": "发送记录",
     "sent": "记录已发送",
     "off": "{{name}} 的每日记录已关闭",
-    "toggleOn": "每日记录：开",
-    "toggleOff": "每日记录：关",
     "addPhoto": "添加照片",
     "removePhoto": "移除照片",
     "photo": "照片",
-    "recent": "最近的记录"
+    "section": "每日记录",
+    "empty": "今天还没有记录",
+    "write": "写每日记录",
+    "sheetTitle": "{{name}} 的每日记录",
+    "forParents": "给家长",
+    "topics": {
+      "meals": "饮食",
+      "homework": "作业",
+      "sleep": "睡眠",
+      "mood": "情绪"
+    },
+    "onHint": "每天给家长写一条简短记录",
+    "turnOn": "开启",
+    "turnOff": "关闭"
   },
   "baby": {
     "title": "宝宝记录",
     "open": "宝宝记录",
     "feed": "喝奶",
-    "feedMl": "🍼 {{ml}} 毫升",
+    "feedMl": "{{ml}} 毫升",
     "diaper": "尿布",
-    "wet": "💧 湿",
-    "dirty": "💩 便便",
+    "wet": "湿",
+    "dirty": "便便",
     "both": "湿 + 便便",
     "nap": "午睡",
-    "napStart": "😴 开始午睡",
-    "napEnd": "⏰ 结束午睡",
+    "napStart": "开始午睡",
+    "napEnd": "结束午睡",
     "napping": "从 {{time}} 开始睡",
     "temperature": "体温",
     "logTemp": "记录体温",
@@ -209,6 +251,19 @@
     "fever": "发烧——已通知家长",
     "recent": "最近",
     "logged": "已记录",
-    "chooseChild": "选择孩子"
+    "chooseChild": "选择孩子",
+    "hint": "喝奶、尿布、午睡和体温",
+    "none": "今天还没有记录"
+  },
+  "segments": {
+    "overview": "概览",
+    "schedule": "日程",
+    "log": "记录",
+    "profile": "资料"
+  },
+  "schedule": {
+    "done": "已完成",
+    "now": "现在",
+    "due": "待办"
   }
 }

@@ -1,15 +1,19 @@
 import { useEffect } from 'react';
+import { StyleSheet, View } from 'react-native';
 
 import { todayKey } from '@/core/data/clock';
 import { useT } from '@/core/i18n';
 import { useSession } from '@/core/session/session-store';
 import { careEnabled } from '@/core/session/types';
-import { AppText, Button, Card, ListRow, Row, SectionHeader } from '@/core/ui';
+import { spacing } from '@/core/theme/tokens';
+import { AppText, ListGroup, ListRow, SectionHeader } from '@/core/ui';
 import { formatDateKey, go, usePetAccess } from './components/common';
 import { DuePill } from './components/PetCards';
+import { PetCareCard } from './components/PetCareCard';
 import { upcomingReminders, type Reminder } from './domain/schedule';
-import { PET_ICONS } from './domain/schemas';
 import { usePetStore } from './store';
+
+const REMINDERS_SHOWN = 3;
 
 /** Pet care on the Care tab — only when the household has pets switched on. */
 export function CareSection() {
@@ -41,23 +45,31 @@ function PetSection() {
   }, [sendDueReminders, medications, pets, t, lang, actor]);
 
   return (
-    <Card testID="care-pet-section">
-      <SectionHeader title={`🐾 ${t('title')}`} right={<Button compact kind="ghost" label={t('section.open')} onPress={() => go('/care-pet')} testID="care-pet-open" />} />
-      {pets.map((p) => (
-        <ListRow key={p.id} icon={PET_ICONS[p.type]} title={p.name} subtitle={[t(`types.${p.type}`), p.breed].filter(Boolean).join(' · ')}
-          onPress={() => go(`/care-pet/${p.id}`)} testID={`section-pet-${p.id}`} />
-      ))}
-      <AppText bold>{t('section.upcoming')}</AppText>
-      {reminders.length === 0 ? <AppText muted>{t('section.nothingDue')}</AppText> : null}
-      {reminders.slice(0, 5).map((r) => (
-        <ListRow key={r.key} title={`${petName(r.petId)} · ${reminderName(r)}`} subtitle={r.time ? `${formatDateKey(r.due)} ${r.time}` : formatDateKey(r.due)}
-          right={<DuePill due={r.due} />} testID={`reminder-${r.key}`} />
-      ))}
-      <Row wrap>
-        <Button compact kind="secondary" icon="📋" label={t('list.schedule')} onPress={() => go('/care-pet/schedule')} />
-        <Button compact kind="secondary" icon="🩺" label={t('list.health')} onPress={() => go('/care-pet/health')} />
-      </Row>
+    <View style={styles.section} testID="care-pet-section">
+      {pets.map((p) => <PetCareCard key={p.id} pet={p} testID={`section-pet-${p.id}`} />)}
+      {reminders.length ? (
+        <>
+          <SectionHeader title={t('section.reminders')} icon="paw" actionLabel={t('section.open')} onAction={() => go('/care-pet')} testID="care-pet-open" />
+          <ListGroup>
+            {reminders.slice(0, REMINDERS_SHOWN).map((r) => (
+              <ListRow
+                key={r.key}
+                icon={r.kind === 'appointment' ? 'medical' : r.kind === 'grooming' ? 'bath' : 'pill'}
+                tone={r.kind === 'appointment' ? 'sky' : r.kind === 'grooming' ? 'coral' : 'plum'}
+                title={`${petName(r.petId)} · ${reminderName(r)}`}
+                subtitle={r.time ? `${formatDateKey(r.due)} ${r.time}` : formatDateKey(r.due)}
+                right={<DuePill due={r.due} />}
+                testID={`reminder-${r.key}`}
+              />
+            ))}
+          </ListGroup>
+        </>
+      ) : null}
       <AppText variant="caption" muted>{t('disclaimer')}</AppText>
-    </Card>
+    </View>
   );
 }
+
+const styles = StyleSheet.create({
+  section: { gap: spacing.md },
+});
